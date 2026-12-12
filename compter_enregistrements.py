@@ -1,39 +1,113 @@
 
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+========================================================
+COMPTAGE DES ENREGISTREMENTS JSON
+Dépôt : marocnetmail/125
+Fichier : data/data_fusionnee.json
+========================================================
+"""
+
 import json
+import os
 from pathlib import Path
+from datetime import datetime, timezone
 
-# Fichier JSON à analyser
-fichier = Path("data/data_fusionnee.json")
+# ------------------------------------------------------
+# CONFIGURATION
+# ------------------------------------------------------
 
-if not fichier.exists():
-    print("ERREUR : fichier JSON introuvable")
-    raise SystemExit(1)
+FICHIER_JSON = Path("data/data_fusionnee.json")
 
-with fichier.open("r", encoding="utf-8") as f:
-    donnees = json.load(f)
+# ------------------------------------------------------
+# FONCTION DE COMPTAGE
+# ------------------------------------------------------
 
-# Compter les enregistrements
-if isinstance(donnees, list):
-    total = len(donnees)
+def compter(donnees):
 
-elif isinstance(donnees, dict):
-    # Si les données sont contenues dans une liste
-    total = None
+    if isinstance(donnees, list):
+        return len(donnees)
 
-    for valeur in donnees.values():
-        if isinstance(valeur, list):
-            total = len(valeur)
-            break
+    if isinstance(donnees, dict):
 
-    if total is None:
-        total = len(donnees)
+        # Chercher les listes directement contenues
+        # dans le dictionnaire
+        listes = [
+            valeur for valeur in donnees.values()
+            if isinstance(valeur, list)
+        ]
 
-else:
-    total = 0
+        if listes:
+            return sum(len(liste) for liste in listes)
 
-print("=" * 45)
-print("ANALYSE DU FICHIER JSON")
-print("=" * 45)
-print(f"Fichier : {fichier}")
-print(f"Nombre d'enregistrements : {total:,}")
-print("=" * 45)
+        return len(donnees)
+
+    return 0
+
+
+# ------------------------------------------------------
+# LECTURE DU JSON
+# ------------------------------------------------------
+
+def main():
+
+    print("\n" + "=" * 55)
+    print("       RAPPORT DE COMPTAGE DES ENREGISTREMENTS")
+    print("=" * 55)
+
+    if not FICHIER_JSON.exists():
+        print(f"ERREUR : fichier introuvable : {FICHIER_JSON}")
+        raise SystemExit(1)
+
+    try:
+
+        with FICHIER_JSON.open("r", encoding="utf-8") as fichier:
+            donnees = json.load(fichier)
+
+        total = compter(donnees)
+
+        taille = FICHIER_JSON.stat().st_size
+        date = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
+
+        print(f"\nFichier       : {FICHIER_JSON}")
+        print(f"Taille        : {taille:,} octets")
+        print(f"Date analyse  : {date}")
+
+        print("\n" + "-" * 55)
+        print(f"NOMBRE TOTAL D'ENREGISTREMENTS : {total:,}")
+        print("-" * 55)
+
+        # Résumé visible dans GitHub Actions
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+
+        if summary_file:
+
+            with open(summary_file, "a", encoding="utf-8") as f:
+
+                f.write("# Rapport de comptage JSON\n\n")
+                f.write("| Indicateur | Résultat |\n")
+                f.write("|---|---:|\n")
+                f.write(f"| Fichier | `{FICHIER_JSON}` |\n")
+                f.write(f"| Enregistrements | **{total:,}** |\n")
+                f.write(f"| Taille | {taille:,} octets |\n")
+                f.write(f"| Date | {date} |\n")
+
+                f.write("\n## Résultat\n\n")
+                f.write(f"**Total : {total:,} enregistrements**\n")
+
+        print("\nRapport GitHub Actions généré.")
+        print("=" * 55)
+
+    except json.JSONDecodeError as erreur:
+        print(f"ERREUR JSON : {erreur}")
+        raise SystemExit(1)
+
+    except Exception as erreur:
+        print(f"ERREUR : {erreur}")
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
