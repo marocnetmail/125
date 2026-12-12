@@ -1,87 +1,14 @@
+- name: Rechercher extraire_url.py
+  id: recherche
+  run: |
+    SCRIPT=$(find . -type f -name "extraire_url.py" \
+      -not -path "./.git/*" | head -n 1)
 
-name: Extraction URL finale GMS Veille
+    if [ -z "$SCRIPT" ]; then
+      echo "ERREUR : script introuvable"
+      find . -type f -name "*.py"
+      exit 1
+    fi
 
-on:
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  extraction:
-    runs-on: ubuntu-latest
-
-    steps:
-      # 1. Recuperer le depot GitHub
-      - name: Recuperer le depot
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          persist-credentials: true
-
-      # 2. Installer Python
-      - name: Installer Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      # 3. Rechercher automatiquement le script
-      - name: Rechercher extraire_url.py
-        id: recherche
-        run: |
-          echo "Recherche du script dans le depot..."
-
-          SCRIPT=$(find . -type f -name "extraire_url.py" \
-            -not -path "./.git/*" | head -n 1)
-
-          if [ -z "$SCRIPT" ]; then
-            echo "ERREUR : extraire_url.py introuvable."
-            echo "Fichiers Python disponibles :"
-            find . -type f -name "*.py"
-            exit 1
-          fi
-
-          echo "Script trouve : $SCRIPT"
-          echo "script=$SCRIPT" >> "$GITHUB_OUTPUT"
-
-      # 4. Executer le script
-      - name: Executer extraction URL
-        run: |
-          echo "Execution du script..."
-          python "${{ steps.recherche.outputs.script }}"
-
-      # 5. Verifier les fichiers JSON
-      - name: Verifier les fichiers JSON
-        run: |
-          echo "Verification des fichiers..."
-
-          if [ ! -f "data/data_fusionnee.json" ]; then
-            echo "ERREUR : data/data_fusionnee.json introuvable."
-            exit 1
-          fi
-
-          echo "Fichier principal disponible."
-
-          if [ -f "data/data_fusionner_backup.json" ]; then
-            echo "Fichier backup disponible."
-          fi
-
-      # 6. Enregistrer les modifications sur GitHub
-      - name: Enregistrer les modifications sur GitHub
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add data/data_fusionnee.json
-
-          if [ -f data/data_fusionner_backup.json ]; then
-            git add data/data_fusionner_backup.json
-          fi
-
-          if ! git diff --cached --quiet; then
-            git commit -m "Extraction URL finales et noms des medias"
-            git push origin HEAD:main
-            echo "Modifications enregistrees sur GitHub."
-          else
-            echo "Aucune modification a enregistrer."
-          fi
+    echo "Script trouve : $SCRIPT"
+    echo "script=$SCRIPT" >> "$GITHUB_OUTPUT"
