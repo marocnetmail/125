@@ -15,46 +15,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Recuperer le depot
-      - name: Recuperer le depot GitHub
+      - name: Recuperer le depot
         uses: actions/checkout@v5
         with:
           ref: main
           persist-credentials: true
 
-      # 2. Installer Python
       - name: Installer Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
-      # 3. Installer les dependances
       - name: Installer les dependances
         run: |
           python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 pillow
+          pip install requests beautifulsoup4 pillow PyMuPDF
 
-      # 4. Verifier le JSON
       - name: Verifier le fichier JSON
         run: |
           test -f data/data_fusionnee.json || {
-            echo "ERREUR : fichier JSON introuvable"
+            echo "ERREUR : JSON introuvable"
             exit 1
           }
 
-          echo "Fichier JSON trouve."
-
-      # 5. Executer Python
-      - name: Extraire les images principales
+      - name: Executer le script Python
         run: |
           python extraire_images.py
 
-      # 6. Verifier le resultat
-      - name: Verifier les modifications
-        run: |
-          git status --short
-
-      # 7. Enregistrer les modifications
       - name: Enregistrer les resultats
         run: |
           git config user.name "github-actions[bot]"
