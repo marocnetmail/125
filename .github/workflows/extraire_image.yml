@@ -4,6 +4,9 @@ name: Extraction des images principales
 on:
   workflow_dispatch:
 
+  schedule:
+    - cron: "0 */6 * * *"
+
 permissions:
   contents: write
 
@@ -12,36 +15,57 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Recuperer le depot
-        uses: actions/checkout@v4
+      # 1. Récupération du dépôt
+      - name: Recuperer le depot GitHub
+        uses: actions/checkout@v5
         with:
           ref: main
           persist-credentials: true
 
+      # 2. Installation de Python
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: "pip"
 
+      # 3. Installation des bibliothèques
       - name: Installer les dependances
         run: |
           python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 pymupdf
+          pip install requests beautifulsoup4 pillow
 
+      # 4. Vérifier le fichier source
+      - name: Verifier le fichier JSON
+        run: |
+          if [ ! -f "data/data_fusionnee.json" ]; then
+            echo "ERREUR : data/data_fusionnee.json introuvable"
+            exit 1
+          fi
+
+          echo "Fichier JSON trouve."
+
+      # 5. Exécuter le script Python
       - name: Extraire les images principales
         run: |
-          python extraire_image_principale.py
+          python extraire_images.py
 
-      - name: Enregistrer les modifications sur GitHub
+      # 6. Vérifier les modifications
+      - name: Verifier les modifications
+        run: |
+          git status --short
+
+      # 7. Enregistrer les modifications sur GitHub
+      - name: Enregistrer les resultats
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/data_fusionnee.json images/
+          git add data/data_fusionnee.json
 
           if git diff --cached --quiet; then
             echo "Aucune modification a enregistrer."
           else
-            git commit -m "Extraction des images principales"
+            git commit -m "Mise a jour des images principales"
             git push origin main
           fi
