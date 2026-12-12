@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 # CONFIGURATION
 # ============================================================
 
-FICHIER_JSON = "data/data_fusionner.json"
+FICHIER_JSON = "data/data_fusionnee.json"
 FICHIER_BACKUP = "data/data_fusionner_backup.json"
 
 TIMEOUT = 25
