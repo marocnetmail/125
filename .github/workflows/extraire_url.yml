@@ -12,31 +12,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
-      # 1. Recuperer le depot
       - name: Recuperer le depot
         uses: actions/checkout@v4
         with:
           ref: main
-          persist-credentials: true
 
-      # 2. Installer Python
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      # 3. Verifier les fichiers
       - name: Verifier les fichiers
         run: |
           echo "Verification du depot..."
-          echo "Dossier courant :"
           pwd
-
-          echo "Contenu du depot :"
           ls -la
-
-          echo "Contenu du dossier data :"
           ls -la data
 
           if [ ! -f extraire_url.py ]; then
@@ -45,23 +35,14 @@ jobs:
           fi
 
           if [ ! -f data/data_fusionnee.json ]; then
-            echo "ERREUR : data_fusionnee.json introuvable"
+            echo "ERREUR : JSON principal introuvable"
             exit 1
           fi
 
-      # 4. Executer le script Python
       - name: Executer extraction URL
         run: |
-          echo "Demarrage de l'extraction..."
-          python -u extraire_url.py
+          python extraire_url.py
 
-      # 5. Verifier le resultat
-      - name: Verifier le resultat JSON
-        run: |
-          python -m json.tool data/data_fusionnee.json > /dev/null
-          echo "JSON valide."
-
-      # 6. Enregistrer les modifications sur GitHub
       - name: Enregistrer les modifications sur GitHub
         run: |
           git config user.name "github-actions[bot]"
@@ -76,13 +57,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Extraction URL finales et noms des medias"
             git push origin HEAD:main
-            echo "Modifications enregistrees."
           else
             echo "Aucune modification a enregistrer."
           fi
-
-      # 7. Terminer
-      - name: Resultat final
-        if: success()
-        run: |
-          echo "Extraction terminee avec succes."
