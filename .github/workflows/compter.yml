@@ -1,0 +1,25 @@
+
+name: Compter les enregistrements JSON
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/data_fusionnee.json'
+      - 'compter_enregistrements.py'
+
+jobs:
+  compter:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compter les enregistrements
+        run: python compter_enregistrements.py
