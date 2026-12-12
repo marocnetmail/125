@@ -1,4 +1,32 @@
 
+name: Extraction URL finale GMS Veille
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extraction:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Executer extraction URL
+        run: |
+          python extraire_url.py
+
       - name: Enregistrer les modifications sur GitHub
         run: |
           git config user.name "github-actions[bot]"
