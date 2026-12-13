@@ -1,28 +1,5 @@
 [
-  {
-    "id": "20261211164433001",
-    "date/heure": "11/12/2026 16:44",
-    "source": "GMS Veille",
-    "titre": "بلفقيه: عدد المستفيدين من برنامج الدعم المباشر للسكن تجاوز 135 ألف مستفيد - صوت المغرب",
-    "thème": "Général",
-    "mots-clés": "بلفقيه:, المستفيدين, برنامج",
-    "langue": "AR",
-    "sentiment": "Neutre",
-    "image_brute": "20261211164433001-image.jpg",
-    "numero_semaine": "2026-S50",
-    "url": "https://thevoice.ma/%d8%af%d8%b9%d9%85-%d8%a7%d9%84%d8%b3%d9%83%d9%86-%d9%8a%d8%b3%d8%aa%d9%82%d8%b7%d8%a8-135-%d8%a3%d9%84%d9%81-%d9%85%d8%ba%d8%b1%d8%a8%d9%8a/",
-    "lien_json": "datajson/12/2026-S50.json",
-    "actif": "TRUE",
-    "colonne_14": "",
-    "colonne_15": "",
-    "colonne_16": "",
-    "colonne_17": "",
-    "image_url": "https://raw.githubusercontent.com/marocnetmail/125/main/images/20261211164433001-image.jpg",
-    "url_final": "https://thevoice.ma/%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D9%8A%D8%B3%D8%AA%D9%82%D8%B7%D8%A8-135-%D8%A3%D9%84%D9%81-%D9%85%D8%BA%D8%B1%D8%A8%D9%8A/",
-    "source_media": "thevoice",
-    "url_image": "https://thevoice.ma/wp-content/uploads/2023/10/دعم-السكن.jpg"
-  },
-  {
+    {
     "id": "20261211164433002",
     "date/heure": "11/12/2026 16:44",
     "source": "GMS Veille",
