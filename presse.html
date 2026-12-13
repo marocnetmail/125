@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" content="#001122">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -10,7 +10,7 @@
 <meta name="description" content="مراجعة الصحافة الأسبوعية">
 <title>مراجعة الصحافة الأسبوعية</title>
 <link rel="icon" type="image/png" href="images1/00011.png">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 * {
@@ -29,16 +29,15 @@
   --accent-1: #FF6B6B;
   --accent-2: #4ECDC4;
   --accent-3: #FFD166;
-  --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   --radius: 8px;
-  --transition: all 0.3s ease;
+  --transition: all 0.2s ease;
 }
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  -moz-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 body {
   font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -51,30 +50,33 @@ body {
   -moz-osx-font-smoothing: grayscale;
   padding: 0;
   margin: 0;
+  -webkit-overflow-scrolling: touch;
 }
+/* ===== HEADER ===== */
 .app-header {
   background: #001122;
-  padding: 10px;
+  padding: 8px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   position: sticky;
   top: 0;
   z-index: 100;
   width: 100%;
+  padding-top: calc(8px + env(safe-area-inset-top));
 }
 .main-title {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 900;
   color: white;
   line-height: 1.2;
   text-align: center;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   padding: 0 5px;
 }
 .filters-container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 .search-container {
   width: 100%;
@@ -83,17 +85,18 @@ body {
   display: flex;
   align-items: center;
   background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 .search-icon {
   padding: 0 10px;
   color: var(--text-secondary);
+  font-size: 1rem;
 }
 #search-input {
   flex: 1;
-  padding: 12px 10px 12px 0;
+  padding: 12px 8px 12px 0;
   background: transparent;
   border: none;
   color: var(--text);
@@ -108,22 +111,25 @@ body {
   color: rgba(255, 255, 255, 0.5);
 }
 .clear-search {
-  padding: 0 10px;
+  padding: 8px 12px;
   color: var(--text-secondary);
   font-size: 1.1rem;
   background: none;
   border: none;
   cursor: pointer;
   display: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 .advanced-search-toggle {
   width: 100%;
   padding: 12px;
-  margin-top: 5px;
   background: rgba(255, 255, 255, 0.05);
   color: var(--accent-2);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -132,9 +138,10 @@ body {
   justify-content: center;
   gap: 8px;
   transition: var(--transition);
+  min-height: 44px;
 }
-.advanced-search-toggle:hover {
-  background: rgba(255, 255, 255, 0.1);
+.advanced-search-toggle:active {
+  background: rgba(255, 255, 255, 0.12);
 }
 .advanced-search-toggle .arrow {
   transition: transform 0.3s ease;
@@ -146,10 +153,10 @@ body {
   display: none;
   flex-direction: column;
   gap: 10px;
-  margin-top: 10px;
-  padding: 15px;
-  background: rgba(0, 26, 68, 0.3);
-  border-radius: 8px;
+  margin-top: 8px;
+  padding: 12px;
+  background: rgba(0, 26, 68, 0.4);
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .advanced-filters.active {
@@ -158,24 +165,24 @@ body {
 .date-filters {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .date-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .date-label {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--accent-3);
-  min-width: 60px;
+  min-width: 50px;
 }
 .date-input-wrapper {
   flex: 1;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 .date-input {
   width: 100%;
@@ -190,24 +197,26 @@ body {
 }
 .period-presets {
   display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 6px;
+  margin-bottom: 8px;
   overflow-x: auto;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.period-presets::-webkit-scrollbar { display: none; }
 .preset-btn {
   background: rgba(255, 255, 255, 0.1);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 12px 15px;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  min-width: 100px;
-  text-align: center;
+  min-height: 40px;
+  transition: var(--transition);
 }
 .preset-btn.active {
   background: var(--primary);
@@ -216,19 +225,25 @@ body {
 }
 .action-buttons {
   display: flex;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 8px;
 }
 .clear-filters-btn, .download-pdf-btn {
   flex: 1;
-  padding: 14px 10px;
-  border-radius: 8px;
-  font-size: 1rem;
+  padding: 12px 8px;
+  border-radius: 10px;
+  font-size: 0.9rem;
   font-weight: 600;
   border: none;
   cursor: pointer;
   text-align: center;
   color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  transition: var(--transition);
 }
 .clear-filters-btn {
   background: linear-gradient(135deg, var(--accent-1), #ff5252);
@@ -240,157 +255,172 @@ body {
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* ===== LOADING ===== */
 #loading-indicator {
   text-align: center;
   padding: 40px 15px;
   color: var(--text-secondary);
 }
 .loading-spinner {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border: 3px solid rgba(255, 255, 255, 0.1);
   border-top-color: var(--primary);
   border-radius: 50%;
   margin: 0 auto 15px;
-  animation: spin 1s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+/* ===== ARTICLES ===== */
 #articles-container {
-  padding: 10px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
   max-width: 100%;
   margin: 0 auto;
 }
 .article-card {
   background: var(--card-bg);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--shadow);
   border: 1px solid rgba(255, 255, 255, 0.05);
   cursor: pointer;
-  animation: fadeIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 300px;
 }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.article-card:active {
+  transform: scale(0.985);
 }
+/* Image avec logo en bas à gauche */
 .article-image-container {
   position: relative;
   width: 100%;
-  height: 200px;
+  height: 170px;
   background: linear-gradient(45deg, #000428, #004e92);
   overflow: hidden;
 }
-.article-image {
+.article-image-container img.article-image,
+.article-image-container > img:first-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.title-overlay {
+/* Logo média overlay bas-gauche */
+.article-media-logo-overlay {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 15px;
-  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  bottom: 8px;
+  left: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 3px;
+  object-fit: contain;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  z-index: 2;
 }
-.article-main-title {
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: white;
-  line-height: 1.3;
-  margin-bottom: 5px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-}
-.article-source {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent-2);
-}
-.metadata-badges {
+.article-media-logo-fallback {
   position: absolute;
-  top: 10px;
-  left: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 10px;
-}
-.metadata-badge {
-  padding: 8px 12px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  border-radius: 20px;
-  backdrop-filter: blur(5px);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: fit-content;
-}
-.date-badge {
-  background: rgba(255, 107, 107, 0.9);
-  color: white;
-  align-self: flex-end;
-}
-.category-badge {
-  background: rgba(78, 205, 196, 0.9);
-  color: white;
-  align-self: flex-end;
-}
-.media-logo-container {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  width: 50px;
-  height: 25px;
+  bottom: 8px;
+  left: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  z-index: 2;
 }
-.media-logo {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+/* Badge thème haut-droit */
+.theme-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 14px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  background: rgba(78, 205, 196, 0.92);
+  color: white;
+  max-width: 65%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
+/* Time ago haut-gauche */
 .time-ago {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 5px 10px;
-  background: rgba(0,0,0,0.7);
-  color: rgba(255,255,255,0.9);
-  font-size: 0.75rem;
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  background: rgba(0,0,0,0.75);
+  color: rgba(255,255,255,0.95);
+  font-size: 0.7rem;
   font-weight: 600;
   border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.1);
 }
+/* Footer : titre + date */
+.article-card-footer {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.article-main-title {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.article-date-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.article-date-footer .date-icon {
+  color: var(--accent-1);
+}
+/* ===== PAGINATION ===== */
 .pagination-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 15px 10px;
-  gap: 5px;
-  margin-top: 15px;
+  padding: 12px 8px;
+  gap: 4px;
+  margin-top: 10px;
   flex-wrap: wrap;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
 }
 .pagination-btn {
   background: rgba(255,255,255,0.1);
   color: var(--text);
   border: 1px solid rgba(255,255,255,0.2);
-  padding: 10px 12px;
+  padding: 8px 10px;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   min-width: 40px;
@@ -398,6 +428,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: var(--transition);
+}
+.pagination-btn:active:not(:disabled) {
+  background: var(--primary);
 }
 .pagination-btn:disabled {
   opacity: 0.3;
@@ -405,7 +439,7 @@ body {
 }
 .pagination-numbers {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -419,9 +453,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
+  transition: var(--transition);
 }
 .pagination-number.active {
   background: var(--primary);
@@ -429,12 +464,13 @@ body {
   color: white;
 }
 .pagination-info {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
   width: 100%;
   text-align: center;
-  margin-top: 8px;
+  margin-top: 6px;
 }
+/* ===== OVERLAY ===== */
 #article-overlay {
   display: none;
   position: fixed;
@@ -452,7 +488,8 @@ body {
   flex-direction: column;
 }
 .overlay-header-extended {
-  padding: 15px;
+  padding: 12px;
+  padding-top: calc(12px + env(safe-area-inset-top));
   background: rgba(0,26,68,0.95);
   border-bottom: 1px solid rgba(255,255,255,0.1);
   flex-shrink: 0;
@@ -462,10 +499,9 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 10px;
 }
 .overlay-title {
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 900;
   color: white;
   flex: 1;
@@ -476,8 +512,8 @@ body {
   overflow: hidden;
 }
 .close-overlay {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--accent-1);
   border: none;
@@ -485,6 +521,9 @@ body {
   font-size: 1.5rem;
   cursor: pointer;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .overlay-content {
   flex: 1;
@@ -503,14 +542,15 @@ body {
   border: none;
   display: block;
 }
+/* ===== STATS BAR ===== */
 .stats-bar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  background: rgba(0,26,68,0.5);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  font-size: 0.85rem;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(0,26,68,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.8rem;
   color: var(--text-secondary);
 }
 .results-count {
@@ -520,42 +560,50 @@ body {
 .active-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 .filter-tag {
   background: rgba(255,255,255,0.1);
-  padding: 6px 10px;
-  border-radius: 12px;
-  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 0.72rem;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 .remove-filter {
   background: none;
   border: none;
   color: var(--accent-1);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   cursor: pointer;
-  padding: 0 3px;
+  padding: 0 2px;
   line-height: 1;
+  min-width: 24px;
+  min-height: 24px;
 }
+/* ===== SCROLL TOP ===== */
 .scroll-top {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 50px;
-  height: 50px;
+  bottom: 16px;
+  right: 16px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--primary);
   color: white;
   border: none;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   cursor: pointer;
   display: none;
   z-index: 99;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  transition: var(--transition);
 }
+.scroll-top:active {
+  transform: scale(0.9);
+}
+/* ===== EMPTY / ERROR ===== */
 .no-results, .error-state {
   text-align: center;
   padding: 40px 15px;
@@ -567,35 +615,38 @@ body {
   min-height: 250px;
 }
 .no-results-icon, .error-icon {
-  font-size: 3rem;
-  margin-bottom: 20px;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
   opacity: 0.5;
 }
 .clear-search-btn, .retry-button {
   background: var(--primary);
   color: white;
   border: none;
-  padding: 14px 24px;
-  border-radius: 24px;
+  padding: 12px 20px;
+  border-radius: 22px;
   cursor: pointer;
-  margin-top: 20px;
-  font-size: 1rem;
+  margin-top: 15px;
+  font-size: 0.95rem;
   font-weight: 600;
+  min-height: 44px;
 }
+/* ===== RESPONSIVE ===== */
 @media (min-width: 481px) {
-  .main-title { font-size: 1.8rem; }
-  .article-image-container { height: 220px; }
-  .article-main-title { font-size: 1.5rem; }
-  .metadata-badges { flex-direction: row; justify-content: space-between; }
-  .date-badge, .category-badge { align-self: auto; }
+  .main-title { font-size: 1.6rem; }
+  .article-image-container { height: 200px; }
+  .article-main-title { font-size: 1.05rem; }
+  .article-media-logo-overlay, .article-media-logo-fallback { width: 38px; height: 38px; }
   .date-filters { flex-direction: row; align-items: center; }
   .period-presets { justify-content: center; }
+  #articles-container { padding: 12px; gap: 14px; }
 }
 @media (min-width: 769px) {
-  .main-title { font-size: 2rem; }
-  .article-image-container { height: 250px; }
-  .article-main-title { font-size: 1.8rem; }
-  #articles-container { max-width: 800px; }
+  .main-title { font-size: 1.9rem; }
+  .article-image-container { height: 240px; }
+  .article-main-title { font-size: 1.15rem; }
+  #articles-container { max-width: 800px; gap: 16px; }
+  .article-media-logo-overlay, .article-media-logo-fallback { width: 44px; height: 44px; }
   .overlay-container {
     max-width: 900px;
     margin: 20px auto;
@@ -603,16 +654,30 @@ body {
     border-radius: 10px;
     overflow: hidden;
   }
+  .overlay-title { font-size: 1.2rem; }
 }
 @media (min-width: 1025px) {
-  .article-image-container { height: 280px; }
-  .article-main-title { font-size: 2rem; }
+  .article-image-container { height: 270px; }
+  .article-main-title { font-size: 1.25rem; }
+  .article-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
 }
+/* Touch device feedback */
 @media (hover: none) and (pointer: coarse) {
-  .article-card:active { transform: scale(0.98); }
   .clear-filters-btn:active, .download-pdf-btn:active, .preset-btn:active,
-  .pagination-btn:active, .pagination-number:active { transform: scale(0.95); }
+  .pagination-btn:active, .pagination-number:active { transform: scale(0.94); }
+  .article-card:active { transform: scale(0.985); }
 }
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Print */
 @media print {
   .app-header, .filters-container, .scroll-top, .close-overlay,
   .pagination-container, .period-presets, .download-pdf-btn, .stats-bar {
@@ -670,13 +735,13 @@ body {
             <span>تحميل PDF</span>
           </button>
         </div>
-        <div class="action-buttons" style="margin-top:10px;">
-          <button class="preset-btn" id="refresh-btn" style="flex:1;background:linear-gradient(135deg,#4ECDC4,#2e8b8b);color:#fff;border:none;">
+        <div class="action-buttons" style="margin-top:8px;">
+          <button class="preset-btn" id="refresh-btn" style="flex:1;background:linear-gradient(135deg,#4ECDC4,#2e8b8b);color:#fff;border:none;border-radius:10px;">
             <span>🔄</span>
             <span>تحديث البيانات</span>
           </button>
         </div>
-        <div id="sync-info" style="font-size:0.8rem;color:var(--text-secondary);text-align:center;margin-top:5px;"></div>
+        <div id="sync-info" style="font-size:0.75rem;color:var(--text-secondary);text-align:center;margin-top:4px;"></div>
       </div>
     </div>
   </div>
@@ -730,11 +795,8 @@ const GITHUB_CONFIG = {
     repo: "125",
     branch: "main",
     jsonPath: "data/data_fusionnee.json",
-
     githubUrl: "https://github.com/marocnetmail/125/blob/main/data/data_fusionnee.json",
-
     rawUrl: "https://raw.githubusercontent.com/marocnetmail/125/main/data/data_fusionnee.json",
-
     apiUrl: "https://api.github.com/repos/marocnetmail/125/contents/data/data_fusionnee.json?ref=main"
 };
 
@@ -743,7 +805,6 @@ const GITHUB_IMAGES_BASE = GITHUB_REPO_BASE + "images3/";
 
 const CONFIG = {
   jsonUrl: GITHUB_CONFIG.rawUrl + '?t=' + Date.now(),
-  logosUrl: 'data/logo_media.json?t=' + Date.now(),
   maxArticles: 1000,
   imagesBasePath: GITHUB_IMAGES_BASE,
   imageFallbackPaths: [
@@ -758,6 +819,62 @@ const CONFIG = {
   articlesPerPage: 10
 };
 
+// ===== RÉFÉRENTIEL OFFICIEL DES MÉDIAS =====
+const sources = [
+ {name:"La Vie Éco",domain:"lavieeco.com"},
+ {name:"Yabiladi",domain:"yabiladi.com",logo:"https://static.yabiladi.com/images_new/logo_2_yab_inter.png"},
+ {name:"Al3omk",domain:"al3omk.com"},
+ {name:"Howiyapress",domain:"howiyapress.com"},
+ {name:"Hadat.ma",domain:"hadat.ma"},
+ {name:"Alayam24",domain:"alayam24.com"},
+ {name:"Maroc4.ma",domain:"maroc4.ma"},
+ {name:"Le12.ma",domain:"le12.ma"},
+ {name:"Hespress",domain:"hespress.com",logo:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Hespress-logo.png"},
+ {name:"Industries.ma",domain:"industries.ma"},
+ {name:"Laquotidienne.ma",domain:"laquotidienne.ma"},
+ {name:"Madar21",domain:"madar21.com"},
+ {name:"Thevoice.ma",domain:"thevoice.ma"},
+ {name:"Lakome2",domain:"lakome2.com"},
+ {name:"Assahifa",domain:"assahifa.com"},
+ {name:"Le360",domain:"le360.ma"},
+ {name:"Infomediaire.net",domain:"infomediaire.net"},
+ {name:"L'Opinion",domain:"lopinion.ma"},
+ {name:"Challenge.ma",domain:"challenge.ma"},
+ {name:"Ecoactu.ma",domain:"ecoactu.ma"},
+ {name:"Fnh.ma",domain:"fnh.ma"},
+ {name:"Maroc Hebdo",domain:"maroc-hebdo.press.ma"},
+ {name:"Aabbir.com",domain:"aabbir.com"},
+ {name:"Chouftv",domain:"chouftv.ma"},
+ {name:"Alakhbar.press.ma",domain:"alakhbar.press.ma"},
+ {name:"Hibazoom",domain:"hibazoom.com"},
+ {name:"Leseco.ma",domain:"leseco.ma"},
+ {name:"SGG",domain:"sgg.gov.ma"},
+ {name:"Imperium.plus",domain:"imperium.plus"},
+ {name:"Alaoual.com",domain:"alaoual.com"},
+ {name:"Intelligencia.ma",domain:"intelligencia.ma"},
+ {name:"Flasheconomie.com",domain:"flasheconomie.com"},
+ {name:"7news.ma",domain:"7news.ma"},
+ {name:"Fesnews.net",domain:"fesnews.media"},
+ {name:"Laverite.ma",domain:"laverite.ma"},
+ {name:"Portailsudmaroc.com",domain:"portailsudmaroc.com"},
+ {name:"Actu-maroc.com",domain:"actu-maroc.com"},
+ {name:"Anbaetv.ma",domain:"anbaetv.ma"},
+ {name:"Expresstv.ma",domain:"expresstv.ma"},
+ {name:"Rissala24.info",domain:"rissala24.info"},
+ {name:"Tanja24.com",domain:"tanja24.com"},
+ {name:"Mamlakapress.com",domain:"mamlakapress.com"},
+ {name:"Almaghribialyaoum.com",domain:"almaghribialyaoum.com"},
+ {name:"I3lamtv.com",domain:"i3lamtv.com"},
+ {name:"Cawalisse.com",domain:"cawalisse.com"},
+ {name:"Journal24.ma",domain:"journal24.ma"},
+ {name:"Attasiaa.com",domain:"attasiaa.com"},
+ {name:"Lessentielinfo.com",domain:"lessentielinfo.com"},
+ {name:"Ihata.ma",domain:"ihata.ma"},
+ {name:"Lodj.ma",domain:"lodj.ma"}
+];
+
+const mediaLogoCache = {};
+
 // ===== STATE =====
 let appState = {
   articles: [],
@@ -769,11 +886,8 @@ let appState = {
   currentPage: 1,
   activePeriod: 'month',
   advancedSearchVisible: false,
-  lastSync: null,
-  seenIds: new Set()
+  lastSync: null
 };
-
-let mediaLogos = [];
 
 // ===== ELEMENTS =====
 const elements = {
@@ -811,7 +925,6 @@ const elements = {
 // ===== INITIALIZATION =====
 async function initApp() {
   setupEventListeners();
-  await loadMediaLogos();
   setupPeriodPresets();
   setupAdvancedSearchToggle();
   loadArticles();
@@ -828,17 +941,6 @@ function setupAdvancedSearchToggle() {
       elements.advancedSearchToggle.classList.remove('active');
     }
   });
-}
-
-async function loadMediaLogos() {
-  try {
-    const response = await fetch(CONFIG.logosUrl);
-    if (response.ok) {
-      mediaLogos = await response.json();
-    }
-  } catch (error) {
-    console.log('Impossible de charger les logos');
-  }
 }
 
 function setupPeriodPresets() {
@@ -931,8 +1033,8 @@ function setupEventListeners() {
   });
 
   window.addEventListener('scroll', () => {
-    elements.scrollTop.style.display = window.scrollY > 300 ? 'block' : 'none';
-  });
+    elements.scrollTop.style.display = window.scrollY > 300 ? 'flex' : 'none';
+  }, {passive: true});
 
   elements.firstBtn.addEventListener('click', () => goToPage(1));
   elements.prevBtn.addEventListener('click', () => goToPage(appState.currentPage - 1));
@@ -950,9 +1052,7 @@ function setupEventListeners() {
 }
 
 function updatePeriodButtons() {
-  elements.periodPresets.forEach(btn => {
-    btn.classList.remove('active');
-  });
+  elements.periodPresets.forEach(btn => btn.classList.remove('active'));
 }
 
 // ===== FONCTIONS DE DATE =====
@@ -984,11 +1084,9 @@ function formatDateToDDMMYYYY(dateString) {
       const year = dateObj.getFullYear();
       return `${day}/${month}/${year}`;
     }
-    const [datePart, timePart] = dateString.split(' ');
+    const [datePart] = dateString.split(' ');
     const [day, month, year] = datePart.split('/');
-    const paddedDay = day.padStart(2, '0');
-    const paddedMonth = month.padStart(2, '0');
-    return `${paddedDay}/${paddedMonth}/${year}`;
+    return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`;
   } catch (e) {
     return dateString || '';
   }
@@ -1040,8 +1138,7 @@ function getTotalPages() {
 
 function getCurrentPageArticles() {
   const startIndex = (appState.currentPage - 1) * CONFIG.articlesPerPage;
-  const endIndex = startIndex + CONFIG.articlesPerPage;
-  return appState.filteredArticles.slice(startIndex, endIndex);
+  return appState.filteredArticles.slice(startIndex, startIndex + CONFIG.articlesPerPage);
 }
 
 function goToPage(page) {
@@ -1072,9 +1169,7 @@ function updatePagination() {
 
   let startPage = Math.max(1, currentPage - 2);
   let endPage = Math.min(totalPages, startPage + 4);
-  if (endPage - startPage < 4) {
-    startPage = Math.max(1, endPage - 4);
-  }
+  if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
 
   for (let i = startPage; i <= endPage; i++) {
     const pageBtn = document.createElement('div');
@@ -1085,90 +1180,133 @@ function updatePagination() {
   }
 }
 
-// ===== IMAGE & LOGO FUNCTIONS =====
+// ===== RECONNAISSANCE MÉDIA & LOGO =====
+function normalizeDomain(str) {
+  if (!str) return '';
+  return String(str)
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/\/.*$/, '')
+    .trim();
+}
 
+function findMedia(article) {
+  if (!article) return null;
+
+  const sourceCandidates = [article.source_media, article.source, article.Source].filter(Boolean);
+
+  for (const src of sourceCandidates) {
+    const normSrc = normalizeDomain(src);
+    if (!normSrc) continue;
+    let found = sources.find(s => normalizeDomain(s.domain) === normSrc);
+    if (found) return found;
+    found = sources.find(s => normSrc.includes(normalizeDomain(s.domain)) || normalizeDomain(s.domain).includes(normSrc));
+    if (found) return found;
+    found = sources.find(s => s.name.toLowerCase() === String(src).toLowerCase());
+    if (found) return found;
+  }
+
+  const url = article.url_final || article.url || article.URL;
+  if (url) {
+    try {
+      const host = normalizeDomain(new URL(url).hostname);
+      if (host) {
+        let found = sources.find(s => {
+          const d = normalizeDomain(s.domain);
+          return host === d || host.endsWith('.' + d) || d.endsWith('.' + host);
+        });
+        if (found) return found;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+function getMediaLogo(article) {
+  if (!article) return null;
+  const media = findMedia(article);
+  const cacheKey = media ? media.domain : (article.source_media || article.source || '_unknown');
+
+  if (mediaLogoCache[cacheKey] !== undefined) return mediaLogoCache[cacheKey];
+
+  let logoUrl = null;
+  if (media && media.logo) {
+    logoUrl = media.logo;
+  } else if (media && media.domain) {
+    logoUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(media.domain)}&sz=64`;
+  } else {
+    const url = article.url_final || article.url || article.URL;
+    if (url) {
+      try {
+        const host = new URL(url).hostname;
+        logoUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+      } catch (e) {}
+    }
+  }
+
+  mediaLogoCache[cacheKey] = logoUrl;
+  return logoUrl;
+}
+
+function getMediaName(article) {
+  const media = findMedia(article);
+  if (media) return media.name;
+  return article.source_media || article.source || article.Source || 'مصدر غير معروف';
+}
+
+// ===== IMAGE & PLACEHOLDER =====
 function getPlaceholderSvg(source, isPdf = false) {
   const label = (source || 'GMS Veille').replace(/[<>&"']/g, '');
-  const icon = isPdf ? '📄 PDF' : '📰';
+  const icon = isPdf ? '📄' : '📰';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">
-    <defs>
-      <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#003366"/>
-        <stop offset="100%" stop-color="#000d1a"/>
-      </linearGradient>
-    </defs>
+    <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003366"/><stop offset="100%" stop-color="#000d1a"/>
+    </linearGradient></defs>
     <rect width="400" height="200" fill="url(#g)"/>
-    <text x="50%" y="26%" fill="rgba(255,255,255,0.25)" font-size="24" text-anchor="middle" font-family="sans-serif">${icon}</text>
-    <text x="50%" y="42%" fill="rgba(255,255,255,0.35)" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text>
+    <text x="50%" y="28%" fill="rgba(255,255,255,0.25)" font-size="26" text-anchor="middle" font-family="sans-serif">${icon}</text>
+    <text x="50%" y="45%" fill="rgba(255,255,255,0.35)" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text>
   </svg>`;
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
-// ✅ ADAPTÉ À LA STRUCTURE: img_url, url_final, source_media, etc.
 function getArticleImageCandidates(article) {
   if (!article) return [];
   const candidates = [];
 
-  // 1. img_url (nouveau champ principal)
   if (article.img_url) {
     const rawUrl = String(article.img_url).trim();
-    if (/^(https?:\/\/|data:)/i.test(rawUrl)) {
-      candidates.push(rawUrl);
-    } else if (rawUrl) {
+    if (/^(https?:\/\/|data:)/i.test(rawUrl)) candidates.push(rawUrl);
+    else if (rawUrl) {
       const cleanRel = rawUrl.replace(/^\/+/, '');
       candidates.push(GITHUB_REPO_BASE + cleanRel);
       candidates.push(cleanRel);
     }
   }
-
-  // 2. image_url (ancien champ, garde pour compatibilité)
   if (article.image_url) {
     const rawUrl = String(article.image_url).trim();
-    if (/^(https?:\/\/|data:)/i.test(rawUrl)) {
-      candidates.push(rawUrl);
-    } else if (rawUrl) {
+    if (/^(https?:\/\/|data:)/i.test(rawUrl)) candidates.push(rawUrl);
+    else if (rawUrl) {
       const cleanRel = rawUrl.replace(/^\/+/, '');
       candidates.push(GITHUB_REPO_BASE + cleanRel);
       candidates.push(cleanRel);
     }
   }
-
-  // 3. image_url_resolue
   if (article.image_url_resolue && /^https?:\/\//i.test(article.image_url_resolue)) {
     candidates.push(article.image_url_resolue.trim());
   }
-
-  // 4. image_brute
   if (article.image_brute) {
     const raw = String(article.image_brute).trim();
-    if (/^(https?:\/\/|data:)/i.test(raw)) {
-      candidates.push(raw);
-    } else if (raw) {
+    if (/^(https?:\/\/|data:)/i.test(raw)) candidates.push(raw);
+    else if (raw) {
       const cleanName = raw.replace(/^\/+/, '').replace(/^images3\//i, '');
-      CONFIG.imageFallbackPaths.forEach(base => {
-        candidates.push(base + cleanName);
-      });
-
-      if (article.lien_json) {
-        const match = String(article.lien_json).match(/datajson\/([^\/]+)\/([^\.\/]+)/i);
-        if (match) {
-          const monthFolder = match[1];
-          const weekFolder = match[2];
-          candidates.push(`${GITHUB_REPO_BASE}images3/${monthFolder}/${cleanName}`);
-          candidates.push(`${GITHUB_REPO_BASE}images3/${monthFolder}/${weekFolder}/${cleanName}`);
-          candidates.push(`${GITHUB_REPO_BASE}images/${monthFolder}/${cleanName}`);
-        }
-      }
-
+      CONFIG.imageFallbackPaths.forEach(base => candidates.push(base + cleanName));
       const baseNoExt = cleanName.replace(/\.(jpg|jpeg|png|webp)$/i, '');
       if (baseNoExt !== cleanName) {
-        ['.jpg', '.jpeg', '.png', '.webp'].forEach(ext => {
-          candidates.push(CONFIG.imagesBasePath + baseNoExt + ext);
-        });
+        ['.jpg', '.jpeg', '.png', '.webp'].forEach(ext => candidates.push(CONFIG.imagesBasePath + baseNoExt + ext));
       }
     }
   }
-
   return [...new Set(candidates)];
 }
 
@@ -1187,28 +1325,13 @@ window.handleImageFallback = function(imgEl, placeholderSrc) {
   imgEl.src = placeholderSrc;
 };
 
-function getMediaLogoUrl(source) {
-  if (!source || mediaLogos.length === 0) return null;
-  const media = mediaLogos.find(item =>
-    item.domaine && source && (
-      item.domaine.toLowerCase() === source.toLowerCase() ||
-      source.toLowerCase().includes(item.domaine.toLowerCase())
-    )
-  );
-  return media ? media.url : null;
-}
-
 function createImageElement(candidates, title, source) {
   const firstUrl = Array.isArray(candidates) ? candidates[0] : candidates;
   const isPdf = firstUrl && firstUrl.toLowerCase().endsWith('.pdf');
   const placeholder = getPlaceholderSvg(source, isPdf);
 
-  if (!firstUrl) {
+  if (!firstUrl || isPdf) {
     return `<img src="${placeholder}" alt="placeholder" style="width:100%;height:100%;object-fit:cover;">`;
-  }
-
-  if (isPdf) {
-    return `<img src="${placeholder}" alt="PDF" style="width:100%;height:100%;object-fit:cover;">`;
   }
 
   const list = Array.isArray(candidates) ? candidates : [candidates];
@@ -1221,38 +1344,31 @@ function createImageElement(candidates, title, source) {
     alt="${(title || 'صورة المقال').replace(/"/g, '&quot;')}" 
     style="width:100%;height:100%;object-fit:cover;" 
     loading="lazy"
+    decoding="async"
     referrerpolicy="no-referrer"
     onerror="window.handleImageFallback(this, '${safePlaceholder}')">`;
 }
 
-function createMediaLogoElement(source) {
-  const logoUrl = getMediaLogoUrl(source);
-  if (!logoUrl) return '';
-  return `<div class="media-logo-container"><img src="${logoUrl}" alt="شعار ${source}" class="media-logo" onerror="this.style.display='none';"></div>`;
-}
-
-// ===== LOAD & PROCESS ARTICLES =====
+// ===== LOAD & PROCESS =====
 async function loadArticles(forceRefresh = false) {
   try {
     showLoading(true);
-    if (forceRefresh) {
-      CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
-    }
+    if (forceRefresh) CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
+
     const response = await fetch(CONFIG.jsonUrl);
     if (!response.ok) throw new Error('HTTP error: ' + response.status);
     const data = await response.json();
 
-    console.log('📥 Total articles reçus:', Array.isArray(data) ? data.length : 'non-tableau');
+    console.log('📥 Articles reçus:', Array.isArray(data) ? data.length : 'non-tableau');
 
-    const processed = processArticleData(data);
-    appState.articles = processed;
+    appState.articles = processArticleData(data);
     appState.lastSync = new Date();
     updateSyncInfo();
     console.log('✅ Articles traités:', appState.articles.length);
 
     setPeriod(appState.activePeriod || 'month');
   } catch (error) {
-    console.error('❌ Erreur chargement articles:', error);
+    console.error('❌ Erreur:', error);
     showError('تعذر تحميل المقالات. يرجى المحاولة مرة أخرى.');
   } finally {
     showLoading(false);
@@ -1266,20 +1382,15 @@ function updateSyncInfo() {
   }
 }
 
-// ✅ MAPPING ADAPTÉ À LA NOUVELLE STRUCTURE JSON
 function processArticleData(articles) {
-  if (!Array.isArray(articles)) {
-    console.error('❌ Les données ne sont pas un tableau:', typeof articles);
-    return [];
-  }
+  if (!Array.isArray(articles)) return [];
 
   const activeArticles = articles.filter(article => {
     if (!article || typeof article !== 'object') return false;
-    // actif peut être "TRUE" (string) ou true (booléen)
     const isActive = article.actif === true || article.actif === "TRUE" ||
                      article.actif === "true" || article.visible === true ||
                      article.visible === "TRUE" || article.visible === "true" ||
-                     article.actif === undefined; // si pas de champ actif, on garde
+                     article.actif === undefined;
     const hasUrl = !!(article.url_final || article.url || article.URL);
     return isActive && hasUrl;
   });
@@ -1297,26 +1408,18 @@ function processArticleData(articles) {
   const formattedArticles = [];
 
   for (const article of activeArticles) {
-    // Dédoublonnage par id
     const id = article.id || article.ID || article.Id;
     if (id) {
       if (seenIds.has(String(id))) continue;
       seenIds.add(String(id));
     }
 
-    // URL finale : url_final en priorité, puis url
     const url = article.url_final || article.url || article.URL || "";
-
-    // Source : source_media en priorité, puis source, puis domaine
     let source = article.source_media || article.Source || article.source || "مصدر غير معروف";
     if (!article.source_media && !article.Source && !article.source && url) {
-      try {
-        const urlObj = new URL(url);
-        source = urlObj.hostname.replace('www.', '');
-      } catch (e) {}
+      try { source = new URL(url).hostname.replace('www.', ''); } catch (e) {}
     }
 
-    // Image : img_url en priorité
     const imageUrl = article.img_url || article.url_image || article.image_url || article.imageUrl || null;
 
     formattedArticles.push({
@@ -1350,18 +1453,10 @@ function filterArticles() {
   appState.filteredArticles = appState.articles.filter(article => {
     let matchesText = true;
     if (query) {
-      const searchableText = `
-        ${article.titre || ''}
-        ${article.source || ''}
-        ${article.theme || ''}
-        ${article.mots_cles || ''}
-        ${article.langue || ''}
-        ${article.sentiment || ''}
-      `.toLowerCase();
+      const searchableText = `${article.titre || ''} ${article.source || ''} ${article.theme || ''} ${article.mots_cles || ''} ${article.langue || ''} ${article.sentiment || ''}`.toLowerCase();
       matchesText = searchableText.includes(query);
     }
-    const matchesDate = isDateInRange(article.date_heure, startDate, endDate);
-    return matchesText && matchesDate;
+    return matchesText && isDateInRange(article.date_heure, startDate, endDate);
   });
 
   appState.currentPage = 1;
@@ -1385,10 +1480,7 @@ function updateActiveFilters() {
   if (appState.searchQuery) {
     const filterTag = document.createElement('div');
     filterTag.className = 'filter-tag';
-    filterTag.innerHTML = `
-      <span>🔍 "${appState.searchQuery}"</span>
-      <button class="remove-filter" onclick="clearSearchFilter()" aria-label="إزالة">×</button>
-    `;
+    filterTag.innerHTML = `<span>🔍 "${appState.searchQuery}"</span><button class="remove-filter" onclick="clearSearchFilter()" aria-label="إزالة">×</button>`;
     elements.activeFilters.appendChild(filterTag);
   }
 
@@ -1402,10 +1494,7 @@ function updateActiveFilters() {
     const end = appState.endDate ? formatFilterDate(appState.endDate) : 'النهاية';
     const filterTag = document.createElement('div');
     filterTag.className = 'filter-tag';
-    filterTag.innerHTML = `
-      <span>📅 ${start} → ${end}</span>
-      <button class="remove-filter" onclick="clearDateFilters()" aria-label="إزالة">×</button>
-    `;
+    filterTag.innerHTML = `<span>📅 ${start} → ${end}</span><button class="remove-filter" onclick="clearDateFilters()" aria-label="إزالة">×</button>`;
     elements.activeFilters.appendChild(filterTag);
   }
 }
@@ -1430,13 +1519,18 @@ function displayArticles() {
   }
 
   const currentArticles = getCurrentPageArticles();
-  currentArticles.forEach((article, index) => {
-    const card = createArticleCard(article, index);
-    elements.articlesContainer.appendChild(card);
+  const fragment = document.createDocumentFragment();
+
+  currentArticles.forEach((article) => {
+    const card = createArticleCard(article);
+    fragment.appendChild(card);
   });
+
+  elements.articlesContainer.appendChild(fragment);
 }
 
-function createArticleCard(article, index) {
+// ===== CARTE OPTIMISÉE MOBILE (logo bas-gauche de l'image) =====
+function createArticleCard(article) {
   const card = document.createElement('div');
   card.className = 'article-card';
 
@@ -1444,37 +1538,37 @@ function createArticleCard(article, index) {
   const formattedDate = formatDateToDDMMYYYY(article.date_heure);
   const timeAgo = getTimeAgo(article.date_heure);
   const imageElement = createImageElement(imageCandidates, article.titre, article.source);
-  const mediaLogoElement = createMediaLogoElement(article.source);
+
+  const logoUrl = getMediaLogo(article);
+  const mediaName = getMediaName(article);
+  const logoOverlayHtml = logoUrl
+    ? `<img src="${logoUrl}" alt="${mediaName.replace(/"/g,'')}" class="article-media-logo-overlay"
+         onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';">
+       <div class="article-media-logo-fallback" style="display:none;">📰</div>`
+    : `<div class="article-media-logo-fallback">📰</div>`;
+
+  const themeHtml = article.theme
+    ? `<div class="theme-badge" title="${article.theme.replace(/"/g,'')}">${truncateTitle(article.theme, 25)}</div>`
+    : '';
+
+  const dateHtml = formattedDate
+    ? `<div class="article-date-footer"><span class="date-icon">📅</span><span>${formattedDate}</span></div>`
+    : '';
 
   card.innerHTML = `
     <div class="article-image-container">
       ${imageElement}
-      ${mediaLogoElement}
-      <div class="metadata-badges">
-        <div class="metadata-badge date-badge" title="${formattedDate || ''}">
-          <span>📅</span>
-          <span>${formattedDate || 'تاريخ غير معروف'}</span>
-        </div>
-        <div class="metadata-badge category-badge" title="${article.theme || ''}">
-          <span>🏷️</span>
-          <span>${truncateTitle(article.theme || 'غير مصنف', 20)}</span>
-        </div>
-      </div>
+      ${logoOverlayHtml}
+      ${themeHtml}
       ${timeAgo ? `<div class="time-ago">${timeAgo}</div>` : ''}
-      <div class="title-overlay">
-        <h2 class="article-main-title">${truncateTitle(article.titre || 'بدون عنوان', 100)}</h2>
-        <div class="article-source">
-          <span>📰</span>
-          <span>${article.source || 'مصدر غير معروف'}</span>
-        </div>
-      </div>
+    </div>
+    <div class="article-card-footer">
+      <h2 class="article-main-title">${truncateTitle(article.titre || 'بدون عنوان', 120)}</h2>
+      ${dateHtml}
     </div>
   `;
 
-  card.addEventListener('click', () => {
-    openArticleOverlay(article);
-  });
-
+  card.addEventListener('click', () => openArticleOverlay(article));
   return card;
 }
 
@@ -1506,9 +1600,7 @@ function showNoResults() {
       <div class="no-results-icon">🔍</div>
       <h3>لا توجد نتائج</h3>
       <p>لا توجد مقالات تطابق معايير البحث الخاصة بك</p>
-      <button class="clear-search-btn" onclick="document.getElementById('clear-filters').click()">
-        مسح جميع الفلاتر
-      </button>
+      <button class="clear-search-btn" onclick="document.getElementById('clear-filters').click()">مسح جميع الفلاتر</button>
     </div>
   `;
   elements.statsBar.style.display = 'none';
@@ -1521,16 +1613,14 @@ function showError(message) {
       <div class="error-icon">⚠️</div>
       <h3>خطأ</h3>
       <p>${message}</p>
-      <button class="retry-button" onclick="loadArticles(true)">
-        إعادة المحاولة
-      </button>
+      <button class="retry-button" onclick="loadArticles(true)">إعادة المحاولة</button>
     </div>
   `;
   elements.statsBar.style.display = 'none';
   elements.paginationContainer.style.display = 'none';
 }
 
-// ===== PDF GENERATION =====
+// ===== PDF =====
 async function generatePDF() {
   try {
     if (appState.filteredArticles.length === 0) {
@@ -1561,15 +1651,12 @@ async function generatePDF() {
     elements.pdfTempContainer.innerHTML = '';
     elements.downloadPdfBtn.disabled = false;
     elements.downloadPdfBtn.innerHTML = originalText;
-
   } catch (error) {
     console.error('Erreur PDF:', error);
     alert('حدث خطأ أثناء إنشاء ملف PDF');
     elements.downloadPdfBtn.disabled = false;
     elements.downloadPdfBtn.innerHTML = '<span>📄</span><span>تحميل PDF</span>';
-    if (elements.pdfTempContainer) {
-      elements.pdfTempContainer.innerHTML = '';
-    }
+    if (elements.pdfTempContainer) elements.pdfTempContainer.innerHTML = '';
   }
 }
 
@@ -1578,28 +1665,15 @@ function waitForImages(container) {
     const images = container.querySelectorAll('img');
     let loaded = 0;
     const total = images.length;
-
-    if (total === 0) {
-      resolve();
-      return;
-    }
-
+    if (total === 0) { resolve(); return; }
     const checkComplete = () => {
       loaded++;
-      if (loaded >= total) {
-        setTimeout(resolve, 500);
-      }
+      if (loaded >= total) setTimeout(resolve, 500);
     };
-
     images.forEach(img => {
-      if (img.complete) {
-        checkComplete();
-      } else {
-        img.onload = checkComplete;
-        img.onerror = checkComplete;
-      }
+      if (img.complete) checkComplete();
+      else { img.onload = checkComplete; img.onerror = checkComplete; }
     });
-
     setTimeout(resolve, 5000);
   });
 }
@@ -1656,15 +1730,15 @@ function createPdfContent() {
     meta.style.marginBottom = '8px';
 
     const formattedDate = formatDateToDDMMYYYY(article.date_heure) || 'تاريخ غير معروف';
+    const mediaName = getMediaName(article);
 
     meta.innerHTML = `
-      <div><strong>المصدر:</strong> ${article.source || 'غير معروف'}</div>
+      <div><strong>المصدر:</strong> ${mediaName}</div>
       <div><strong>التاريخ:</strong> ${formattedDate}</div>
       ${article.theme ? `<div><strong>الفئة:</strong> ${article.theme}</div>` : ''}
       ${article.langue ? `<div><strong>اللغة:</strong> ${article.langue}</div>` : ''}
       ${article.sentiment ? `<div><strong>المشاعر:</strong> ${article.sentiment}</div>` : ''}
     `;
-
     articleDiv.appendChild(meta);
 
     if (article.mots_cles) {
@@ -1675,7 +1749,6 @@ function createPdfContent() {
         keywordsDiv.style.flexWrap = 'wrap';
         keywordsDiv.style.gap = '5px';
         keywordsDiv.style.marginTop = '8px';
-
         keywords.forEach(keyword => {
           const keywordSpan = document.createElement('span');
           keywordSpan.textContent = keyword;
@@ -1686,11 +1759,9 @@ function createPdfContent() {
           keywordSpan.style.fontSize = '11px';
           keywordsDiv.appendChild(keywordSpan);
         });
-
         articleDiv.appendChild(keywordsDiv);
       }
     }
-
     container.appendChild(articleDiv);
   });
 
@@ -1705,7 +1776,7 @@ function debounce(func, wait) {
   };
 }
 
-// ===== INITIALIZE APP =====
+// ===== INITIALIZE =====
 document.addEventListener('DOMContentLoaded', initApp);
 </script>
 </body>
