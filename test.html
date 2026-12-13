@@ -101,6 +101,7 @@ body {
 .overlay-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .article-frame-container { flex: 1; position: relative; background: white; }
 #article-frame { width: 100%; height: 100%; border: none; display: block; }
+/* ===== PDF VIEWER ===== */
 #pdf-viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.97); z-index: 1100; flex-direction: column; }
 #pdf-viewer.active { display: flex; }
 .pdf-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; padding-top: calc(8px + env(safe-area-inset-top)); background: #0a1a33; border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; flex-wrap: wrap; justify-content: center; }
@@ -119,6 +120,7 @@ body {
 .pdf-error-overlay .error-icon { font-size: 2.5rem; }
 .pdf-error-overlay .error-msg { font-size: 0.95rem; color: #ff8a80; max-width: 320px; line-height: 1.5; }
 .pdf-error-overlay .pdf-btn { padding: 12px 18px; min-height: 44px; }
+/* Iframe fallback pour PDF bloqués par CORS */
 .pdf-iframe-fallback { width: 100%; height: 100%; border: none; background: #fff; }
 .pdf-iframe-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 4; display: none; background: #fff; }
 .pdf-iframe-container.active { display: block; }
@@ -264,7 +266,7 @@ body {
     </div>
     <div class="overlay-content">
       <div class="article-frame-container">
-        <iframe id="article-frame" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" title="محتوى المقال"></iframe>
+        <iframe id="article-frame"  title="محتوى المقال"></iframe>
       </div>
     </div>
   </div>
@@ -288,7 +290,7 @@ body {
   <div class="pdf-canvas-area" id="pdf-canvas-area">
     <canvas id="pdf-canvas"></canvas>
     <div class="pdf-iframe-container" id="pdf-iframe-container">
-      <iframe class="pdf-iframe-fallback" id="pdf-iframe" title="PDF" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+      <iframe class="pdf-iframe-fallback" id="pdf-iframe" title="Lecteur PDF natif" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
     </div>
     <div class="pdf-progress-overlay" id="pdf-progress">
       <div class="loading-spinner"></div>
@@ -309,11 +311,9 @@ body {
 <div id="pdf-temp-container"></div>
 
 <script>
-// ===== CONFIGURATION GITHUB CENTRALISÉE =====
+// ===== CONFIGURATION GITHUB =====
 const GITHUB_CONFIG = {
-    owner: "marocnetmail",
-    repo: "125",
-    branch: "main",
+    owner: "marocnetmail", repo: "125", branch: "main",
     jsonPath: "data/data_fusionnee.json",
     githubUrl: "https://github.com/marocnetmail/125/blob/main/data/data_fusionnee.json",
     rawUrl: "https://raw.githubusercontent.com/marocnetmail/125/main/data/data_fusionnee.json",
@@ -326,77 +326,32 @@ const CONFIG = {
   jsonUrl: GITHUB_CONFIG.rawUrl + '?t=' + Date.now(),
   maxArticles: 1000,
   imagesBasePath: GITHUB_IMAGES_BASE,
-  imageFallbackPaths: [
-    GITHUB_REPO_BASE + "images3/",
-    GITHUB_REPO_BASE + "images/",
-    GITHUB_REPO_BASE + "images1/",
-    GITHUB_REPO_BASE + "images2/",
-    "images3/",
-    "images/"
-  ],
+  imageFallbackPaths: [GITHUB_REPO_BASE + "images3/", GITHUB_REPO_BASE + "images/", GITHUB_REPO_BASE + "images1/", GITHUB_REPO_BASE + "images2/", "images3/", "images/"],
   debounceDelay: 300,
   articlesPerPage: 10,
-  // Proxies CORS fiables pour PDF (gmsveille.com et autres)
-  corsProxies: [
-    'https://corsproxy.io/?url=',
-    'https://api.allorigins.win/raw?url=',
-    'https://thingproxy.freeboard.io/fetch/'
-  ]
+  // Les PDF distants sont affichés par le lecteur PDF natif du navigateur.
+  // Aucun proxy CORS public n'est utilisé.
 };
 
-// ===== RÉFÉRENTIEL OFFICIEL DES MÉDIAS (gmsveille ajouté) =====
 const sources = [
- {name:"GMS Veille",domain:"gmsveille.com",logo:"https://gmsveille.com/favicon.ico"},
- {name:"La Vie Éco",domain:"lavieeco.com"},
- {name:"Yabiladi",domain:"yabiladi.com",logo:"https://static.yabiladi.com/images_new/logo_2_yab_inter.png"},
- {name:"Al3omk",domain:"al3omk.com"},
- {name:"Howiyapress",domain:"howiyapress.com"},
- {name:"Hadat.ma",domain:"hadat.ma"},
- {name:"Alayam24",domain:"alayam24.com"},
- {name:"Maroc4.ma",domain:"maroc4.ma"},
- {name:"Le12.ma",domain:"le12.ma"},
+ {name:"La Vie Éco",domain:"lavieeco.com"},{name:"Yabiladi",domain:"yabiladi.com",logo:"https://static.yabiladi.com/images_new/logo_2_yab_inter.png"},
+ {name:"Al3omk",domain:"al3omk.com"},{name:"Howiyapress",domain:"howiyapress.com"},{name:"Hadat.ma",domain:"hadat.ma"},
+ {name:"Alayam24",domain:"alayam24.com"},{name:"Maroc4.ma",domain:"maroc4.ma"},{name:"Le12.ma",domain:"le12.ma"},
  {name:"Hespress",domain:"hespress.com",logo:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Hespress-logo.png"},
- {name:"Industries.ma",domain:"industries.ma"},
- {name:"Laquotidienne.ma",domain:"laquotidienne.ma"},
- {name:"Madar21",domain:"madar21.com"},
- {name:"Thevoice.ma",domain:"thevoice.ma"},
- {name:"Lakome2",domain:"lakome2.com"},
- {name:"Assahifa",domain:"assahifa.com"},
- {name:"Le360",domain:"le360.ma"},
- {name:"Infomediaire.net",domain:"infomediaire.net"},
- {name:"L'Opinion",domain:"lopinion.ma"},
- {name:"Challenge.ma",domain:"challenge.ma"},
- {name:"Ecoactu.ma",domain:"ecoactu.ma"},
- {name:"Fnh.ma",domain:"fnh.ma"},
- {name:"Maroc Hebdo",domain:"maroc-hebdo.press.ma"},
- {name:"Aabbir.com",domain:"aabbir.com"},
- {name:"Chouftv",domain:"chouftv.ma"},
- {name:"Alakhbar.press.ma",domain:"alakhbar.press.ma"},
- {name:"Hibazoom",domain:"hibazoom.com"},
- {name:"Leseco.ma",domain:"leseco.ma"},
- {name:"SGG",domain:"sgg.gov.ma"},
- {name:"Imperium.plus",domain:"imperium.plus"},
- {name:"Alaoual.com",domain:"alaoual.com"},
- {name:"Intelligencia.ma",domain:"intelligencia.ma"},
- {name:"Flasheconomie.com",domain:"flasheconomie.com"},
- {name:"7news.ma",domain:"7news.ma"},
- {name:"Fesnews.net",domain:"fesnews.media"},
- {name:"Laverite.ma",domain:"laverite.ma"},
- {name:"Portailsudmaroc.com",domain:"portailsudmaroc.com"},
- {name:"Actu-maroc.com",domain:"actu-maroc.com"},
- {name:"Anbaetv.ma",domain:"anbaetv.ma"},
- {name:"Expresstv.ma",domain:"expresstv.ma"},
- {name:"Rissala24.info",domain:"rissala24.info"},
- {name:"Tanja24.com",domain:"tanja24.com"},
- {name:"Mamlakapress.com",domain:"mamlakapress.com"},
- {name:"Almaghribialyaoum.com",domain:"almaghribialyaoum.com"},
- {name:"I3lamtv.com",domain:"i3lamtv.com"},
- {name:"Cawalisse.com",domain:"cawalisse.com"},
- {name:"Journal24.ma",domain:"journal24.ma"},
- {name:"Attasiaa.com",domain:"attasiaa.com"},
- {name:"Lessentielinfo.com",domain:"lessentielinfo.com"},
- {name:"Ihata.ma",domain:"ihata.ma"},
- {name:"Lodj.ma",domain:"lodj.ma"}
+ {name:"Industries.ma",domain:"industries.ma"},{name:"Laquotidienne.ma",domain:"laquotidienne.ma"},{name:"Madar21",domain:"madar21.com"},
+ {name:"Thevoice.ma",domain:"thevoice.ma"},{name:"Lakome2",domain:"lakome2.com"},{name:"Assahifa",domain:"assahifa.com"},
+ {name:"Le360",domain:"le360.ma"},{name:"Infomediaire.net",domain:"infomediaire.net"},{name:"L'Opinion",domain:"lopinion.ma"},
+ {name:"Challenge.ma",domain:"challenge.ma"},{name:"Ecoactu.ma",domain:"ecoactu.ma"},{name:"Fnh.ma",domain:"fnh.ma"},
+ {name:"Maroc Hebdo",domain:"maroc-hebdo.press.ma"},{name:"Aabbir.com",domain:"aabbir.com"},{name:"Chouftv",domain:"chouftv.ma"},
+ {name:"Alakhbar.press.ma",domain:"alakhbar.press.ma"},{name:"Hibazoom",domain:"hibazoom.com"},{name:"Leseco.ma",domain:"leseco.ma"},
+ {name:"SGG",domain:"sgg.gov.ma"},{name:"Imperium.plus",domain:"imperium.plus"},{name:"Alaoual.com",domain:"alaoual.com"},
+ {name:"Intelligencia.ma",domain:"intelligencia.ma"},{name:"Flasheconomie.com",domain:"flasheconomie.com"},{name:"7news.ma",domain:"7news.ma"},
+ {name:"Fesnews.net",domain:"fesnews.media"},{name:"Laverite.ma",domain:"laverite.ma"},{name:"Portailsudmaroc.com",domain:"portailsudmaroc.com"},
+ {name:"Actu-maroc.com",domain:"actu-maroc.com"},{name:"Anbaetv.ma",domain:"anbaetv.ma"},{name:"Expresstv.ma",domain:"expresstv.ma"},
+ {name:"Rissala24.info",domain:"rissala24.info"},{name:"Tanja24.com",domain:"tanja24.com"},{name:"Mamlakapress.com",domain:"mamlakapress.com"},
+ {name:"Almaghribialyaoum.com",domain:"almaghribialyaoum.com"},{name:"I3lamtv.com",domain:"i3lamtv.com"},{name:"Cawalisse.com",domain:"cawalisse.com"},
+ {name:"Journal24.ma",domain:"journal24.ma"},{name:"Attasiaa.com",domain:"attasiaa.com"},{name:"Lessentielinfo.com",domain:"lessentielinfo.com"},
+ {name:"Ihata.ma",domain:"ihata.ma"},{name:"Lodj.ma",domain:"lodj.ma"}
 ];
 
 const mediaLogoCache = {};
@@ -710,19 +665,35 @@ function getMediaName(article) {
 // ===== DÉTECTION PDF =====
 function isPdfUrl(url) {
   if (!url) return false;
-  const u = String(url).trim();
-  return /\.pdf(\?|#|$)/i.test(u) || /%2Epdf/i.test(u) ||
-         (/\/file\/d\/.*\/(view|preview)/i.test(u) && /pdf/i.test(u)) ||
-         (/dropbox\.com/i.test(u) && /\.pdf/i.test(u));
+  try {
+    const u = new URL(String(url).trim(), window.location.href);
+    const path = decodeURIComponent(u.pathname || '').toLowerCase();
+    const query = (u.search || '').toLowerCase();
+    return path.endsWith('.pdf') || /(?:^|[?&])(format|type|ext)=pdf(?:&|$)/i.test(query);
+  } catch (e) {
+    return /\.pdf(?:[?#]|$)/i.test(String(url).trim());
+  }
 }
 function getPdfUrl(article) {
   if (!article) return null;
-  for (const c of [article.url_final, article.url, article.URL].filter(Boolean)) {
-    if (isPdfUrl(c)) return String(c).trim();
+  // Priorité aux champs explicitement réservés au document PDF.
+  const candidates = [
+    article.pdf_url, article.url_pdf, article.fichier_pdf,
+    article.document_url, article.url_document,
+    article.url_final, article.url, article.URL
+  ];
+  for (const candidate of candidates) {
+    if (candidate && isPdfUrl(candidate)) {
+      try {
+        const u = new URL(String(candidate).trim(), window.location.href);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch (e) {}
+    }
   }
   return null;
 }
 
+// ===== IMAGE =====
 function getPlaceholderSvg(source, isPdf = false) {
   const label = (source || 'GMS Veille').replace(/[<>&"']/g, '');
   const icon = isPdf ? '📄' : '📰';
@@ -781,6 +752,7 @@ function createImageElement(candidates, title, source, isPdf) {
   return `<img src="${first}" data-fallbacks="${enc}" data-fallback-idx="0" alt="${(title||'صورة المقال').replace(/"/g,'&quot;')}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImageFallback(this, '${safe}')">`;
 }
 
+// ===== LOAD =====
 async function loadArticles(forceRefresh = false) {
   try {
     showLoading(true);
@@ -828,7 +800,11 @@ function processArticleData(articles) {
     const url = a.url_final || a.url || a.URL || "";
     let source = a.source_media || a.Source || a.source || "مصدر غير معروف";
     if (!a.source_media && !a.Source && !a.source && url) { try { source = new URL(url).hostname.replace('www.',''); } catch (e) {} }
-    const pdfUrl = getPdfUrl({ url_final: a.url_final, url: url, URL: a.URL });
+    const pdfUrl = getPdfUrl({
+      pdf_url: a.pdf_url, url_pdf: a.url_pdf, fichier_pdf: a.fichier_pdf,
+      document_url: a.document_url, url_document: a.url_document,
+      url_final: a.url_final, url: a.url, URL: a.URL
+    });
     out.push({
       visible: true, id: id || null,
       date_heure: a["date/heure"] || a["Date/Heure"] || a.date_heure || "",
@@ -978,11 +954,9 @@ function setupPdfViewer() {
   elements.pdfFullscreen.addEventListener('click', togglePdfFullscreen);
   elements.pdfDownload.addEventListener('click', () => {
     if (!pdfState.currentUrl) return;
-    const a = document.createElement('a');
-    a.href = pdfState.currentUrl;
-    a.download = (pdfState.title || 'document') + '.pdf';
-    a.target = '_blank'; a.rel = 'noopener';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    // Pour un PDF hébergé sur un autre domaine, l'attribut download peut être ignoré.
+    // Ouvrir le document dans un onglet permet d'utiliser le téléchargement natif du navigateur.
+    window.open(pdfState.currentUrl, '_blank', 'noopener,noreferrer');
   });
   elements.pdfOpenTab.addEventListener('click', openCurrentPdfInTab);
   elements.pdfClose.addEventListener('click', closePdfViewer);
@@ -1002,7 +976,6 @@ function setupPdfViewer() {
 
 function openCurrentPdfInTab() {
   if (!pdfState.currentUrl) return;
-  // Toujours ouvrir l'URL d'origine (pas le proxy)
   window.open(pdfState.currentUrl, '_blank', 'noopener');
 }
 
@@ -1028,14 +1001,12 @@ function openPdfViewer(url, title) {
   elements.pdfPrev.disabled = true;
   elements.pdfNext.disabled = true;
 
-  if (!window.pdfjsLib) {
-    useIframeFallback(url);
-    return;
-  }
-  loadPdfDocument(url);
+  // Affichage natif en priorité : le navigateur peut charger un PDF distant
+  // sans exposer son contenu au JavaScript (contrairement à PDF.js soumis au CORS).
+  useIframeFallback(url);
 }
 
-// Fallback iframe natif — utilise TOUJOURS l'URL d'origine (pas le proxy)
+// Fallback iframe natif (utilise le viewer du navigateur)
 function useIframeFallback(url) {
   elements.pdfProgress.style.display = 'none';
   elements.pdfError.style.display = 'none';
@@ -1060,8 +1031,8 @@ function closePdfViewer() {
   if (ctx) ctx.clearRect(0, 0, elements.pdfCanvas.width, elements.pdfCanvas.height);
 }
 
-// Charge le PDF avec plusieurs tentatives (direct, puis proxies CORS)
-// puis fallback iframe natif si tout échoue
+// Ancien chargeur PDF.js conservé pour compatibilité, non utilisé par le parcours principal.
+// Le lecteur natif ci-dessus évite les erreurs CORS des PDF hébergés sur un autre domaine.
 async function loadPdfDocument(url) {
   const attempts = [
     { url: url, label: 'direct' },
@@ -1077,11 +1048,14 @@ async function loadPdfDocument(url) {
         withCredentials: false,
         disableAutoFetch: false,
         disableStream: false,
+        // Timeout de 25s par tentative
+        httpHeaders: {},
         rangeChunkSize: 65536
       });
 
+      // Timeout global
       const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('timeout 25s')), 25000)
+        setTimeout(() => reject(new Error('timeout')), 25000)
       );
 
       pdfState.doc = await Promise.race([loadingTask.promise, timeoutPromise]);
@@ -1095,12 +1069,13 @@ async function loadPdfDocument(url) {
       await renderPdfPage(1);
       return; // succès
     } catch (err) {
-      console.warn(`❌ PDF try ${attempt.label} failed:`, err.message);
+      console.warn(`❌ PDF attempt ${attempt.label} failed:`, err.message);
+      // Continue avec le prochain proxy
     }
   }
 
-  // Toutes les tentatives PDF.js ont échoué → fallback iframe NATIF sur l'URL ORIGINALE
-  console.warn('⚠️ Fallback iframe natif sur URL originale:', url);
+  // Toutes les tentatives ont échoué → fallback iframe natif
+  console.warn('⚠️ Toutes les tentatives PDF.js ont échoué, fallback iframe');
   useIframeFallback(url);
 }
 
@@ -1139,7 +1114,7 @@ async function renderPdfPage(pageNum) {
     elements.pdfCanvasArea.scrollTop = 0;
   } catch (err) {
     console.error('Render error:', err);
-    // Si le rendu échoue, basculer en iframe natif
+    // Si le rendu échoue mais que le doc existe, tenter l'iframe
     useIframeFallback(pdfState.currentUrl);
   } finally {
     pdfState.rendering = false;
