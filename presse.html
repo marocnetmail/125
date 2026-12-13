@@ -73,8 +73,8 @@ body {
 .article-image-container { position: relative; width: 100%; height: 170px; background: linear-gradient(45deg, #000428, #004e92); overflow: hidden; }
 .article-image-container img.article-image, .article-image-container > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
 .article-image-container .pdf-preview-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
-.article-media-logo-overlay { position: absolute; bottom: 8px; left: 8px; width: 34px; height: 34px; border-radius: 6px; background: #ffffff; padding: 3px; object-fit: contain; box-shadow: 0 2px 6px rgba(0,0,0,0.45); z-index: 2; }
-.article-media-logo-fallback { position: absolute; bottom: 8px; left: 8px; width: 34px; height: 34px; border-radius: 6px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.45); z-index: 2; }
+.article-media-logo-overlay { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; padding: 0; object-fit: contain; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
+.article-media-logo-fallback { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
 .theme-badge { position: absolute; top: 8px; right: 8px; padding: 4px 10px; font-size: 0.72rem; font-weight: 800; border-radius: 14px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(78,205,196,0.92); color: white; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
 .pdf-badge-overlay { position: absolute; top: 8px; left: 8px; padding: 4px 10px; font-size: 0.7rem; font-weight: 800; border-radius: 14px; background: rgba(229,57,53,0.95); color: #fff; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.4); z-index: 2; }
 .time-ago { position: absolute; top: 8px; left: 8px; padding: 3px 8px; background: rgba(0,0,0,0.75); color: rgba(255,255,255,0.95); font-size: 0.7rem; font-weight: 600; border-radius: 10px; }
@@ -135,6 +135,37 @@ body {
 .no-results, .error-state { text-align: center; padding: 40px 15px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; }
 .no-results-icon, .error-icon { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5; }
 .clear-search-btn, .retry-button { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 15px; font-size: 0.95rem; font-weight: 600; min-height: 44px; }
+/* ===== OPTIMISATION MOBILE + APERÇU PDF ===== */
+@media (max-width: 480px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .app-header { padding-left: 10px; padding-right: 10px; }
+  .main-title { font-size: clamp(1rem, 5vw, 1.25rem); margin-bottom: 8px; }
+  .main-title img { max-width: min(88vw, 360px) !important; max-height: 72px; object-fit: contain; }
+  #articles-container { width: 100%; padding: 7px; gap: 10px; }
+  .article-card { width: 100%; min-width: 0; border-radius: 10px; }
+  .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
+  .article-image-container .pdf-preview-frame { display: block; width: 100%; height: 100%; min-height: 190px; background: #fff; border: 0; transform: translateZ(0); }
+  .article-card.is-pdf .article-image-container { background: #fff; }
+  .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
+  .theme-badge { max-width: 58%; font-size: .68rem; }
+  .pdf-badge-overlay { top: 7px; left: 7px; }
+  .article-card-footer { padding: 10px; gap: 8px; }
+  .article-main-title { font-size: .98rem; line-height: 1.5; -webkit-line-clamp: 4; overflow-wrap: anywhere; }
+  .pdf-consult-btn { width: 100%; min-height: 46px; font-size: .92rem; }
+  .filters-container { gap: 7px; }
+  .action-buttons { gap: 6px; }
+  .clear-filters-btn, .download-pdf-btn { font-size: .82rem; padding: 10px 6px; }
+  .stats-bar { padding: 8px; }
+  .pdf-toolbar { gap: 5px; padding: 7px 6px; padding-top: calc(7px + env(safe-area-inset-top)); }
+  .pdf-toolbar .pdf-title { flex: 1 1 100%; max-width: 100%; font-size: .8rem; }
+  .pdf-btn { min-width: 38px; min-height: 42px; padding: 6px 8px; font-size: .78rem; }
+  .pdf-page-info { min-width: 62px; font-size: .75rem; }
+  .pdf-zoom-info { min-width: 42px; font-size: .75rem; }
+  .pdf-canvas-area { padding: 4px; }
+  #pdf-canvas { max-width: 100%; height: auto; }
+  .pagination-container { gap: 5px; }
+}
+
 @media (min-width: 481px) {
   .main-title { font-size: 1.6rem; }
   .article-image-container { height: 200px; }
@@ -179,7 +210,7 @@ body {
 <body>
 <header class="app-header">
   <div class="title-search-container">
-    <h1 class="main-title"> <img src="images/title.png" alt="مراجعة الصحافة الأسبوعية" style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='مراجعة الصحافة الأسبوعية';}"></h1>
+    <h1 class="main-title"> <img src="images/title.png" alt=" الرصد الصحفي" style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='مراجعة الصحافة الأسبوعية';}"></h1>
     <div class="filters-container">
       <div class="search-container">
         <div class="search-wrapper">
