@@ -1,0 +1,37 @@
+
+name: Enrichissement JSON
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  enrichissement:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer dependances
+        run: |
+          pip install requests beautifulsoup4
+
+      - name: Enrichir les donnees JSON
+        run: |
+          python enrichir_json.py
+
+      - name: Enregistrer le JSON enrichi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/data2.json
+          git diff --cached --quiet || git commit -m "Enrichissement automatique JSON"
+          git push
