@@ -1,5 +1,5 @@
 [
-    {
+  {
     "id": "20261211164433002",
     "date/heure": "11/12/2026 16:44",
     "source": "GMS Veille",
@@ -305,6 +305,25 @@
     "image_brute": "20261211164433000-image.jpg",
     "numero_semaine": "2026-S50",
     "url": "http://email.mg.gmsveille.com/c/eJx0kMFuxCAMRL-G3FIFGzA-cOhl_8NA0o1E1GoT7fdXi1RH224v0QvjmbFcEzqWYU6WmKaJHLnhmixGh54hUp1DxoyZirVxcZJrmWIe1pRFSg4L14jB0cSWUQQcsA-FGMS46WPb7_Pa2vxWPrehpetxfO0G3w1cDFzA7SIPpf_6Gg14eXwqG_DRKVklUBIlGi36UQPwVcCo6H8GM6pFXjSJqssvc6cwPm_cE093UJX-Nks5zYua-Rwcn3fsj_hP9WW4Jalr226S54P60WVt_eD3BN8BAAD__3l_dXw",
+    "lien_json": "datajson/12/2026-S50.json",
+    "actif": "TRUE",
+    "colonne_14": "",
+    "colonne_15": "",
+    "colonne_16": "",
+    "colonne_17": ""
+  },
+  {
+    "id": "20261211164433001",
+    "date/heure": "11/12/2026 16:44",
+    "source": "GMS Veille",
+    "titre": "بلفقيه: عدد المستفيدين من برنامج الدعم المباشر للسكن تجاوز 135 ألف مستفيد - صوت المغرب",
+    "thème": "Général",
+    "mots-clés": "بلفقيه:, المستفيدين, برنامج",
+    "langue": "AR",
+    "sentiment": "Neutre",
+    "image_brute": "20261211164433001-image.jpg",
+    "numero_semaine": "2026-S50",
+    "url": "http://email.mg.gmsveille.com/c/eJxUkM2KxCAQhJ8m3jKorbZ98LCXvEf7k41gmGUm5PmXEcbMXOSjqqmSygEMsShBIaGUaNCILVCxykXI7AommUuOa0w-Z_IqAqhV1BCZU3QrZQ_OoCRFwKyNJusSkubJyN_9eZbaWrml-y5a2I7j7znBz6SXSS_HVs57TeW2cxds9pO2vL4p0otej7fzsHGIZhzC0C5y80D-PuwxPFw9XByunxV8dMJ3Zyd15duRcDWpK-vzH4t4BM617Q-O5cC-EdfW9zmD_g8AAP__CaRlzw",
     "lien_json": "datajson/12/2026-S50.json",
     "actif": "TRUE",
     "colonne_14": "",
