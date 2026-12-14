@@ -209,9 +209,10 @@ body {
 </style>
 </head>
 <body>
+  444444444444444
 <header class="app-header">
   <div class="title-search-container">
-    <h1 class="main-title"> <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفيةZ';}"></h1>
+    <h1 class="main-title"> <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}"></h1>
     <div class="filters-container">
       <div class="search-container">
         <div class="search-wrapper">
@@ -265,8 +266,6 @@ body {
     </div>
   </div>
 </header>
-
-<!-- Barre de statistiques supprimée comme demandé -->
 
 <main id="articles-container">
   <div id="loading-indicator">
@@ -358,8 +357,7 @@ const CONFIG = {
   imagesBasePath: GITHUB_IMAGES_BASE,
   imageFallbackPaths: [GITHUB_REPO_BASE + "images3/", GITHUB_REPO_BASE + "images/", GITHUB_REPO_BASE + "images1/", GITHUB_REPO_BASE + "images2/", "images3/", "images/"],
   debounceDelay: 300,
-  articlesPerPage: 10,
-  corsProxies: [] // non utilisés dans le parcours principal
+  articlesPerPage: 10
 };
 
 const sources = [
@@ -409,10 +407,6 @@ const elements = {
   overlayArticleTitle: document.getElementById('overlay-article-title'),
   loadingIndicator: document.getElementById('loading-indicator'),
   scrollTop: document.getElementById('scroll-top'),
-  // statsBar / resultsCount / activeFilters supprimés volontairement
-  statsBar: null,
-  resultsCount: null,
-  activeFilters: null,
   paginationContainer: document.getElementById('pagination-container'),
   firstBtn: document.getElementById('first-btn'),
   prevBtn: document.getElementById('prev-btn'),
@@ -457,7 +451,6 @@ async function initApp() {
   setupPeriodPresets();
   setupAdvancedSearchToggle();
   setupPdfViewer();
-  // Chargement immédiat des données sans attendre une action de l'utilisateur
   await loadArticles();
 }
 
@@ -793,7 +786,6 @@ async function loadArticles(forceRefresh = false) {
     appState.articles = processArticleData(data);
     appState.lastSync = new Date();
     updateSyncInfo();
-    // Appliquer directement la période par défaut (mois) pour un affichage immédiat
     setPeriod(appState.activePeriod || 'month');
   } catch (e) {
     console.error('❌', e);
@@ -869,8 +861,6 @@ function filterArticles() {
   if (elements.downloadPdfBtn) elements.downloadPdfBtn.disabled = appState.filteredArticles.length === 0;
 }
 
-// updateStatsBar / updateActiveFilters supprimées (barre de stats retirée)
-
 function clearSearchFilter() { elements.searchInput.value = ''; appState.searchQuery = ''; elements.clearSearch.style.display = 'none'; filterArticles(); }
 function clearDateFilters() { setPeriod('month'); }
 
@@ -882,13 +872,24 @@ function displayArticles() {
   elements.articlesContainer.appendChild(frag);
 }
 
+function isMobileDevice() {
+  return /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile|BlackBerry/i.test(navigator.userAgent);
+}
+
 function createArticleCard(article) {
   const card = document.createElement('div');
   card.className = 'article-card' + (article.is_pdf ? ' is-pdf' : '');
 
+  const isMobile = isMobileDevice();
+
+  // CORRECTION : sur mobile, un iframe PDF ne s'affiche jamais (Chrome/Android télécharge ou montre "Ouvrir").
+  // On n'utilise l'iframe d'aperçu PDF que sur desktop. Sur mobile, on affiche un visuel placeholder PDF.
   const imgEl = article.is_pdf && article.pdf_url
-    ? createPdfPreviewElement(article.pdf_url, article.titre)
+    ? (isMobile
+        ? `<img src="${getPlaceholderSvg(article.source || 'PDF', true)}" alt="PDF" style="width:100%;height:100%;object-fit:cover;">`
+        : createPdfPreviewElement(article.pdf_url, article.titre))
     : createImageElement(getArticleImageCandidates(article), article.titre, article.source, false);
+
   const logo = getMediaLogo(article);
   const mediaName = getMediaName(article);
   const logoHtml = logo
@@ -1020,7 +1021,13 @@ function openPdfViewer(url, title) {
   elements.pdfPrev.disabled = true;
   elements.pdfNext.disabled = true;
 
-  useIframeFallback(url);
+  // Sur mobile, l'iframe natif ne lit pas les PDF distants (Chrome Android affiche un bouton "Ouvrir").
+  // On tente donc PDF.js en priorité sur mobile ; si échec (CORS), on ouvre dans un nouvel onglet.
+  if (isMobileDevice()) {
+    loadPdfDocument(url);
+  } else {
+    useIframeFallback(url);
+  }
 }
 
 function useIframeFallback(url) {
@@ -1066,7 +1073,19 @@ async function loadPdfDocument(url) {
       console.warn(`❌ PDF attempt ${attempt.label} failed:`, err.message);
     }
   }
-  useIframeFallback(url);
+  // Si PDF.js échoue (CORS), sur mobile on ouvre directement dans un nouvel onglet pour éviter le blocage
+  if (isMobileDevice()) {
+    elements.pdfProgress.style.display = 'none';
+    elements.pdfError.style.display = 'flex';
+    elements.pdfErrorMsg.textContent = 'تعذر عرض ملف PDF مباشرة. يمكنك فتحه في تبويب جديد.';
+    elements.pdfError.style.display = 'flex';
+    // Tentative d'ouverture directe (l'utilisateur a cliqué donc popup autorisé)
+    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+    // Masquer l'overlay après un court instant pour ne pas bloquer
+    setTimeout(() => { closePdfViewer(); }, 800);
+  } else {
+    useIframeFallback(url);
+  }
 }
 
 async function renderPdfPage(pageNum) {
