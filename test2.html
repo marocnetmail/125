@@ -73,7 +73,17 @@ body {
 .article-card.is-pdf { border: 1px solid rgba(229,57,53,0.5); }
 .article-image-container { position: relative; width: 100%; height: 170px; background: linear-gradient(45deg, #000428, #004e92); overflow: hidden; }
 .article-image-container img.article-image, .article-image-container > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
-.article-image-container .pdf-preview-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
+.article-image-container .pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; min-height:190px; overflow:hidden; background:#fff; }
+.pdf-card-preview iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
+.pdf-preview-loading { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#334155; background:#f8fafc; font-size:.9rem; font-weight:700; text-align:center; padding:12px; }
+.pdf-preview-loading .mini-spinner { width:28px; height:28px; border:3px solid #dbeafe; border-top-color:#2563eb; border-radius:50%; animation:spin .8s linear infinite; }
+.pdf-preview-failed { display:none; position:absolute; inset:0; z-index:2; background:#f8fafc; color:#334155; align-items:center; justify-content:center; flex-direction:column; gap:8px; text-align:center; padding:12px; font-size:.85rem; }
+.pdf-preview-failed a { display:inline-block; padding:8px 14px; border-radius:8px; background:#1d4ed8; color:#fff; text-decoration:none; font-weight:700; }
+.pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; background:#f4f4f4; display:flex; align-items:flex-start; justify-content:center; overflow:hidden; }
+.pdf-card-preview canvas { display:block; width:100%; height:auto; max-width:100%; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.18); }
+.pdf-card-preview .pdf-preview-loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:9px; color:#334155; background:#f1f5f9; font-size:.85rem; font-weight:700; }
+.pdf-card-preview .mini-spinner { width:22px; height:22px; border:3px solid #cbd5e1; border-top-color:#1a73e8; border-radius:50%; animation:spin .8s linear infinite; }
+.pdf-card-preview .pdf-preview-fallback { position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; }
 .article-media-logo-overlay { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; padding: 0; object-fit: contain; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
 .article-media-logo-fallback { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
 .theme-badge { position: absolute; top: 8px; right: 8px; padding: 4px 10px; font-size: 0.72rem; font-weight: 800; border-radius: 14px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(78,205,196,0.92); color: white; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
@@ -122,7 +132,6 @@ body {
 .pdf-error-overlay .error-icon { font-size: 2.5rem; }
 .pdf-error-overlay .error-msg { font-size: 0.95rem; color: #ff8a80; max-width: 320px; line-height: 1.5; }
 .pdf-error-overlay .pdf-btn { padding: 12px 18px; min-height: 44px; }
-/* Iframe fallback pour PDF bloqués par CORS */
 .pdf-iframe-fallback { width: 100%; height: 100%; border: none; background: #fff; }
 .pdf-iframe-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 4; display: none; background: #fff; }
 .pdf-iframe-container.active { display: block; }
@@ -136,7 +145,56 @@ body {
 .no-results, .error-state { text-align: center; padding: 40px 15px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; }
 .no-results-icon, .error-icon { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5; }
 .clear-search-btn, .retry-button { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 15px; font-size: 0.95rem; font-weight: 600; min-height: 44px; }
-/* ===== OPTIMISATION MOBILE + APERÇU PDF ===== */
+
+/* ===== NOUVEAUX MENUS CENTRAUX ===== */
+.menu-switcher {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 10px 4px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+.menu-switcher .menu-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  text-align: center;
+  min-height: 64px;
+}
+.menu-switcher .menu-btn .menu-icon { font-size: 1.15rem; line-height: 1; }
+.menu-switcher .menu-btn .menu-label { line-height: 1.2; }
+.menu-switcher .menu-btn .menu-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.15;
+}
+.menu-switcher .menu-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(26,115,232,0.35);
+}
+.menu-switcher .menu-btn.active .menu-sub { color: rgba(255,255,255,0.85); }
+.menu-switcher .menu-btn:active { transform: scale(0.97); }
+
 @media (max-width: 480px) {
   html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
   .app-header { padding-left: 10px; padding-right: 10px; }
@@ -145,7 +203,7 @@ body {
   #articles-container { width: 100%; padding: 7px; gap: 10px; }
   .article-card { width: 100%; min-width: 0; border-radius: 10px; }
   .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
-  .article-image-container .pdf-preview-frame { display: block; width: 100%; height: 100%; min-height: 190px; background: #fff; border: 0; transform: translateZ(0); }
+  .article-image-container .pdf-card-preview, .pdf-card-preview iframe { display:block; width:100%; height:100%; min-height:190px; background:#fff; border:0; }
   .article-card.is-pdf .article-image-container { background: #fff; }
   .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
   .theme-badge { max-width: 58%; font-size: .68rem; }
@@ -165,6 +223,9 @@ body {
   .pdf-canvas-area { padding: 4px; }
   #pdf-canvas { max-width: 100%; height: auto; }
   .pagination-container { gap: 5px; }
+  .menu-switcher { gap: 8px; padding: 10px 7px 2px; }
+  .menu-switcher .menu-btn { font-size: 0.8rem; padding: 10px 6px; min-height: 60px; }
+  .menu-switcher .menu-btn .menu-sub { font-size: 0.62rem; }
 }
 
 @media (min-width: 481px) {
@@ -201,7 +262,7 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 @media print {
-  .app-header, .filters-container, .scroll-top, .close-overlay, .pagination-container, .period-presets, .download-pdf-btn, .stats-bar, #pdf-viewer, #article-overlay { display: none !important; }
+  .app-header, .filters-container, .scroll-top, .close-overlay, .pagination-container, .period-presets, .download-pdf-btn, .stats-bar, #pdf-viewer, #article-overlay, .menu-switcher { display: none !important; }
   body { background: white; color: black; }
   #articles-container { display: block; padding: 0; }
   .article-card { break-inside: avoid; margin-bottom: 20px; box-shadow: none; border: 1px solid #ddd; }
@@ -212,6 +273,21 @@ body {
 <header class="app-header">
   <div class="title-search-container">
     <h1 class="main-title"> <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}"></h1>
+
+    <!-- ===== DEUX MENUS CENTRAUX ===== -->
+    <div class="menu-switcher" id="menu-switcher" role="tablist" aria-label="اختيار مصدر البيانات">
+      <button class="menu-btn active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">
+        <span class="menu-icon">📊</span>
+        <span class="menu-label">INFORMATION DE SECTEUR</span>
+        <span class="menu-sub">data_fusionnee.json</span>
+      </button>
+      <button class="menu-btn" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">
+        <span class="menu-icon">🗂️</span>
+        <span class="menu-label">DIVERS</span>
+        <span class="menu-sub">data_rejetes.json</span>
+      </button>
+    </div>
+
     <div class="filters-container">
       <div class="search-container">
         <div class="search-wrapper">
@@ -350,6 +426,22 @@ const GITHUB_CONFIG = {
 const GITHUB_REPO_BASE = "https://raw.githubusercontent.com/marocnetmail/125/main/";
 const GITHUB_IMAGES_BASE = GITHUB_REPO_BASE + "images3/";
 
+// ===== CONFIGURATION DES DEUX SOURCES JSON =====
+const DATA_SOURCES = {
+  fusionnee: {
+    id: "fusionnee",
+    label: "INFORMATION DE SECTEUR",
+    url: GITHUB_REPO_BASE + "data/data_fusionnee.json",
+    isRejected: false
+  },
+  rejetes: {
+    id: "rejetes",
+    label: "DIVERS",
+    url: GITHUB_REPO_BASE + "data/data_rejetes.json",
+    isRejected: true
+  }
+};
+
 const CONFIG = {
   jsonUrl: GITHUB_CONFIG.rawUrl + '?t=' + Date.now(),
   maxArticles: 1000,
@@ -382,10 +474,14 @@ const sources = [
 
 const mediaLogoCache = {};
 const pdfTitleCache = new Map();
+const pdfPreviewCache = new Map();
+let pdfPreviewObserver = null;
+const pdfPreviewInFlight = new Set();
 
 let appState = {
   articles: [], filteredArticles: [], searchQuery: '', startDate: null, endDate: null,
-  isLoading: true, currentPage: 1, activePeriod: 'month', advancedSearchVisible: false, lastSync: null
+  isLoading: true, currentPage: 1, activePeriod: 'month', advancedSearchVisible: false, lastSync: null,
+  activeSource: 'fusionnee'
 };
 
 const pdfState = {
@@ -443,7 +539,10 @@ const elements = {
   pdfCloseError: document.getElementById('pdf-close-error'),
   pdfRetry: document.getElementById('pdf-retry'),
   pdfIframeContainer: document.getElementById('pdf-iframe-container'),
-  pdfIframe: document.getElementById('pdf-iframe')
+  pdfIframe: document.getElementById('pdf-iframe'),
+  menuSwitcher: document.getElementById('menu-switcher'),
+  menuSector: document.getElementById('menu-sector'),
+  menuDivers: document.getElementById('menu-divers')
 };
 
 async function initApp() {
@@ -451,7 +550,41 @@ async function initApp() {
   setupPeriodPresets();
   setupAdvancedSearchToggle();
   setupPdfViewer();
+  setupMenuSwitcher();
   await loadArticles();
+}
+
+// ===== GESTION DES DEUX MENUS =====
+function setupMenuSwitcher() {
+  if (!elements.menuSwitcher) return;
+  elements.menuSwitcher.querySelectorAll('.menu-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const src = this.getAttribute('data-source');
+      if (src && src !== appState.activeSource) {
+        switchSource(src);
+      }
+    });
+  });
+}
+
+function switchSource(sourceKey) {
+  if (!DATA_SOURCES[sourceKey]) return;
+  appState.activeSource = sourceKey;
+  updateMenuButtons();
+  loadArticles(true);
+}
+
+function updateMenuButtons() {
+  if (!elements.menuSwitcher) return;
+  elements.menuSwitcher.querySelectorAll('.menu-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-source') === appState.activeSource;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+}
+
+function getActiveSource() {
+  return DATA_SOURCES[appState.activeSource] || DATA_SOURCES.fusionnee;
 }
 
 function setupAdvancedSearchToggle() {
@@ -535,7 +668,8 @@ function setupEventListeners() {
   elements.lastBtn.addEventListener('click', () => goToPage(getTotalPages()));
   elements.downloadPdfBtn.addEventListener('click', generatePDF);
   elements.refreshBtn.addEventListener('click', () => {
-    CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
+    const src = getActiveSource();
+    CONFIG.jsonUrl = src.url + '?t=' + Date.now();
     loadArticles(true);
   });
   document.addEventListener('touchstart', function() {}, {passive: true});
@@ -716,7 +850,6 @@ function getPdfUrl(article) {
   return null;
 }
 
-// ===== EXTRACTION DU TITRE PDF (MOBILE) =====
 function ensurePdfWorker() {
   if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -840,21 +973,24 @@ function createImageElement(candidates, title, source, isPdf) {
   return `<img src="${first}" data-fallbacks="${enc}" data-fallback-idx="0" alt="${(title||'صورة المقال').replace(/"/g,'&quot;')}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImageFallback(this, '${safe}')">`;
 }
 
-// ===== CHARGEMENT INSTANTANÉ DES DONNÉES =====
+// ===== CHARGEMENT DES DONNÉES DE LA SOURCE ACTIVE =====
 async function loadArticles(forceRefresh = false) {
+  const sourceConfig = getActiveSource();
+  const baseUrl = sourceConfig.url;
   try {
     showLoading(true);
-    if (forceRefresh) CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
-    const r = await fetch(CONFIG.jsonUrl, { cache: 'no-store' });
+    const url = baseUrl + '?t=' + Date.now();
+    const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
-    appState.articles = processArticleData(data);
+    appState.articles = processArticleData(data, sourceConfig);
     appState.lastSync = new Date();
     updateSyncInfo();
     setPeriod(appState.activePeriod || 'month');
+    updateMenuButtons();
   } catch (e) {
     console.error('❌', e);
-    showError('تعذر تحميل المقالات. يرجى المحاولة مرة أخرى.');
+    showError('تعذر تحميل المقالات من ' + sourceConfig.label + '. يرجى المحاولة مرة أخرى.');
   } finally { showLoading(false); }
 }
 
@@ -865,10 +1001,14 @@ function updateSyncInfo() {
   }
 }
 
-function processArticleData(articles) {
+function processArticleData(articles, sourceConfig) {
   if (!Array.isArray(articles)) return [];
   const active = articles.filter(a => {
     if (!a || typeof a !== 'object') return false;
+    // Pour le fichier des rejetés, on accepte les articles même sans champ actif
+    if (sourceConfig && sourceConfig.isRejected) {
+      return !!(a.url_final || a.url || a.URL || a.titre || a.Titre || a.title);
+    }
     const isActive = a.actif === true || a.actif === "TRUE" || a.actif === "true" ||
                      a.visible === true || a.visible === "TRUE" || a.visible === "true" || a.actif === undefined;
     return isActive && !!(a.url_final || a.url || a.URL);
@@ -947,11 +1087,8 @@ function createArticleCard(article) {
 
   const isMobile = isMobileDevice();
 
-  // Sur mobile, un iframe PDF ne s'affiche pas : placeholder PDF + chargement PDF.js pour régénérer le titre.
   const imgEl = article.is_pdf && article.pdf_url
-    ? (isMobile
-        ? `<img src="${getPlaceholderSvg(article.source || 'PDF', true)}" alt="PDF" style="width:100%;height:100%;object-fit:cover;">`
-        : createPdfPreviewElement(article.pdf_url, article.titre))
+    ? createPdfCardPreview(article.pdf_url, article.titre)
     : createImageElement(getArticleImageCandidates(article), article.titre, article.source, false);
 
   const logo = getMediaLogo(article);
@@ -988,8 +1125,11 @@ function createArticleCard(article) {
 
   const titleEl = card.querySelector('.article-main-title');
   const btnEl = card.querySelector('.pdf-consult-btn');
+  if (article.is_pdf && article.pdf_url) {
+    const preview = card.querySelector('.pdf-card-preview');
+    if (preview) observePdfPreview(preview);
+  }
 
-  // Sur mobile, charger le PDF en arrière-plan pour régénérer et afficher son titre
   if (isMobile && article.is_pdf && article.pdf_url && titleEl) {
     extractTitleFromPdfUrl(article.pdf_url).then((newTitle) => {
       if (newTitle) {
@@ -1009,14 +1149,70 @@ function createArticleCard(article) {
   return card;
 }
 
-function createPdfPreviewElement(pdfUrl, title) {
-  const safeUrl = String(pdfUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const previewUrl = safeUrl + (safeUrl.includes('#') ? '&' : '#') + 'page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+function createPdfCardPreview(pdfUrl, title) {
   const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
-  return `
-    <iframe class="pdf-preview-frame" src="${previewUrl}" title="Aperçu PDF : ${safeTitle}"
-      loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
-`;
+  const safeUrl = String(pdfUrl || '').trim();
+  const encoded = encodeURIComponent(safeUrl);
+  const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encoded;
+  return `<div class="pdf-card-preview" data-pdf-url="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Aperçu de la première page PDF">
+    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض الصفحة الأولى من PDF...</span></div>
+    <iframe title="${safeTitle}" data-viewer-src="${viewerUrl}" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+    <div class="pdf-preview-failed"><span>تعذر عرض المعاينة تلقائياً.</span><a href="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">فتح المستند</a></div>
+  </div>`;
+}
+
+function observePdfPreview(element) {
+  if (!element) return;
+  const frame = element.querySelector('iframe[data-viewer-src]');
+  if (!frame || frame.dataset.started === '1') return;
+  const start = () => {
+    if (frame.dataset.started === '1') return;
+    frame.dataset.started = '1';
+    const loading = element.querySelector('.pdf-preview-loading');
+    const failed = element.querySelector('.pdf-preview-failed');
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      if (loading) loading.style.display = 'none';
+      if (failed) failed.style.display = 'flex';
+    }, 25000);
+    frame.addEventListener('load', () => {
+      settled = true;
+      clearTimeout(timer);
+      if (loading) loading.style.display = 'none';
+    }, { once: true });
+    frame.src = frame.dataset.viewerSrc;
+  };
+  if (!('IntersectionObserver' in window)) { start(); return; }
+  if (!pdfPreviewObserver) {
+    pdfPreviewObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          const f = entry.target.querySelector('iframe[data-viewer-src]');
+          if (f && f.dataset.started !== '1') {
+            const box = entry.target;
+            const loading = box.querySelector('.pdf-preview-loading');
+            const failed = box.querySelector('.pdf-preview-failed');
+            f.dataset.started = '1';
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) {
+                if (loading) loading.style.display = 'none';
+                if (failed) failed.style.display = 'flex';
+              }
+            }, 25000);
+            f.addEventListener('load', () => {
+              settled = true; clearTimeout(timer);
+              if (loading) loading.style.display = 'none';
+            }, { once: true });
+            f.src = f.dataset.viewerSrc;
+          }
+        }
+      });
+    }, { rootMargin: '500px 0px', threshold: 0.01 });
+  }
+  pdfPreviewObserver.observe(element);
 }
 
 function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
@@ -1113,12 +1309,16 @@ function useIframeFallback(url) {
   elements.pdfProgress.style.display = 'none';
   elements.pdfError.style.display = 'none';
   elements.pdfIframeContainer.classList.add('active');
-  elements.pdfIframe.src = url;
+  elements.pdfIframe.src = isMobileDevice() ? getGooglePdfViewerUrl(url) : url;
   pdfState.useIframeFallback = true;
   elements.pdfPageInfo.textContent = '— / —';
   elements.pdfZoomInfo.textContent = '—';
   elements.pdfPrev.disabled = true;
   elements.pdfNext.disabled = true;
+}
+
+function getGooglePdfViewerUrl(url) {
+  return 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(url);
 }
 
 function closePdfViewer() {
@@ -1161,15 +1361,9 @@ async function loadPdfDocument(url) {
       console.warn(`❌ PDF attempt ${attempt.label} failed:`, err.message);
     }
   }
-  if (isMobileDevice()) {
-    elements.pdfProgress.style.display = 'none';
-    elements.pdfError.style.display = 'flex';
-    elements.pdfErrorMsg.textContent = 'تعذر عرض ملف PDF مباشرة. يمكنك فتحه في تبويب جديد.';
-    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
-    setTimeout(() => { closePdfViewer(); }, 800);
-  } else {
-    useIframeFallback(url);
-  }
+  elements.pdfProgress.style.display = 'none';
+  useIframeFallback(url);
+  elements.pdfError.style.display = 'none';
 }
 
 async function renderPdfPage(pageNum) {
@@ -1300,7 +1494,10 @@ function createPdfContent() {
   t.textContent = 'مراجعة الصحافة الأسبوعية'; t.style.fontSize = '24px'; t.style.color = '#1a73e8'; t.style.marginBottom = '8px';
   const s = document.createElement('div');
   s.textContent = 'Revue de Presse Hebdomadaire'; s.style.fontSize = '14px'; s.style.color = '#666'; s.style.marginBottom = '10px';
-  h.appendChild(t); h.appendChild(s); c.appendChild(h);
+  const srcLabel = document.createElement('div');
+  srcLabel.textContent = 'Source : ' + getActiveSource().label;
+  srcLabel.style.fontSize = '12px'; srcLabel.style.color = '#888';
+  h.appendChild(t); h.appendChild(s); h.appendChild(srcLabel); c.appendChild(h);
   appState.filteredArticles.forEach((a, i) => {
     const d = document.createElement('div');
     d.style.marginBottom = '20px'; d.style.border = '1px solid #ddd'; d.style.borderRadius = '8px';
@@ -1342,4 +1539,3 @@ document.addEventListener('DOMContentLoaded', initApp);
 </script>
 </body>
 </html>
-```[cite: 1]
