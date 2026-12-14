@@ -14,7 +14,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1052595.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/12/images-1-3.jpeg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/12/images-1-3.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261214180414001",
@@ -31,7 +32,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1052694.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2017/05/IMG_6851.jpg"
+        "img_url": "https://rue20.com/wp-content/uploads/2017/05/IMG_6851.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261214180414002",
@@ -48,7 +50,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261214180414003",
@@ -65,7 +68,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1218722.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/04/69f1e424b6dcd.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/04/69f1e424b6dcd.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261214180414004",
@@ -82,7 +86,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1218860.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b1f02e7e6735.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b1f02e7e6735.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261214174912005",
@@ -99,7 +104,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/zEC8L8F3fIrPZu4pp328KytpBJjn5mES1QIwjs8d.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261214174912006",
@@ -116,7 +122,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/f0hLBnUfTSIY244N5gjSowIjs1Yw95tMP752TRKH.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261214144758007",
@@ -133,7 +140,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/87VQWS1cuwThvCYJBu6cNlvIkf202OaybNIXfMuS.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261214144758008",
@@ -150,7 +158,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/DmMG1QxVwVa1fnfCPXstDpDJiRndly1pM2kQa4BH.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261214082339009",
@@ -167,7 +176,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/D1dH4KPU1v8ljkIhoiDkOK5UGl21LSK4N4F24sUW.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261214082339010",
@@ -184,7 +194,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/AgLcM7e4b7ybiyEsS9k5cUQwCutUXIOqpx42svju.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261214082339011",
@@ -201,7 +212,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/H4DhkJyonYn7DuVqlCfmSYOoMpcF9fwKaWM6k7iZ.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261213173023012",
@@ -218,7 +230,8 @@
         "lien_json": "",
         "url_final": "https://www.fr.heuredujournal.com/report-seance-reddition-comptes-el-mansouri/",
         "source_media": "heuredujournal",
-        "img_url": "https://www.fr.heuredujournal.com/wp-content/uploads/2026/12/roi_seance_de_travail-900x600-1.webp"
+        "img_url": "https://www.fr.heuredujournal.com/wp-content/uploads/2026/12/roi_seance_de_travail-900x600-1.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261213173023013",
@@ -235,7 +248,8 @@
         "lien_json": "",
         "url_final": "https://nichan.ma/380071/",
         "source_media": "nichan",
-        "img_url": "https://nichan.ma/wp-content/uploads/2026/10/المنصوري-حكومة.png"
+        "img_url": "https://nichan.ma/wp-content/uploads/2026/10/المنصوري-حكومة.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261213173023014",
@@ -252,7 +266,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/conflit-taxis-applications-le-gouvernement-sort-de-sa-reserve_CJ4H2R74OFEQZHBWRMRAFG45VA/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/BCHVAQLKIVFN7BSPRNK2UL4HSE.jpg?auth=25f90f833c6da90f7672f2c4bd3dcf5c799be9c341ea750a2320446dab2d8e3d&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/BCHVAQLKIVFN7BSPRNK2UL4HSE.jpg?auth=25f90f833c6da90f7672f2c4bd3dcf5c799be9c341ea750a2320446dab2d8e3d&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261213173023015",
@@ -269,7 +284,8 @@
         "lien_json": "",
         "url_final": "https://24saa.com/%D8%A7%D9%84%D8%A8%D9%8A%D8%AC%D9%8A%D8%AF%D9%8A-%D9%8A%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%B9%D9%82%D8%AF-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%B9%D8%A7%D8%AC%D9%84-%D8%A8%D9%85%D8%AC%D9%84%D8%B3/",
         "source_media": "24saa",
-        "img_url": "https://24saa.com/wp-content/uploads/2026/12/إشكالية-المباني-الآيلة-للسقوط1.jpg"
+        "img_url": "https://24saa.com/wp-content/uploads/2026/12/إشكالية-المباني-الآيلة-للسقوط1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261213173023016",
@@ -286,7 +302,8 @@
         "lien_json": "",
         "url_final": "https://www.lodj.info/%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-100-%D8%A3%D9%84%D9%81-%D9%85%D8%B3%D9%83%D9%86-%D9%82%D8%B1%D9%88%D9%8A-%D9%88%D9%84%D9%83%D9%86-%D9%84%D8%A3%D9%8A-%D9%85%D9%86%D8%A7%D8%AE%D8%9F_a56294.html",
         "source_media": "lodj",
-        "img_url": "https://www.lodj.info/photo/art/grande/98981456-69165558.jpg?v=1797110073"
+        "img_url": "https://www.lodj.info/photo/art/grande/98981456-69165558.jpg?v=1797110073",
+        "is_traite": "oui"
     },
     {
         "id": "20261213173023017",
@@ -303,7 +320,8 @@
         "lien_json": "",
         "url_final": "https://laquotidienne.ma/article/economie/habitat-et-climat",
         "source_media": "laquotidienne",
-        "img_url": "https://laquotidienne.ma/uploads/actualites/6b1d1ba30a002_9a1a471e-41b7-451a-96c3-6eb18967b8ef.jpg"
+        "img_url": "https://laquotidienne.ma/uploads/actualites/6b1d1ba30a002_9a1a471e-41b7-451a-96c3-6eb18967b8ef.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261213173023018",
@@ -320,7 +338,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/sm-le-roi-mohamed-vi-felicite-gadi-eisenkot-pour-son-investiture-a-la-tete-du-gouvernement-israelien",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/MVI.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/MVI.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261211173848019",
@@ -337,7 +356,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/mYv7gqzJ7fVBCGs71ie3UrJ0KjJZBqUJ9Qx42z8r.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433020",
@@ -354,7 +374,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/daam-sakane-plus-de-135-000-beneficiaires-et-555-mmdh-de-transactions-immobilieres/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/aide-au-logement.png"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/aide-au-logement.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433021",
@@ -371,7 +392,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%b1%d8%b5%d8%af-%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d8%b1%d8%a7%d9%87%d9%85-%d9%84%d8%aa%d9%86%d9%85%d9%8a%d8%a9-%d8%a7%d9%84-1853032.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/rural.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/rural.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433022",
@@ -388,7 +410,8 @@
         "lien_json": "",
         "url_final": "https://snrtnews.com/fr/article/le-conseil-de-gouvernement-approuve-un-projet-de-loi-relatif-au-code-de-commerce-163904",
         "source_media": "snrtnews",
-        "img_url": "https://cdn.snrtnews.com/sites/default/files/2026/11/05/Conseil%20du%20gouvernement.jpg"
+        "img_url": "https://cdn.snrtnews.com/sites/default/files/2026/11/05/Conseil%20du%20gouvernement.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433023",
@@ -405,7 +428,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/culture/zellige-pour-connaitre-cet-art-il-faut-venir-au-maroc-linvitation-du-gouvernement-au-reste-du-monde_I757H4EXIJBEFCX5TMU64CJGPY/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/RDEPKZR2IRBSRHNCGZVRTTFQCU.jpeg?auth=762a0a209812e5b1eb6bcc2e08df6eac1fc8634f325926a6d40a95b8767128d2&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/RDEPKZR2IRBSRHNCGZVRTTFQCU.jpeg?auth=762a0a209812e5b1eb6bcc2e08df6eac1fc8634f325926a6d40a95b8767128d2&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433024",
@@ -422,7 +446,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/affaires/immobilier-six-chantiers-pour-transformer-le-secteur-a-lhorizon-2035/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-22.30.08-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-22.30.08-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433025",
@@ -439,7 +464,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%aa%d9%81%d8%a7%d9%88%d8%aa%d8%a7%d8%aa-%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%ad%d8%b6%d8%b1%d9%8a-1853946.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2022/07/alsa_transport.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2022/07/alsa_transport.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433026",
@@ -456,7 +482,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261211164433027",
@@ -473,7 +500,8 @@
         "lien_json": "",
         "url_final": "https://telquel.ma/instant-t/2026/12/11/immobilier-les-six-chantiers-proposes-par-les-promoteurs-pour-2035_2022378/",
         "source_media": "telquel",
-        "img_url": "https://cdn.telquel.ma/content/uploads/2015/07/immobilier.jpg"
+        "img_url": "https://cdn.telquel.ma/content/uploads/2015/07/immobilier.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261211113636028",
@@ -490,7 +518,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/EAhHIRw3wthNjA8MkaUpVNBExmc61ZGiRBdvVdcW.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261211080253029",
@@ -507,7 +536,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/3nJeH1E6BTc632XW2Sh1myPEnT02RRhjlhT1yI4D.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261211080253030",
@@ -524,7 +554,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/mSY2qj7xUGfY3lxeoj0eKiD6K9i9tAzvr9jNnuQk.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009031",
@@ -541,7 +572,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b1%d9%81%d8%b6-%d8%a7%d8%b9%d8%aa%d8%af%d8%a7%d8%a1%d8%a7%d8%aa-%d8%a7%d9%84%d8%b7%d8%a7%d9%83%d8%b3%d9%8a%d8%a7%d8%aa-%d9%88%d8%aa%d9%82%d8%aa-1853638.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/samir-belfkih-1.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/samir-belfkih-1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009032",
@@ -558,7 +590,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1218181.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6aec9576de31b.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6aec9576de31b.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009033",
@@ -575,7 +608,8 @@
         "lien_json": "",
         "url_final": "https://lakome2.com/politique/440555/",
         "source_media": "lakome2",
-        "img_url": "https://lakome2.com/content/uploads/2026/12/images-5.jpg"
+        "img_url": "https://lakome2.com/content/uploads/2026/12/images-5.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009034",
@@ -592,7 +626,8 @@
         "lien_json": "",
         "url_final": "https://lakome2.com/politique/440565/",
         "source_media": "lakome2",
-        "img_url": "https://lakome2.com/content/uploads/2026/12/RC.jpg"
+        "img_url": "https://lakome2.com/content/uploads/2026/12/RC.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009035",
@@ -609,7 +644,8 @@
         "lien_json": "",
         "url_final": "https://24saa.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%a4%d9%83%d8%af-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%b9%d9%84%d8%a7%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%85%d8%b9-%d8%a5/",
         "source_media": "24saa",
-        "img_url": "https://24saa.com/wp-content/uploads/2026/12/بلفقه1.jpg"
+        "img_url": "https://24saa.com/wp-content/uploads/2026/12/بلفقه1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009036",
@@ -626,7 +662,8 @@
         "lien_json": "",
         "url_final": "https://alyaoum24.com/2063833.html",
         "source_media": "alyaoum24",
-        "img_url": "https://alyaoum24.com/content/uploads/2026/12/بلفقيه-وجمالي-800x450.png"
+        "img_url": "https://alyaoum24.com/content/uploads/2026/12/بلفقيه-وجمالي-800x450.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009037",
@@ -643,7 +680,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009038",
@@ -660,7 +698,8 @@
         "lien_json": "",
         "url_final": "https://www.goud.ma/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%86%d8%aa%d8%b5%d8%b1%d8%aa-%d9%84%d8%b5%d8%ad%d8%a7%d8%a8-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d8%a7%d8%aa-%d8%b6%d8%af-%d8%a7%d8%b9%d8%aa-1059822/",
         "source_media": "goud",
-        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/12/conseil-de-gouvernement-1.jpg"
+        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/12/conseil-de-gouvernement-1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009039",
@@ -677,7 +716,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/beni-mellal-100-mdh-pour-une-nouvelle-cite-universitaire/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/a5de7069-f0b8-4e42-8971-b84a6bf4293d-1000x600.webp"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/a5de7069-f0b8-4e42-8971-b84a6bf4293d-1000x600.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261210172009040",
@@ -694,7 +734,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/grands-defis-urbains-casablanca-et-paris-entendent-renforcer-leur-cooperation/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2021/06/Commune-Casablanca.jpg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2021/06/Commune-Casablanca.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261210112517041",
@@ -711,7 +752,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/FRdp0exkUwIzn6yolJbchMclANaahS92gKEoDni9.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261210112517042",
@@ -728,7 +770,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/bBlk9EYbmnqeNonTxpM04txvjNpQcQab8tId3LxE.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261210112517043",
@@ -745,7 +788,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/20bNU6SF2hDsO0M48gFjZfjfXRl5np2uKKG4I6Nm.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261210082224044",
@@ -762,7 +806,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/ULPwZ4LTHTRAFO2BBSAXLtUClR2WibDfflJoD47R.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170031045",
@@ -779,7 +824,8 @@
         "lien_json": "",
         "url_final": "https://alaoual.com/%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/504534.html",
         "source_media": "alaoual",
-        "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg"
+        "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170031046",
@@ -796,7 +842,8 @@
         "lien_json": "",
         "url_final": "https://ecoactu.ma/permis-dhabiter-partiels-en-milieu-rural/",
         "source_media": "ecoactu",
-        "img_url": "https://ecoactu.ma/wp-content/uploads/2022/06/electrification-rurale.gif"
+        "img_url": "https://ecoactu.ma/wp-content/uploads/2022/06/electrification-rurale.gif",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170031047",
@@ -813,7 +860,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/499612-batiments-menacant-ruine-des-deputes-reclament-des-mesures-urgentes-a-fes-et-casablanca.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170031048",
@@ -830,7 +878,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1217887.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170031049",
@@ -847,7 +896,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%ac%d9%85%d8%a7%d8%b9%d8%a9-%d9%8a%d8%b3%d9%8a%d8%b1-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%b9%d9%82%d8%a7%d8%b1%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d9%81%d9%8a%d8%af-%d9%85%d9%86-1852759.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170031050",
@@ -864,7 +914,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1051734.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-12.43.01.jpeg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-12.43.01.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170033051",
@@ -881,7 +932,8 @@
         "lien_json": "",
         "url_final": "https://alaoual.com/%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/504534.html",
         "source_media": "alaoual",
-        "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg"
+        "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170033052",
@@ -898,7 +950,8 @@
         "lien_json": "",
         "url_final": "https://ecoactu.ma/permis-dhabiter-partiels-en-milieu-rural/",
         "source_media": "ecoactu",
-        "img_url": "https://ecoactu.ma/wp-content/uploads/2022/06/electrification-rurale.gif"
+        "img_url": "https://ecoactu.ma/wp-content/uploads/2022/06/electrification-rurale.gif",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170033053",
@@ -915,7 +968,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/499612-batiments-menacant-ruine-des-deputes-reclament-des-mesures-urgentes-a-fes-et-casablanca.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170033054",
@@ -932,7 +986,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1217887.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170033055",
@@ -949,7 +1004,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%ac%d9%85%d8%a7%d8%b9%d8%a9-%d9%8a%d8%b3%d9%8a%d8%b1-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%b9%d9%82%d8%a7%d8%b1%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d9%81%d9%8a%d8%af-%d9%85%d9%86-1852759.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261209170033056",
@@ -966,7 +1022,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1051734.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-12.43.01.jpeg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-12.43.01.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261209113649057",
@@ -983,7 +1040,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/2xKszZ6Ujj7ipJ5XtqT3aHbwf5F8ZVMkGrEcJcl3.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261209113649058",
@@ -1000,7 +1058,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/Ua8SXbnkpWeV9p8g7RPQehmjJHJLlWggOFRRm6Fr.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208195512059",
@@ -1017,7 +1076,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/gyyC6qpxIlWdH60Ex8rOgxWbuDo3U4C187m5pQlE.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208195512060",
@@ -1034,7 +1094,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/4G1r0tOR10QKLq7bp7vyKZtHTToREjebWpFAGVkc.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208195512061",
@@ -1051,7 +1112,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/ImZVjzcGDnr6TOH4Ulv3sKJNn2Aiyya5aqzn5Jo2.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208195512062",
@@ -1068,7 +1130,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/2iupFO906cigE3DkKOyLVGdOlpMYQN7Z4kdL67rI.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208195512063",
@@ -1085,7 +1148,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/d5MEQ9vm8lspQne6t4NuaeogKODfRU3vGkkc8UUY.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208173854064",
@@ -1102,7 +1166,8 @@
         "lien_json": "",
         "url_final": "https://h24info.ma/maroc/construire-en-milieu-rural-le-gouvernement-veut-simplifier-les-regles/",
         "source_media": "h24info",
-        "img_url": "https://h24info.ma/wp-content/uploads/2026/11/Samir-Belfkih-Habitat-logement-Maroc.png"
+        "img_url": "https://h24info.ma/wp-content/uploads/2026/11/Samir-Belfkih-Habitat-logement-Maroc.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261208173854065",
@@ -1119,7 +1184,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/immobilier-holo-se-lance-au-maroc/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/12/Michael-Hunter.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/12/Michael-Hunter.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261208173854066",
@@ -1136,7 +1202,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/le-financement-participatif-dedie-a-lhabitat-maintient-sa-dynamique/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2025/07/credit-immobilier-013_0_2.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2025/07/credit-immobilier-013_0_2.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261208173854067",
@@ -1153,7 +1220,8 @@
         "lien_json": "",
         "url_final": "https://www.assahifa.com/%d8%a3%d8%b2%d9%85%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a8%d8%b7%d9%86%d8%ac%d8%a9-%d8%a8%d8%b3%d8%a8%d8%a8-%d8%af%d8%b9%d9%88%d9%89-%d9%82%d8%b6%d8%a7%d8%a6%d9%8a%d8%a9-%d9%84%d8%a5%d9%81/",
         "source_media": "assahifa",
-        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/1000206019.webp"
+        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/1000206019.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261208173854068",
@@ -1170,7 +1238,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/economie/affaire-du-polyester-au-parlement-le-pjd-et-le-pam-saffrontent-sur-fond-daccusations-de-conflit_S2U3LJF4TFHFFN6I5DJX6ZTFNY/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/O5O7H5XIJBH6LC5BB4ZMOXNSAA.jpg?auth=d3d2debc2adaf1229dfe7ee2e385c88fb8074d08d29397456613ff9ee018b7e6&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/O5O7H5XIJBH6LC5BB4ZMOXNSAA.jpg?auth=d3d2debc2adaf1229dfe7ee2e385c88fb8074d08d29397456613ff9ee018b7e6&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261208081419069",
@@ -1187,7 +1256,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/2J5XxO1k7v4uMkERiECcAaDZNqwnLFZsdZ6d7nHw.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208081419070",
@@ -1204,7 +1274,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/t6tNBv5IrjpPFksoqDm9bc7vo88M5nNF0Vo6rFJU.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208081419071",
@@ -1221,7 +1292,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/vnLaHFbxWidlp8ZeoCc5qxHDJVwCjVYS2vPmng7G.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261208081419072",
@@ -1238,7 +1310,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/uQLRHt0Cb1RkxWxXb4goevEoOoO2c7YEGUAoY0wX.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261207200026073",
@@ -1255,7 +1328,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/zE2TyD8j7mkiHJ72PZaPODaMajsk9dyDSmOc1GUX.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261207170000074",
@@ -1272,7 +1346,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1051297.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/12/SAVE_20261207_150934-scaled.jpg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/12/SAVE_20261207_150934-scaled.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261207170000075",
@@ -1289,7 +1364,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1051168.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/12/6D348152-BDFF-4F19-9C80-1FACE7F34851-1024x768.png"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/12/6D348152-BDFF-4F19-9C80-1FACE7F34851-1024x768.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261207170000076",
@@ -1306,7 +1382,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/499370-fatima-zahra-el-mansouri-represente-le-roi-mohammed-vi-a-la-conference-des-nations-unies-sur-leau-a-abou-dhabi.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Fatima-Zahra-El-Mansouri-abu-dhabi.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Fatima-Zahra-El-Mansouri-abu-dhabi.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261207082453077",
@@ -1323,7 +1400,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/wCN0A91j9pYnzj5RFLbFbNtcjR5BPsx7A2HVNgQs.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261207082453078",
@@ -1340,7 +1418,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/BHeGym9Kjm5gmloMHILf9q7aP9wES9V55LRpyCVi.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261207082453079",
@@ -1357,7 +1436,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/6NFEMb5IblA8zRMoeoAmII6qbgAiiCaYyMIwChzl.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261207082453080",
@@ -1374,7 +1454,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/jRqjFWGIrLHlvbZ3xGPtl9TA4WhQEQpOyXKIiI7h.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261207082453081",
@@ -1391,7 +1472,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/K5YDDqr8ZI0mTTdGzJO4krQYhbdNu7LcKh34YFn9.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261207082453082",
@@ -1408,7 +1490,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/JjM0iFrfbsUuewgxl0eTIIrrZGqX4vch9EScmIrI.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261206181547083",
@@ -1425,7 +1508,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1-%D8%AA%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AC%D8%AF-1851086.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/casablanca-finance.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/casablanca-finance.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261206181547084",
@@ -1442,7 +1526,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1216892.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b12dd42a2dbb.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b12dd42a2dbb.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261204165322085",
@@ -1459,7 +1544,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/12/04/le-gouvernement-prepare-un-plan-de-lutte-contre-les-violences-faites-aux-femmes-1798792/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/12/04/FZmansouri26-scaled-e1796388413741.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/12/04/FZmansouri26-scaled-e1796388413741.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261204165322086",
@@ -1476,7 +1562,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204165322087",
@@ -1493,7 +1580,8 @@
         "lien_json": "",
         "url_final": "https://alyaoum24.com/2061751.html",
         "source_media": "alyaoum24",
-        "img_url": "https://alyaoum24.com/content/uploads/2026/12/6aea5a1946515-600x450.webp"
+        "img_url": "https://alyaoum24.com/content/uploads/2026/12/6aea5a1946515-600x450.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261204165322088",
@@ -1510,7 +1598,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/economie/lancement-du-programme-de-mise-a-niveau-territoriale-de-la-zone-dinfluence-de-nador-west-med-pour-un_GPXG54YRRFH7HP54CCT43MFKQA/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/B3VTMNLVANFHVIMTLVPP63JY7Q.jpeg?auth=73374eeae6078ffd9b78b7f0b458b2d9767d01a0cbe2fdbf750f4b62b9a6e30e&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/B3VTMNLVANFHVIMTLVPP63JY7Q.jpeg?auth=73374eeae6078ffd9b78b7f0b458b2d9767d01a0cbe2fdbf750f4b62b9a6e30e&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261204165322089",
@@ -1527,7 +1616,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/12/04/nador-west-med-705-mdh-pour-la-mise-a-niveau-territoriale-de-la-zone-dinfluence-1798727/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/10/29/Nador-West-Med-pret-au-demarrage.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/10/29/Nador-West-Med-pret-au-demarrage.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261204165322090",
@@ -1544,7 +1634,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/la-chambre-des-conseillers-adopte-le-plf-2027-a-la-majorite/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/IMG_0515.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/IMG_0515.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925091",
@@ -1561,7 +1652,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/D5TFGL2UMUnkFvcr22aTC1txQFGOQjL5KKZz9MZh.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925092",
@@ -1578,7 +1670,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/2r9aTAjN6TsNSzfsXT955cDkXB5YXgUoH0J25Y8G.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925093",
@@ -1595,7 +1688,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/G7HOzNa875lIC44EpxCYgspXR58jD3P8PnIXqDK8.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925094",
@@ -1612,7 +1706,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/AAycYHbVekmzp2RsQtlJMS5PZPFW5IYimOgSpks1.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925095",
@@ -1629,7 +1724,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/ZvdjhNRCGwjdNAGQ1ytIjk1uRZt5uvJitx2EDv5p.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925096",
@@ -1646,7 +1742,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/iOt0IBiYpWe3xHCeMsHO8DamRabxlQGKZAaTFkev.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925097",
@@ -1663,7 +1760,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/RsMaTI7WGTWyjeJA40dnTpqZB6yfryobj3W4lTVV.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204120925098",
@@ -1680,7 +1778,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/VexDAxQtTDyyG6rCO7gVSdiq5pO6AROEqYkt7vV6.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204082138099",
@@ -1697,7 +1796,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/Awwj7fWS5FomIUMkPz1SssIIzWEOqn3VUCHK2g25.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204082138100",
@@ -1714,7 +1814,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/0j6FALF61c8t8xb59TFilWzrzqLOzbaTmZ6cKNH7.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204082138101",
@@ -1731,7 +1832,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/jgEib1XRiWJlR6KpUGz9SuA8oGoxVFeopVAvco9K.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261204082138102",
@@ -1748,7 +1850,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/aDXzObB0XfQj06pB8Xw1m1yV4WDMtCWzKhCMoT7R.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203222955103",
@@ -1765,7 +1868,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/9vTjxvD3s4QPohZQgUREpjA784y19UA7UCpyatIV.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203222955104",
@@ -1782,7 +1886,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/S442AZVmOl5OCKE6nfX3cTT8S7lpMdct702dIz7r.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203222955105",
@@ -1799,7 +1904,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/lWl8FpWZQznfiPtS5X8tTeeHL11PzdCFVtk93l9F.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003106",
@@ -1816,7 +1922,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/influences/societe/retraite-le-conseil-de-gouvernement-adopte-une-serie-de-textes-de-lois/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/CG-26-11-2026-2.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/CG-26-11-2026-2.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003107",
@@ -1833,7 +1940,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/retraites-pensions-minimales-droits-des-veuves-des-veufs-et-des-orphelins-le-gouvernement-devoile_LZR2MN73QZGGRA7MFBMB2QP24Q/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/75ZYFXSPFZH47G24WMFCDVZLFU.png?auth=fe97d710ff753bb18753414ee3c411de975271a98ba145efc9142abcf10974b0&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/75ZYFXSPFZH47G24WMFCDVZLFU.png?auth=fe97d710ff753bb18753414ee3c411de975271a98ba145efc9142abcf10974b0&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003108",
@@ -1850,7 +1958,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/12/03/le-gouvernement-acte-la-revalorisation-des-pensions-de-retraite-des-janvier-2027-1798317/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/12/03/WhatsApp-Image-2026-12-03-at-13.57.55-scaled-e1796306700959.jpeg"
+        "img_url": "https://medias24.com/content/uploads/2026/12/03/WhatsApp-Image-2026-12-03-at-13.57.55-scaled-e1796306700959.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003109",
@@ -1867,7 +1976,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003110",
@@ -1884,7 +1994,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/ciment-pres-de-14-mt-de-livraisons-a-fin-novembre/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/12/ciment1_24_7.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/12/ciment1_24_7.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003111",
@@ -1901,7 +2012,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/maroc-ventes-ciment-novembre-2026/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Ciment.jpeg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Ciment.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003112",
@@ -1918,7 +2030,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/affaires/ciment-les-livraisons-en-hausse-de-seulement-18-a-fin-novembre/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/05/ciments-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/05/ciments-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261203172003113",
@@ -1935,7 +2048,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/affaires/immobilier-les-promoteurs-preparent-leur-feuille-de-route-a-lhorizon-2035/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-03-at-13.58.52-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-03-at-13.58.52-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261203110800114",
@@ -1952,7 +2066,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/75wZjAq1QnStbrsmD8z24EuM9J33uE74PgmvIfQ0.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203082312115",
@@ -1969,7 +2084,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/DYFQkeUpy69gK7BNYRkms8b8RuMlS6o7fG04Ifiy.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203082312116",
@@ -1986,7 +2102,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/Sjsb1La3JsY0SUK2MBVGu6MebcQXQPGPN7tlwjSn.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261203082312117",
@@ -2003,7 +2120,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/DRsha5wgzYOG4CMwvkjvu72FOkJiM9YUYauO1kud.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202194046118",
@@ -2020,7 +2138,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/owFRO5CnegPeRx4Yt1roa5bQ4JXn0v6hkPk2jkBK.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202194046119",
@@ -2037,7 +2156,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/39ifUn0WJyeCiGkmOoOKwFKei20ufhZ1whqzxj1p.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755120",
@@ -2054,7 +2174,8 @@
         "lien_json": "",
         "url_final": "https://www.goud.ma/%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%b5%d9%88%d8%b1%d9%8a-%d9%88%d8%a7%d8%b4-%d8%af%d8%a7%d8%b1%d9%88%d9%83%d9%85-%d9%88%d8%b2%d8%b1%d8%a7-1057976/",
         "source_media": "goud",
-        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/11/BEN-ABDALLAH-tinghire.jpg"
+        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/11/BEN-ABDALLAH-tinghire.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755121",
@@ -2071,7 +2192,8 @@
         "lien_json": "",
         "url_final": "https://www.lesiteinfo.com/economie/688116-sib-2026-plus-de-250-000-visiteurs-un-record-historique.html",
         "source_media": "lesiteinfo",
-        "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/12/sib.jpg"
+        "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/12/sib.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755122",
@@ -2088,7 +2210,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/sib-2026-record-frequentation-250000-visiteurs/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/SIB5369.JPG-scaled.jpeg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/SIB5369.JPG-scaled.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755123",
@@ -2105,7 +2228,8 @@
         "lien_json": "",
         "url_final": "https://panorapost.ma/post.php?id=58400",
         "source_media": "panorapost",
-        "img_url": "https://buckets3.com/panorapost/upload/2026/12/1796211541.png"
+        "img_url": "https://buckets3.com/panorapost/upload/2026/12/1796211541.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755124",
@@ -2122,7 +2246,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/12/02/les-livraisons-de-ciment-en-hausse-de-429-sur-un-an-en-novembre-2026-1797756/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2021/07/Ciment00010-2.jpg"
+        "img_url": "https://medias24.com/content/uploads/2021/07/Ciment00010-2.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755125",
@@ -2139,7 +2264,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/adib-benbrahim-la-hausse-de-30-des-salaires-revendiquee-par-des-syndicats-est-excessive-et-risquee_U6RNN5B7UNDWVNI4LGXJS72FAU/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/JXSW5CARNZA7ZEP735DKJYJBJU.jpg?auth=7234eef9deb27e7e0feaa9983cfcfcc7838571335d310d51109da05ff1defd5e&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/JXSW5CARNZA7ZEP735DKJYJBJU.jpg?auth=7234eef9deb27e7e0feaa9983cfcfcc7838571335d310d51109da05ff1defd5e&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755126",
@@ -2156,7 +2282,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/addoha-preventes-resultats-septembre-2026/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Addoha.jpeg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Addoha.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755127",
@@ -2173,7 +2300,8 @@
         "lien_json": "",
         "url_final": "https://alyaoum24.com/2061684.html",
         "source_media": "alyaoum24",
-        "img_url": "https://alyaoum24.com/content/uploads/2025/08/الاسمنت-741x450.jpg"
+        "img_url": "https://alyaoum24.com/content/uploads/2025/08/الاسمنت-741x450.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755128",
@@ -2190,7 +2318,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d9%85%d8%a8%d9%8a%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%b3%d9%85%d9%86%d8%aa-%d8%aa%d8%aa%d8%ac%d8%a7%d9%88%d8%b2-13-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d8%b7%d9%86-1849355.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/07/ciment-4.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/07/ciment-4.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755129",
@@ -2207,7 +2336,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755130",
@@ -2224,7 +2354,8 @@
         "lien_json": "",
         "url_final": "https://laquotidienne.ma/article/economie/plf-2027-les-conseillers-revoient-la-fiscalite-du-personnel-non-permanent-et-de-la-retraite-complementaire",
         "source_media": "laquotidienne",
-        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0f3c90a8add_WhatsApp-Image-2026-11-17-at-17.37.05.webp"
+        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0f3c90a8add_WhatsApp-Image-2026-11-17-at-17.37.05.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261202165755131",
@@ -2241,7 +2372,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/12/01/plf-2027-les-principaux-amendements-votes-par-les-conseillers-1797442/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/12/01/chambre-des-conseillers-plf-2027.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/12/01/chambre-des-conseillers-plf-2027.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261202081408132",
@@ -2258,7 +2390,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/UwDGxiMQI70caXgfa4REhf33gXCkw0BCnDbO58PK.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202081408133",
@@ -2275,7 +2408,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/Glz7OdWCwEJSedFe93d2l66zxx8XAg8IAv2m6T12.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202081408134",
@@ -2292,7 +2426,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/eGgBjvMLOnXOfDVwayhSd0DckVNQ3WNo92Pz17LC.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202081408135",
@@ -2309,7 +2444,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/ttBLaStlWrqfwIMSUvevACB4cuU0zmZ8qRBlEtR9.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261202081408136",
@@ -2326,7 +2462,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/NgSjVBo1OmIaCQv9crfCs5PgqofjMctkbi0MTzUY.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261201220703137",
@@ -2343,7 +2480,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/FFdjHttHZJnVqhF1c3oghYpqLnPgVHtybhzZn3rW.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261201220703138",
@@ -2360,7 +2498,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/12/hviUz0MkjZ6lnsskpw1HwlFBp1WfrI8woqrFASpS.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019139",
@@ -2377,7 +2516,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/dialogue-social-mansouri-vise-des-resultats-concrets/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/12/CG-dialogue-social.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/12/CG-dialogue-social.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019140",
@@ -2394,7 +2534,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/influences/societe/dialogue-social-el-mansouri-veut-inscrire-la-concertation-syndicale-dans-la-duree/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/Fatima-Ezzahra-El-Mansouri-a-recu-lUNTM-la-FDT-et-lODT-©-DR-1100x733-1-1000x600.avif"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/Fatima-Ezzahra-El-Mansouri-a-recu-lUNTM-la-FDT-et-lODT-©-DR-1100x733-1-1000x600.avif",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019141",
@@ -2411,7 +2552,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/12/01/le-gouvernement-enclenche-la-revalorisation-des-pensions-de-retraite-1797340/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/12/01/retraites-conseil-gouvernement.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/12/01/retraites-conseil-gouvernement.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019142",
@@ -2428,7 +2570,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/30/nador-west-med-les-elus-donnent-leur-feu-vert-au-plan-damenagement-avec-180-oppositions-sur-la-table-1797052/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/10/29/Nador-West-Med-pret-au-demarrage.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/10/29/Nador-West-Med-pret-au-demarrage.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019143",
@@ -2445,7 +2588,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/addoha-confirme-sa-dynamique-de-croissance/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2023/03/addoha_tt_news_tt.jpg_flnews_0_0.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2023/03/addoha_tt_news_tt.jpg_flnews_0_0.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019144",
@@ -2462,7 +2606,8 @@
         "lien_json": "",
         "url_final": "https://laquotidienne.ma/article/alaune/fnpi-reunit-filiere-immobiliere-priorites-2035",
         "source_media": "laquotidienne",
-        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0e8f3c1b588_images (39).jpeg"
+        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0e8f3c1b588_images (39).jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019145",
@@ -2479,7 +2624,8 @@
         "lien_json": "",
         "url_final": "https://www.challenge.ma/casablanca-une-crise-silencieuse-de-limmobilier-327383/",
         "source_media": "challenge",
-        "img_url": "https://www.challenge.ma/wp-content/uploads/2026/01/CFC-Casablanca-scaled-copie.jpg"
+        "img_url": "https://www.challenge.ma/wp-content/uploads/2026/01/CFC-Casablanca-scaled-copie.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019146",
@@ -2496,7 +2642,8 @@
         "lien_json": "",
         "url_final": "https://www.alakhbar.press.ma/%D8%AA%D9%82%D9%84%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D9%82%D8%B3-%D8%AA%D8%B9%D9%85%D9%82-%D8%A3%D8%AE%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A2%D9%8A-305782.html",
         "source_media": "press",
-        "img_url": "https://www.alakhbar.press.ma/wp-content/uploads/2026/12/images-2026-12-01T111057.108.jpeg"
+        "img_url": "https://www.alakhbar.press.ma/wp-content/uploads/2026/12/images-2026-12-01T111057.108.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019147",
@@ -2513,7 +2660,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/plf-2027-la-chambre-des-conseillers-entame-lexamen-et-le-vote-jeudi/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/vdsbqrae-1024x576.jpg-1000x576.jpg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/vdsbqrae-1024x576.jpg-1000x576.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261201172019148",
@@ -2530,7 +2678,8 @@
         "lien_json": "",
         "url_final": "https://industries.ma/budget-2027-la-chambre-des-conseillers-sapprete-a-voter-le-projet-de-loi-de-finances/",
         "source_media": "industries",
-        "img_url": "https://industries.ma/wp-content/uploads/2026/12/CHAMBRE-DES-CONSEILLERS.jpeg"
+        "img_url": "https://industries.ma/wp-content/uploads/2026/12/CHAMBRE-DES-CONSEILLERS.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261201101747149",
@@ -2547,7 +2696,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/vzqxSPF3FiaMcLx9jnTOmvUfV29lxt2hzfwqHdfu.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261201101747150",
@@ -2564,7 +2714,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/NINmJGoFl8EOZgTwJpqbOUIkCmmN1SzzTq8ax9pB.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261201101747151",
@@ -2581,7 +2732,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/mDnLr58E2P2BnudeJ9UJJPDd0IdOj6B0ZvZQ83iO.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261201101747152",
@@ -2598,7 +2750,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/12/piDvylkOn5PiaBfMRhkbGqmmKLhWjt5yKmkeoaam.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261130201054153",
@@ -2615,7 +2768,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/oi8S5WrGpyw8pwBnWTtbnagQdv8Mea38JyzSlnVS.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261130201054154",
@@ -2632,7 +2786,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/flDa88dvq7ivL7ZqNYpycCCVaqt4KrjFbUILYt0R.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261130201054155",
@@ -2649,7 +2804,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/zOXi7eOXmvRYt4bAg88W2YB5CRH7dIaFwWy4vZlu.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261130173335156",
@@ -2666,7 +2822,8 @@
         "lien_json": "",
         "url_final": "https://www.challenge.ma/fibre-optique-la-caravane-inwi-reunit-les-professionnels-de-limmobilier-a-casablanca-327356/",
         "source_media": "challenge",
-        "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/inwi-2CFO-157-scaled.jpg"
+        "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/inwi-2CFO-157-scaled.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261130173335157",
@@ -2683,7 +2840,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/economie/sib-2026-super-cerame-celebre-lheritage-de-miloud-chaabi-et-mise-sur-linnovation_6XVFC7MLK5DSLLJSI7VXXJX6ZQ/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/C3TMYZI4BRE73ARWOKQOXOWAOU.jpg?auth=29f2f18af2d1ac04c0d082a0b9e64efbb27f3485013440e1400a5065abcc1fe1&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/C3TMYZI4BRE73ARWOKQOXOWAOU.jpg?auth=29f2f18af2d1ac04c0d082a0b9e64efbb27f3485013440e1400a5065abcc1fe1&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261130173335158",
@@ -2700,7 +2858,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/residences-dar-saada-un-chiffre-daffaires-securise-de-75-milliards-de-dh/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2025/06/dar_saada_255.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2025/06/dar_saada_255.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261130173335159",
@@ -2717,7 +2876,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/fes-38-millions-de-dh-pour-redonner-du-cachet-au-centre-ville/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/YSA_7496-scaled.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/YSA_7496-scaled.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261130173335160",
@@ -2734,7 +2894,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/498587-hammouchi-prend-part-aux-travaux-de-la-94e-session-de-lassemblee-generale-dinterpol.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/interpol-hammouchi-3.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/interpol-hammouchi-3.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261130173335161",
@@ -2751,7 +2912,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/le-maroc-premiere-etape-internationale-de-feijoo-le-sahara-sa-premiere-epreuve_4HKK7CMC3NFSVMTXS3FWTIGTY4/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/P4U4JN3MV5FNFD4XTSCRCN3X74.jpg?auth=e470138e56f6f85c30b6716c9f7a7534333bf0b70ace9ea6fea44d9f649a8f14&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/P4U4JN3MV5FNFD4XTSCRCN3X74.jpg?auth=e470138e56f6f85c30b6716c9f7a7534333bf0b70ace9ea6fea44d9f649a8f14&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261130080928162",
@@ -2768,7 +2930,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/hy0DWABjAkobVZZ3OhtfeVP3dSdFD0KvnkEK3dSO.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261130080928163",
@@ -2785,7 +2948,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/SANPJhuRe9CeroAhcQEDFfd3WQMnSq2ykN6ws43C.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261129174501164",
@@ -2802,7 +2966,8 @@
         "lien_json": "",
         "url_final": "https://ecoactu.ma/dialogue-social-le-gouvernement-reaffirme/",
         "source_media": "ecoactu",
-        "img_url": "https://ecoactu.ma/wp-content/uploads/2026/11/Capture-decran-2026-11-26-a-17.12.41.png"
+        "img_url": "https://ecoactu.ma/wp-content/uploads/2026/11/Capture-decran-2026-11-26-a-17.12.41.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261129174501165",
@@ -2819,7 +2984,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D9%86-%D8%AA%D8%AF%D9%81%D8%B9-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AF%D9%88%D9%84%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D8%A8%D9%8A-1847728.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/anfaplace.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/anfaplace.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261129174501166",
@@ -2836,7 +3002,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/hay-hassani-lavenue-charaf-depasse-les-90-davancement-le-quartier-george-bientot-relie-a-rahma_TDPL2KAISRCCPP24LKVS2P3XQI/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/LMW7SD2BSVDIBEK7OMJR7CD2P4.jpg?auth=a3dedeb02fdabef05794ac59da8323089524cf3d1f8fc65f7e500f418570a575&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/LMW7SD2BSVDIBEK7OMJR7CD2P4.jpg?auth=a3dedeb02fdabef05794ac59da8323089524cf3d1f8fc65f7e500f418570a575&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261129174501167",
@@ -2853,7 +3020,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1214866.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2024/02/65cf56a47ffa7.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2024/02/65cf56a47ffa7.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261127192910168",
@@ -2870,7 +3038,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/ut8KABoLkzMGIa3Vhjc1GeADSFcpafKXWXiww968.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127192910169",
@@ -2887,7 +3056,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/FWNOeRIxmKBXPRNYgffqycuUneNldmlEUWRsOSka.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127192910170",
@@ -2904,7 +3074,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/yGMfN9zDKg9S8nU9R2n0CWAzhgtFqdGi3aP6Cz2u.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730171",
@@ -2921,7 +3092,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/securite-des-barrages-un-nouveau-cadre-reglementaire-pour-renforcer-le-controle/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-18.07.55-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-18.07.55-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730172",
@@ -2938,7 +3110,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/conseil-de-gouvernement-trois-projets-de-decrets-pour-encadrer-le-financement-du-tresor/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-17.11.27-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-17.11.27-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730173",
@@ -2955,7 +3128,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/dialogue-social-50-milliards-de-dirhams-pour-honorer-les-engagements-de-2022-et-2024/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-16.10.43.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-16.10.43.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730174",
@@ -2972,7 +3146,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/securite-des-barrages-ce-que-prevoit-le-nouveau-dispositif-de-classement-et-de-controle_N3DGXM2VEZGDZJH6IBYDDFIX3E/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/PXDMBCW3ANGLPJ57KMOBTGBV2Q.jpg?auth=15e78ee5d68139d9a0bab241c81150435e2a02874e810fdf7532a3ee03663558&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/PXDMBCW3ANGLPJ57KMOBTGBV2Q.jpg?auth=15e78ee5d68139d9a0bab241c81150435e2a02874e810fdf7532a3ee03663558&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730175",
@@ -2989,7 +3164,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/27/le-gouvernement-fait-le-point-sur-les-prochaines-etapes-de-la-strategie-dintegration-economique-des-jeunes-1795883/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/27/Fatim-Zehra-El-mansouri.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/27/Fatim-Zehra-El-mansouri.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730176",
@@ -3006,7 +3182,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1048724.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/IMG-20261126-WA0143-scaled.jpg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/IMG-20261126-WA0143-scaled.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730177",
@@ -3023,7 +3200,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b9%d9%84%d9%86-%d8%b9%d9%86-%d8%a5%d8%ac%d8%b1%d8%a7%d8%a1%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%aa%d8%b5%d9%86%d9%8a%d9%81-1846330.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/samir-belfkih-cp-gouv.jpeg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/samir-belfkih-cp-gouv.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730178",
@@ -3040,7 +3218,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1214519.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6ada3dceec429.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6ada3dceec429.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730179",
@@ -3057,7 +3236,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1214158.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6b0769ec66ef1.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6b0769ec66ef1.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730180",
@@ -3074,7 +3254,8 @@
         "lien_json": "",
         "url_final": "https://laquotidienne.ma/article/info-quotidienne/conference-villes-unesco-signature-protocole",
         "source_media": "laquotidienne",
-        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0996651d18b_essaouira-2.png"
+        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0996651d18b_essaouira-2.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730181",
@@ -3091,7 +3272,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/marche-du-ciment-une-hausse-de-16-des-ventes-a-fin-octobre/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2024/09/ciment1_2_g_23.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2024/09/ciment1_2_g_23.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730182",
@@ -3108,7 +3290,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730183",
@@ -3125,7 +3308,8 @@
         "lien_json": "",
         "url_final": "https://www.challenge.ma/marches-publics-entre-200-et-280-mmdh-a-prendre-dans-le-btp-en-2027-327182/",
         "source_media": "challenge",
-        "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/1777294493072-cropped-1777294488810-c2poz7gk-copie.jpg"
+        "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/1777294493072-cropped-1777294488810-c2poz7gk-copie.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730184",
@@ -3142,7 +3326,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/dialogue-social-les-concertations-avec-les-syndicats-et-le-patronat-se-poursuivront-dans-les-prochains-jours/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/mansouri-tt-tt-800.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/mansouri-tt-tt-800.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730185",
@@ -3159,7 +3344,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/le-prince-heritier-moulay-el-hassan-accomplit-la-priere-rogatoire-a-lesplanade-de-la-tour-hassan-a_2TWIR4TJKVAKXDLZTJUNBWXEHI/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/KDD4OST47ZDKRPKXMAN2XLP63A.jpg?auth=dea55c6bf538ec7e136054d3c0813e4089476f8468540770c223b72a519d1f3f&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/KDD4OST47ZDKRPKXMAN2XLP63A.jpg?auth=dea55c6bf538ec7e136054d3c0813e4089476f8468540770c223b72a519d1f3f&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261127171730186",
@@ -3176,7 +3362,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/27/le-petrole-et-le-gasoil-reculent-fortement-les-prix-a-la-pompe-doivent-suivre-au-maroc-1795650/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/01/15/conseil-concurrence-carburant.jpg"
+        "img_url": "https://medias24.com/content/uploads/2026/01/15/conseil-concurrence-carburant.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261127114056187",
@@ -3193,7 +3380,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/hrPXYzOtYn15imunQV18S0bacUrCd93BcC6fdoE1.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127114056188",
@@ -3210,7 +3398,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/YIDBFRXiIFEFUO3TkRAhqQSciGLBvAatkvY9xrVB.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127114056189",
@@ -3227,7 +3416,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/fmA5E7hwp9TfXPNgZcDtDXqHM3gTyG7GI9RXOoip.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127114056190",
@@ -3244,7 +3434,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/k2j64H0bT9Vx37j9yjp7rYpHxOEhZNXmgf8XmDOC.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127080640191",
@@ -3261,7 +3452,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/8skSSGUknwR31TJU2711DOdVUss9kVZRCKHTDknf.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127080640192",
@@ -3278,7 +3470,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/PHAC2R37DZ9DCb5qcFDhB5sjk1tGsaibhQ1ICZVW.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127080640193",
@@ -3295,7 +3488,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/1aQidYM0Byf2GVcRCuefvNKZjQY1OLSMR6Oz0IRg.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261127080640194",
@@ -3312,7 +3506,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/cFnbXBFxe2dclMIt4nVezertGLGyuU8B46OL9RXu.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126193734195",
@@ -3329,7 +3524,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/qWBNKpCYtOF9qFv3P0y2yU9SARxdwow5TCJrx6Qi.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126193734196",
@@ -3346,7 +3542,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/KZb0MIva1ABDK6W3PrKXq9lQKi84NRBLG2qs1Gue.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126193734197",
@@ -3363,7 +3560,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/E6JGSME82MnGXjxcqH1zwK1RwdNuFCqx9cJU8muE.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605198",
@@ -3380,7 +3578,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605199",
@@ -3397,7 +3596,8 @@
         "lien_json": "",
         "url_final": "https://thevoice.ma/%d8%a7%d9%84%d9%85%d9%86%d8%b5%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%ae%d8%b5%d8%b5-%d9%86%d8%ad%d9%88-50-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d8%af%d8%b1%d9%87%d9%85/",
         "source_media": "thevoice",
-        "img_url": "https://thevoice.ma/wp-content/uploads/2026/10/حكومة-المنصوري.jpg"
+        "img_url": "https://thevoice.ma/wp-content/uploads/2026/10/حكومة-المنصوري.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605200",
@@ -3414,7 +3614,8 @@
         "lien_json": "",
         "url_final": "https://ar.lesiteinfo.com/politique/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D8%A4%D9%83%D8%AF-%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%D9%87%D8%A7-%D8%A8%D9%85%D8%A3%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B1-%D8%A7-1035160.html",
         "source_media": "lesiteinfo",
-        "img_url": "https://ar.lesiteinfo.com/wp-content/uploads/2026/11/belfakih-3.jpg"
+        "img_url": "https://ar.lesiteinfo.com/wp-content/uploads/2026/11/belfakih-3.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605201",
@@ -3431,7 +3632,8 @@
         "lien_json": "",
         "url_final": "https://ar.lesiteinfo.com/maroc/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D9%8F%D8%B7%D9%85%D8%A6%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%A7%D8%B1%D8%A8%D8%A9-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%A7%D9%84-1035161.html",
         "source_media": "lesiteinfo",
-        "img_url": "https://ar.lesiteinfo.com/wp-content/uploads/2026/11/belfakih1-1.jpg"
+        "img_url": "https://ar.lesiteinfo.com/wp-content/uploads/2026/11/belfakih1-1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605202",
@@ -3448,7 +3650,8 @@
         "lien_json": "",
         "url_final": "https://telquel.ma/instant-t/2026/11/26/le-conseil-de-gouvernement-adopte-un-projet-de-decret-relatif-a-la-classification-et-levaluation-de-la-securite-des-barrages_2020094/",
         "source_media": "telquel",
-        "img_url": "https://cdn.telquel.ma/content/uploads/2026/02/02027cf2a5e0c0ce3d2444a91ececcd8.jpeg"
+        "img_url": "https://cdn.telquel.ma/content/uploads/2026/02/02027cf2a5e0c0ce3d2444a91ececcd8.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605203",
@@ -3465,7 +3668,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/497985-emprunts-interieurs-et-exterieurs-le-gouvernement-precise-la-portee-des-nouveaux-pouvoirs-accordes-au-ministre-des-finances.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/Samir-Belfkih-1.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/Samir-Belfkih-1.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605204",
@@ -3482,7 +3686,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1214158.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6b0769ec66ef1.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6b0769ec66ef1.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605205",
@@ -3499,7 +3704,8 @@
         "lien_json": "",
         "url_final": "https://lakome2.com/politique/439143/",
         "source_media": "lakome2",
-        "img_url": "https://lakome2.com/content/uploads/2026/11/بلفقيه.png"
+        "img_url": "https://lakome2.com/content/uploads/2026/11/بلفقيه.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605206",
@@ -3516,7 +3722,8 @@
         "lien_json": "",
         "url_final": "https://24saa.com/%d8%a8%d9%84%d9%81%d9%82%d9%8a%d9%87-%d9%88%d8%b6%d8%b9%d9%8a%d8%a9-%d8%b3%d8%af%d9%88%d8%af-%d8%a7%d9%84%d9%85%d9%85%d9%84%d9%83%d8%a9-%d9%84%d8%a7-%d8%aa%d8%b7%d8%b1%d8%ad-%d9%85%d8%ae%d8%a7%d8%b7/",
         "source_media": "24saa",
-        "img_url": "https://24saa.com/wp-content/uploads/2026/11/سمير-بلفقيه،-وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكوم.webp"
+        "img_url": "https://24saa.com/wp-content/uploads/2026/11/سمير-بلفقيه،-وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكوم.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605207",
@@ -3533,7 +3740,8 @@
         "lien_json": "",
         "url_final": "https://alyaoum24.com/2060193.html",
         "source_media": "alyaoum24",
-        "img_url": "https://alyaoum24.com/content/uploads/2026/11/Capture-decran-2026-11-26-132337-750x430-1.png"
+        "img_url": "https://alyaoum24.com/content/uploads/2026/11/Capture-decran-2026-11-26-132337-750x430-1.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605208",
@@ -3550,7 +3758,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/btp-13-million-de-travailleurs-en-2025/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/SIB-El-Jadida-2026.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/SIB-El-Jadida-2026.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605209",
@@ -3567,7 +3776,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/sib-2026-italie-double-presence-maroc/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/1000168947.jpg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/1000168947.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605210",
@@ -3584,7 +3794,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/conseil-de-gouvernement-deux-nominations-a-de-hautes-fonctions/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-15.43.35-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-15.43.35-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605211",
@@ -3601,7 +3812,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/carrieres-centrales-dix-ans-apres-la-demolition-du-bidonville-quel-avenir-pour-les-30-hectares-du_XW7NXC45CJD5JGCJFA6XPIUVJE/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/V4U6KPCVQ5A5DGOSQNVIPKWUFQ.jpg?auth=a5443098ea38fb61677408fecdd0d17475040a8b480161065727f38758d9e80a&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/V4U6KPCVQ5A5DGOSQNVIPKWUFQ.jpg?auth=a5443098ea38fb61677408fecdd0d17475040a8b480161065727f38758d9e80a&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605212",
@@ -3618,7 +3830,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605213",
@@ -3635,7 +3848,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/defense-et-securite-sm-le-roi-preside-la-signature-de-deux-conventions-cadres/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/FB_IMG_1795626588947-1000x600.jpg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/FB_IMG_1795626588947-1000x600.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605214",
@@ -3652,7 +3866,8 @@
         "lien_json": "",
         "url_final": "https://laquotidienne.ma/article/economie/dialogue-social-50-millions-dirhams-pour-accords",
         "source_media": "laquotidienne",
-        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0843f48a712_new.jpeg"
+        "img_url": "https://laquotidienne.ma/uploads/actualites/6b0843f48a712_new.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126170605215",
@@ -3669,7 +3884,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/maroc-investissement-hotelier-immobilier-apres-2030/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Photo-1-Press-Release-201126.jpg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Photo-1-Press-Release-201126.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261126113522216",
@@ -3686,7 +3902,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/67MGzyelSSA2ARQnKwEVYlKp62SOkQBlu0JEXdBy.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126113522217",
@@ -3703,7 +3920,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/TAMFEAADFaPOVKxv3mnCu0gBIzAnS3loBgehUmUu.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126080148218",
@@ -3720,7 +3938,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/l90ctmn4BSnWR2pAc2ET00VrYexvhHstagMg9WpT.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126080148219",
@@ -3737,7 +3956,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/P4uLu5gxQG9sAkJqX78cSDZVeUnwx5PZI95yqNNA.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126080148220",
@@ -3754,7 +3974,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/ROU3DS69rlYO7RGi6dOTSlsSpOeC215LqilKlJR5.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261126080148221",
@@ -3771,7 +3992,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/ckrWytP2AKfFHQ2VfuFzyec55u6CqAR7zALeYNyW.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125233721222",
@@ -3788,7 +4010,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/xoVJVqQt32EibbVlq9Pd6cMpsL6Dg3nYFGL0qCpq.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125233721223",
@@ -3805,7 +4028,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/e83rnbglvp5dXlPdNEt20l8L8Rmh5wtwgdONqLlW.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125233721224",
@@ -3822,7 +4046,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/bCsImaiBOdah7jUMw8vr95uKXCKyRKwzz1sXPoPu.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006225",
@@ -3839,7 +4064,8 @@
         "lien_json": "",
         "url_final": "https://ecoactu.ma/executif-relance-le-chantier-du-dialogue-social/",
         "source_media": "ecoactu",
-        "img_url": "https://ecoactu.ma/wp-content/uploads/2026/11/El-Mansouri.jpegbp.webp"
+        "img_url": "https://ecoactu.ma/wp-content/uploads/2026/11/El-Mansouri.jpegbp.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006226",
@@ -3856,7 +4082,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/25/charte-de-la-majorite-comment-le-gouvernement-mansouri-veut-conjurer-les-divisions-1794932/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/25/CHARTE_SIGNEE.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/25/CHARTE_SIGNEE.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006227",
@@ -3873,7 +4100,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006228",
@@ -3890,7 +4118,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006229",
@@ -3907,7 +4136,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/24/prison-doukacha-parc-urbain-comment-ain-sebaa-prepare-sa-metamorphose-1794236/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/10/30/Ain-Sebaa-scaled.jpg"
+        "img_url": "https://medias24.com/content/uploads/2026/10/30/Ain-Sebaa-scaled.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006230",
@@ -3924,7 +4154,8 @@
         "lien_json": "",
         "url_final": "https://laquotidienne.ma/article/alaune/maroc-activite-royale-industrie-defense-ali-seddiki",
         "source_media": "laquotidienne",
-        "img_url": "https://laquotidienne.ma/uploads/actualites/6b06d5985d841_images-8.jpeg"
+        "img_url": "https://laquotidienne.ma/uploads/actualites/6b06d5985d841_images-8.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006231",
@@ -3941,7 +4172,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d9%85%d9%8a%d8%ab%d8%a7%d9%82-%d8%b3%d9%8a%d8%a7%d8%b3%d9%8a-%d9%8a%d8%b1%d8%b3%d9%85-%d9%85%d8%b9%d8%a7%d9%84%d9%85-%d9%88%d9%82%d9%88%d8%a7%d8%b9%d8%af-%d8%a7%d9%84%d8%a7%d8%b4%d8%aa%d8%ba-1845270.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/La-majorite-gouvernementale-adopte-une-charte-pour-encadrer-son-action.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/La-majorite-gouvernementale-adopte-une-charte-pour-encadrer-son-action.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006232",
@@ -3958,7 +4190,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/dialogue-social-les-syndicats-appellent-a-une-hausse-des-salaires-et-des-pensions-de-retraite/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/gouvernement-1.webp"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/gouvernement-1.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006233",
@@ -3975,7 +4208,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/charte-de-la-majorite-les-six-partis-sengagent-sur-une-feuille-de-route-commune/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-21.37.50-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-21.37.50-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261125165006234",
@@ -3992,7 +4226,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/25/pour-la-presidence-de-la-chambre-des-conseillers-la-majorite-opte-pour-listiqlal-1794951/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/25/chambre_CONSEIL.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/25/chambre_CONSEIL.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261125081841235",
@@ -4009,7 +4244,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/Pb6yHHddjeKbc60Jz9bpfJxz4gb60q48H4Dr1Iwj.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125081841236",
@@ -4026,7 +4262,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/vHzBfM7ArWt8Prk2IwCgA1xC9T4cBhnP8vOrqMA2.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125081841237",
@@ -4043,7 +4280,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/IYjvYySwuORAYangp0aEhlHhHVALDMeR53h0aEgU.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261125081841238",
@@ -4060,7 +4298,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/ldZamOtpgQ4RGOIcXmXHKy7C4cG7seziYnAJWTRG.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261124232606239",
@@ -4077,7 +4316,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/I2Gpmn77AKLoND9tsJMNEDonDfZvSKKtWHdBs3m8.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438240",
@@ -4094,7 +4334,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/transport-routier-poursuite-de-loctroi-du-soutien-direct-aux-professionnels/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/transport-routier.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/transport-routier.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438241",
@@ -4111,7 +4352,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/devant-le-parlement-fouzi-lekjaa-confirme-la-revision-prochaine-de-lindicateur-social_JOF7WT2FUJHRFI7TM7TBPTG2JA/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/M74J3AAPJ5A3HL4E3UBQ5YGUW4.jpg?auth=bb340792c5c121d98b7731276bfac95d9c02af8f5244c8c9fde01317d25b567d&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/M74J3AAPJ5A3HL4E3UBQ5YGUW4.jpg?auth=bb340792c5c121d98b7731276bfac95d9c02af8f5244c8c9fde01317d25b567d&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438242",
@@ -4128,7 +4370,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1047672.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/c17316fb-b738-4339-afcb-43e813fb4ee3-2048x1365-1.jpeg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/c17316fb-b738-4339-afcb-43e813fb4ee3-2048x1365-1.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438243",
@@ -4145,7 +4388,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/497464-dialogue-social-lodt-reclame-un-smig-a-6-000-dirhams-et-une-hausse-des-pensions.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/mansouri.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/mansouri.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438244",
@@ -4162,7 +4406,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/497657-premiere-reunion-de-la-majorite-del-mansouri-pouvoir-dachat-et-tensions-internes-au-menu.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/10/majorite_gouv.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/10/majorite_gouv.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438245",
@@ -4179,7 +4424,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1213508.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6adc89056e184.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6adc89056e184.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438246",
@@ -4196,7 +4442,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/collectivites-territoriales-bon-cru-des-recettes-fiscales-a-fin-octobre/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/07/collectivites-recettes-fiscales-24.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/07/collectivites-recettes-fiscales-24.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438247",
@@ -4213,7 +4460,8 @@
         "lien_json": "",
         "url_final": "https://24saa.com/%d8%a7%d9%84%d8%b3%d9%84%d8%b7%d8%a7%d8%aa-%d8%aa%d8%b4%d8%b1%d8%b9-%d9%81%d9%8a-%d9%87%d8%af%d9%85-%d9%83%d8%b1%d9%8a%d8%a7%d9%86-%d8%a7%d9%84%d8%b1%d8%ad%d8%a7%d9%85%d9%86%d8%a9-%d8%a3%d9%83/",
         "source_media": "24saa",
-        "img_url": "https://24saa.com/wp-content/uploads/2026/11/هدم-كريان-الرحامنة.jpg"
+        "img_url": "https://24saa.com/wp-content/uploads/2026/11/هدم-كريان-الرحامنة.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438248",
@@ -4230,7 +4478,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/casablanca-en-images-la-demolition-du-plus-grand-bidonville-de-la-metropole-kariane-rhamna-a-sidi_OHVMORX235B57OGXMS3BOMKYNY/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/QR7HDFCO4NG3JIZ2ATIBLVH6VQ.JPG?auth=17084f3500260eb979b0ae57cb50e41ed1353d0fcf63a8b6235d1609e452d1cd&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/QR7HDFCO4NG3JIZ2ATIBLVH6VQ.JPG?auth=17084f3500260eb979b0ae57cb50e41ed1353d0fcf63a8b6235d1609e452d1cd&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438249",
@@ -4247,7 +4496,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/23/demolition-de-kariane-rhamna-les-habitants-font-part-de-leurs-inquietudes-1794141/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/23/M24_IMG_1356.JPG-1-scaled.jpeg"
+        "img_url": "https://medias24.com/content/uploads/2026/11/23/M24_IMG_1356.JPG-1-scaled.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438250",
@@ -4264,7 +4514,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/24/can-2025-la-frmf-conteste-la-decision-du-tas-et-annonce-de-nouveaux-recours-juridiques-1794548/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/04/14/IMG_4493-1.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/04/14/IMG_4493-1.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261124171438251",
@@ -4281,7 +4532,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1047667.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-12.35.06.jpeg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-12.35.06.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261124081355252",
@@ -4298,7 +4550,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/RLBLKpXBWShKE5Eip6NMoAhQM0HmDkCPe0TnSPJF.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261124081355253",
@@ -4315,7 +4568,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/8iKrLzUiMn15cG0lfy1duJo0QuiTMwFfIlsP8s1a.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261124081355254",
@@ -4332,7 +4586,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/SL0K0rLuWyswYRCUBfgEP4ghiqTVuZuNUfugn9ax.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261123194006255",
@@ -4349,7 +4604,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/qpYLtr0oYbWDCZ0A3IDeLD1ZfNVzKI7o4IkIK1Ph.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261123194006256",
@@ -4366,7 +4622,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/0i9DfJCyQTzD3j3sdLznKb6yx9meiX4XOuyH0m0R.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261123194006257",
@@ -4383,7 +4640,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/i3p6118aHK3W3glK0Y178DO9B2vRUYBmcCsvHgjh.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261123194006258",
@@ -4400,7 +4658,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/kQVB7icxJ05CuxgE8BansPQxWRObob5mdtGM72uT.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721259",
@@ -4417,7 +4676,8 @@
         "lien_json": "",
         "url_final": "https://24saa.com/%d8%a8%d9%88%d9%88%d8%a7%d9%86%d9%88-%d9%8a%d8%b3%d8%a7%d8%a6%d9%84-%d9%84%d9%82%d8%ac%d8%b9-%d8%a8%d8%b4%d8%a3%d9%86-%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%ad%d9%82%d9%88%d9%82-%d8%a7%d9%84%d9%85%d9%82/",
         "source_media": "24saa",
-        "img_url": "https://24saa.com/wp-content/uploads/2026/11/فوزي-لقجع،-وزير-الاقتصاد-والمالية-والنجاعة-العمومية1-1.jpg"
+        "img_url": "https://24saa.com/wp-content/uploads/2026/11/فوزي-لقجع،-وزير-الاقتصاد-والمالية-والنجاعة-العمومية1-1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721260",
@@ -4434,7 +4694,8 @@
         "lien_json": "",
         "url_final": "https://www.assahifa.com/%d9%84%d9%82%d8%ac%d8%b9-%d9%8a%d8%b3%d8%aa%d8%a8%d8%b9%d8%af-%d8%aa%d8%b3%d9%82%d9%8a%d9%81-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d9%8a%d8%af%d8%a7%d9%81%d8%b9/",
         "source_media": "assahifa",
-        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/Fouzi-Lekjaa.webp"
+        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/Fouzi-Lekjaa.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721261",
@@ -4451,7 +4712,8 @@
         "lien_json": "",
         "url_final": "https://www.assahifa.com/%d8%a7%d9%84%d8%b3%d9%84%d8%b7%d8%a7%d8%aa-%d8%aa%d8%b4%d8%b1%d8%b9-%d9%81%d9%8a-%d9%87%d8%af%d9%85-%d9%83%d8%a7%d8%b1%d9%8a%d8%a7%d9%86-%d8%a7%d9%84%d8%b1%d8%ad%d8%a7%d9%85%d9%86%d8%a9-%d8%b6%d9%85/",
         "source_media": "assahifa",
-        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/1000201436-1.jpg"
+        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/1000201436-1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721262",
@@ -4468,7 +4730,8 @@
         "lien_json": "",
         "url_final": "https://24saa.com/%d8%a3%d8%ad%d8%b2%d8%a7%d8%a8-%d8%a7%d9%84%d8%a3%d8%ba%d9%84%d8%a8%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d8%a8%d9%82-%d8%b5%d8%b1%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%ad%d9%82%d8%a7/",
         "source_media": "24saa",
-        "img_url": "https://24saa.com/wp-content/uploads/2026/11/قادة-الأغلبية-الحكومية1.jpg"
+        "img_url": "https://24saa.com/wp-content/uploads/2026/11/قادة-الأغلبية-الحكومية1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721263",
@@ -4485,7 +4748,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%b1%d9%87%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%ab%d9%85%d8%a7%d8%b1-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%b1%d9%8a-%d8%aa%d8%b5%d8%b7%d8%af%d9%85-%d8%a8%d8%b6%d8%b9%d9%81-%d8%a7-1843974.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/02/ciment.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/02/ciment.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721264",
@@ -4502,7 +4766,8 @@
         "lien_json": "",
         "url_final": "https://thevoice.ma/%d8%aa%d8%b9%d9%82%d9%8a%d8%af%d8%a7%d8%aa-%d9%82%d8%a7%d9%86%d9%88%d9%86%d9%8a%d8%a9-%d8%aa%d8%a4%d8%ae%d8%b1-%d8%a5%d9%8a%d9%88%d8%a7%d8%a1-%d8%b6%d8%ad%d8%a7%d9%8a%d8%a7-%d8%a7%d9%84%d9%85%d8%a8/",
         "source_media": "thevoice",
-        "img_url": "https://thevoice.ma/wp-content/uploads/2026/11/FB_IMG_1794816690660.jpg"
+        "img_url": "https://thevoice.ma/wp-content/uploads/2026/11/FB_IMG_1794816690660.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721265",
@@ -4519,7 +4784,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/laayoune-une-ville-qui-ne-dort-jamais-comment-lanimation-nocturne-seduit-habitants-et-visiteurs_VSLXFYCBQJEEFEO6UOLM4L454Y/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/72FBZWQEYNH6PJFBDJBVWZTLCA.png?auth=27927deb60191ba4225c28a7ff036c12d1ddbeb7ea1d7e037856902d66ea4e15&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/72FBZWQEYNH6PJFBDJBVWZTLCA.png?auth=27927deb60191ba4225c28a7ff036c12d1ddbeb7ea1d7e037856902d66ea4e15&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721266",
@@ -4536,7 +4802,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/23/en-images-voici-le-trace-exact-du-projet-de-lavenue-royale-1793274/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/20/avenue-royale-10-e1795194168685.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/20/avenue-royale-10-e1795194168685.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721267",
@@ -4553,7 +4820,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1047259.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-13.04.21.jpeg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-13.04.21.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721268",
@@ -4570,7 +4838,8 @@
         "lien_json": "",
         "url_final": "https://fr.alyaoum24.com/accueil/66784.html",
         "source_media": "alyaoum24",
-        "img_url": "https://fr.alyaoum24.com/content/uploads/2026/11/madagascar01.png"
+        "img_url": "https://fr.alyaoum24.com/content/uploads/2026/11/madagascar01.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721269",
@@ -4587,7 +4856,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/ma-indar-tests-systeme-alerte-telephone-maroc/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/pexels-brettjordan-8829445-scaled.jpeg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/pexels-brettjordan-8829445-scaled.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123170721270",
@@ -4604,7 +4874,8 @@
         "lien_json": "",
         "url_final": "https://fr.alyaoum24.com/accueil/66781.html",
         "source_media": "alyaoum24",
-        "img_url": "https://fr.alyaoum24.com/content/uploads/2026/11/caf-56.jpg"
+        "img_url": "https://fr.alyaoum24.com/content/uploads/2026/11/caf-56.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261123080305271",
@@ -4621,7 +4892,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/Komk2TkCvjKruv2vr5CkPZXvfQ6WQ1C9BWlC4Qk8.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261123080305272",
@@ -4638,7 +4910,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/cHRlR017ZESOiqXlCReiJqQcHuTVMQ9OIOE05DX2.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261123080305273",
@@ -4655,7 +4928,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/moX1AK5Hve6wJrF90qAIOqnbZgCi8fww7jscRPCt.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261122193328274",
@@ -4672,7 +4946,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/BRb7jt0iDHLUQVn71U7Ers4Zu6KuE6lgatVGcNOt.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261122193328275",
@@ -4689,7 +4964,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/UN7eo2JCgRHxnVEIkoE4uT18Sq5dFgefUSExogc2.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261122193328276",
@@ -4706,7 +4982,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/HmPu1kKw0YdqFD9mQNnCvj6dVnzV4huSwhMinVrB.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261122193328277",
@@ -4723,7 +5000,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/F5f4U2EkJLC8vv5bJmtAIDTsuwylKzZI80P7EGh0.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261122174139278",
@@ -4740,7 +5018,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/dialogue-social-fatima-ezzahra-el-mansouri-rencontrera-mardi-les-leaders-des-syndicats_M3SMPR4MGZEKJMI6BEOE2DA3S4/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/SAXAN7L2QNAJZOWQUJI6SY7F3Q.jpeg?auth=a1eb12b8a450acced9cebb152a60d14694c45805c1dc82f259eb3a253ad38029&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/SAXAN7L2QNAJZOWQUJI6SY7F3Q.jpeg?auth=a1eb12b8a450acced9cebb152a60d14694c45805c1dc82f259eb3a253ad38029&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261122174139279",
@@ -4757,7 +5036,8 @@
         "lien_json": "",
         "url_final": "https://www.goud.ma/%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d9%86%d8%b5%d9%88%d8%b1%d9%8a-%d8%a8%d8%a7%d8%ba%d9%8a%d9%86-%d9%8a%d8%b6%d9%8a%d9%82%d9%88-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%ac%d9%85%d8%b9%d9%8a-1055134/",
         "source_media": "goud",
-        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/10/666.jpg"
+        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/10/666.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261122174139280",
@@ -4774,7 +5054,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/22/hyatt-regency-les-dessous-dune-operation-de-regularisation-fonciere-1792815/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/20/Hyatt-Regency@-Medias24-e1795187417884.jpeg"
+        "img_url": "https://medias24.com/content/uploads/2026/11/20/Hyatt-Regency@-Medias24-e1795187417884.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261122174139281",
@@ -4791,7 +5072,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/497269-immobilier-lindice-des-prix-recule-de-02-au-t3-2026.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2021/11/credit-immobilier-e1636392823986.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2021/11/credit-immobilier-e1636392823986.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261120194110282",
@@ -4808,7 +5090,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/wwsytp2f6xByNV4SwRyRj3ZkASHgvpNJzhNLGTQy.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426283",
@@ -4825,7 +5108,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D9%8A-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A5%D9%84%D9%89-%D9%84%D9%82%D8%A7%D8%A1-%D8%A3%D9%88%D9%84%D9%8A-%D8%A7-1842886.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/10/mansouri-parlement-gouvernement-7.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2026/10/mansouri-parlement-gouvernement-7.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426284",
@@ -4842,7 +5126,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/497198-retraites-et-pensions-des-veuves-les-hausses-annoncees-des-janvier-2027.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/lekjaa_PLF2.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/lekjaa_PLF2.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426285",
@@ -4859,7 +5144,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/pouvoir-dachat-le-gouvernement-renforce-le-suivi-des-prix-des-legumes-et-des-viandes/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/1795119412847-thumbnail-1000x600.jpg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/1795119412847-thumbnail-1000x600.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426286",
@@ -4876,7 +5162,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/economie/superprofits-petroliers-le-plafonnement-des-marges-au-menu-de-la-reunion-de-la-majorite-la-semaine_UCB537NDMJETJJJSA2F7PZTVZM/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/TG7AFNMZEFEOLPPNCAYDRPF25Q.png?auth=bbe556cf6e91cd268fe0bf9dd8242cb36c72c40a42124ed0ad5a37a301597dea&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/TG7AFNMZEFEOLPPNCAYDRPF25Q.png?auth=bbe556cf6e91cd268fe0bf9dd8242cb36c72c40a42124ed0ad5a37a301597dea&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426287",
@@ -4893,7 +5180,8 @@
         "lien_json": "",
         "url_final": "https://alaoual.com/%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/502305.html",
         "source_media": "alaoual",
-        "img_url": "https://alaoual.com/wp-content/uploads/2026/11/6afc882c49b23.webp"
+        "img_url": "https://alaoual.com/wp-content/uploads/2026/11/6afc882c49b23.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426288",
@@ -4910,7 +5198,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/497106-six-societes-regionales-pour-tailler-dans-les-intermediaires.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/belkkih_cg.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/belkkih_cg.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426289",
@@ -4927,7 +5216,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/cri-une-nouvelle-gouvernance-pour-mieux-piloter-linvestissement-regional/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/images-4.jpg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/images-4.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426290",
@@ -4944,7 +5234,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/19/immobilier-agriculture-assurance-enquete-sur-les-affaires-privees-des-ministres-1791197/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/18/societes-ministres-img-vf.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/18/societes-ministres-img-vf.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426291",
@@ -4961,7 +5252,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/economie/grand-el-jadida-un-programme-inedit-de-2-milliards-de-dh-pour-transformer-le-territoire_WYLVSGQ5FVBNVJRHIVCQP6E53I/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/ZLORRASBT5BIVPA2BIIR62ABHE.jpeg?auth=690a371a5785e362f4029621b3350823868d1478004eb5f9407c6b162c987976&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/ZLORRASBT5BIVPA2BIIR62ABHE.jpeg?auth=690a371a5785e362f4029621b3350823868d1478004eb5f9407c6b162c987976&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426292",
@@ -4978,7 +5270,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/20/le-grand-el-jadida-se-dote-dun-programme-de-34-projets-pour-2-milliards-de-dh-1793154/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/20/M24_eljadida-scaled-e1795186530200.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/20/M24_eljadida-scaled-e1795186530200.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426293",
@@ -4995,7 +5288,8 @@
         "lien_json": "",
         "url_final": "https://www.assahifa.com/%D9%85%D8%B3%D8%AA%D8%AB%D9%85%D8%B1%D9%88%D9%86-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D8%B7%D9%86%D8%AC%D8%A9-%D9%8A%D8%B6%D8%B9%D9%88%D9%86-%D8%A3%D9%8A%D8%AF%D9%8A%D9%87%D9%85/",
         "source_media": "assahifa",
-        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/construction-batiment.jpg"
+        "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/construction-batiment.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426294",
@@ -5012,7 +5306,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/kariane-central-skouila-thomas-bouihces-tristement-celebres-bidonvilles-qui-ont-ete-rases-a_ADXU6EUPCBEMVNPRWTK7WIA3WI/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/R2A2GZ76EBBRXNJZ4B5PV2OKLA.jpg?auth=7d6d3f73a5aca69390e756a78485cfc473e0c687568c20165ef64027ae79262a&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/R2A2GZ76EBBRXNJZ4B5PV2OKLA.jpg?auth=7d6d3f73a5aca69390e756a78485cfc473e0c687568c20165ef64027ae79262a&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426295",
@@ -5029,7 +5324,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/rabat-les-demolitions-se-poursuivent-dans-le-quartier-de-locean-en-vue-de-son-reamenagement_4MDVQVJWQNDBXICJUPC2CX6O5U/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/2KIE6GBIGVGIVHPI6YPTW3RXDE.jpg?auth=623c74989a71a63143c34c6cf9fc0cac62250b20a82c6fe95e84378e2c560777&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/2KIE6GBIGVGIVHPI6YPTW3RXDE.jpg?auth=623c74989a71a63143c34c6cf9fc0cac62250b20a82c6fe95e84378e2c560777&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261120175426296",
@@ -5046,7 +5342,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/kariane-rhamna-les-habitants-du-plus-grand-bidonville-de-casablanca-entament-la-demolition-de-leurs_5E22VYNDLFAH7FIWHHJJMTCVX4/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/UE5PUWVWQRHRHOSO443P2QWDDA.jpg?auth=b6f4444f0da8966cf8bb7915a2b0fdceb448fdc343abd58522360c9eeebc5698&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/UE5PUWVWQRHRHOSO443P2QWDDA.jpg?auth=b6f4444f0da8966cf8bb7915a2b0fdceb448fdc343abd58522360c9eeebc5698&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261120122134297",
@@ -5063,7 +5360,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/RuWCa9ADc7Mi1aO3curdhFFvyCw8ujr2sOFFT66j.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261120122134298",
@@ -5080,7 +5378,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/MtWLYrqNliC4XQSowI1V8BZxyIrnWkY4erTLuQNr.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261120122134299",
@@ -5097,7 +5396,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/Ow6boALDQoEexKlkfU1as0n8Opz1OXfUv3Kb6sVA.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261120122134300",
@@ -5114,7 +5414,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/jegTrlGts6n3bB4cP1KceuuYUJFKSo2VDIGHxawq.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261120122134301",
@@ -5131,7 +5432,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/mHnQFRHjTtK0AOpk7QhUduOCKYdgPfq6CSBPMRFH.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261120080946302",
@@ -5148,7 +5450,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/cG1zD1ge6S1wh0R9KhZ5Hu1xSMbp9YEhMdMJ8ukf.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261120080946303",
@@ -5165,7 +5468,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/kz3qS0d6hDIOyexfPnM4vd3YnLLl7eRLTsm8TCt9.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261119192252304",
@@ -5182,7 +5486,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/6YKJwdZQmHva7s3bn5ykwr2BpACBeP2rHlu4nNts.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261119192252305",
@@ -5199,7 +5504,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/iReP6VxTdbdLg6PrJo6haSPUv3771v96cA07vyoq.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910306",
@@ -5216,7 +5522,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/19/le-compte-rendu-du-conseil-de-gouvernement-du-19-novembre-2026-1792686/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/10/19/mansouri-e-e1794330648635.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/10/19/mansouri-e-e1794330648635.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910307",
@@ -5233,7 +5540,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1046396.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/IMG-20261119-WA0088.jpg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/IMG-20261119-WA0088.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910308",
@@ -5250,7 +5558,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1046305.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/Capture-decran-2026-11-19-134427.png"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/Capture-decran-2026-11-19-134427.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910309",
@@ -5267,7 +5576,8 @@
         "lien_json": "",
         "url_final": "https://madar21.com/466690.html",
         "source_media": "madar21",
-        "img_url": "https://madar21.com/wp-content/uploads/2026/11/6aff03b73295c.webp"
+        "img_url": "https://madar21.com/wp-content/uploads/2026/11/6aff03b73295c.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910310",
@@ -5284,7 +5594,8 @@
         "lien_json": "",
         "url_final": "https://madar21.com/466665.html",
         "source_media": "madar21",
-        "img_url": "https://madar21.com/wp-content/uploads/2026/11/6aff105ba5660.webp"
+        "img_url": "https://madar21.com/wp-content/uploads/2026/11/6aff105ba5660.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910311",
@@ -5301,7 +5612,8 @@
         "lien_json": "",
         "url_final": "https://badil.info/197407",
         "source_media": "badil",
-        "img_url": "https://badil.info/wp-content/uploads/2026/11/IMG_8400.jpeg"
+        "img_url": "https://badil.info/wp-content/uploads/2026/11/IMG_8400.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910312",
@@ -5318,7 +5630,8 @@
         "lien_json": "",
         "url_final": "https://al3omk.com/1211340.html",
         "source_media": "al3omk",
-        "img_url": "https://al3omk.com/wp-content/uploads/2022/12/63aaf9a33a3d1.webp"
+        "img_url": "https://al3omk.com/wp-content/uploads/2022/12/63aaf9a33a3d1.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910313",
@@ -5335,7 +5648,8 @@
         "lien_json": "",
         "url_final": "https://flasheconomie.com",
         "source_media": "flasheconomie",
-        "img_url": "https://flasheconomie.com/wp-content/plugins/all-in-one-seo-pack-pro/images/default-user-image.png"
+        "img_url": "https://flasheconomie.com/wp-content/plugins/all-in-one-seo-pack-pro/images/default-user-image.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910314",
@@ -5352,7 +5666,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/visite-guidee-de-la-marina-du-bouregreg-et-de-la-nouvelle-corniche-de-sale_IJ63RDOJ5VFMTASI5JZEQWBBVE/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/4KQ637X23VDIHHHWBNEMOGV6DA.jpg?auth=f2a3aaf0b3f03b4b76461ffd36dc8eaaa9b8c33164b79f91a7b5348a99747ce6&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/4KQ637X23VDIHHHWBNEMOGV6DA.jpg?auth=f2a3aaf0b3f03b4b76461ffd36dc8eaaa9b8c33164b79f91a7b5348a99747ce6&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910315",
@@ -5369,7 +5684,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%d8%aa%d8%b6%d8%b1%d9%8a%d8%a8-%d9%87%d8%a7%d9%85%d8%b4-%d8%a7%d9%84%d8%b1%d8%a8%d8%ad-%d9%8a%d8%b9%d9%8a%d8%af-%d8%b1%d8%b3%d9%85-%d9%82%d9%88%d8%a7%d8%b9%d8%af-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%81-1841436.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2023/09/immobilier.jpg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2023/09/immobilier.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910316",
@@ -5386,7 +5702,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/pouvoirs/securite/industrie-de-defense-une-feuille-de-route-pour-couvrir-40-des-besoins-des-far-dici-2035/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-17.06.44-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-17.06.44-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910317",
@@ -5403,7 +5720,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/aide-sociale-directe-1460-menages-beneficient-dune-prime-exceptionnelle-pour-acceder-a-lemploi_GWJPM4ZRWJDMXE7VDXVV5SRQPQ/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/TD6LCAJMUVGJPFDHLG3UWMW3RI.jpeg?auth=20001f33fdb99d414b234576a3fd74ac680e9895d1651821535779d5f2cf831a&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/TD6LCAJMUVGJPFDHLG3UWMW3RI.jpeg?auth=20001f33fdb99d414b234576a3fd74ac680e9895d1651821535779d5f2cf831a&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910318",
@@ -5420,7 +5738,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/19/trois-ans-plus-tard-les-cri-repassent-sous-la-tutelle-de-linterieur-1792660/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/13/CRI-Casablanca.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/13/CRI-Casablanca.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261119171910319",
@@ -5437,7 +5756,8 @@
         "lien_json": "",
         "url_final": "https://telquel.ma/instant-t/2026/11/19/abdellatif-hammouchi-signe-un-accord-de-cooperation-avec-la-police-de-dubai_2018799/",
         "source_media": "telquel",
-        "img_url": "https://cdn.telquel.ma/content/uploads/2026/11/3f3b34a8857e7245707d6d2056ae2dc9.png"
+        "img_url": "https://cdn.telquel.ma/content/uploads/2026/11/3f3b34a8857e7245707d6d2056ae2dc9.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261119122217320",
@@ -5454,7 +5774,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/2CLPfaHkhpdvv3QC8glZFHCqapfFoqNB1qeyIVrc.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261119122217321",
@@ -5471,7 +5792,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/ZFTbcsh7IR4A6lhzXcfqbpiKXPUmwc3sEBru4xoy.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261119074739322",
@@ -5488,7 +5810,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/wAksEOqH3bAwmWeaTqpumLyxPolvh1Bo6j0Rhi7C.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261119074739323",
@@ -5505,7 +5828,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/NOEeh9QQMPDeuL061Ha13D8Kf6vwes3wCsP1Ag3h.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317324",
@@ -5522,7 +5846,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/gouvernement-reponses-controle-parlementaire/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Seance-pleniere-au-Parlement-marocain.jpg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Seance-pleniere-au-Parlement-marocain.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317325",
@@ -5539,7 +5864,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317326",
@@ -5556,7 +5882,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317327",
@@ -5573,7 +5900,8 @@
         "lien_json": "",
         "url_final": "https://fr.hespress.com/496851-morocco-showcase-2026-casablanca-au-coeur-des-investissements-hoteliers-et-immobiliers.html",
         "source_media": "hespress",
-        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/morocco-showcase.jpg?v2"
+        "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/morocco-showcase.jpg?v2",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317328",
@@ -5590,7 +5918,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/fes-ravalement-facades-centre-ville-38-mdh/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Fes-1-scaled.jpeg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Fes-1-scaled.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317329",
@@ -5607,7 +5936,8 @@
         "lien_json": "",
         "url_final": "https://www.lesiteinfo.com/sport/687076-historique-le-maroc-cinquieme-au-classement-fifa.html",
         "source_media": "lesiteinfo",
-        "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/07/selection-1.jpg"
+        "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/07/selection-1.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317330",
@@ -5624,7 +5954,8 @@
         "lien_json": "",
         "url_final": "https://barlamane.com/fr/depuis-rabat-mike-waltz-somme-le-polisario-de-choisir-la-paix-au-sahara-et-critique-les-conditions-de-vie-intolerables-impossibles-et-inhumaines-dans-les-camps-de-tindouf/",
         "source_media": "barlamane",
-        "img_url": "https://barlamane.com/fr/wp-content/uploads/2026/11/image-330.png"
+        "img_url": "https://barlamane.com/fr/wp-content/uploads/2026/11/image-330.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317331",
@@ -5641,7 +5972,8 @@
         "lien_json": "",
         "url_final": "https://barlamane.com/fr/le-pole-britannique-capital-economics-prevoit-un-rebond-de-la-croissance-marocaine-a-48-en-2027/",
         "source_media": "barlamane",
-        "img_url": "https://barlamane.com/fr/wp-content/uploads/2026/11/image-333.png"
+        "img_url": "https://barlamane.com/fr/wp-content/uploads/2026/11/image-333.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261118174317332",
@@ -5658,7 +5990,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/pib-par-habitant-le-maroc-franchira-le-cap-des-5-000-dollar/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/Economie-croissance.jpg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/Economie-croissance.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117221758333",
@@ -5675,7 +6008,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/Ok0CaatbzORFpIODH8QYKjI24FC2P6jTmvscGZiI.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117221758334",
@@ -5692,7 +6026,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/MVrgaih44zczodRej5RBzh48PafSs4S7tGJyZzst.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117221758335",
@@ -5709,7 +6044,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/m1vPDkLSTOtsogqABcR70SftxzK062c7s7LtgUID.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117221758336",
@@ -5726,7 +6062,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/NWYe7TDtgvflGVwjMBUz2tfwatTfoaauolhUu7kS.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117221758337",
@@ -5743,7 +6080,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/lV7MUkzGATpmTWGpEZQxbWv52HBfa3PDMhdzJICZ.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117221758338",
@@ -5760,7 +6098,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/NqSx2S3e15HIC9phuyva8ImYV6QyABSGMrVn7YBS.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852339",
@@ -5777,7 +6116,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852340",
@@ -5794,7 +6134,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/fes-385-mdh-pour-renover-les-facades-du-centre-ville/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/Fes.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/Fes.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852341",
@@ -5811,7 +6152,8 @@
         "lien_json": "",
         "url_final": "https://h24info.ma/maroc/fes-la-rehabilitation-du-centre-ville-soffre-un-budget-de-38-millions-de-dirhams/",
         "source_media": "h24info",
-        "img_url": "https://h24info.ma/wp-content/uploads/2025/04/Fes-3-milliards-de-DH-investis-dans-la-rehabilitation-de-la-medina-entre-2010-et-2025.jpg"
+        "img_url": "https://h24info.ma/wp-content/uploads/2025/04/Fes-3-milliards-de-DH-investis-dans-la-rehabilitation-de-la-medina-entre-2010-et-2025.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852342",
@@ -5828,7 +6170,8 @@
         "lien_json": "",
         "url_final": "",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852343",
@@ -5845,7 +6188,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/au-royaume/fes-9135-mdh-pour-le-budget-communal-2027/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/Fez-ciudad-1000x600.jpg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/Fez-ciudad-1000x600.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852344",
@@ -5862,7 +6206,8 @@
         "lien_json": "",
         "url_final": "https://www.lavieeco.com/argent/votre-argent-s3-ep3-immobilier-etat-du-marche-classe-moyenne-investissement-locatif/",
         "source_media": "lavieeco",
-        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-16-at-17.53.21-1000x600.jpeg"
+        "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-16-at-17.53.21-1000x600.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852345",
@@ -5879,7 +6224,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/societe/casablanca-the-view-360-et-tout-le-complexe-zenata-entierement-rases-le-littoral-change-de-visage_LY77YBPFOVFNJPTVGXPTNIIZIA/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/IJ2BO2VVYND2JA5QEQAZ6AGIJE.jpg?auth=902a3358f40020fced93226a02cadfbd561bdba68039fd7bfb29aa2fa943d62c&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/IJ2BO2VVYND2JA5QEQAZ6AGIJE.jpg?auth=902a3358f40020fced93226a02cadfbd561bdba68039fd7bfb29aa2fa943d62c&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852346",
@@ -5896,7 +6242,8 @@
         "lien_json": "",
         "url_final": "https://www.yabiladi.com/articles/details/207914/millions-dirhams-pour-restaurer-facades.html",
         "source_media": "yabiladi",
-        "img_url": "https://static.yabiladi.com/files/articles/10d8d575058118c1841f6b9dae4a809120261116222259.webp"
+        "img_url": "https://static.yabiladi.com/files/articles/10d8d575058118c1841f6b9dae4a809120261116222259.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852347",
@@ -5913,7 +6260,8 @@
         "lien_json": "",
         "url_final": "https://24saa.com/%d8%ad%d9%82%d9%88%d9%82%d9%8a%d9%88%d9%86-%d9%8a%d8%b7%d8%a7%d9%84%d8%a8%d9%88%d9%86-%d8%a8%d8%a5%d8%ac%d8%b1%d8%a7%d8%a1-%d8%aa%d8%af%d9%82%d9%8a%d9%82-%d9%85%d8%a7%d9%84%d9%8a-%d9%84%d8%a8%d8%b1/",
         "source_media": "24saa",
-        "img_url": "https://24saa.com/wp-content/uploads/2026/11/حقوقيون-يطالبون-بإجراء-تدقيق-مالي-لبرنامج-تأهيل-المدينة-العتيقة-بالدار-البيضاء.jpg"
+        "img_url": "https://24saa.com/wp-content/uploads/2026/11/حقوقيون-يطالبون-بإجراء-تدقيق-مالي-لبرنامج-تأهيل-المدينة-العتيقة-بالدار-البيضاء.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852348",
@@ -5930,7 +6278,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1045782.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/IMG-20261117-WA0105.jpg"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/IMG-20261117-WA0105.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852349",
@@ -5947,7 +6296,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/fes-ravalement-facades-centre-ville-38-mdh/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Fes-1-scaled.jpeg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Fes-1-scaled.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852350",
@@ -5964,7 +6314,8 @@
         "lien_json": "",
         "url_final": "https://laquotidienne.ma/article/info-politique/minurso-depart-laayoune",
         "source_media": "laquotidienne",
-        "img_url": "https://laquotidienne.ma/uploads/actualites/6afc313a04c57_Capture d’écran 2026-11-17 à 10.49.06.png"
+        "img_url": "https://laquotidienne.ma/uploads/actualites/6afc313a04c57_Capture d’écran 2026-11-17 à 10.49.06.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261117173852351",
@@ -5981,7 +6332,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/17/mike-waltz-maroc-bourita-sahara-1792063/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/M24_bourita-waltz-e1794929633435.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/M24_bourita-waltz-e1794929633435.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261117080043352",
@@ -5998,7 +6350,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/AmwI2P2IXVVMimk0sH37HwgfuIdAgEJE0Zbs442i.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261116194838353",
@@ -6015,7 +6368,8 @@
         "lien_json": "",
         "url_final": "https://www.gmsveille.com/storage/files/2026/11/h7ygupP85RzKl8phYsOoDWSlotF5SkK0X7iSJs0E.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803354",
@@ -6032,7 +6386,8 @@
         "lien_json": "",
         "url_final": "https://alaoual.com/%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/501648.html",
         "source_media": "alaoual",
-        "img_url": "https://alaoual.com/wp-content/uploads/2026/11/thumbs_b_c_977038284677bbc30de63363c92c2d8f.jpg"
+        "img_url": "https://alaoual.com/wp-content/uploads/2026/11/thumbs_b_c_977038284677bbc30de63363c92c2d8f.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803355",
@@ -6049,7 +6404,8 @@
         "lien_json": "",
         "url_final": "https://thevoice.ma/%d8%ba%d9%84%d8%a7%d8%a1-%d8%a7%d9%84%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d9%81%d8%b4%d9%84%d8%aa-%d8%a7%d9%84%d8%a5%d8%ac/",
         "source_media": "thevoice",
-        "img_url": "https://thevoice.ma/wp-content/uploads/2026/11/Igb6mIKQqDg-HD.jpg"
+        "img_url": "https://thevoice.ma/wp-content/uploads/2026/11/Igb6mIKQqDg-HD.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803356",
@@ -6066,7 +6422,8 @@
         "lien_json": "",
         "url_final": "https://www.infomediaire.net/plf-2027-mesures-sociales-gouvernement/",
         "source_media": "infomediaire",
-        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/PLF27.jpeg"
+        "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/PLF27.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803357",
@@ -6083,7 +6440,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/16/retraites-aide-sociale-circuits-de-distribution-ou-iront-les-62-milliards-de-dh-du-plf-2027-1791552/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/16/lekjaa-parlement26-e1794833503650.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/16/lekjaa-parlement26-e1794833503650.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803358",
@@ -6100,7 +6458,8 @@
         "lien_json": "",
         "url_final": "https://www.goud.ma/%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%b5%d9%88%d8%b1%d9%8a-%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d8%a8%d9%88%d8%b2%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d8%b5-1054415/",
         "source_media": "goud",
-        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/10/mansouri-parlement-3.webp"
+        "img_url": "https://sf.goud.ma/wp-content/uploads/2026/10/mansouri-parlement-3.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803359",
@@ -6117,7 +6476,8 @@
         "lien_json": "",
         "url_final": "https://medias24.com/2026/11/16/addoha-accelere-a-linternational-le-titre-gagne-pres-de-16-en-bourse-1790785/",
         "source_media": "medias24",
-        "img_url": "https://medias24.com/content/uploads/2026/11/13/ADDOHA.webp"
+        "img_url": "https://medias24.com/content/uploads/2026/11/13/ADDOHA.webp",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803360",
@@ -6134,7 +6494,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/economie/derb-ghallef-le-projet-de-transformation-relance-lexpropriation-bientot-a-lordre-du-jour-du-conseil_6ADIFOSRWFDPXFDSMEKNFA6JLM/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/JUDCNY7OUFFBVHCZDZARO4LZYA.jpg?auth=8a063bf2b1b02dff081d044d503f68c4aaf2b4365fa110d300826dd7ffb7feef&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/JUDCNY7OUFFBVHCZDZARO4LZYA.jpg?auth=8a063bf2b1b02dff081d044d503f68c4aaf2b4365fa110d300826dd7ffb7feef&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803361",
@@ -6151,7 +6512,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/economie/53-milliards-de-dirhams-dide-a-fin-septembre-limmobilier-lautomobile-et-lhebergement-en-tete_3VIN3UFXQRD4HNASDDAKGZ5YMU/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/DU52N2ZX6VFMLNCJNB2FMW3GPY.png?auth=33ddd0a7cdcce5bb483f74654ecb2c5bff17bff735f35fd289797878b7590e31&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/DU52N2ZX6VFMLNCJNB2FMW3GPY.png?auth=33ddd0a7cdcce5bb483f74654ecb2c5bff17bff735f35fd289797878b7590e31&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803362",
@@ -6168,7 +6530,8 @@
         "lien_json": "",
         "url_final": "https://h24info.ma/maroc/societe/casablanca-immeuble-seffondre-derb-sultan/",
         "source_media": "h24info",
-        "img_url": "https://h24info.ma/wp-content/uploads/2026/11/effondrement-Derb-Sultan.png"
+        "img_url": "https://h24info.ma/wp-content/uploads/2026/11/effondrement-Derb-Sultan.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803363",
@@ -6185,7 +6548,8 @@
         "lien_json": "",
         "url_final": "https://www.lesiteinfo.com/maroc/686956-casablanca-une-maison-seffondre-a-bouchentouf.html",
         "source_media": "lesiteinfo",
-        "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/11/effondrement.jpg"
+        "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/11/effondrement.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803364",
@@ -6202,7 +6566,8 @@
         "lien_json": "",
         "url_final": "https://barlamane.com/%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1-%D9%85%D9%86%D8%B2%D9%84-%D8%A8%D8%AD%D9%8A-%D8%A8%D8%B4%D9%86%D8%AA%D9%88%D9%81-%D8%A8%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1/",
         "source_media": "barlamane",
-        "img_url": "https://barlamane.com/wp-content/uploads/2026/11/37AC6833-06AF-4DB2-B7F7-39AAE33AFCA9.jpeg"
+        "img_url": "https://barlamane.com/wp-content/uploads/2026/11/37AC6833-06AF-4DB2-B7F7-39AAE33AFCA9.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803365",
@@ -6219,7 +6584,8 @@
         "lien_json": "",
         "url_final": "https://thevoice.ma/%d8%a7%d9%86%d9%87%d9%8a%d8%a7%d8%b1-%d9%85%d9%86%d8%b2%d9%84-%d8%a8%d8%b4%d8%a7%d8%b1%d8%b9-%d8%a7%d9%84%d9%81%d8%af%d8%a7%d8%a1-%d8%a8%d8%a7%d9%84%d8%af%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%8a%d8%b6/",
         "source_media": "thevoice",
-        "img_url": "https://thevoice.ma/wp-content/uploads/2026/11/FB_IMG_1794816690660.jpg"
+        "img_url": "https://thevoice.ma/wp-content/uploads/2026/11/FB_IMG_1794816690660.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803366",
@@ -6236,7 +6602,8 @@
         "lien_json": "",
         "url_final": "https://rue20.com/1045396.html",
         "source_media": "rue20",
-        "img_url": "https://rue20.com/wp-content/uploads/2026/11/Capture-decran-2026-11-16-095654.png"
+        "img_url": "https://rue20.com/wp-content/uploads/2026/11/Capture-decran-2026-11-16-095654.png",
+        "is_traite": "oui"
     },
     {
         "id": "20261116164803367",
@@ -6253,7 +6620,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/politique/20e-sommet-de-la-francophonie-fatima-ezzahra-el-mansouri-prend-part-a-la-reception-offerte-par-le_YNILUDJFJZGAXIFGJX5BQSV73Q/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/RP6VODBOYRBILAZLLG2TPIK6HE.jpeg?auth=08b5dce92906a6178f18b922541995a299633b0a4dac1b927bbc8aebe2660b65&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/RP6VODBOYRBILAZLLG2TPIK6HE.jpeg?auth=08b5dce92906a6178f18b922541995a299633b0a4dac1b927bbc8aebe2660b65&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261116080231368",
@@ -6270,7 +6638,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/fFjv9HOXfu1CY40fQzRSs3yV6K7usw5KY7oB7Msw.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261116080231369",
@@ -6287,7 +6656,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/8E886kI0hc0unrPJWaIhww1IXhTHfvWvJm6V7bhq.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261116080231370",
@@ -6304,7 +6674,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/1rMj14Tfm6fxy5BgZG7jLsRoyL4rxvgG6lAlCzAN.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261116080231371",
@@ -6321,7 +6692,8 @@
         "lien_json": "",
         "url_final": "https://gmsveille.com/storage/files/2026/11/fgncivWQ8hi0iardAMLBB8jypEHgxSclnUKb9CXh.pdf",
         "source_media": "gmsveille",
-        "img_url": ""
+        "img_url": "",
+        "is_traite": "oui"
     },
     {
         "id": "20261115173225372",
@@ -6338,7 +6710,8 @@
         "lien_json": "",
         "url_final": "https://fr.le360.ma/monde/bahrein-des-explosions-apres-une-attaque-de-drones-revendiquee-par-liran-contre-une-base-americaine_VJTA3OWDOVCLBIGFICLPBI6VC4/",
         "source_media": "le360",
-        "img_url": "https://fr.le360.ma/resizer/v2/5TIILFVS5NGXTDBDHQQGLHZPDU.JPEG?auth=38f659c72a79dbc50293e4ef01d5442882169a730e421d2cf216693e6432aaa7&smart=true&width=1200&height=630"
+        "img_url": "https://fr.le360.ma/resizer/v2/5TIILFVS5NGXTDBDHQQGLHZPDU.JPEG?auth=38f659c72a79dbc50293e4ef01d5442882169a730e421d2cf216693e6432aaa7&smart=true&width=1200&height=630",
+        "is_traite": "oui"
     },
     {
         "id": "20261115173225373",
@@ -6355,7 +6728,8 @@
         "lien_json": "",
         "url_final": "https://www.hespress.com/%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%AA%D8%A4%D8%B1%D9%82-%D9%85%D9%84%D8%A7%D9%83-%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9-1839558.html",
         "source_media": "hespress",
-        "img_url": "https://i1.hespress.com/wp-content/overlay/2025/11/tanger-immobilier.jpeg"
+        "img_url": "https://i1.hespress.com/wp-content/overlay/2025/11/tanger-immobilier.jpeg",
+        "is_traite": "oui"
     },
     {
         "id": "20261115173225374",
@@ -6372,7 +6746,8 @@
         "lien_json": "",
         "url_final": "https://www.leconomiste.com/flash-infos/sommet-de-la-francophonie-el-mansouri-represente-sm-le-roi/",
         "source_media": "leconomiste",
-        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/Sommet-Francophonie.jpg"
+        "img_url": "https://www.leconomiste.com/wp-content/uploads/2026/11/Sommet-Francophonie.jpg",
+        "is_traite": "oui"
     },
     {
         "id": "20261115173225375",
@@ -6389,6 +6764,7 @@
         "lien_json": "",
         "url_final": "https://h24info.ma/maroc/sahara-paris-au-plan-dautonomie-marocain/",
         "source_media": "h24info",
-        "img_url": "https://h24info.ma/wp-content/uploads/2026/03/A-Paris-Bourita-sentretient-avec-le-chef-de-la-diplomatie-francaise.jpg"
+        "img_url": "https://h24info.ma/wp-content/uploads/2026/03/A-Paris-Bourita-sentretient-avec-le-chef-de-la-diplomatie-francaise.jpg",
+        "is_traite": "oui"
     }
 ]
