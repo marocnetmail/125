@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="google-site-verification" content="nkmh-dkvkCtUECBJ541XPZeGnQOxWMxrvmqNhcckXyM" />
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" content="#001122">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="images1/00011.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 :root {
@@ -37,6 +37,105 @@ body {
   padding-top: calc(8px + env(safe-area-inset-top));
 }
 .main-title { font-size: 1.25rem; font-weight: 900; color: white; line-height: 1.2; text-align: center; margin-bottom: 10px; padding: 0 5px; }
+
+/* ===== BARRE DE PROGRESSION LORS DU CHANGEMENT DE MENU ===== */
+#menu-progress-bar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(26, 115, 232, 0.15);
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+#menu-progress-bar.active { display: block; }
+#menu-progress-bar .progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1a73e8, #4ECDC4, #1a73e8);
+  background-size: 200% 100%;
+  animation: progressShine 1.2s linear infinite;
+  transition: width 0.25s ease-out;
+  box-shadow: 0 0 10px rgba(26,115,232,0.6);
+}
+#menu-progress-bar .progress-label {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 17, 34, 0.92);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(26,115,232,0.5);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  direction: rtl;
+  white-space: nowrap;
+  z-index: 10000;
+}
+@keyframes progressShine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== MODÈLE EXACT DE L'IMAGE POUR LES DEUX MENUS ===== */
+.menu-switcher-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 4px 0 12px;
+}
+.menu-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 6px;
+  gap: 4px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
+  max-width: 100%;
+  overflow: hidden;
+}
+.menu-tab {
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.menu-tab:hover:not(.active) {
+  background: rgba(26, 115, 232, 0.08);
+}
+.menu-tab.active {
+  background: #1849b8;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(24, 73, 184, 0.45);
+}
+.menu-tab:active {
+  transform: scale(0.97);
+}
+
 .filters-container { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
 .search-container { width: 100%; }
 .search-wrapper { display: flex; align-items: center; background: rgba(255,255,255,0.1); border-radius: 10px; padding: 4px; border: 1px solid rgba(255,255,255,0.15); }
@@ -73,7 +172,17 @@ body {
 .article-card.is-pdf { border: 1px solid rgba(229,57,53,0.5); }
 .article-image-container { position: relative; width: 100%; height: 170px; background: linear-gradient(45deg, #000428, #004e92); overflow: hidden; }
 .article-image-container img.article-image, .article-image-container > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
-.article-image-container .pdf-preview-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
+.article-image-container .pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; min-height:190px; overflow:hidden; background:#fff; }
+.pdf-card-preview iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
+.pdf-preview-loading { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#334155; background:#f8fafc; font-size:.9rem; font-weight:700; text-align:center; padding:12px; }
+.pdf-preview-loading .mini-spinner { width:28px; height:28px; border:3px solid #dbeafe; border-top-color:#2563eb; border-radius:50%; animation:spin .8s linear infinite; }
+.pdf-preview-failed { display:none; position:absolute; inset:0; z-index:2; background:#f8fafc; color:#334155; align-items:center; justify-content:center; flex-direction:column; gap:8px; text-align:center; padding:12px; font-size:.85rem; }
+.pdf-preview-failed a { display:inline-block; padding:8px 14px; border-radius:8px; background:#1d4ed8; color:#fff; text-decoration:none; font-weight:700; }
+.pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; background:#f4f4f4; display:flex; align-items:flex-start; justify-content:center; overflow:hidden; }
+.pdf-card-preview canvas { display:block; width:100%; height:auto; max-width:100%; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.18); }
+.pdf-card-preview .pdf-preview-loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:9px; color:#334155; background:#f1f5f9; font-size:.85rem; font-weight:700; }
+.pdf-card-preview .mini-spinner { width:22px; height:22px; border:3px solid #cbd5e1; border-top-color:#1a73e8; border-radius:50%; animation:spin .8s linear infinite; }
+.pdf-card-preview .pdf-preview-fallback { position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; }
 .article-media-logo-overlay { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; padding: 0; object-fit: contain; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
 .article-media-logo-fallback { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
 .theme-badge { position: absolute; top: 8px; right: 8px; padding: 4px 10px; font-size: 0.72rem; font-weight: 800; border-radius: 14px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(78,205,196,0.92); color: white; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
@@ -103,6 +212,7 @@ body {
 .overlay-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .article-frame-container { flex: 1; position: relative; background: white; }
 #article-frame { width: 100%; height: 100%; border: none; display: block; }
+
 /* ===== PDF VIEWER ===== */
 #pdf-viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.97); z-index: 1100; flex-direction: column; }
 #pdf-viewer.active { display: flex; }
@@ -122,7 +232,6 @@ body {
 .pdf-error-overlay .error-icon { font-size: 2.5rem; }
 .pdf-error-overlay .error-msg { font-size: 0.95rem; color: #ff8a80; max-width: 320px; line-height: 1.5; }
 .pdf-error-overlay .pdf-btn { padding: 12px 18px; min-height: 44px; }
-/* Iframe fallback pour PDF bloqués par CORS */
 .pdf-iframe-fallback { width: 100%; height: 100%; border: none; background: #fff; }
 .pdf-iframe-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 4; display: none; background: #fff; }
 .pdf-iframe-container.active { display: block; }
@@ -136,16 +245,18 @@ body {
 .no-results, .error-state { text-align: center; padding: 40px 15px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; }
 .no-results-icon, .error-icon { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5; }
 .clear-search-btn, .retry-button { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 15px; font-size: 0.95rem; font-weight: 600; min-height: 44px; }
-/* ===== OPTIMISATION MOBILE + APERÇU PDF ===== */
+
 @media (max-width: 480px) {
   html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
   .app-header { padding-left: 10px; padding-right: 10px; }
   .main-title { font-size: clamp(1rem, 5vw, 1.25rem); margin-bottom: 8px; }
   .main-title img { max-width: min(88vw, 360px) !important; max-height: 72px; object-fit: contain; }
+  .menu-pill { padding: 5px; gap: 3px; }
+  .menu-tab { font-size: 0.9rem; padding: 9px 14px; min-height: 40px; }
   #articles-container { width: 100%; padding: 7px; gap: 10px; }
   .article-card { width: 100%; min-width: 0; border-radius: 10px; }
   .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
-  .article-image-container .pdf-preview-frame { display: block; width: 100%; height: 100%; min-height: 190px; background: #fff; border: 0; transform: translateZ(0); }
+  .article-image-container .pdf-card-preview, .pdf-card-preview iframe { display:block; width:100%; height:100%; min-height:190px; background:#fff; border:0; }
   .article-card.is-pdf .article-image-container { background: #fff; }
   .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
   .theme-badge { max-width: 58%; font-size: .68rem; }
@@ -201,7 +312,7 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 @media print {
-  .app-header, .filters-container, .scroll-top, .close-overlay, .pagination-container, .period-presets, .download-pdf-btn, .stats-bar, #pdf-viewer, #article-overlay { display: none !important; }
+  .app-header, .filters-container, .scroll-top, .close-overlay, .pagination-container, .period-presets, .download-pdf-btn, .stats-bar, #pdf-viewer, #article-overlay, .menu-switcher-wrap, #menu-progress-bar { display: none !important; }
   body { background: white; color: black; }
   #articles-container { display: block; padding: 0; }
   .article-card { break-inside: avoid; margin-bottom: 20px; box-shadow: none; border: 1px solid #ddd; }
@@ -209,9 +320,27 @@ body {
 </style>
 </head>
 <body>
+
+<!-- ===== BARRE DE PROGRESSION POUR CHANGEMENT DE MENU ===== -->
+<div id="menu-progress-bar" role="progressbar" aria-label="جاري التحديث">
+  <div class="progress-fill" id="menu-progress-fill"></div>
+  <div class="progress-label" id="menu-progress-label">جاري التحديث...</div>
+</div>
+
 <header class="app-header">
   <div class="title-search-container">
-    <h1 class="main-title"> <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}"></h1>
+    <h1 class="main-title">
+      <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}">
+    </h1>
+
+    <!-- ===== DEUX MENUS AU CENTRE — MODÈLE EXACT DE L'IMAGE (TITRES EN ARABE) ===== -->
+    <div class="menu-switcher-wrap">
+      <div class="menu-pill" id="menu-pill" role="tablist" aria-label="اختيار مصدر البيانات">
+        <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">أهم الأخبار</button>
+        <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">الأحدث</button>
+      </div>
+    </div>
+
     <div class="filters-container">
       <div class="search-container">
         <div class="search-wrapper">
@@ -349,6 +478,29 @@ const GITHUB_CONFIG = {
 };
 const GITHUB_REPO_BASE = "https://raw.githubusercontent.com/marocnetmail/125/main/";
 const GITHUB_IMAGES_BASE = GITHUB_REPO_BASE + "images3/";
+const GITHUB_API_BASE = "https://api.github.com/repos/marocnetmail/125/contents/";
+
+// ===== LES DEUX SOURCES JSON (AUCUN MÉLANGE) =====
+const DATA_SOURCES = {
+  fusionnee: {
+    id: "fusionnee",
+    label: "INFORMATION DE SECTEUR",
+    arabicLabel: "أهم الأخبار",
+    path: "data/data_fusionnee.json",
+    url: GITHUB_REPO_BASE + "data/data_fusionnee.json",
+    apiUrl: GITHUB_API_BASE + "data/data_fusionnee.json?ref=main",
+    isRejected: false
+  },
+  rejetes: {
+    id: "rejetes",
+    label: "DIVERS",
+    arabicLabel: "الأحدث",
+    path: "data/data_rejetes.json",
+    url: GITHUB_REPO_BASE + "data/data_rejetes.json",
+    apiUrl: GITHUB_API_BASE + "data/data_rejetes.json?ref=main",
+    isRejected: true
+  }
+};
 
 const CONFIG = {
   jsonUrl: GITHUB_CONFIG.rawUrl + '?t=' + Date.now(),
@@ -356,18 +508,9 @@ const CONFIG = {
   imagesBasePath: GITHUB_IMAGES_BASE,
   imageFallbackPaths: [GITHUB_REPO_BASE + "images3/", GITHUB_REPO_BASE + "images/", GITHUB_REPO_BASE + "images1/", GITHUB_REPO_BASE + "images2/", "images3/", "images/"],
   debounceDelay: 300,
-  articlesPerPage: 10
+  articlesPerPage: 10,
+  syncIntervalMs: 120000 // 2 minutes
 };
-
-// Surveillance automatique du fichier JSON GitHub Pages.
-// Vérifie uniquement le dernier commit du fichier : le JSON complet n'est
-// rechargé que si son SHA a changé. Aucun token GitHub n'est nécessaire.
-const AUTO_SYNC_CONFIG = {
-  enabled: true,
-  intervalMs: 120000, // 2 minutes
-  commitsApiUrl: `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/commits?path=${encodeURIComponent(GITHUB_CONFIG.jsonPath)}&per_page=1`
-};
-const autoSyncState = { timer: null, lastCommitSha: null, checking: false };
 
 const sources = [
  {name:"La Vie Éco",domain:"lavieeco.com"},{name:"Yabiladi",domain:"yabiladi.com",logo:"https://static.yabiladi.com/images_new/logo_2_yab_inter.png"},
@@ -392,10 +535,23 @@ const sources = [
 
 const mediaLogoCache = {};
 const pdfTitleCache = new Map();
+const pdfPreviewCache = new Map();
+let pdfPreviewObserver = null;
+const pdfPreviewInFlight = new Set();
 
 let appState = {
   articles: [], filteredArticles: [], searchQuery: '', startDate: null, endDate: null,
-  isLoading: true, currentPage: 1, activePeriod: 'month', advancedSearchVisible: false, lastSync: null
+  isLoading: true, currentPage: 1, activePeriod: 'month', advancedSearchVisible: false, lastSync: null,
+  activeSource: 'fusionnee'
+};
+
+// ===== ÉTAT DE LA SYNCHRONISATION AUTOMATIQUE =====
+const syncState = {
+  shaBySource: {},          // { fusionnee: "abc...", rejetes: "def..." }
+  inFlight: false,          // évite les vérifications simultanées
+  timerId: null,            // setInterval
+  lastCheckAt: null,
+  lastResult: null
 };
 
 const pdfState = {
@@ -453,17 +609,179 @@ const elements = {
   pdfCloseError: document.getElementById('pdf-close-error'),
   pdfRetry: document.getElementById('pdf-retry'),
   pdfIframeContainer: document.getElementById('pdf-iframe-container'),
-  pdfIframe: document.getElementById('pdf-iframe')
+  pdfIframe: document.getElementById('pdf-iframe'),
+  menuPill: document.getElementById('menu-pill'),
+  menuSector: document.getElementById('menu-sector'),
+  menuDivers: document.getElementById('menu-divers'),
+  menuProgressBar: document.getElementById('menu-progress-bar'),
+  menuProgressFill: document.getElementById('menu-progress-fill'),
+  menuProgressLabel: document.getElementById('menu-progress-label')
 };
+
+// ===== BARRE DE PROGRESSION =====
+let progressTimer = null;
+let progressHideTimer = null;
+
+function showMenuProgress(label) {
+  if (!elements.menuProgressBar) return;
+  clearTimeout(progressHideTimer);
+  if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+  elements.menuProgressLabel.textContent = label || 'جاري التحديث...';
+  elements.menuProgressBar.classList.add('active');
+  elements.menuProgressFill.style.width = '8%';
+  let pct = 8;
+  progressTimer = setInterval(() => {
+    // avance progressive jusqu'à 92% max
+    if (pct < 92) {
+      pct += Math.max(1, Math.random() * 6);
+      if (pct > 92) pct = 92;
+      elements.menuProgressFill.style.width = pct + '%';
+    }
+  }, 220);
+}
+
+function finishMenuProgress() {
+  if (!elements.menuProgressBar) return;
+  if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+  elements.menuProgressFill.style.width = '100%';
+  progressHideTimer = setTimeout(() => {
+    elements.menuProgressBar.classList.remove('active');
+    elements.menuProgressFill.style.width = '0%';
+  }, 350);
+}
 
 async function initApp() {
   setupEventListeners();
   setupPeriodPresets();
   setupAdvancedSearchToggle();
   setupPdfViewer();
+  setupMenuSwitcher();
+  setupAutoSync();
   await loadArticles();
-  await initializeAutoSync();
-  startAutoSync();
+}
+
+// ===== SYNCHRONISATION AUTOMATIQUE GITHUB =====
+function setupAutoSync() {
+  // Vérification immédiate après chargement (sans bloquer l'UI)
+  setTimeout(() => { checkForUpdates(); }, 1500);
+
+  // Cycle toutes les 2 minutes
+  if (syncState.timerId) clearInterval(syncState.timerId);
+  syncState.timerId = setInterval(() => { checkForUpdates(); }, CONFIG.syncIntervalMs);
+
+  // Vérification au retour sur l'onglet
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      checkForUpdates();
+    }
+  });
+
+  // Vérification au retour en ligne
+  window.addEventListener('online', () => { checkForUpdates(); });
+}
+
+// Récupère le SHA du fichier via l'API GitHub (public, sans token)
+async function fetchFileSha(apiUrl) {
+  const r = await fetch(apiUrl + '&t=' + Date.now(), {
+    cache: 'no-store',
+    headers: { 'Accept': 'application/vnd.github+json' }
+  });
+  if (!r.ok) throw new Error('GitHub API HTTP ' + r.status);
+  const data = await r.json();
+  if (!data || !data.sha) throw new Error('SHA introuvable');
+  return data.sha;
+}
+
+// Vérifie si le fichier a changé, et recharge si nécessaire
+async function checkForUpdates(options = {}) {
+  if (syncState.inFlight) return; // évite les vérifications simultanées
+  syncState.inFlight = true;
+
+  const activeId = appState.activeSource;
+  const activeSource = getActiveSource();
+
+  try {
+    syncState.lastCheckAt = new Date();
+
+    // 1. Récupérer le SHA actuel du fichier de la source active
+    const newSha = await fetchFileSha(activeSource.apiUrl);
+    const oldSha = syncState.shaBySource[activeId];
+
+    // 2. Comparer
+    if (newSha && newSha !== oldSha) {
+      syncState.shaBySource[activeId] = newSha;
+      // Le fichier a changé → recharger sans perdre les filtres ni la page
+      await loadArticles(false, { preserveFilters: true, preservePage: true, silent: true });
+      syncState.lastResult = 'updated';
+    } else {
+      syncState.lastResult = 'unchanged';
+      // Même SHA → ne rien recharger
+    }
+
+    // 3. Mise à jour discrète de l'info de synchro
+    updateSyncInfoAuto(newSha, oldSha);
+  } catch (err) {
+    console.warn('⚠️ Vérification auto impossible (réseau ou API):', err.message);
+    syncState.lastResult = 'error';
+    // Ne pas bloquer l'application : on garde les données actuelles
+  } finally {
+    syncState.inFlight = false;
+  }
+}
+
+function updateSyncInfoAuto(newSha, oldSha) {
+  if (!elements.syncInfo) return;
+  const time = new Date().toLocaleTimeString('ar-EG');
+  if (newSha && oldSha && newSha !== oldSha) {
+    elements.syncInfo.textContent = `✅ تم تحديث البيانات تلقائياً (${time})`;
+  } else if (appState.lastSync) {
+    const d = appState.lastSync;
+    elements.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('ar-EG')} ${d.toLocaleTimeString('ar-EG')} — مراقبة تلقائية مفعّلة`;
+  }
+}
+
+// ===== GESTION DES DEUX MENUS (PILULE CENTRALE) =====
+function setupMenuSwitcher() {
+  if (!elements.menuPill) return;
+  elements.menuPill.querySelectorAll('.menu-tab').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const src = this.getAttribute('data-source');
+      if (src && src !== appState.activeSource) {
+        switchSource(src);
+      }
+    });
+  });
+}
+
+async function switchSource(sourceKey) {
+  if (!DATA_SOURCES[sourceKey]) return;
+  const targetSource = DATA_SOURCES[sourceKey];
+
+  // Afficher la barre de progression dès le clic sur le menu
+  showMenuProgress('جاري تحميل ' + targetSource.arabicLabel + '...');
+
+  appState.activeSource = sourceKey;
+  updateMenuButtons();
+
+  try {
+    // On conserve les filtres de dates et la recherche lors du changement de menu
+    await loadArticles(true, { preserveFilters: true, preservePage: false, silent: true });
+  } finally {
+    finishMenuProgress();
+  }
+}
+
+function updateMenuButtons() {
+  if (!elements.menuPill) return;
+  elements.menuPill.querySelectorAll('.menu-tab').forEach(btn => {
+    const isActive = btn.getAttribute('data-source') === appState.activeSource;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+}
+
+function getActiveSource() {
+  return DATA_SOURCES[appState.activeSource] || DATA_SOURCES.fusionnee;
 }
 
 function setupAdvancedSearchToggle() {
@@ -546,9 +864,24 @@ function setupEventListeners() {
   elements.nextBtn.addEventListener('click', () => goToPage(appState.currentPage + 1));
   elements.lastBtn.addEventListener('click', () => goToPage(getTotalPages()));
   elements.downloadPdfBtn.addEventListener('click', generatePDF);
-  elements.refreshBtn.addEventListener('click', () => {
-    loadArticles(true, true);
+
+  // Bouton d'actualisation manuelle : force le rechargement en préservant les filtres et la page
+  elements.refreshBtn.addEventListener('click', async () => {
+    showMenuProgress('جاري تحديث البيانات...');
+    try {
+      // Forcer la récupération du SHA et le rechargement complet
+      syncState.shaBySource[appState.activeSource] = null;
+      await loadArticles(true, { preserveFilters: true, preservePage: true, silent: true });
+      // Mettre à jour le SHA après le rechargement
+      try {
+        const s = await fetchFileSha(getActiveSource().apiUrl);
+        if (s) syncState.shaBySource[appState.activeSource] = s;
+      } catch (_) {}
+    } finally {
+      finishMenuProgress();
+    }
   });
+
   document.addEventListener('touchstart', function() {}, {passive: true});
 }
 
@@ -727,7 +1060,6 @@ function getPdfUrl(article) {
   return null;
 }
 
-// ===== EXTRACTION DU TITRE PDF (MOBILE) =====
 function ensurePdfWorker() {
   if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -851,90 +1183,110 @@ function createImageElement(candidates, title, source, isPdf) {
   return `<img src="${first}" data-fallbacks="${enc}" data-fallback-idx="0" alt="${(title||'صورة المقال').replace(/"/g,'&quot;')}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImageFallback(this, '${safe}')">`;
 }
 
-// ===== CHARGEMENT INSTANTANÉ DES DONNÉES =====
-async function loadArticles(forceRefresh = false, preserveFilters = false) {
+// ===== CHARGEMENT DES DONNÉES DE LA SOURCE ACTIVE =====
+// options: { preserveFilters, preservePage, silent }
+async function loadArticles(forceRefresh = false, options = {}) {
+  const preserveFilters = options.preserveFilters === true;
+  const preservePage = options.preservePage === true;
+  const silent = options.silent === true;
+
+  const sourceConfig = getActiveSource();
+  const baseUrl = sourceConfig.url;
+
+  // Sauvegarder les filtres et la page
+  const savedPage = appState.currentPage;
+  const savedSearch = appState.searchQuery;
+  const savedStart = appState.startDate;
+  const savedEnd = appState.endDate;
+  const savedPeriod = appState.activePeriod;
+
   try {
-    showLoading(true);
-    if (forceRefresh) CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
-    const r = await fetch(CONFIG.jsonUrl, { cache: 'no-store' });
+    if (!silent) showLoading(true);
+
+    // Vider les caches de prévisualisation pour éviter les anciennes cartes
+    if (pdfPreviewObserver) {
+      try { pdfPreviewObserver.disconnect(); } catch (_) {}
+      pdfPreviewObserver = null;
+    }
+    pdfPreviewInFlight.clear();
+
+    const url = baseUrl + '?t=' + Date.now();
+    const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
-    appState.articles = processArticleData(data);
+    appState.articles = processArticleData(data, sourceConfig);
     appState.lastSync = new Date();
     updateSyncInfo();
+
+    // Restaurer ou recalculer les filtres
     if (preserveFilters) {
-      // Conserve la recherche et les dates choisies par l'utilisateur.
-      filterArticles();
+      appState.searchQuery = savedSearch || '';
+      appState.startDate = savedStart;
+      appState.endDate = savedEnd;
+      appState.activePeriod = savedPeriod || 'month';
+      // Réafficher la recherche dans l'input
+      if (elements.searchInput) {
+        elements.searchInput.value = appState.searchQuery;
+        elements.clearSearch.style.display = appState.searchQuery ? 'flex' : 'none';
+      }
+      if (elements.startDate && savedStart) elements.startDate.value = savedStart;
+      if (elements.endDate && savedEnd) elements.endDate.value = savedEnd;
+      elements.periodPresets.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-period') === appState.activePeriod));
+
+      // Filtrer sans réinitialiser la page
+      filterArticlesInternal(preservePage ? savedPage : 1);
     } else {
       setPeriod(appState.activePeriod || 'month');
     }
+
+    updateMenuButtons();
   } catch (e) {
     console.error('❌', e);
-    showError('تعذر تحميل المقالات. يرجى المحاولة مرة أخرى.');
-  } finally { showLoading(false); }
-}
-
-async function getLatestJsonCommitSha() {
-  const response = await fetch(AUTO_SYNC_CONFIG.commitsApiUrl, {
-    method: 'GET',
-    cache: 'no-store',
-    headers: { 'Accept': 'application/vnd.github+json' }
-  });
-  if (!response.ok) throw new Error(`GitHub API HTTP ${response.status}`);
-  const commits = await response.json();
-  return Array.isArray(commits) && commits[0] ? commits[0].sha : null;
-}
-
-async function initializeAutoSync() {
-  try {
-    autoSyncState.lastCommitSha = await getLatestJsonCommitSha();
-    console.info('Auto-sync initialisé. Commit JSON :', autoSyncState.lastCommitSha);
-  } catch (error) {
-    // Le chargement du site reste fonctionnel même si l'API GitHub est indisponible.
-    console.warn('Initialisation auto-sync impossible :', error.message);
-  }
-}
-
-async function checkForJsonUpdates() {
-  if (!AUTO_SYNC_CONFIG.enabled || autoSyncState.checking || document.hidden) return;
-  autoSyncState.checking = true;
-  try {
-    const latestSha = await getLatestJsonCommitSha();
-    if (!latestSha) return;
-
-    if (autoSyncState.lastCommitSha && latestSha !== autoSyncState.lastCommitSha) {
-      console.info('Modification JSON détectée. Rechargement des données…');
-      autoSyncState.lastCommitSha = latestSha;
-      await loadArticles(true, true);
-    } else if (!autoSyncState.lastCommitSha) {
-      autoSyncState.lastCommitSha = latestSha;
+    if (!silent) {
+      showError('تعذر تحميل المقالات من ' + sourceConfig.arabicLabel + '. يرجى المحاولة مرة أخرى.');
     }
-  } catch (error) {
-    console.warn('Vérification automatique GitHub impossible :', error.message);
   } finally {
-    autoSyncState.checking = false;
+    if (!silent) showLoading(false);
   }
 }
 
-function startAutoSync() {
-  if (!AUTO_SYNC_CONFIG.enabled || autoSyncState.timer) return;
-  autoSyncState.timer = window.setInterval(checkForJsonUpdates, AUTO_SYNC_CONFIG.intervalMs);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) checkForJsonUpdates();
+// Version interne de filterArticles qui permet de préserver la page courante
+function filterArticlesInternal(targetPage) {
+  const q = (appState.searchQuery || '').toLowerCase().trim();
+  appState.filteredArticles = appState.articles.filter(a => {
+    let m = true;
+    if (q) {
+      const s = `${a.titre||''} ${a.source||''} ${a.theme||''} ${a.mots_cles||''} ${a.langue||''} ${a.sentiment||''}`.toLowerCase();
+      m = s.includes(q);
+    }
+    return m && isDateInRange(a.date_heure, appState.startDate, appState.endDate);
   });
+
+  const total = getTotalPages();
+  let page = targetPage || 1;
+  if (page < 1) page = 1;
+  if (page > total) page = total;
+  appState.currentPage = page;
+
+  displayArticles();
+  updatePagination();
+  if (elements.downloadPdfBtn) elements.downloadPdfBtn.disabled = appState.filteredArticles.length === 0;
 }
 
 function updateSyncInfo() {
   if (appState.lastSync && elements.syncInfo) {
     const d = appState.lastSync;
-    elements.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('ar-EG')} ${d.toLocaleTimeString('ar-EG')}`;
+    elements.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('ar-EG')} ${d.toLocaleTimeString('ar-EG')} — مراقبة تلقائية مفعّلة`;
   }
 }
 
-function processArticleData(articles) {
+function processArticleData(articles, sourceConfig) {
   if (!Array.isArray(articles)) return [];
   const active = articles.filter(a => {
     if (!a || typeof a !== 'object') return false;
+    if (sourceConfig && sourceConfig.isRejected) {
+      return !!(a.url_final || a.url || a.URL || a.titre || a.Titre || a.title);
+    }
     const isActive = a.actif === true || a.actif === "TRUE" || a.actif === "true" ||
                      a.visible === true || a.visible === "TRUE" || a.visible === "true" || a.actif === undefined;
     return isActive && !!(a.url_final || a.url || a.URL);
@@ -1013,11 +1365,8 @@ function createArticleCard(article) {
 
   const isMobile = isMobileDevice();
 
-  // Sur mobile, un iframe PDF ne s'affiche pas : placeholder PDF + chargement PDF.js pour régénérer le titre.
   const imgEl = article.is_pdf && article.pdf_url
-    ? (isMobile
-        ? `<img src="${getPlaceholderSvg(article.source || 'PDF', true)}" alt="PDF" style="width:100%;height:100%;object-fit:cover;">`
-        : createPdfPreviewElement(article.pdf_url, article.titre))
+    ? createPdfCardPreview(article.pdf_url, article.titre)
     : createImageElement(getArticleImageCandidates(article), article.titre, article.source, false);
 
   const logo = getMediaLogo(article);
@@ -1054,8 +1403,11 @@ function createArticleCard(article) {
 
   const titleEl = card.querySelector('.article-main-title');
   const btnEl = card.querySelector('.pdf-consult-btn');
+  if (article.is_pdf && article.pdf_url) {
+    const preview = card.querySelector('.pdf-card-preview');
+    if (preview) observePdfPreview(preview);
+  }
 
-  // Sur mobile, charger le PDF en arrière-plan pour régénérer et afficher son titre
   if (isMobile && article.is_pdf && article.pdf_url && titleEl) {
     extractTitleFromPdfUrl(article.pdf_url).then((newTitle) => {
       if (newTitle) {
@@ -1075,14 +1427,70 @@ function createArticleCard(article) {
   return card;
 }
 
-function createPdfPreviewElement(pdfUrl, title) {
-  const safeUrl = String(pdfUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const previewUrl = safeUrl + (safeUrl.includes('#') ? '&' : '#') + 'page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+function createPdfCardPreview(pdfUrl, title) {
   const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
-  return `
-    <iframe class="pdf-preview-frame" src="${previewUrl}" title="Aperçu PDF : ${safeTitle}"
-      loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
-`;
+  const safeUrl = String(pdfUrl || '').trim();
+  const encoded = encodeURIComponent(safeUrl);
+  const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encoded;
+  return `<div class="pdf-card-preview" data-pdf-url="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Aperçu de la première page PDF">
+    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض الصفحة الأولى من PDF...</span></div>
+    <iframe title="${safeTitle}" data-viewer-src="${viewerUrl}" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+    <div class="pdf-preview-failed"><span>تعذر عرض المعاينة تلقائياً.</span><a href="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">فتح المستند</a></div>
+  </div>`;
+}
+
+function observePdfPreview(element) {
+  if (!element) return;
+  const frame = element.querySelector('iframe[data-viewer-src]');
+  if (!frame || frame.dataset.started === '1') return;
+  const start = () => {
+    if (frame.dataset.started === '1') return;
+    frame.dataset.started = '1';
+    const loading = element.querySelector('.pdf-preview-loading');
+    const failed = element.querySelector('.pdf-preview-failed');
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      if (loading) loading.style.display = 'none';
+      if (failed) failed.style.display = 'flex';
+    }, 25000);
+    frame.addEventListener('load', () => {
+      settled = true;
+      clearTimeout(timer);
+      if (loading) loading.style.display = 'none';
+    }, { once: true });
+    frame.src = frame.dataset.viewerSrc;
+  };
+  if (!('IntersectionObserver' in window)) { start(); return; }
+  if (!pdfPreviewObserver) {
+    pdfPreviewObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          const f = entry.target.querySelector('iframe[data-viewer-src]');
+          if (f && f.dataset.started !== '1') {
+            const box = entry.target;
+            const loading = box.querySelector('.pdf-preview-loading');
+            const failed = box.querySelector('.pdf-preview-failed');
+            f.dataset.started = '1';
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) {
+                if (loading) loading.style.display = 'none';
+                if (failed) failed.style.display = 'flex';
+              }
+            }, 25000);
+            f.addEventListener('load', () => {
+              settled = true; clearTimeout(timer);
+              if (loading) loading.style.display = 'none';
+            }, { once: true });
+            f.src = f.dataset.viewerSrc;
+          }
+        }
+      });
+    }, { rootMargin: '500px 0px', threshold: 0.01 });
+  }
+  pdfPreviewObserver.observe(element);
 }
 
 function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
@@ -1179,12 +1587,16 @@ function useIframeFallback(url) {
   elements.pdfProgress.style.display = 'none';
   elements.pdfError.style.display = 'none';
   elements.pdfIframeContainer.classList.add('active');
-  elements.pdfIframe.src = url;
+  elements.pdfIframe.src = isMobileDevice() ? getGooglePdfViewerUrl(url) : url;
   pdfState.useIframeFallback = true;
   elements.pdfPageInfo.textContent = '— / —';
   elements.pdfZoomInfo.textContent = '—';
   elements.pdfPrev.disabled = true;
   elements.pdfNext.disabled = true;
+}
+
+function getGooglePdfViewerUrl(url) {
+  return 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(url);
 }
 
 function closePdfViewer() {
@@ -1227,15 +1639,9 @@ async function loadPdfDocument(url) {
       console.warn(`❌ PDF attempt ${attempt.label} failed:`, err.message);
     }
   }
-  if (isMobileDevice()) {
-    elements.pdfProgress.style.display = 'none';
-    elements.pdfError.style.display = 'flex';
-    elements.pdfErrorMsg.textContent = 'تعذر عرض ملف PDF مباشرة. يمكنك فتحه في تبويب جديد.';
-    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
-    setTimeout(() => { closePdfViewer(); }, 800);
-  } else {
-    useIframeFallback(url);
-  }
+  elements.pdfProgress.style.display = 'none';
+  useIframeFallback(url);
+  elements.pdfError.style.display = 'none';
 }
 
 async function renderPdfPage(pageNum) {
@@ -1366,7 +1772,10 @@ function createPdfContent() {
   t.textContent = 'مراجعة الصحافة الأسبوعية'; t.style.fontSize = '24px'; t.style.color = '#1a73e8'; t.style.marginBottom = '8px';
   const s = document.createElement('div');
   s.textContent = 'Revue de Presse Hebdomadaire'; s.style.fontSize = '14px'; s.style.color = '#666'; s.style.marginBottom = '10px';
-  h.appendChild(t); h.appendChild(s); c.appendChild(h);
+  const srcLabel = document.createElement('div');
+  srcLabel.textContent = 'Source : ' + getActiveSource().arabicLabel + ' (' + getActiveSource().label + ')';
+  srcLabel.style.fontSize = '12px'; srcLabel.style.color = '#888';
+  h.appendChild(t); h.appendChild(s); h.appendChild(srcLabel); c.appendChild(h);
   appState.filteredArticles.forEach((a, i) => {
     const d = document.createElement('div');
     d.style.marginBottom = '20px'; d.style.border = '1px solid #ddd'; d.style.borderRadius = '8px';
