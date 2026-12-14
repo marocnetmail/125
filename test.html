@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta name="google-site-verification" content="nkmh-dkvkCtUECBJ541XPZeGnQOxWMxrvmqNhcckXyM" />
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" content="#001122">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,8 +73,9 @@ body {
 .article-card.is-pdf { border: 1px solid rgba(229,57,53,0.5); }
 .article-image-container { position: relative; width: 100%; height: 170px; background: linear-gradient(45deg, #000428, #004e92); overflow: hidden; }
 .article-image-container img.article-image, .article-image-container > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
-.article-media-logo-overlay { position: absolute; bottom: 8px; left: 8px; width: 34px; height: 34px; border-radius: 6px; background: #ffffff; padding: 3px; object-fit: contain; box-shadow: 0 2px 6px rgba(0,0,0,0.45); z-index: 2; }
-.article-media-logo-fallback { position: absolute; bottom: 8px; left: 8px; width: 34px; height: 34px; border-radius: 6px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.45); z-index: 2; }
+.article-image-container .pdf-preview-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
+.article-media-logo-overlay { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; padding: 0; object-fit: contain; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
+.article-media-logo-fallback { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
 .theme-badge { position: absolute; top: 8px; right: 8px; padding: 4px 10px; font-size: 0.72rem; font-weight: 800; border-radius: 14px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(78,205,196,0.92); color: white; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
 .pdf-badge-overlay { position: absolute; top: 8px; left: 8px; padding: 4px 10px; font-size: 0.7rem; font-weight: 800; border-radius: 14px; background: rgba(229,57,53,0.95); color: #fff; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.4); z-index: 2; }
 .time-ago { position: absolute; top: 8px; left: 8px; padding: 3px 8px; background: rgba(0,0,0,0.75); color: rgba(255,255,255,0.95); font-size: 0.7rem; font-weight: 600; border-radius: 10px; }
@@ -134,6 +136,37 @@ body {
 .no-results, .error-state { text-align: center; padding: 40px 15px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; }
 .no-results-icon, .error-icon { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5; }
 .clear-search-btn, .retry-button { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 15px; font-size: 0.95rem; font-weight: 600; min-height: 44px; }
+/* ===== OPTIMISATION MOBILE + APERÇU PDF ===== */
+@media (max-width: 480px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .app-header { padding-left: 10px; padding-right: 10px; }
+  .main-title { font-size: clamp(1rem, 5vw, 1.25rem); margin-bottom: 8px; }
+  .main-title img { max-width: min(88vw, 360px) !important; max-height: 72px; object-fit: contain; }
+  #articles-container { width: 100%; padding: 7px; gap: 10px; }
+  .article-card { width: 100%; min-width: 0; border-radius: 10px; }
+  .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
+  .article-image-container .pdf-preview-frame { display: block; width: 100%; height: 100%; min-height: 190px; background: #fff; border: 0; transform: translateZ(0); }
+  .article-card.is-pdf .article-image-container { background: #fff; }
+  .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
+  .theme-badge { max-width: 58%; font-size: .68rem; }
+  .pdf-badge-overlay { top: 7px; left: 7px; }
+  .article-card-footer { padding: 10px; gap: 8px; }
+  .article-main-title { font-size: .98rem; line-height: 1.5; -webkit-line-clamp: 4; overflow-wrap: anywhere; }
+  .pdf-consult-btn { width: 100%; min-height: 46px; font-size: .92rem; }
+  .filters-container { gap: 7px; }
+  .action-buttons { gap: 6px; }
+  .clear-filters-btn, .download-pdf-btn { font-size: .82rem; padding: 10px 6px; }
+  .stats-bar { padding: 8px; }
+  .pdf-toolbar { gap: 5px; padding: 7px 6px; padding-top: calc(7px + env(safe-area-inset-top)); }
+  .pdf-toolbar .pdf-title { flex: 1 1 100%; max-width: 100%; font-size: .8rem; }
+  .pdf-btn { min-width: 38px; min-height: 42px; padding: 6px 8px; font-size: .78rem; }
+  .pdf-page-info { min-width: 62px; font-size: .75rem; }
+  .pdf-zoom-info { min-width: 42px; font-size: .75rem; }
+  .pdf-canvas-area { padding: 4px; }
+  #pdf-canvas { max-width: 100%; height: auto; }
+  .pagination-container { gap: 5px; }
+}
+
 @media (min-width: 481px) {
   .main-title { font-size: 1.6rem; }
   .article-image-container { height: 200px; }
@@ -178,7 +211,7 @@ body {
 <body>
 <header class="app-header">
   <div class="title-search-container">
-    <h1 class="main-title"> <img src="images/title.png" alt="مراجعة الصحافة الأسبوعية" style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='مراجعة الصحافة الأسبوعية';}"></h1>
+    <h1 class="main-title"> <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}"></h1>
     <div class="filters-container">
       <div class="search-container">
         <div class="search-wrapper">
@@ -233,10 +266,7 @@ body {
   </div>
 </header>
 
-<div class="stats-bar" id="stats-bar" style="display: none;">
-  <div class="results-count" id="results-count">0 مقال</div>
-  <div class="active-filters" id="active-filters"></div>
-</div>
+<!-- Barre de statistiques supprimée comme demandé -->
 
 <main id="articles-container">
   <div id="loading-indicator">
@@ -329,8 +359,7 @@ const CONFIG = {
   imageFallbackPaths: [GITHUB_REPO_BASE + "images3/", GITHUB_REPO_BASE + "images/", GITHUB_REPO_BASE + "images1/", GITHUB_REPO_BASE + "images2/", "images3/", "images/"],
   debounceDelay: 300,
   articlesPerPage: 10,
-  // Les PDF distants sont affichés par le lecteur PDF natif du navigateur.
-  // Aucun proxy CORS public n'est utilisé.
+  corsProxies: [] // non utilisés dans le parcours principal
 };
 
 const sources = [
@@ -380,9 +409,10 @@ const elements = {
   overlayArticleTitle: document.getElementById('overlay-article-title'),
   loadingIndicator: document.getElementById('loading-indicator'),
   scrollTop: document.getElementById('scroll-top'),
-  statsBar: document.getElementById('stats-bar'),
-  resultsCount: document.getElementById('results-count'),
-  activeFilters: document.getElementById('active-filters'),
+  // statsBar / resultsCount / activeFilters supprimés volontairement
+  statsBar: null,
+  resultsCount: null,
+  activeFilters: null,
   paginationContainer: document.getElementById('pagination-container'),
   firstBtn: document.getElementById('first-btn'),
   prevBtn: document.getElementById('prev-btn'),
@@ -427,7 +457,8 @@ async function initApp() {
   setupPeriodPresets();
   setupAdvancedSearchToggle();
   setupPdfViewer();
-  loadArticles();
+  // Chargement immédiat des données sans attendre une action de l'utilisateur
+  await loadArticles();
 }
 
 function setupAdvancedSearchToggle() {
@@ -444,7 +475,6 @@ function setupAdvancedSearchToggle() {
 }
 
 function setupPeriodPresets() {
-  setPeriod('month');
   elements.periodPresets.forEach(btn => {
     btn.addEventListener('click', function() { setPeriod(this.getAttribute('data-period')); });
   });
@@ -462,6 +492,7 @@ function setPeriod(period) {
     case 'week': startDate.setDate(referenceDate.getDate() - 7); break;
     case 'biweekly': startDate.setDate(referenceDate.getDate() - 15); break;
     case 'month': startDate.setDate(referenceDate.getDate() - 30); break;
+    default: startDate.setDate(referenceDate.getDate() - 30);
   }
   elements.startDate.value = startDate.toISOString().split('T')[0];
   appState.startDate = elements.startDate.value;
@@ -676,7 +707,6 @@ function isPdfUrl(url) {
 }
 function getPdfUrl(article) {
   if (!article) return null;
-  // Priorité aux champs explicitement réservés au document PDF.
   const candidates = [
     article.pdf_url, article.url_pdf, article.fichier_pdf,
     article.document_url, article.url_document,
@@ -752,17 +782,18 @@ function createImageElement(candidates, title, source, isPdf) {
   return `<img src="${first}" data-fallbacks="${enc}" data-fallback-idx="0" alt="${(title||'صورة المقال').replace(/"/g,'&quot;')}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImageFallback(this, '${safe}')">`;
 }
 
-// ===== LOAD =====
+// ===== CHARGEMENT INSTANTANÉ DES DONNÉES =====
 async function loadArticles(forceRefresh = false) {
   try {
     showLoading(true);
     if (forceRefresh) CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
-    const r = await fetch(CONFIG.jsonUrl);
+    const r = await fetch(CONFIG.jsonUrl, { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
     appState.articles = processArticleData(data);
     appState.lastSync = new Date();
     updateSyncInfo();
+    // Appliquer directement la période par défaut (mois) pour un affichage immédiat
     setPeriod(appState.activePeriod || 'month');
   } catch (e) {
     console.error('❌', e);
@@ -771,7 +802,7 @@ async function loadArticles(forceRefresh = false) {
 }
 
 function updateSyncInfo() {
-  if (appState.lastSync) {
+  if (appState.lastSync && elements.syncInfo) {
     const d = appState.lastSync;
     elements.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('ar-EG')} ${d.toLocaleTimeString('ar-EG')}`;
   }
@@ -834,34 +865,11 @@ function filterArticles() {
     return m && isDateInRange(a.date_heure, appState.startDate, appState.endDate);
   });
   appState.currentPage = 1;
-  displayArticles(); updateStatsBar(); updatePagination();
-  elements.downloadPdfBtn.disabled = appState.filteredArticles.length === 0;
+  displayArticles(); updatePagination();
+  if (elements.downloadPdfBtn) elements.downloadPdfBtn.disabled = appState.filteredArticles.length === 0;
 }
 
-function updateStatsBar() {
-  const c = appState.filteredArticles.length, t = appState.articles.length;
-  const p = appState.filteredArticles.filter(a => a.is_pdf).length;
-  elements.resultsCount.textContent = `${c} مقال (${t} المجموع) — ${p} PDF`;
-  elements.statsBar.style.display = 'flex';
-  updateActiveFilters();
-}
-
-function updateActiveFilters() {
-  elements.activeFilters.innerHTML = '';
-  if (appState.searchQuery) {
-    const f = document.createElement('div'); f.className = 'filter-tag';
-    f.innerHTML = `<span>🔍 "${appState.searchQuery}"</span><button class="remove-filter" onclick="clearSearchFilter()">×</button>`;
-    elements.activeFilters.appendChild(f);
-  }
-  if (appState.startDate || appState.endDate) {
-    const fd = (s) => { if (!s) return ''; const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
-    const s = appState.startDate ? fd(appState.startDate) : 'البداية';
-    const e = appState.endDate ? fd(appState.endDate) : 'النهاية';
-    const f = document.createElement('div'); f.className = 'filter-tag';
-    f.innerHTML = `<span>📅 ${s} → ${e}</span><button class="remove-filter" onclick="clearDateFilters()">×</button>`;
-    elements.activeFilters.appendChild(f);
-  }
-}
+// updateStatsBar / updateActiveFilters supprimées (barre de stats retirée)
 
 function clearSearchFilter() { elements.searchInput.value = ''; appState.searchQuery = ''; elements.clearSearch.style.display = 'none'; filterArticles(); }
 function clearDateFilters() { setPeriod('month'); }
@@ -877,7 +885,10 @@ function displayArticles() {
 function createArticleCard(article) {
   const card = document.createElement('div');
   card.className = 'article-card' + (article.is_pdf ? ' is-pdf' : '');
-  const imgEl = createImageElement(getArticleImageCandidates(article), article.titre, article.source, article.is_pdf);
+
+  const imgEl = article.is_pdf && article.pdf_url
+    ? createPdfPreviewElement(article.pdf_url, article.titre)
+    : createImageElement(getArticleImageCandidates(article), article.titre, article.source, false);
   const logo = getMediaLogo(article);
   const mediaName = getMediaName(article);
   const logoHtml = logo
@@ -914,6 +925,16 @@ function createArticleCard(article) {
   return card;
 }
 
+function createPdfPreviewElement(pdfUrl, title) {
+  const safeUrl = String(pdfUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const previewUrl = safeUrl + (safeUrl.includes('#') ? '&' : '#') + 'page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+  const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
+  return `
+    <iframe class="pdf-preview-frame" src="${previewUrl}" title="Aperçu PDF : ${safeTitle}"
+      loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
+`;
+}
+
 function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
 
 function openArticleOverlay(a) {
@@ -933,12 +954,12 @@ function showLoading(s) { elements.loadingIndicator.style.display = s ? 'block' 
 
 function showNoResults() {
   elements.articlesContainer.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div><h3>لا توجد نتائج</h3><p>لا توجد مقالات تطابق معايير البحث الخاصة بك</p><button class="clear-search-btn" onclick="document.getElementById('clear-filters').click()">مسح جميع الفلاتر</button></div>`;
-  elements.statsBar.style.display = 'none'; elements.paginationContainer.style.display = 'none';
+  elements.paginationContainer.style.display = 'none';
 }
 
 function showError(msg) {
   elements.articlesContainer.innerHTML = `<div class="error-state"><div class="error-icon">⚠️</div><h3>خطأ</h3><p>${msg}</p><button class="retry-button" onclick="loadArticles(true)">إعادة المحاولة</button></div>`;
-  elements.statsBar.style.display = 'none'; elements.paginationContainer.style.display = 'none';
+  elements.paginationContainer.style.display = 'none';
 }
 
 // ===== PDF VIEWER =====
@@ -954,8 +975,6 @@ function setupPdfViewer() {
   elements.pdfFullscreen.addEventListener('click', togglePdfFullscreen);
   elements.pdfDownload.addEventListener('click', () => {
     if (!pdfState.currentUrl) return;
-    // Pour un PDF hébergé sur un autre domaine, l'attribut download peut être ignoré.
-    // Ouvrir le document dans un onglet permet d'utiliser le téléchargement natif du navigateur.
     window.open(pdfState.currentUrl, '_blank', 'noopener,noreferrer');
   });
   elements.pdfOpenTab.addEventListener('click', openCurrentPdfInTab);
@@ -1001,12 +1020,9 @@ function openPdfViewer(url, title) {
   elements.pdfPrev.disabled = true;
   elements.pdfNext.disabled = true;
 
-  // Affichage natif en priorité : le navigateur peut charger un PDF distant
-  // sans exposer son contenu au JavaScript (contrairement à PDF.js soumis au CORS).
   useIframeFallback(url);
 }
 
-// Fallback iframe natif (utilise le viewer du navigateur)
 function useIframeFallback(url) {
   elements.pdfProgress.style.display = 'none';
   elements.pdfError.style.display = 'none';
@@ -1031,51 +1047,25 @@ function closePdfViewer() {
   if (ctx) ctx.clearRect(0, 0, elements.pdfCanvas.width, elements.pdfCanvas.height);
 }
 
-// Ancien chargeur PDF.js conservé pour compatibilité, non utilisé par le parcours principal.
-// Le lecteur natif ci-dessus évite les erreurs CORS des PDF hébergés sur un autre domaine.
 async function loadPdfDocument(url) {
-  const attempts = [
-    { url: url, label: 'direct' },
-    ...CONFIG.corsProxies.map(p => ({ url: p + encodeURIComponent(url), label: 'proxy:' + p.split('/')[2] }))
-  ];
-
+  const attempts = [{ url: url, label: 'direct' }];
   for (let i = 0; i < attempts.length; i++) {
     const attempt = attempts[i];
     try {
-      console.log(`📄 PDF try ${i+1}/${attempts.length} via ${attempt.label}`);
-      const loadingTask = pdfjsLib.getDocument({
-        url: attempt.url,
-        withCredentials: false,
-        disableAutoFetch: false,
-        disableStream: false,
-        // Timeout de 25s par tentative
-        httpHeaders: {},
-        rangeChunkSize: 65536
-      });
-
-      // Timeout global
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('timeout')), 25000)
-      );
-
+      const loadingTask = pdfjsLib.getDocument({ url: attempt.url, withCredentials: false, disableAutoFetch: false, disableStream: false, httpHeaders: {}, rangeChunkSize: 65536 });
+      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 25000));
       pdfState.doc = await Promise.race([loadingTask.promise, timeoutPromise]);
       pdfState.totalPages = pdfState.doc.numPages;
       pdfState.currentPage = 1;
-
       elements.pdfPageInfo.textContent = `1 / ${pdfState.totalPages}`;
       elements.pdfPrev.disabled = true;
       elements.pdfNext.disabled = pdfState.totalPages <= 1;
-
       await renderPdfPage(1);
-      return; // succès
+      return;
     } catch (err) {
       console.warn(`❌ PDF attempt ${attempt.label} failed:`, err.message);
-      // Continue avec le prochain proxy
     }
   }
-
-  // Toutes les tentatives ont échoué → fallback iframe natif
-  console.warn('⚠️ Toutes les tentatives PDF.js ont échoué, fallback iframe');
   useIframeFallback(url);
 }
 
@@ -1114,7 +1104,6 @@ async function renderPdfPage(pageNum) {
     elements.pdfCanvasArea.scrollTop = 0;
   } catch (err) {
     console.error('Render error:', err);
-    // Si le rendu échoue mais que le doc existe, tenter l'iframe
     useIframeFallback(pdfState.currentUrl);
   } finally {
     pdfState.rendering = false;
