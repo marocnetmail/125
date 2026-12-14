@@ -7,7 +7,6 @@ on:
 permissions:
   contents: write
 
-# Éviter plusieurs enrichissements simultanés.
 concurrency:
   group: enrichissement-json
   cancel-in-progress: false
@@ -17,31 +16,56 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Récupération du dépôt
       - name: Recuperer le depot
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
+      # 2. Installation Python
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
-      - name: Installer dependances
+      # 3. Mise à jour des outils Python
+      - name: Mettre a jour pip
         run: |
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip setuptools wheel
 
-      - name: Executer enrichissement
+      # 4. Installation automatique des dépendances
+      - name: Installer les dependances Python
+        run: |
+          if [ -f requirements.txt ]; then
+            echo "Installation depuis requirements.txt"
+            pip install -r requirements.txt
+          else
+            echo "Aucun requirements.txt trouve."
+            echo "Installation des dependances de base."
+            pip install requests urllib3 certifi charset-normalizer
+          fi
+
+      # 5. Vérification Python
+      - name: Verifier les dependances
+        run: |
+          python --version
+          pip list
+
+      # 6. Exécution du script
+      - name: Executer enrichissement JSON
         run: |
           python enrichissement.py
 
+      # 7. Configuration Git
       - name: Configurer Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Synchroniser et publier les modifications
+      # 8. Synchronisation et publication
+      - name: Synchroniser et publier
         run: |
           git add -A
 
@@ -53,23 +77,23 @@ jobs:
           git commit -m "Enrichissement automatique JSON"
 
           for i in 1 2 3 4 5; do
-            echo "Tentative de synchronisation $i"
+            echo "Tentative $i"
 
             git fetch origin main
 
             if ! git rebase origin/main; then
-              echo "CONFLIT : impossible de fusionner automatiquement."
+              echo "Conflit Git detecte."
               git rebase --abort
               exit 1
             fi
 
             if git push origin HEAD:main; then
-              echo "Publication GitHub reussie."
+              echo "Publication reussie."
               exit 0
             fi
 
             sleep 3
           done
 
-          echo "ECHEC : push impossible apres 5 tentatives."
+          echo "Echec apres 5 tentatives."
           exit 1
