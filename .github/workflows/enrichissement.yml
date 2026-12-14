@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
 
+# Eviter les executions simultanees du workflow
 concurrency:
   group: enrichissement-json
   cancel-in-progress: false
@@ -17,89 +18,158 @@ jobs:
 
     steps:
 
-      # 1. Récupération du dépôt
+      # ==================================================
+      # 1. RECUPERATION DU DEPOT
+      # ==================================================
+
       - name: Recuperer le depot
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
-      # 2. Installation Python SANS CACHE
+      # ==================================================
+      # 2. INSTALLATION PYTHON
+      # ==================================================
+
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      # 3. Installation des outils
-      - name: Installer les dependances
-        run: |
-          python -m pip install --upgrade pip setuptools wheel
+      # ==================================================
+      # 3. VERIFICATION DES FICHIERS
+      # ==================================================
 
-          pip install requests
-          pip install urllib3
-          pip install certifi
-          pip install charset-normalizer
-          pip install beautifulsoup4
-          pip install lxml
-          pip install python-dateutil
-
-      # 4. Vérification
-      - name: Verifier Python
+      - name: Verifier les fichiers necessaires
         run: |
-          python --version
-          pip list
 
-      # 5. Vérifier la présence du script
-      - name: Verifier le script
-        run: |
-          if [ ! -f enrichissement.py ]; then
-            echo "ERREUR : enrichissement.py introuvable."
-            echo "Contenu du dépôt :"
-            find . -maxdepth 3 -type f
+          echo "Verification du script Python..."
+
+          if [ ! -f enrichir_json.py ]; then
+            echo "ERREUR : enrichir_json.py introuvable."
             exit 1
           fi
 
-      # 6. Exécution Python
-      - name: Executer enrichissement
-        run: |
-          python enrichissement.py
+          echo "Verification des fichiers JSON..."
 
-      # 7. Configuration Git
-      - name: Configurer Git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-      # 8. Publication sécurisée
-      - name: Synchroniser et publier
-        run: |
-          git add -A
-
-          if git diff --cached --quiet; then
-            echo "Aucune modification."
-            exit 0
+          if [ ! -f data/data_fusionnee.json ]; then
+            echo "ERREUR : data/data_fusionnee.json introuvable."
+            exit 1
           fi
 
-          git commit -m "Enrichissement automatique JSON"
+          if [ ! -f data/data_rejetes.json ]; then
+            echo "ERREUR : data/data_rejetes.json introuvable."
+            exit 1
+          fi
+
+          echo "Tous les fichiers sont presents."
+
+      # ==================================================
+      # 4. VERIFICATION PYTHON
+      # ==================================================
+
+      - name: Verifier Python
+        run: |
+
+          python --version
+
+          python -c "import json, os, shutil, argparse; print('Modules Python OK')"
+
+      # ==================================================
+      # 5. CONFIGURATION GIT
+      # ==================================================
+
+      - name: Configurer Git
+        run: |
+
+          git config user.name "github-actions[bot]"
+
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # ==================================================
+      # 6. ENRICHISSEMENT DES DEUX JSON
+      # ==================================================
+
+      - name: Executer enrichir_json.py
+        run: |
+
+          echo "======================================"
+          echo "DEBUT ENRICHISSEMENT JSON"
+          echo "======================================"
+
+          python enrichir_json.py --option tous
+
+          echo "======================================"
+          echo "ENRICHISSEMENT TERMINE"
+          echo "======================================"
+
+      # ==================================================
+      # 7. SYNCHRONISATION ET PUBLICATION GITHUB
+      # ==================================================
+
+      - name: Synchroniser et publier les JSON
+        run: |
+
+          # Ne publier que les deux fichiers JSON.
+          # Les fichiers .bak restent des sauvegardes locales.
 
           for i in 1 2 3 4 5; do
 
-            git fetch origin main
+            echo "======================================"
+            echo "TENTATIVE DE PUBLICATION : $i"
+            echo "======================================"
 
-            if ! git rebase origin/main; then
-              git rebase --abort
-              echo "Conflit Git detecte."
-              exit 1
-            fi
+            git add data/data_fusionnee.json
+            git add data/data_rejetes.json
 
-            if git push origin HEAD:main; then
-              echo "Publication reussie."
+            if git diff --cached --quiet; then
+              echo "Aucune modification JSON a publier."
               exit 0
             fi
+
+            git commit -m "Enrichissement automatique JSON"
+
+            git fetch origin main
+
+            # Si GitHub a recu une modification concurrente,
+            # on repart de la derniere version et on relance
+            # l'enrichissement idempotent.
+
+            if ! git rebase origin/main; then
+
+              echo "Conflit de synchronisation detecte."
+
+              git rebase --abort || true
+
+              git reset --hard origin/main
+
+              echo "Nouvelle execution sur la derniere version..."
+
+              python enrichir_json.py --option tous
+
+              continue
+
+            fi
+
+            # Publication
+            if git push origin HEAD:main; then
+
+              echo "======================================"
+              echo "PUBLICATION GITHUB REUSSIE"
+              echo "======================================"
+
+              exit 0
+
+            fi
+
+            echo "Nouvelle modification distante."
+            echo "Nouvelle tentative..."
 
             sleep 3
 
           done
 
-          echo "Echec publication GitHub."
+          echo "ECHEC : publication impossible apres 5 tentatives."
+
           exit 1
