@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="google-site-verification" content="nkmh-dkvkCtUECBJ541XPZeGnQOxWMxrvmqNhcckXyM" />
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" content="#001122">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="images1/00011.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 :root {
@@ -37,6 +37,57 @@ body {
   padding-top: calc(8px + env(safe-area-inset-top));
 }
 .main-title { font-size: 1.25rem; font-weight: 900; color: white; line-height: 1.2; text-align: center; margin-bottom: 10px; padding: 0 5px; }
+
+/* ===== MODÈLE EXACT DE L'IMAGE POUR LES DEUX MENUS ===== */
+.menu-switcher-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 4px 0 12px;
+}
+.menu-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 6px;
+  gap: 4px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
+  max-width: 100%;
+  overflow: hidden;
+}
+.menu-tab {
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.menu-tab:hover:not(.active) {
+  background: rgba(26, 115, 232, 0.08);
+}
+.menu-tab.active {
+  background: #1849b8;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(24, 73, 184, 0.45);
+}
+.menu-tab:active {
+  transform: scale(0.97);
+}
+
 .filters-container { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
 .search-container { width: 100%; }
 .search-wrapper { display: flex; align-items: center; background: rgba(255,255,255,0.1); border-radius: 10px; padding: 4px; border: 1px solid rgba(255,255,255,0.15); }
@@ -113,6 +164,7 @@ body {
 .overlay-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .article-frame-container { flex: 1; position: relative; background: white; }
 #article-frame { width: 100%; height: 100%; border: none; display: block; }
+
 /* ===== PDF VIEWER ===== */
 #pdf-viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.97); z-index: 1100; flex-direction: column; }
 #pdf-viewer.active { display: flex; }
@@ -146,60 +198,14 @@ body {
 .no-results-icon, .error-icon { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5; }
 .clear-search-btn, .retry-button { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 15px; font-size: 0.95rem; font-weight: 600; min-height: 44px; }
 
-/* ===== NOUVEAUX MENUS CENTRAUX ===== */
-.menu-switcher {
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  gap: 10px;
-  padding: 12px 10px 4px;
-  max-width: 900px;
-  margin: 0 auto;
-  width: 100%;
-}
-.menu-switcher .menu-btn {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 12px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(255,255,255,0.04);
-  color: var(--text);
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.9rem;
-  transition: var(--transition);
-  text-align: center;
-  min-height: 64px;
-}
-.menu-switcher .menu-btn .menu-icon { font-size: 1.15rem; line-height: 1; }
-.menu-switcher .menu-btn .menu-label { line-height: 1.2; }
-.menu-switcher .menu-btn .menu-sub {
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  line-height: 1.15;
-}
-.menu-switcher .menu-btn.active {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  border-color: var(--primary);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(26,115,232,0.35);
-}
-.menu-switcher .menu-btn.active .menu-sub { color: rgba(255,255,255,0.85); }
-.menu-switcher .menu-btn:active { transform: scale(0.97); }
-
+/* ===== OPTIMISATION MOBILE + APERÇU PDF ===== */
 @media (max-width: 480px) {
   html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
   .app-header { padding-left: 10px; padding-right: 10px; }
   .main-title { font-size: clamp(1rem, 5vw, 1.25rem); margin-bottom: 8px; }
   .main-title img { max-width: min(88vw, 360px) !important; max-height: 72px; object-fit: contain; }
+  .menu-pill { padding: 5px; gap: 3px; }
+  .menu-tab { font-size: 0.9rem; padding: 9px 14px; min-height: 40px; }
   #articles-container { width: 100%; padding: 7px; gap: 10px; }
   .article-card { width: 100%; min-width: 0; border-radius: 10px; }
   .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
@@ -223,9 +229,6 @@ body {
   .pdf-canvas-area { padding: 4px; }
   #pdf-canvas { max-width: 100%; height: auto; }
   .pagination-container { gap: 5px; }
-  .menu-switcher { gap: 8px; padding: 10px 7px 2px; }
-  .menu-switcher .menu-btn { font-size: 0.8rem; padding: 10px 6px; min-height: 60px; }
-  .menu-switcher .menu-btn .menu-sub { font-size: 0.62rem; }
 }
 
 @media (min-width: 481px) {
@@ -262,7 +265,7 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 @media print {
-  .app-header, .filters-container, .scroll-top, .close-overlay, .pagination-container, .period-presets, .download-pdf-btn, .stats-bar, #pdf-viewer, #article-overlay, .menu-switcher { display: none !important; }
+  .app-header, .filters-container, .scroll-top, .close-overlay, .pagination-container, .period-presets, .download-pdf-btn, .stats-bar, #pdf-viewer, #article-overlay, .menu-switcher-wrap { display: none !important; }
   body { background: white; color: black; }
   #articles-container { display: block; padding: 0; }
   .article-card { break-inside: avoid; margin-bottom: 20px; box-shadow: none; border: 1px solid #ddd; }
@@ -272,20 +275,16 @@ body {
 <body>
 <header class="app-header">
   <div class="title-search-container">
-    <h1 class="main-title"> <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}"></h1>
+    <h1 class="main-title">
+      <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}">
+    </h1>
 
-    <!-- ===== DEUX MENUS CENTRAUX ===== -->
-    <div class="menu-switcher" id="menu-switcher" role="tablist" aria-label="اختيار مصدر البيانات">
-      <button class="menu-btn active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">
-        <span class="menu-icon">📊</span>
-        <span class="menu-label">INFORMATION DE SECTEUR</span>
-        <span class="menu-sub">data_fusionnee.json</span>
-      </button>
-      <button class="menu-btn" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">
-        <span class="menu-icon">🗂️</span>
-        <span class="menu-label">DIVERS</span>
-        <span class="menu-sub">data_rejetes.json</span>
-      </button>
+    <!-- ===== DEUX MENUS AU CENTRE — MODÈLE EXACT DE L'IMAGE (TITRES EN ARABE) ===== -->
+    <div class="menu-switcher-wrap">
+      <div class="menu-pill" id="menu-pill" role="tablist" aria-label="اختيار مصدر البيانات">
+        <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">أهم الأخبار</button>
+        <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">الأحدث</button>
+      </div>
     </div>
 
     <div class="filters-container">
@@ -426,17 +425,19 @@ const GITHUB_CONFIG = {
 const GITHUB_REPO_BASE = "https://raw.githubusercontent.com/marocnetmail/125/main/";
 const GITHUB_IMAGES_BASE = GITHUB_REPO_BASE + "images3/";
 
-// ===== CONFIGURATION DES DEUX SOURCES JSON =====
+// ===== LES DEUX SOURCES JSON (AUCUN MÉLANGE) =====
 const DATA_SOURCES = {
   fusionnee: {
     id: "fusionnee",
     label: "INFORMATION DE SECTEUR",
+    arabicLabel: "أهم الأخبار",
     url: GITHUB_REPO_BASE + "data/data_fusionnee.json",
     isRejected: false
   },
   rejetes: {
     id: "rejetes",
     label: "DIVERS",
+    arabicLabel: "الأحدث",
     url: GITHUB_REPO_BASE + "data/data_rejetes.json",
     isRejected: true
   }
@@ -540,7 +541,7 @@ const elements = {
   pdfRetry: document.getElementById('pdf-retry'),
   pdfIframeContainer: document.getElementById('pdf-iframe-container'),
   pdfIframe: document.getElementById('pdf-iframe'),
-  menuSwitcher: document.getElementById('menu-switcher'),
+  menuPill: document.getElementById('menu-pill'),
   menuSector: document.getElementById('menu-sector'),
   menuDivers: document.getElementById('menu-divers')
 };
@@ -554,10 +555,10 @@ async function initApp() {
   await loadArticles();
 }
 
-// ===== GESTION DES DEUX MENUS =====
+// ===== GESTION DES DEUX MENUS (PILULE CENTRALE) =====
 function setupMenuSwitcher() {
-  if (!elements.menuSwitcher) return;
-  elements.menuSwitcher.querySelectorAll('.menu-btn').forEach(btn => {
+  if (!elements.menuPill) return;
+  elements.menuPill.querySelectorAll('.menu-tab').forEach(btn => {
     btn.addEventListener('click', function() {
       const src = this.getAttribute('data-source');
       if (src && src !== appState.activeSource) {
@@ -575,8 +576,8 @@ function switchSource(sourceKey) {
 }
 
 function updateMenuButtons() {
-  if (!elements.menuSwitcher) return;
-  elements.menuSwitcher.querySelectorAll('.menu-btn').forEach(btn => {
+  if (!elements.menuPill) return;
+  elements.menuPill.querySelectorAll('.menu-tab').forEach(btn => {
     const isActive = btn.getAttribute('data-source') === appState.activeSource;
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
@@ -668,8 +669,6 @@ function setupEventListeners() {
   elements.lastBtn.addEventListener('click', () => goToPage(getTotalPages()));
   elements.downloadPdfBtn.addEventListener('click', generatePDF);
   elements.refreshBtn.addEventListener('click', () => {
-    const src = getActiveSource();
-    CONFIG.jsonUrl = src.url + '?t=' + Date.now();
     loadArticles(true);
   });
   document.addEventListener('touchstart', function() {}, {passive: true});
@@ -990,7 +989,7 @@ async function loadArticles(forceRefresh = false) {
     updateMenuButtons();
   } catch (e) {
     console.error('❌', e);
-    showError('تعذر تحميل المقالات من ' + sourceConfig.label + '. يرجى المحاولة مرة أخرى.');
+    showError('تعذر تحميل المقالات من ' + sourceConfig.arabicLabel + '. يرجى المحاولة مرة أخرى.');
   } finally { showLoading(false); }
 }
 
@@ -1005,7 +1004,6 @@ function processArticleData(articles, sourceConfig) {
   if (!Array.isArray(articles)) return [];
   const active = articles.filter(a => {
     if (!a || typeof a !== 'object') return false;
-    // Pour le fichier des rejetés, on accepte les articles même sans champ actif
     if (sourceConfig && sourceConfig.isRejected) {
       return !!(a.url_final || a.url || a.URL || a.titre || a.Titre || a.title);
     }
@@ -1495,7 +1493,7 @@ function createPdfContent() {
   const s = document.createElement('div');
   s.textContent = 'Revue de Presse Hebdomadaire'; s.style.fontSize = '14px'; s.style.color = '#666'; s.style.marginBottom = '10px';
   const srcLabel = document.createElement('div');
-  srcLabel.textContent = 'Source : ' + getActiveSource().label;
+  srcLabel.textContent = 'Source : ' + getActiveSource().arabicLabel + ' (' + getActiveSource().label + ')';
   srcLabel.style.fontSize = '12px'; srcLabel.style.color = '#888';
   h.appendChild(t); h.appendChild(s); h.appendChild(srcLabel); c.appendChild(h);
   appState.filteredArticles.forEach((a, i) => {
