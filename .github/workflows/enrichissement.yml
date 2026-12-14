@@ -7,6 +7,11 @@ on:
 permissions:
   contents: write
 
+# Éviter plusieurs enrichissements simultanés.
+concurrency:
+  group: enrichissement-json
+  cancel-in-progress: false
+
 jobs:
   enrichissement:
     runs-on: ubuntu-latest
@@ -14,24 +19,57 @@ jobs:
     steps:
       - name: Recuperer le depot
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Enrichir les deux fichiers JSON
+      - name: Installer dependances
         run: |
-          python enrichir_json.py --option tous
+          pip install -r requirements.txt
 
-      - name: Enregistrer les JSON enrichis
+      - name: Executer enrichissement
+        run: |
+          python enrichissement.py
+
+      - name: Configurer Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/data_fusionnee.json
-          git add data/data_rejetes.json
+      - name: Synchroniser et publier les modifications
+        run: |
+          git add -A
 
-          git diff --cached --quiet || git commit -m "Enrichissement automatique JSON"
+          if git diff --cached --quiet; then
+            echo "Aucune modification a publier."
+            exit 0
+          fi
 
-          git push
+          git commit -m "Enrichissement automatique JSON"
+
+          for i in 1 2 3 4 5; do
+            echo "Tentative de synchronisation $i"
+
+            git fetch origin main
+
+            if ! git rebase origin/main; then
+              echo "CONFLIT : impossible de fusionner automatiquement."
+              git rebase --abort
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              echo "Publication GitHub reussie."
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          echo "ECHEC : push impossible apres 5 tentatives."
+          exit 1
