@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  aaaa
 <meta name="google-site-verification" content="nkmh-dkvkCtUECBJ541XPZeGnQOxWMxrvmqNhcckXyM" />
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
@@ -74,7 +73,13 @@ body {
 .article-card.is-pdf { border: 1px solid rgba(229,57,53,0.5); }
 .article-image-container { position: relative; width: 100%; height: 170px; background: linear-gradient(45deg, #000428, #004e92); overflow: hidden; }
 .article-image-container img.article-image, .article-image-container > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
-.article-image-container .pdf-preview-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
+/* Aperçu PDF intégré dans les cartes : le navigateur ne télécharge jamais le PDF brut */
+.article-image-container .pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; min-height:190px; overflow:hidden; background:#fff; }
+.pdf-card-preview iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
+.pdf-preview-loading { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#334155; background:#f8fafc; font-size:.9rem; font-weight:700; text-align:center; padding:12px; }
+.pdf-preview-loading .mini-spinner { width:28px; height:28px; border:3px solid #dbeafe; border-top-color:#2563eb; border-radius:50%; animation:spin .8s linear infinite; }
+.pdf-preview-failed { display:none; position:absolute; inset:0; z-index:2; background:#f8fafc; color:#334155; align-items:center; justify-content:center; flex-direction:column; gap:8px; text-align:center; padding:12px; font-size:.85rem; }
+.pdf-preview-failed a { display:inline-block; padding:8px 14px; border-radius:8px; background:#1d4ed8; color:#fff; text-decoration:none; font-weight:700; }
 .pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; background:#f4f4f4; display:flex; align-items:flex-start; justify-content:center; overflow:hidden; }
 .pdf-card-preview canvas { display:block; width:100%; height:auto; max-width:100%; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.18); }
 .pdf-card-preview .pdf-preview-loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:9px; color:#334155; background:#f1f5f9; font-size:.85rem; font-weight:700; }
@@ -151,7 +156,7 @@ body {
   #articles-container { width: 100%; padding: 7px; gap: 10px; }
   .article-card { width: 100%; min-width: 0; border-radius: 10px; }
   .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
-  .article-image-container .pdf-preview-frame { display: block; width: 100%; height: 100%; min-height: 190px; background: #fff; border: 0; transform: translateZ(0); }
+  .article-image-container .pdf-card-preview, .pdf-card-preview iframe { display:block; width:100%; height:100%; min-height:190px; background:#fff; border:0; }
   .article-card.is-pdf .article-image-container { background: #fff; }
   .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
   .theme-badge { max-width: 58%; font-size: .68rem; }
@@ -1022,105 +1027,70 @@ function createArticleCard(article) {
 
 function createPdfCardPreview(pdfUrl, title) {
   const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
-  const safeUrl = String(pdfUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  return `<div class="pdf-card-preview" data-pdf-url="${safeUrl}" aria-label="Aperçu de la première page PDF">
-    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>تحميل الصفحة الأولى...</span></div>
-    <canvas aria-label="${safeTitle}"></canvas>
+  const safeUrl = String(pdfUrl || '').trim();
+  const encoded = encodeURIComponent(safeUrl);
+  // Google Docs Viewer récupère le PDF côté serveur : évite le téléchargement brut
+  // déclenché par certains hébergeurs qui répondent Content-Disposition: attachment.
+  const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encoded;
+  return `<div class="pdf-card-preview" data-pdf-url="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Aperçu de la première page PDF">
+    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض الصفحة الأولى من PDF...</span></div>
+    <iframe title="${safeTitle}" data-viewer-src="${viewerUrl}" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+    <div class="pdf-preview-failed"><span>تعذر عرض المعاينة تلقائياً.</span><a href="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">فتح المستند</a></div>
   </div>`;
-}
-
-function getGooglePdfViewerUrl(url) {
-  return 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent(url);
 }
 
 function observePdfPreview(element) {
   if (!element) return;
-  const cached = pdfPreviewCache.get(element.dataset.pdfUrl);
-  if (cached) { drawCachedPdfPreview(element, cached); return; }
-  if (!('IntersectionObserver' in window)) { loadPdfCardPreview(element); return; }
+  const frame = element.querySelector('iframe[data-viewer-src]');
+  if (!frame || frame.dataset.started === '1') return;
+  const start = () => {
+    if (frame.dataset.started === '1') return;
+    frame.dataset.started = '1';
+    const loading = element.querySelector('.pdf-preview-loading');
+    const failed = element.querySelector('.pdf-preview-failed');
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      if (loading) loading.style.display = 'none';
+      if (failed) failed.style.display = 'flex';
+    }, 25000);
+    frame.addEventListener('load', () => {
+      settled = true;
+      clearTimeout(timer);
+      if (loading) loading.style.display = 'none';
+    }, { once: true });
+    frame.src = frame.dataset.viewerSrc;
+  };
+  if (!('IntersectionObserver' in window)) { start(); return; }
   if (!pdfPreviewObserver) {
     pdfPreviewObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           observer.unobserve(entry.target);
-          loadPdfCardPreview(entry.target);
+          const f = entry.target.querySelector('iframe[data-viewer-src]');
+          if (f && f.dataset.started !== '1') {
+            const box = entry.target;
+            const loading = box.querySelector('.pdf-preview-loading');
+            const failed = box.querySelector('.pdf-preview-failed');
+            f.dataset.started = '1';
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) {
+                if (loading) loading.style.display = 'none';
+                if (failed) failed.style.display = 'flex';
+              }
+            }, 25000);
+            f.addEventListener('load', () => {
+              settled = true; clearTimeout(timer);
+              if (loading) loading.style.display = 'none';
+            }, { once: true });
+            f.src = f.dataset.viewerSrc;
+          }
         }
       });
-    }, { rootMargin: '350px 0px', threshold: 0.01 });
+    }, { rootMargin: '500px 0px', threshold: 0.01 });
   }
   pdfPreviewObserver.observe(element);
-}
-
-function drawCachedPdfPreview(element, cached) {
-  const canvas = element.querySelector('canvas');
-  const loading = element.querySelector('.pdf-preview-loading');
-  if (!canvas) return;
-  canvas.width = cached.width;
-  canvas.height = cached.height;
-  canvas.getContext('2d').drawImage(cached, 0, 0);
-  if (loading) loading.remove();
-}
-
-async function loadPdfCardPreview(element) {
-  const url = element && element.dataset.pdfUrl;
-  if (!url) return;
-  const cached = pdfPreviewCache.get(url);
-  if (cached) { drawCachedPdfPreview(element, cached); return; }
-  if (pdfPreviewInFlight.has(url)) return;
-  if (!window.pdfjsLib) {
-    const loading = element.querySelector('.pdf-preview-loading');
-    if (loading) loading.textContent = 'معاينة PDF غير متاحة';
-    return;
-  }
-
-  pdfPreviewInFlight.add(url);
-  let task = null, doc = null;
-  try {
-    ensurePdfWorker();
-    task = pdfjsLib.getDocument({
-      url, withCredentials: false, disableAutoFetch: true,
-      disableStream: false, rangeChunkSize: 65536
-    });
-    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 20000));
-    doc = await Promise.race([task.promise, timeout]);
-    const page = await doc.getPage(1);
-    const canvas = element.querySelector('canvas');
-    if (!canvas) return;
-
-    const width = Math.max(220, element.clientWidth || 360);
-    const base = page.getViewport({ scale: 1 });
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const scale = Math.min(width / base.width, 1.25) * dpr;
-    const viewport = page.getViewport({ scale });
-    canvas.width = Math.floor(viewport.width);
-    canvas.height = Math.floor(viewport.height);
-    canvas.style.width = '100%';
-    canvas.style.height = 'auto';
-    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-
-    const copy = document.createElement('canvas');
-    copy.width = canvas.width; copy.height = canvas.height;
-    copy.getContext('2d').drawImage(canvas, 0, 0);
-    pdfPreviewCache.set(url, copy);
-    const loading = element.querySelector('.pdf-preview-loading');
-    if (loading) loading.remove();
-    try { page.cleanup(); } catch (_) {}
-  } catch (err) {
-    console.warn('Aperçu PDF indisponible (CORS ou serveur):', url, err);
-    const loading = element.querySelector('.pdf-preview-loading');
-    if (loading) loading.remove();
-    const iframe = document.createElement('iframe');
-    iframe.className = 'pdf-preview-fallback';
-    iframe.loading = 'lazy';
-    iframe.title = 'Aperçu PDF';
-    iframe.referrerPolicy = 'no-referrer';
-    iframe.src = getGooglePdfViewerUrl(url);
-    element.appendChild(iframe);
-  } finally {
-    if (doc) { try { await doc.destroy(); } catch (_) {} }
-    else if (task && task.destroy) { try { await task.destroy(); } catch (_) {} }
-    pdfPreviewInFlight.delete(url);
-  }
 }
 
 function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
