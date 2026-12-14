@@ -151,6 +151,7 @@ body {
 .no-results, .error-state { text-align: center; padding: 40px 15px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; }
 .no-results-icon, .error-icon { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5; }
 .clear-search-btn, .retry-button { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 15px; font-size: 0.95rem; font-weight: 600; min-height: 44px; }
+
 /* ===== OPTIMISATION MOBILE + APERÇU PDF ===== */
 @media (max-width: 480px) {
   html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
@@ -160,15 +161,48 @@ body {
   #articles-container { width: 100%; padding: 7px; gap: 10px; }
   .article-card { width: 100%; min-width: 0; border-radius: 10px; }
   .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
-  /* Sur téléphone, la carte PDF devient une vraie zone de lecture haute.
-     Le lecteur Google intégré conserve les pages du document et son défilement. */
-  .article-card.is-pdf .article-image-container { height:auto; min-height:0; background:#fff; overflow:visible; }
-  .article-card.is-pdf .pdf-card-preview { position:relative; inset:auto; display:block; width:100%; height:min(76vh, 820px); min-height:560px; max-height:820px; overflow:hidden; background:#fff; }
-  .article-card.is-pdf .pdf-card-preview iframe { position:absolute; inset:0; display:block; width:100%; height:100%; min-height:560px; border:0; background:#fff; touch-action:pan-y; }
-  .article-card.is-pdf .pdf-preview-loading, .article-card.is-pdf .pdf-preview-failed { position:absolute; inset:0; }
-  .article-card.is-pdf { content-visibility:visible; contain-intrinsic-size:auto; }
+
+  /* === CORRECTION : APERÇU PDF COMPACT COMME UNE IMAGE === */
+  .article-card.is-pdf .article-image-container {
+    height: clamp(190px, 58vw, 260px) !important;
+    min-height: 190px !important;
+    max-height: 260px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    background: #fff !important;
+  }
+  .article-card.is-pdf .pdf-card-preview {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    display: block !important;
+  }
+  .article-card.is-pdf .pdf-card-preview iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+  }
+  .article-card.is-pdf .pdf-preview-loading,
+  .article-card.is-pdf .pdf-preview-failed {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+  .article-card.is-pdf {
+    content-visibility: auto;
+    contain-intrinsic-size: 300px;
+  }
   .article-card.is-pdf .article-media-logo-overlay, .article-card.is-pdf .article-media-logo-fallback,
-  .article-card.is-pdf .theme-badge, .article-card.is-pdf .pdf-badge-overlay { z-index:6; }
+  .article-card.is-pdf .theme-badge, .article-card.is-pdf .pdf-badge-overlay { z-index: 6; }
+  /* === FIN CORRECTION === */
+
   .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
   .theme-badge { max-width: 58%; font-size: .68rem; }
   .pdf-badge-overlay { top: 7px; left: 7px; }
@@ -231,7 +265,6 @@ body {
 </style>
 </head>
 <body>
-  chaaaaaaaaaaaaaaat
 <header class="app-header">
   <div class="title-search-container">
     <h1 class="main-title"> <img src="images/title.png" alt=" " style="max-width:100%;height:auto;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}"></h1>
@@ -1428,4 +1461,3 @@ document.addEventListener('DOMContentLoaded', initApp);
 </script>
 </body>
 </html>
-```[cite: 1]
