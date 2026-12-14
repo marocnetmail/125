@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
       # 1. Récupération du dépôt
       - name: Recuperer le depot
         uses: actions/checkout@v4
@@ -23,38 +24,43 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      # 2. Installation Python
+      # 2. Installation Python SANS CACHE
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
-      # 3. Mise à jour des outils Python
-      - name: Mettre a jour pip
+      # 3. Installation des outils
+      - name: Installer les dependances
         run: |
           python -m pip install --upgrade pip setuptools wheel
 
-      # 4. Installation automatique des dépendances
-      - name: Installer les dependances Python
-        run: |
-          if [ -f requirements.txt ]; then
-            echo "Installation depuis requirements.txt"
-            pip install -r requirements.txt
-          else
-            echo "Aucun requirements.txt trouve."
-            echo "Installation des dependances de base."
-            pip install requests urllib3 certifi charset-normalizer
-          fi
+          pip install requests
+          pip install urllib3
+          pip install certifi
+          pip install charset-normalizer
+          pip install beautifulsoup4
+          pip install lxml
+          pip install python-dateutil
 
-      # 5. Vérification Python
-      - name: Verifier les dependances
+      # 4. Vérification
+      - name: Verifier Python
         run: |
           python --version
           pip list
 
-      # 6. Exécution du script
-      - name: Executer enrichissement JSON
+      # 5. Vérifier la présence du script
+      - name: Verifier le script
+        run: |
+          if [ ! -f enrichissement.py ]; then
+            echo "ERREUR : enrichissement.py introuvable."
+            echo "Contenu du dépôt :"
+            find . -maxdepth 3 -type f
+            exit 1
+          fi
+
+      # 6. Exécution Python
+      - name: Executer enrichissement
         run: |
           python enrichissement.py
 
@@ -64,26 +70,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # 8. Synchronisation et publication
+      # 8. Publication sécurisée
       - name: Synchroniser et publier
         run: |
           git add -A
 
           if git diff --cached --quiet; then
-            echo "Aucune modification a publier."
+            echo "Aucune modification."
             exit 0
           fi
 
           git commit -m "Enrichissement automatique JSON"
 
           for i in 1 2 3 4 5; do
-            echo "Tentative $i"
 
             git fetch origin main
 
             if ! git rebase origin/main; then
-              echo "Conflit Git detecte."
               git rebase --abort
+              echo "Conflit Git detecte."
               exit 1
             fi
 
@@ -93,7 +98,8 @@ jobs:
             fi
 
             sleep 3
+
           done
 
-          echo "Echec apres 5 tentatives."
+          echo "Echec publication GitHub."
           exit 1
