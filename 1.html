@@ -204,10 +204,32 @@ html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Sego
 /* ===== VISIONNEUSE PDF.JS UNIQUEMENT (SANS IFRAME NATIF NI GOOGLE VIEWER) ===== */
 #pdf-viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.97); z-index: 1100; flex-direction: column; }
 #pdf-viewer.active { display: flex; }
+#pdf-viewer { width:100vw; height:100dvh; }
+#pdf-viewer .pdf-canvas-area { flex:1 1 auto; min-height:0; padding:0; overflow:hidden; }
+#pdf-native-frame { flex:1 1 auto; width:100%; height:100%; min-height:0; }
+#pdf-viewer.native-pdf-mode #pdf-native-frame { display:block !important; }
+#pdf-viewer.native-pdf-mode #pdf-canvas,
+#pdf-viewer.native-pdf-mode #pdf-progress,
+#pdf-viewer.native-pdf-mode #pdf-error { display:none !important; }
+#pdf-viewer.native-pdf-mode #pdf-prev,
+#pdf-viewer.native-pdf-mode #pdf-next,
+#pdf-viewer.native-pdf-mode #pdf-zoom-out,
+#pdf-viewer.native-pdf-mode #pdf-zoom-in,
+#pdf-viewer.native-pdf-mode #pdf-fit-width,
+#pdf-viewer.native-pdf-mode #pdf-page-info,
+#pdf-viewer.native-pdf-mode #pdf-zoom-info { display:none !important; }
+#pdf-viewer.native-pdf-mode .pdf-toolbar { flex-wrap:nowrap; }
+#pdf-viewer.native-pdf-mode .pdf-title { flex:1 1 auto; min-width:0; text-align:right; order:0; }
+@media (max-width:600px) {
+  #pdf-viewer .pdf-toolbar { padding:6px; gap:5px; }
+  #pdf-viewer .pdf-btn { min-width:38px; min-height:38px; }
+  #pdf-viewer .pdf-title { font-size:.78rem; }
+}
 .pdf-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; padding-top: calc(8px + env(safe-area-inset-top)); background: #0a1a33; border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; flex-wrap: wrap; justify-content: center; }
 .pdf-toolbar .pdf-title { flex: 1 1 100%; font-size: 0.85rem; font-weight: 700; color: #fff; text-align: center; padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; order: -1; }
 .pdf-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; min-width: 40px; min-height: 40px; padding: 6px 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit; }
 .pdf-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.pdf-original-toolbar-link { flex:0 0 auto; min-width:auto; white-space:nowrap; background:#176b45; border-color:#2d9b69; text-decoration:none; }
 .pdf-btn.close-pdf { background: var(--accent-1); border-color: var(--accent-1); }
 .pdf-page-info { color: #fff; font-size: 0.82rem; font-weight: 700; padding: 0 8px; min-width: 80px; text-align: center; }
 .pdf-zoom-info { color: var(--accent-2); font-size: 0.8rem; font-weight: 700; padding: 0 6px; min-width: 50px; text-align: center; }
@@ -237,7 +259,7 @@ html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Sego
   cursor:pointer;
 }
 .article-card.is-pdf .article-image-container {
-  position:relative; inset:auto; width:100%; height:218px; flex:0 0 218px;
+  position:relative; inset:auto; width:100%; height:436px; flex:0 0 436px;
   background:#171923;
 }
 .article-card.is-pdf .time-ago { bottom:10px; }
@@ -285,7 +307,7 @@ html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Sego
 .article-card.is-pdf .article-card-footer { pointer-events:none; }
 .article-card.is-pdf .article-card-footer .pdf-consult-btn { pointer-events:auto; }
 @media (max-width:520px) {
-  .article-card.is-pdf .article-image-container { height:200px; flex-basis:200px; }
+  .article-card.is-pdf .article-image-container { height:400px; flex-basis:400px; }
   .pdf-inline-shell { inset:39px 8px 7px; }
   .pdf-inline-controls { bottom:47px; inset-inline:12px; }
   .pdf-inline-open { bottom:6px; inset-inline:12px; width:calc(100% - 24px); }
@@ -392,6 +414,7 @@ html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Sego
 
 <div id="pdf-viewer" aria-label="قارئ PDF">
   <div class="pdf-toolbar">
+    <a class="pdf-btn pdf-original-toolbar-link" id="pdf-original-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">↗ فتح الملف الأصلي</a>
     <div class="pdf-title" id="pdf-title">المستند</div>
     <button class="pdf-btn" id="pdf-prev" title="الصفحة السابقة">‹</button>
     <span class="pdf-page-info" id="pdf-page-info">1 / 1</span>
@@ -404,6 +427,9 @@ html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Sego
     <button class="pdf-btn close-pdf" id="pdf-close" title="إغلاق">✕</button>
   </div>
   <div class="pdf-canvas-area" id="pdf-canvas-area">
+    <iframe id="pdf-native-frame" title="Lecteur PDF intégré"
+      style="display:none;width:100%;height:100%;min-height:0;border:0;background:#fff;"
+      referrerpolicy="no-referrer"></iframe>
     <canvas id="pdf-canvas"></canvas>
     <div class="pdf-progress-overlay" id="pdf-progress">
       <div class="loading-spinner"></div>
@@ -414,7 +440,6 @@ html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Sego
       <div class="error-msg" id="pdf-error-msg">تعذر عرض ملف PDF عبر العارض المدمج (قد يكون السبب قيود CORS على الخادم).</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
         <button class="pdf-btn" id="pdf-retry">إعادة المحاولة</button>
-        <a class="pdf-btn" id="pdf-original-link" href="#" target="_blank" rel="noopener noreferrer">فتح الملف الأصلي</a>
         <button class="pdf-btn" id="pdf-close-error">إغلاق</button>
       </div>
     </div>
@@ -1478,6 +1503,9 @@ function openFullPdf(url, title = 'PDF') {
 function openPdfViewer(url, title) {
   const safeUrl = normalizePdfCandidate(url);
   if (!safeUrl) return;
+
+  // Le PDF est chargé comme une navigation de document dans le navigateur,
+  // et non via fetch/PDF.js : cela évite les restrictions CORS côté JavaScript.
   pdfState.currentUrl = safeUrl;
   pdfState.title = pdfTitleCache.get(safeUrl) || title || 'PDF';
   pdfState.currentPage = 1;
@@ -1485,21 +1513,30 @@ function openPdfViewer(url, title) {
   pdfState.doc = null;
 
   elements.pdfTitle.textContent = pdfState.title;
-  elements.pdfViewer.classList.add('active');
+  elements.pdfViewer.classList.add('active', 'native-pdf-mode');
   document.body.style.overflow = 'hidden';
-  elements.pdfProgress.style.display = 'flex';
+  elements.pdfProgress.style.display = 'none';
   elements.pdfError.style.display = 'none';
-  elements.pdfPageInfo.textContent = '1 / …';
-  elements.pdfZoomInfo.textContent = '100%';
-  if (elements.pdfOriginalLink) elements.pdfOriginalLink.href = safeUrl;
-  elements.pdfPrev.disabled = true;
-  elements.pdfNext.disabled = true;
-  loadPdfDocument(safeUrl);
+  elements.pdfPageInfo.textContent = '';
+  elements.pdfZoomInfo.textContent = '';
+  if (elements.pdfOriginalLink) {
+    elements.pdfOriginalLink.href = safeUrl;
+    elements.pdfOriginalLink.style.display = 'inline-flex';
+    elements.pdfOriginalLink.setAttribute('aria-label', 'فتح الملف PDF الأصلي في علامة تبويب جديدة');
+  }
+
+  const nativeFrame = document.getElementById('pdf-native-frame');
+  if (nativeFrame) {
+    nativeFrame.src = 'about:blank';
+    requestAnimationFrame(() => { nativeFrame.src = safeUrl; });
+  }
 }
 
 async function closePdfViewer() {
-  elements.pdfViewer.classList.remove('active');
+  elements.pdfViewer.classList.remove('active', 'native-pdf-mode');
   document.body.style.overflow = '';
+  const nativeFrame = document.getElementById('pdf-native-frame');
+  if (nativeFrame) nativeFrame.src = 'about:blank';
   if (pdfState.renderTask) {
     try { pdfState.renderTask.cancel(); } catch (_) {}
     pdfState.renderTask = null;
@@ -1509,6 +1546,10 @@ async function closePdfViewer() {
   }
   pdfState.doc = null;
   pdfState.currentUrl = '';
+  if (elements.pdfOriginalLink) {
+    elements.pdfOriginalLink.href = '#';
+    elements.pdfOriginalLink.style.display = 'none';
+  }
   const ctx = elements.pdfCanvas.getContext('2d');
   if (ctx) ctx.clearRect(0, 0, elements.pdfCanvas.width, elements.pdfCanvas.height);
 }
@@ -1575,7 +1616,7 @@ function showPdfViewerError(message) {
 function classifyPdfError(error) {
   const message = String(error && (error.message || error.name) || '');
   if (/cors|cross-origin|fetch|network|failed to fetch/i.test(message))
-    return 'خطأ في الاتصال بالخادم أو قيود CORS. افتح الملف الأصلي من الرابط أدناه.';
+    return 'تعذر الوصول إلى ملف PDF. جرّب فتحه مباشرة في نافذة جديدة من زر «فتح الملف الأصلي».';
   if (/timeout|abort/i.test(message))
     return 'انتهت مهلة تحميل المستند. تحقق من الاتصال ثم أعد المحاولة أو افتح الملف الأصلي.';
   if (/worker/i.test(message))
