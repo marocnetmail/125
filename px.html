@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="google-site-verification" content="nkmh-dkvkCtUECBJ541XPZeGnQOxWMxrvmqNhcckXyM" />
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#001122">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="مراجعة الصحافة الأسبوعية">
+<title>مراجعة الصحافة الأسبوعية</title>
+<link rel="icon" type="image/png" href="images1/00011.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --primary: #1a73e8; --primary-dark: #0d5cb6; --background: #001122;
+  --card-bg: #001a44; --text: #ffffff; --text-secondary: #cccccc;
+  --accent-1: #FF6B6B; --accent-2: #4ECDC4; --accent-3: #FFD166;
+  --pdf-color: #e53935; --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --radius: 8px; --transition: all 0.2s ease;
+}
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--background); color: var(--text); line-height: 1.4;
+  overflow-x: hidden; min-height: 100vh; -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; padding: 0; margin: 0;
+  -webkit-overflow-scrolling: touch;
+}
+.app-header {
+  background: #001122; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  padding-top: calc(8px + env(safe-area-inset-top));
+}
+.main-title { font-size: 1.25rem; font-weight: 900; color: white; line-height: 1.2; text-align: center; margin-bottom: 10px; padding: 0 5px; }
+.filters-container { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+.search-container { width: 100%; }
+.search-wrapper { display: flex; align-items: center; background: rgba(255,255,255,0.1); border-radius: 10px; padding: 4px; border: 1px solid rgba(255,255,255,0.15); }
+.search-icon { padding: 0 10px; color: var(--text-secondary); font-size: 1rem; }
+#search-input { flex: 1; padding: 12px 8px 12px 0; background: transparent; border: none; color: var(--text); font-size: 16px; outline: none; font-family: inherit; text-align: right; direction: rtl; width: 100%; }
+#search-input::placeholder { color: rgba(255,255,255,0.5); }
+.clear-search { padding: 8px 12px; color: var(--text-secondary); font-size: 1.1rem; background: none; border: none; cursor: pointer; display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.advanced-search-toggle { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); color: var(--accent-2); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); min-height: 44px; }
+.advanced-search-toggle:active { background: rgba(255,255,255,0.12); }
+.advanced-search-toggle .arrow { transition: transform 0.3s ease; }
+.advanced-search-toggle.active .arrow { transform: rotate(180deg); }
+.advanced-filters { display: none; flex-direction: column; gap: 10px; margin-top: 8px; padding: 12px; background: rgba(0,26,68,0.4); border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+.advanced-filters.active { display: flex; }
+.date-filters { display: flex; flex-direction: column; gap: 8px; }
+.date-group { display: flex; align-items: center; gap: 8px; }
+.date-label { font-size: 0.85rem; font-weight: 600; color: var(--accent-3); min-width: 50px; }
+.date-input-wrapper { flex: 1; background: rgba(255,255,255,0.1); border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); }
+.date-input { width: 100%; padding: 12px; background: transparent; border: none; color: var(--text); font-size: 16px; outline: none; text-align: right; direction: rtl; }
+.period-presets { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.period-presets::-webkit-scrollbar { display: none; }
+.preset-btn { background: rgba(255,255,255,0.1); color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 40px; transition: var(--transition); }
+.preset-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+.action-buttons { display: flex; gap: 8px; margin-top: 8px; }
+.clear-filters-btn, .download-pdf-btn { flex: 1; padding: 12px 8px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; border: none; cursor: pointer; text-align: center; color: white; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; transition: var(--transition); }
+.clear-filters-btn { background: linear-gradient(135deg, var(--accent-1), #ff5252); }
+.download-pdf-btn { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+.download-pdf-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#loading-indicator { text-align: center; padding: 40px 15px; color: var(--text-secondary); }
+.loading-spinner { width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--primary); border-radius: 50%; margin: 0 auto 15px; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#articles-container { padding: 8px; display: flex; flex-direction: column; gap: 12px; max-width: 100%; margin: 0 auto; }
+.article-card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s ease; content-visibility: auto; contain-intrinsic-size: 300px; }
+.article-card:active { transform: scale(0.985); }
+.article-card.is-pdf { border: 1px solid rgba(229,57,53,0.5); }
+.article-image-container { position: relative; width: 100%; height: 170px; background: linear-gradient(45deg, #000428, #004e92); overflow: hidden; }
+.article-image-container img.article-image, .article-image-container > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+.article-image-container .pdf-preview-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
+.article-media-logo-overlay { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; padding: 0; object-fit: contain; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
+.article-media-logo-fallback { position: absolute; bottom: 8px; left: 8px; width: 42px; height: 42px; border-radius: 0; background: transparent !important; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: none !important; z-index: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.75)); }
+.theme-badge { position: absolute; top: 8px; right: 8px; padding: 4px 10px; font-size: 0.72rem; font-weight: 800; border-radius: 14px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(78,205,196,0.92); color: white; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.pdf-badge-overlay { position: absolute; top: 8px; left: 8px; padding: 4px 10px; font-size: 0.7rem; font-weight: 800; border-radius: 14px; background: rgba(229,57,53,0.95); color: #fff; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.4); z-index: 2; }
+.time-ago { position: absolute; top: 8px; left: 8px; padding: 3px 8px; background: rgba(0,0,0,0.75); color: rgba(255,255,255,0.95); font-size: 0.7rem; font-weight: 600; border-radius: 10px; }
+.pdf-badge-overlay ~ .time-ago { top: 42px; }
+.article-card-footer { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.article-main-title { font-size: 0.95rem; font-weight: 900; color: white; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+.article-date-footer { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--text-secondary); padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08); }
+.article-date-footer .date-icon { color: var(--accent-1); }
+.pdf-consult-btn { margin-top: 6px; padding: 10px 14px; background: linear-gradient(135deg, #e53935, #b71c1c); color: white; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; transition: var(--transition); font-family: inherit; }
+.pdf-consult-btn:active { transform: scale(0.96); }
+.pagination-container { display: flex; justify-content: center; align-items: center; padding: 12px 8px; gap: 4px; margin-top: 10px; flex-wrap: wrap; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.pagination-btn { background: rgba(255,255,255,0.1); color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 8px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-width: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.pagination-btn:active:not(:disabled) { background: var(--primary); }
+.pagination-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.pagination-numbers { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.pagination-number { background: rgba(255,255,255,0.1); color: var(--text); border: 1px solid rgba(255,255,255,0.2); width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+.pagination-number.active { background: var(--primary); border-color: var(--primary); color: white; }
+.pagination-info { font-size: 0.78rem; color: var(--text-secondary); width: 100%; text-align: center; margin-top: 6px; }
+#article-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); z-index: 1000; }
+.overlay-container { width: 100%; height: 100%; display: flex; flex-direction: column; }
+.overlay-header-extended { padding: 12px; padding-top: calc(12px + env(safe-area-inset-top)); background: rgba(0,26,68,0.95); border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
+.overlay-header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.overlay-title { font-size: 1rem; font-weight: 900; color: white; flex: 1; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.close-overlay { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-1); border: none; color: white; font-size: 1.5rem; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.overlay-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.article-frame-container { flex: 1; position: relative; background: white; }
+#article-frame { width: 100%; height: 100%; border: none; display: block; }
+/* ===== PDF VIEWER ===== */
+#pdf-viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.97); z-index: 1100; flex-direction: column; }
+#pdf-viewer.active { display: flex; }
+.pdf-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; padding-top: calc(8px + env(safe-area-inset-top)); background: #0a1a33; border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; flex-wrap: wrap; justify-content: center; }
+.pdf-toolbar .pdf-title { flex: 1 1 100%; font-size: 0.85rem; font-weight: 700; color: #fff; text-align: center; padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; order: -1; }
+.pdf-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; min-width: 40px; min-height: 40px; padding: 6px 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: var(--transition); font-family: inherit; }
+.pdf-btn:active:not(:disabled) { background: var(--primary); }
+.pdf-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.pdf-btn.close-pdf { background: var(--accent-1); border-color: var(--accent-1); }
+.pdf-page-info { color: #fff; font-size: 0.82rem; font-weight: 700; padding: 0 8px; min-width: 80px; text-align: center; white-space: nowrap; }
+.pdf-zoom-info { color: var(--accent-2); font-size: 0.8rem; font-weight: 700; padding: 0 6px; min-width: 50px; text-align: center; }
+.pdf-canvas-area { flex: 1; overflow: auto; background: #2a2a2a; position: relative; display: flex; justify-content: center; align-items: flex-start; padding: 10px; -webkit-overflow-scrolling: touch; }
+#pdf-canvas { max-width: 100%; height: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.6); background: #fff; display: block; }
+.pdf-progress-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.85); color: #fff; gap: 12px; z-index: 5; }
+.pdf-progress-overlay .loading-spinner { width: 44px; height: 44px; }
+.pdf-error-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.92); color: #fff; gap: 14px; padding: 20px; text-align: center; z-index: 5; }
+.pdf-error-overlay .error-icon { font-size: 2.5rem; }
+.pdf-error-overlay .error-msg { font-size: 0.95rem; color: #ff8a80; max-width: 320px; line-height: 1.5; }
+.pdf-error-overlay .pdf-btn { padding: 12px 18px; min-height: 44px; }
+/* Iframe fallback pour PDF bloqués par CORS */
+.pdf-iframe-fallback { width: 100%; height: 100%; border: none; background: #fff; }
+.pdf-iframe-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 4; display: none; background: #fff; }
+.pdf-iframe-container.active { display: block; }
+.stats-bar { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: rgba(0,26,68,0.6); border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.8rem; color: var(--text-secondary); }
+.results-count { font-weight: 600; color: var(--accent-2); }
+.active-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.filter-tag { background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 10px; font-size: 0.72rem; display: flex; align-items: center; gap: 4px; }
+.remove-filter { background: none; border: none; color: var(--accent-1); font-size: 1.1rem; cursor: pointer; padding: 0 2px; line-height: 1; min-width: 24px; min-height: 24px; }
+.scroll-top { position: fixed; bottom: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%; background: var(--primary); color: white; border: none; font-size: 1.2rem; cursor: pointer; display: none; z-index: 99; box-shadow: 0 2px 10px rgba(0,0,0,0.4); transition: var(--transition); }
+.scroll-top:active { transform: scale(0.9); }
+.no-results, .error-state { text-align: center; padding: 40px 15px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; }
+.no-results-icon, .error-icon { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5; }
+.clear-search-btn, .retry-button { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 15px; font-size: 0.95rem; font-weight: 600; min-height: 44px; }
+/* ===== OPTIMISATION MOBILE + APERÇU PDF ===== */
+@media (max-width: 480px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .app-header { padding-left: 10px; padding-right: 10px; }
+  .main-title { font-size: clamp(1rem, 5vw, 1.25rem); margin-bottom: 8px; }
+  .main-title img { max-width: min(88vw, 360px) !important; max-height: 72px; object-fit: contain; }
+  #articles-container { width: 100%; padding: 7px; gap: 10px; }
+  .article-card { width: 100%; min-width: 0; border-radius: 10px; }
+  .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
+  .article-image-container .pdf-preview-frame { display: block; width: 100%; height: 100%; min-height: 190px; background: #fff; border: 0; transform: translateZ(0); }
+  .article-card.is-pdf .article-image-container { background: #fff; }
+  .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
+  .theme-badge { max-width: 58%; font-size: .68rem; }
+  .pdf-badge-overlay { top: 7px; left: 7px; }
+  .article-card-footer { padding: 10px; gap: 8px; }
+  .article-main-title { font-size: .98rem; line-height: 1.5; -webkit-line-clamp: 4; overflow-wrap: anywhere; }
+  .pdf-consult-btn { width: 100%; min-height: 46px; font-size: .92rem; }
+  .filters-container { gap: 7px; }
+  .action-buttons { gap: 6px; }
+  .clear-filters-btn, .download-pdf-btn { font-size: .82rem; padding: 10px 6px; }
+  .stats-bar { padding: 8px; }
+  .pdf-toolbar { gap: 5px; padding: 7px 6px; padding-top: calc(7px + env(safe-area-inset-top)); }
+  .pdf-toolbar .pdf-title { flex: 1 1 100%; max-width: 100%; font-size: .8rem; }
+  .pdf-btn { min-width: 38px; min-height: 42px; padding: 6px 8px; font-size: .78rem; }
+  .pdf-page-info { min-width: 62px; font-size: .75rem; }
+  .pdf-zoom-info { min-width: 42px; font-size: .75rem; }
+  .pdf-canvas-area { padding: 4px; }
+  #pdf-canvas { max-width: 100%; height: auto; }
+  .pagination-container { gap: 5px; }
+}
+
+@media (min-width: 481px) {
+  .main-title { font-size: 1.6rem; }
+  .article-image-container { height: 200px; }
+  .article-main-title { font-size: 1.05rem; }
+  .article-media-logo-overlay, .article-media-logo-fallback { width: 38px; height: 38px; }
+  .date-filters { flex-direction: row; align-items: center; }
+  .period-presets { justify-content: center; }
+  #articles-container { padding: 12px; gap: 14px; }
+  .pdf-toolbar .pdf-title { flex: 1 1 auto; text-align: right; order: 0; }
+}
+@media (min-width: 769px) {
+  .main-title { font-size: 1.9rem; }
+  .article-image-container { height: 240px; }
+  .article-main-title { font-size: 1.15rem; }
+  #articles-container { max-width: 800px; gap: 16px; }
+  .article-media-logo-overlay, .article-media-logo-fallback { width: 44px; height: 44px; }
+  .overlay-container { max-width: 900px; margin: 20px auto; height: calc(100vh - 40px); border-radius: 10px; overflow: hidden; }
+  .overlay-title { font-size: 1.2rem; }
+  .pdf-toolbar { padding: 10px 16px; }
+}
+@media (min-width: 1025px) {
+  .article-image-container { height: 270px; }
+  .article-main-title { font-size: 1.25rem; }
+  .article-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+  .pdf-consult-btn:hover { background: linear-gradient(135deg, #ef5350, #c62828); }
+}
+@media (hover: none) and (pointer: coarse) {
+  .clear-filters-btn:active, .download-pdf-btn:active, .preset-btn:active, .pagination-btn:active, .pagination-number:active { transform: scale(0.94); }
+  .article-card:active { transform: scale(0.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  .app-header, .filters-container, .scroll-top, .close-overlay, .pagination-container, .period-presets, .download-pdf-btn, .stats-bar, #pdf-viewer, #article-overlay { display: none !important; }
+  body { background: white; color: black; }
+  #articles-container { display: block; padding: 0; }
+  .article-card { break-inside: avoid; margin-bottom: 20px; box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* ==========================================================
+   NOUVELLE PRESENTATION — STYLE MAGAZINE MOBILE
+   Les identifiants et les traitements de données existants sont conservés.
+   ========================================================== */
+:root {
+  --background: #f2f2f2;
+  --card-bg: #111827;
+  --primary: #202bb4;
+  --primary-dark: #17218f;
+  --text: #ffffff;
+  --text-secondary: #e5e7eb;
+  --shadow: 0 2px 7px rgba(0,0,0,.16);
+}
+body { background:#f2f2f2; color:#171717; }
+.app-header {
+  position:sticky; top:0; z-index:500;
+  padding:0; background:#202bb4; border:0;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.topbar {
+  direction:ltr;
+  min-height:76px; height:76px;
+  display:grid; grid-template-columns:48px minmax(0,1fr) 48px 48px;
+  align-items:center; gap:4px;
+  padding:0 10px; padding-top:env(safe-area-inset-top);
+}
+.header-icon-button {
+  width:46px; height:48px; border:0; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  background:transparent; color:#fff; font-family:Arial,sans-serif;
+  font-size:2.05rem; line-height:1; cursor:pointer;
+  -webkit-appearance:none; appearance:none;
+}
+.header-icon-button:active { background:rgba(255,255,255,.15); transform:scale(.95); }
+.header-icon-button svg { width:31px; height:31px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; display:block; }
+.menu-button { font-size:2rem; }
+.refresh-header-button { font-size:2.25rem; }
+.main-title {
+  margin:0; padding:0; min-width:0; height:66px;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:1.15rem; font-weight:900; text-align:center;
+  direction:rtl; overflow:hidden; white-space:nowrap;
+}
+.main-title img { display:block; width:auto; max-width:min(100%,190px); max-height:54px; object-fit:contain; }
+.filters-container {
+  display:none; position:absolute; top:100%; right:0; left:0;
+  z-index:510; margin:0; padding:12px 14px 16px;
+  flex-direction:column; gap:10px;
+  background:#17218f; color:#fff;
+  border-top:1px solid rgba(255,255,255,.2);
+  box-shadow:0 9px 18px rgba(0,0,0,.25);
+  max-height:calc(100dvh - 76px); overflow-y:auto;
+}
+.filters-container.open { display:flex; }
+.search-wrapper { background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.28); border-radius:7px; padding:3px 5px; }
+.search-icon { color:#fff; font-size:1.45rem; }
+#search-input { color:#fff; padding:11px 7px; }
+#search-input::placeholder { color:rgba(255,255,255,.72); }
+.clear-search { color:#fff; }
+.advanced-search-toggle {
+  margin:0; color:#fff; border:1px solid rgba(255,255,255,.28);
+  border-radius:7px; background:rgba(255,255,255,.10);
+}
+.advanced-filters { background:rgba(0,0,0,.14); border:1px solid rgba(255,255,255,.15); border-radius:8px; }
+.date-label { color:#fff; }
+.date-input-wrapper { background:rgba(255,255,255,.12); }
+.date-input { color:#fff; color-scheme:dark; }
+.preset-btn { border-radius:6px; }
+.sync-info { font-size:.75rem; color:rgba(255,255,255,.78); text-align:center; margin-top:8px; }
+#articles-container {
+  width:100%; max-width:980px; margin:0 auto;
+  padding:8px; display:flex; flex-direction:column; gap:9px;
+}
+.article-card {
+  position:relative; display:block; width:100%; min-width:0;
+  aspect-ratio:1.40 / 1; height:auto; min-height:0;
+  overflow:hidden; border:0; border-radius:0;
+  background:#111827; box-shadow:var(--shadow);
+  isolation:isolate;
+}
+.article-card:active { transform:scale(.992); }
+.article-card.is-pdf { border:0; }
+.article-image-container {
+  position:absolute; inset:0; width:100%; height:100%;
+  background:#202020; overflow:hidden;
+}
+.article-image-container::after {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.02) 28%,rgba(0,0,0,.14) 48%,rgba(0,0,0,.84) 100%);
+}
+.article-image-container img.article-image,
+.article-image-container > img:first-child {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.article-media-logo-overlay, .article-media-logo-fallback { display:none !important; }
+.theme-badge {
+  position:absolute; z-index:3; top:13px; right:13px;
+  max-width:65%; padding:7px 14px;
+  border-radius:4px; background:rgba(159,157,48,.96);
+  color:#fff; font-size:.9rem; font-weight:900;
+  box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+.theme-badge.theme-sport { background:rgba(159,157,48,.97); }
+.theme-badge.theme-economy { background:rgba(41,76,164,.97); }
+.theme-badge.theme-media { background:rgba(169,35,88,.97); }
+.theme-badge.theme-default { background:rgba(32,43,180,.95); }
+.pdf-badge-overlay {
+  position:absolute; z-index:3; top:13px; left:13px;
+  padding:6px 11px; border-radius:4px;
+}
+.time-ago {
+  position:absolute; z-index:3; top:auto; left:auto; right:17px; bottom:91px;
+  padding:0; background:transparent; border-radius:0;
+  color:#fff; font-size:.85rem; font-weight:700;
+  text-shadow:0 1px 4px rgba(0,0,0,.8);
+}
+.pdf-badge-overlay ~ .time-ago { top:auto; bottom:91px; }
+.article-card-footer {
+  position:absolute; z-index:3; right:0; bottom:0; left:0;
+  padding:12px 17px 16px;
+  display:flex; flex-direction:column; gap:7px;
+  background:transparent; pointer-events:none;
+}
+.article-main-title {
+  color:#fff; font-size:clamp(1.22rem,4.6vw,1.85rem);
+  font-weight:900; line-height:1.42; text-align:right;
+  text-shadow:0 2px 5px rgba(0,0,0,.75);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; text-overflow:ellipsis; overflow-wrap:anywhere;
+}
+.article-date-footer { display:none; }
+.pdf-consult-btn { pointer-events:auto; width:100%; }
+.article-card.is-pdf .article-card-footer { background:linear-gradient(transparent,rgba(0,0,0,.25)); }
+.pagination-container {
+  background:#f2f2f2; margin:0; padding:14px 8px calc(16px + env(safe-area-inset-bottom));
+}
+.pagination-btn, .pagination-number { color:#202020; background:#fff; border:1px solid #ddd; }
+.pagination-number.active, .pagination-btn:active:not(:disabled) { color:#fff; background:#202bb4; border-color:#202bb4; }
+.scroll-top { background:#202bb4; }
+#loading-indicator { color:#555; }
+.no-results, .error-state { color:#555; }
+@media (max-width:480px) {
+  .topbar { direction:ltr; height:72px; min-height:72px; grid-template-columns:43px minmax(0,1fr) 43px 43px; padding-left:5px; padding-right:5px; }
+  .header-icon-button { width:42px; height:46px; font-size:1.9rem; }
+  .main-title { height:62px; font-size:1rem; }
+  .main-title img { max-width:min(100%,165px); max-height:48px; }
+  .filters-container { max-height:calc(100dvh - 72px); }
+  #articles-container { padding:6px 5px; gap:8px; }
+  .article-card { aspect-ratio:1.40 / 1; border-radius:0; }
+  .theme-badge { top:11px; right:11px; padding:6px 12px; font-size:.82rem; }
+  .pdf-badge-overlay { top:11px; left:11px; }
+  .time-ago, .pdf-badge-overlay ~ .time-ago { right:13px; bottom:79px; font-size:.78rem; }
+  .article-card-footer { padding:9px 13px 13px; }
+  .article-main-title { font-size:clamp(1.15rem,5vw,1.55rem); line-height:1.42; -webkit-line-clamp:2; }
+  .pdf-consult-btn { font-size:.88rem; min-height:42px; }
+}
+@media (min-width:769px) {
+  #articles-container { max-width:1000px; padding:12px; gap:14px; }
+  .article-card { aspect-ratio:1.55 / 1; }
+  .article-card-footer { padding:18px 24px 22px; }
+  .article-main-title { font-size:1.85rem; }
+  .time-ago, .pdf-badge-overlay ~ .time-ago { right:24px; bottom:108px; font-size:1rem; }
+}
+@media print {
+  .app-header, .scroll-top, .pagination-container, #pdf-viewer, #article-overlay { display:none !important; }
+  #articles-container { max-width:none; padding:0; }
+  .article-card { aspect-ratio:auto; height:280px; margin-bottom:16px; break-inside:avoid; }
+  .article-card-footer { background:linear-gradient(transparent,rgba(0,0,0,.8)); }
+}
+
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="topbar">
+    <button class="header-icon-button menu-button" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <h1 class="main-title">
+      <img src="images/title.png" alt="المستجدات الصحفية"
+        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}">
+    </h1>
+    <button class="header-icon-button" id="header-search-toggle" type="button" aria-label="البحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+    <button class="header-icon-button refresh-header-button" id="refresh-btn" type="button" aria-label="تحديث البيانات" title="تحديث البيانات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.35-5.65L20 7"/></svg></button>
+  </div>
+
+  <div class="filters-container" id="filters-container">
+    <div class="search-container">
+      <div class="search-wrapper">
+        <div class="search-icon">⌕</div>
+        <input type="text" id="search-input" placeholder="بحث في المقالات..." autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="clear-search" id="clear-search" aria-label="مسح البحث">✕</button>
+      </div>
+    </div>
+    <button class="advanced-search-toggle" id="advanced-search-toggle" type="button">
+      <span>البحث والتصفية المتقدمة</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="advanced-filters" id="advanced-filters">
+      <div class="date-filters">
+        <div class="date-group">
+          <span class="date-label">من:</span>
+          <div class="date-input-wrapper"><input type="date" id="start-date" class="date-input" aria-label="تاريخ البداية"></div>
+        </div>
+        <div class="date-group">
+          <span class="date-label">إلى:</span>
+          <div class="date-input-wrapper"><input type="date" id="end-date" class="date-input" aria-label="تاريخ النهاية"></div>
+        </div>
+      </div>
+      <div class="period-presets">
+        <button class="preset-btn" data-period="week" type="button">أسبوعي</button>
+        <button class="preset-btn" data-period="biweekly" type="button">نصف شهري</button>
+        <button class="preset-btn" data-period="month" type="button">شهري</button>
+      </div>
+      <div class="action-buttons">
+        <button class="clear-filters-btn" id="clear-filters" type="button"><span>🗑️</span><span>مسح الكل</span></button>
+        <button class="download-pdf-btn" id="download-pdf-btn" type="button"><span>📄</span><span>تحميل PDF</span></button>
+      </div>
+      <div id="sync-info" class="sync-info"></div>
+    </div>
+  </div>
+</header>
+
+<main id="articles-container">
+  <div id="loading-indicator">
+    <div class="loading-spinner"></div>
+    <p>جاري تحميل المقالات...</p>
+  </div>
+</main>
+
+<div class="pagination-container" id="pagination-container" style="display: none;">
+  <button class="pagination-btn" id="first-btn" title="الصفحة الأولى">««</button>
+  <button class="pagination-btn" id="prev-btn" title="الصفحة السابقة">‹</button>
+  <div class="pagination-numbers" id="pagination-numbers"></div>
+  <button class="pagination-btn" id="next-btn" title="الصفحة التالية">›</button>
+  <button class="pagination-btn" id="last-btn" title="الصفحة الأخيرة">»»</button>
+  <div class="pagination-info" id="pagination-info">الصفحة 1 من 1</div>
+</div>
+
+<button class="scroll-top" id="scroll-top" aria-label="العودة للأعلى">↑</button>
+
+<div id="article-overlay">
+  <div class="overlay-container">
+    <div class="overlay-header-extended">
+      <div class="overlay-header-top">
+        <div class="overlay-title" id="overlay-article-title"></div>
+        <button class="close-overlay" id="close-overlay" aria-label="إغلاق">×</button>
+      </div>
+    </div>
+    <div class="overlay-content">
+      <div class="article-frame-container">
+        <iframe id="article-frame" title="محتوى المقال"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pdf-viewer" aria-label="قارئ PDF">
+  <div class="pdf-toolbar">
+    <div class="pdf-title" id="pdf-title">المستند</div>
+    <button class="pdf-btn" id="pdf-prev" title="الصفحة السابقة">‹</button>
+    <span class="pdf-page-info" id="pdf-page-info">1 / 1</span>
+    <button class="pdf-btn" id="pdf-next" title="الصفحة التالية">›</button>
+    <button class="pdf-btn" id="pdf-zoom-out" title="تصغير">−</button>
+    <span class="pdf-zoom-info" id="pdf-zoom-info">100%</span>
+    <button class="pdf-btn" id="pdf-zoom-in" title="تكبير">+</button>
+    <button class="pdf-btn" id="pdf-fit-width" title="ملاءمة العرض">↔</button>
+    <button class="pdf-btn" id="pdf-fullscreen" title="ملء الشاشة">⛶</button>
+    <button class="pdf-btn" id="pdf-download" title="تحميل">⬇</button>
+    <button class="pdf-btn" id="pdf-open-tab" title="فتح في تبويب جديد">↗</button>
+    <button class="pdf-btn close-pdf" id="pdf-close" title="إغلاق">✕</button>
+  </div>
+  <div class="pdf-canvas-area" id="pdf-canvas-area">
+    <canvas id="pdf-canvas"></canvas>
+    <div class="pdf-iframe-container" id="pdf-iframe-container">
+      <iframe class="pdf-iframe-fallback" id="pdf-iframe" title="Lecteur PDF natif" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+    </div>
+    <div class="pdf-progress-overlay" id="pdf-progress">
+      <div class="loading-spinner"></div>
+      <div>جاري تحميل المستند...</div>
+    </div>
+    <div class="pdf-error-overlay" id="pdf-error" style="display:none;">
+      <div class="error-icon">⚠️</div>
+      <div class="error-msg" id="pdf-error-msg">تعذر تحميل ملف PDF.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button class="pdf-btn" id="pdf-retry">إعادة المحاولة</button>
+        <button class="pdf-btn" id="pdf-open-tab-error">فتح في تبويب جديد</button>
+        <button class="pdf-btn" id="pdf-close-error">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pdf-temp-container"></div>
+
+<script>
+// ===== CONFIGURATION GITHUB =====
+const GITHUB_CONFIG = {
+    owner: "marocnetmail", repo: "125", branch: "main",
+    jsonPath: "data/data_fusionnee.json",
+    githubUrl: "https://github.com/marocnetmail/125/blob/main/data/data_fusionnee.json",
+    rawUrl: "https://raw.githubusercontent.com/marocnetmail/125/main/data/data_fusionnee.json",
+    apiUrl: "https://api.github.com/repos/marocnetmail/125/contents/data/data_fusionnee.json?ref=main"
+};
+const GITHUB_REPO_BASE = "https://raw.githubusercontent.com/marocnetmail/125/main/";
+const GITHUB_IMAGES_BASE = GITHUB_REPO_BASE + "images3/";
+
+const CONFIG = {
+  jsonUrl: GITHUB_CONFIG.rawUrl + '?t=' + Date.now(),
+  maxArticles: 1000,
+  imagesBasePath: GITHUB_IMAGES_BASE,
+  imageFallbackPaths: [GITHUB_REPO_BASE + "images3/", GITHUB_REPO_BASE + "images/", GITHUB_REPO_BASE + "images1/", GITHUB_REPO_BASE + "images2/", "images3/", "images/"],
+  debounceDelay: 300,
+  articlesPerPage: 10
+};
+
+const sources = [
+ {name:"La Vie Éco",domain:"lavieeco.com"},{name:"Yabiladi",domain:"yabiladi.com",logo:"https://static.yabiladi.com/images_new/logo_2_yab_inter.png"},
+ {name:"Al3omk",domain:"al3omk.com"},{name:"Howiyapress",domain:"howiyapress.com"},{name:"Hadat.ma",domain:"hadat.ma"},
+ {name:"Alayam24",domain:"alayam24.com"},{name:"Maroc4.ma",domain:"maroc4.ma"},{name:"Le12.ma",domain:"le12.ma"},
+ {name:"Hespress",domain:"hespress.com",logo:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Hespress-logo.png"},
+ {name:"Industries.ma",domain:"industries.ma"},{name:"Laquotidienne.ma",domain:"laquotidienne.ma"},{name:"Madar21",domain:"madar21.com"},
+ {name:"Thevoice.ma",domain:"thevoice.ma"},{name:"Lakome2",domain:"lakome2.com"},{name:"Assahifa",domain:"assahifa.com"},
+ {name:"Le360",domain:"le360.ma"},{name:"Infomediaire.net",domain:"infomediaire.net"},{name:"L'Opinion",domain:"lopinion.ma"},
+ {name:"Challenge.ma",domain:"challenge.ma"},{name:"Ecoactu.ma",domain:"ecoactu.ma"},{name:"Fnh.ma",domain:"fnh.ma"},
+ {name:"Maroc Hebdo",domain:"maroc-hebdo.press.ma"},{name:"Aabbir.com",domain:"aabbir.com"},{name:"Chouftv",domain:"chouftv.ma"},
+ {name:"Alakhbar.press.ma",domain:"alakhbar.press.ma"},{name:"Hibazoom",domain:"hibazoom.com"},{name:"Leseco.ma",domain:"leseco.ma"},
+ {name:"SGG",domain:"sgg.gov.ma"},{name:"Imperium.plus",domain:"imperium.plus"},{name:"Alaoual.com",domain:"alaoual.com"},
+ {name:"Intelligencia.ma",domain:"intelligencia.ma"},{name:"Flasheconomie.com",domain:"flasheconomie.com"},{name:"7news.ma",domain:"7news.ma"},
+ {name:"Fesnews.net",domain:"fesnews.media"},{name:"Laverite.ma",domain:"laverite.ma"},{name:"Portailsudmaroc.com",domain:"portailsudmaroc.com"},
+ {name:"Actu-maroc.com",domain:"actu-maroc.com"},{name:"Anbaetv.ma",domain:"anbaetv.ma"},{name:"Expresstv.ma",domain:"expresstv.ma"},
+ {name:"Rissala24.info",domain:"rissala24.info"},{name:"Tanja24.com",domain:"tanja24.com"},{name:"Mamlakapress.com",domain:"mamlakapress.com"},
+ {name:"Almaghribialyaoum.com",domain:"almaghribialyaoum.com"},{name:"I3lamtv.com",domain:"i3lamtv.com"},{name:"Cawalisse.com",domain:"cawalisse.com"},
+ {name:"Journal24.ma",domain:"journal24.ma"},{name:"Attasiaa.com",domain:"attasiaa.com"},{name:"Lessentielinfo.com",domain:"lessentielinfo.com"},
+ {name:"Ihata.ma",domain:"ihata.ma"},{name:"Lodj.ma",domain:"lodj.ma"}
+];
+
+const mediaLogoCache = {};
+const pdfTitleCache = new Map();
+
+let appState = {
+  articles: [], filteredArticles: [], searchQuery: '', startDate: null, endDate: null,
+  isLoading: true, currentPage: 1, activePeriod: 'month', advancedSearchVisible: false, lastSync: null
+};
+
+const pdfState = {
+  doc: null, currentPage: 1, totalPages: 0, scale: 1.0,
+  currentUrl: '', title: '', rendering: false, pendingPage: null,
+  useIframeFallback: false
+};
+
+const elements = {
+  filtersContainer: document.getElementById('filters-container'),
+  menuToggle: document.getElementById('menu-toggle'),
+  headerSearchToggle: document.getElementById('header-search-toggle'),
+  searchInput: document.getElementById('search-input'),
+  clearSearch: document.getElementById('clear-search'),
+  startDate: document.getElementById('start-date'),
+  endDate: document.getElementById('end-date'),
+  clearFilters: document.getElementById('clear-filters'),
+  articlesContainer: document.getElementById('articles-container'),
+  articleOverlay: document.getElementById('article-overlay'),
+  closeOverlay: document.getElementById('close-overlay'),
+  articleFrame: document.getElementById('article-frame'),
+  overlayArticleTitle: document.getElementById('overlay-article-title'),
+  loadingIndicator: document.getElementById('loading-indicator'),
+  scrollTop: document.getElementById('scroll-top'),
+  paginationContainer: document.getElementById('pagination-container'),
+  firstBtn: document.getElementById('first-btn'),
+  prevBtn: document.getElementById('prev-btn'),
+  nextBtn: document.getElementById('next-btn'),
+  lastBtn: document.getElementById('last-btn'),
+  paginationNumbers: document.getElementById('pagination-numbers'),
+  paginationInfo: document.getElementById('pagination-info'),
+  periodPresets: document.querySelectorAll('.preset-btn[data-period]'),
+  downloadPdfBtn: document.getElementById('download-pdf-btn'),
+  pdfTempContainer: document.getElementById('pdf-temp-container'),
+  advancedSearchToggle: document.getElementById('advanced-search-toggle'),
+  advancedFilters: document.getElementById('advanced-filters'),
+  refreshBtn: document.getElementById('refresh-btn'),
+  syncInfo: document.getElementById('sync-info'),
+  pdfViewer: document.getElementById('pdf-viewer'),
+  pdfCanvas: document.getElementById('pdf-canvas'),
+  pdfCanvasArea: document.getElementById('pdf-canvas-area'),
+  pdfProgress: document.getElementById('pdf-progress'),
+  pdfError: document.getElementById('pdf-error'),
+  pdfErrorMsg: document.getElementById('pdf-error-msg'),
+  pdfTitle: document.getElementById('pdf-title'),
+  pdfPageInfo: document.getElementById('pdf-page-info'),
+  pdfZoomInfo: document.getElementById('pdf-zoom-info'),
+  pdfPrev: document.getElementById('pdf-prev'),
+  pdfNext: document.getElementById('pdf-next'),
+  pdfZoomIn: document.getElementById('pdf-zoom-in'),
+  pdfZoomOut: document.getElementById('pdf-zoom-out'),
+  pdfFitWidth: document.getElementById('pdf-fit-width'),
+  pdfFullscreen: document.getElementById('pdf-fullscreen'),
+  pdfDownload: document.getElementById('pdf-download'),
+  pdfOpenTab: document.getElementById('pdf-open-tab'),
+  pdfClose: document.getElementById('pdf-close'),
+  pdfOpenTabError: document.getElementById('pdf-open-tab-error'),
+  pdfCloseError: document.getElementById('pdf-close-error'),
+  pdfRetry: document.getElementById('pdf-retry'),
+  pdfIframeContainer: document.getElementById('pdf-iframe-container'),
+  pdfIframe: document.getElementById('pdf-iframe')
+};
+
+async function initApp() {
+  setupEventListeners();
+  setupPeriodPresets();
+  setupAdvancedSearchToggle();
+  setupPdfViewer();
+  await loadArticles();
+}
+
+function setupAdvancedSearchToggle() {
+  elements.advancedSearchToggle.addEventListener('click', function() {
+    appState.advancedSearchVisible = !appState.advancedSearchVisible;
+    if (appState.advancedSearchVisible) {
+      elements.advancedFilters.classList.add('active');
+      elements.advancedSearchToggle.classList.add('active');
+    } else {
+      elements.advancedFilters.classList.remove('active');
+      elements.advancedSearchToggle.classList.remove('active');
+    }
+  });
+}
+
+function setupPeriodPresets() {
+  elements.periodPresets.forEach(btn => {
+    btn.addEventListener('click', function() { setPeriod(this.getAttribute('data-period')); });
+  });
+}
+
+function setPeriod(period) {
+  let referenceDate = new Date();
+  if (appState.articles.length > 0) {
+    const dates = appState.articles.map(a => parseArticleDate(a.date_heure)).filter(d => d && !isNaN(d));
+    if (dates.length > 0) referenceDate = new Date(Math.max(...dates));
+  }
+  const startDate = new Date(referenceDate);
+  elements.endDate.value = referenceDate.toISOString().split('T')[0];
+  switch(period) {
+    case 'week': startDate.setDate(referenceDate.getDate() - 7); break;
+    case 'biweekly': startDate.setDate(referenceDate.getDate() - 15); break;
+    case 'month': startDate.setDate(referenceDate.getDate() - 30); break;
+    default: startDate.setDate(referenceDate.getDate() - 30);
+  }
+  elements.startDate.value = startDate.toISOString().split('T')[0];
+  appState.startDate = elements.startDate.value;
+  appState.endDate = elements.endDate.value;
+  appState.activePeriod = period;
+  appState.currentPage = 1;
+  elements.periodPresets.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-period') === period));
+  filterArticles();
+}
+
+function setupEventListeners() {
+  // Le bouton menu affiche les outils de recherche et de filtrage existants.
+  if (elements.menuToggle && elements.filtersContainer) {
+    elements.menuToggle.addEventListener('click', () => {
+      const opened = elements.filtersContainer.classList.toggle('open');
+      elements.menuToggle.setAttribute('aria-expanded', String(opened));
+    });
+  }
+  // La loupe ouvre le même panneau puis place le curseur dans la recherche.
+  if (elements.headerSearchToggle && elements.filtersContainer) {
+    elements.headerSearchToggle.addEventListener('click', () => {
+      elements.filtersContainer.classList.add('open');
+      if (elements.menuToggle) elements.menuToggle.setAttribute('aria-expanded', 'true');
+      window.setTimeout(() => elements.searchInput && elements.searchInput.focus(), 80);
+    });
+  }
+  // Fermer le panneau en cliquant hors de l'en-tête.
+  document.addEventListener('click', (event) => {
+    if (elements.filtersContainer && elements.filtersContainer.classList.contains('open') &&
+        !event.target.closest('.app-header')) {
+      elements.filtersContainer.classList.remove('open');
+      if (elements.menuToggle) elements.menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  elements.searchInput.addEventListener('input', function(e) {
+    appState.searchQuery = e.target.value;
+    elements.clearSearch.style.display = appState.searchQuery ? 'flex' : 'none';
+    debounce(filterArticles, CONFIG.debounceDelay)();
+  });
+  elements.clearSearch.addEventListener('click', () => {
+    elements.searchInput.value = ''; appState.searchQuery = '';
+    elements.clearSearch.style.display = 'none'; filterArticles();
+  });
+  elements.startDate.addEventListener('change', function() {
+    appState.startDate = this.value; appState.activePeriod = 'custom';
+    updatePeriodButtons(); filterArticles();
+  });
+  elements.endDate.addEventListener('change', function() {
+    appState.endDate = this.value; appState.activePeriod = 'custom';
+    updatePeriodButtons(); filterArticles();
+  });
+  elements.clearFilters.addEventListener('click', () => {
+    elements.searchInput.value = ''; appState.searchQuery = '';
+    elements.clearSearch.style.display = 'none'; setPeriod('month');
+  });
+  elements.closeOverlay.addEventListener('click', closeArticleOverlay);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (elements.pdfViewer.classList.contains('active')) closePdfViewer();
+      else closeArticleOverlay();
+    }
+  });
+  elements.scrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => {
+    elements.scrollTop.style.display = window.scrollY > 300 ? 'flex' : 'none';
+  }, {passive: true});
+  elements.firstBtn.addEventListener('click', () => goToPage(1));
+  elements.prevBtn.addEventListener('click', () => goToPage(appState.currentPage - 1));
+  elements.nextBtn.addEventListener('click', () => goToPage(appState.currentPage + 1));
+  elements.lastBtn.addEventListener('click', () => goToPage(getTotalPages()));
+  elements.downloadPdfBtn.addEventListener('click', generatePDF);
+  elements.refreshBtn.addEventListener('click', () => {
+    CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
+    loadArticles(true);
+  });
+  document.addEventListener('touchstart', function() {}, {passive: true});
+}
+
+function updatePeriodButtons() { elements.periodPresets.forEach(btn => btn.classList.remove('active')); }
+
+function parseArticleDate(dateString) {
+  if (!dateString) return null;
+  try {
+    if (dateString.includes('T')) {
+      const d = new Date(dateString);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    const [datePart, timePart] = dateString.split(' ');
+    const [day, month, year] = datePart.split('/');
+    const [hours, minutes] = timePart ? timePart.split(':') : [0, 0];
+    return new Date(year, month - 1, day, hours, minutes);
+  } catch (e) { return null; }
+}
+
+function formatDateToDDMMYYYY(dateString) {
+  if (!dateString) return '';
+  try {
+    if (dateString.includes('T')) {
+      const d = new Date(dateString);
+      if (isNaN(d.getTime())) return '';
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    }
+    const [datePart] = dateString.split(' ');
+    const [day, month, year] = datePart.split('/');
+    return `${day.padStart(2,'0')}/${month.padStart(2,'0')}/${year}`;
+  } catch (e) { return dateString || ''; }
+}
+
+function getTimeAgo(dateString) {
+  if (!dateString) return '';
+  try {
+    const d = parseArticleDate(dateString);
+    if (!d) return '';
+    const diffDays = Math.floor((new Date() - d) / (1000*60*60*24));
+    if (diffDays === 0) return 'اليوم';
+    if (diffDays === 1) return 'أمس';
+    if (diffDays > 0 && diffDays < 7) return `منذ ${diffDays} أيام`;
+    if (diffDays >= 7 && diffDays < 30) return `منذ ${Math.floor(diffDays/7)} أسبوع`;
+    return formatDateToDDMMYYYY(dateString);
+  } catch (e) { return ''; }
+}
+
+function isDateInRange(articleDate, startDate, endDate) {
+  if (!articleDate) return true;
+  const articleDateObj = parseArticleDate(articleDate);
+  if (!articleDateObj) return true;
+  if (!startDate && !endDate) return true;
+  const start = startDate ? new Date(startDate) : null;
+  const end = endDate ? new Date(endDate) : null;
+  if (start) start.setHours(0,0,0,0);
+  if (end) end.setHours(23,59,59,999);
+  if (start && articleDateObj < start) return false;
+  if (end && articleDateObj > end) return false;
+  return true;
+}
+
+function getTotalPages() { return Math.ceil(appState.filteredArticles.length / CONFIG.articlesPerPage) || 1; }
+function getCurrentPageArticles() {
+  const s = (appState.currentPage - 1) * CONFIG.articlesPerPage;
+  return appState.filteredArticles.slice(s, s + CONFIG.articlesPerPage);
+}
+function goToPage(page) {
+  const t = getTotalPages();
+  if (page < 1 || page > t) return;
+  appState.currentPage = page; displayArticles(); updatePagination();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updatePagination() {
+  const t = getTotalPages(), c = appState.currentPage;
+  if (t <= 1) { elements.paginationContainer.style.display = 'none'; return; }
+  elements.paginationContainer.style.display = 'flex';
+  elements.firstBtn.disabled = c === 1;
+  elements.prevBtn.disabled = c === 1;
+  elements.nextBtn.disabled = c === t;
+  elements.lastBtn.disabled = c === t;
+  elements.paginationInfo.textContent = `الصفحة ${c} من ${t}`;
+  elements.paginationNumbers.innerHTML = '';
+  let sp = Math.max(1, c - 2), ep = Math.min(t, sp + 4);
+  if (ep - sp < 4) sp = Math.max(1, ep - 4);
+  for (let i = sp; i <= ep; i++) {
+    const b = document.createElement('div');
+    b.className = `pagination-number ${i === c ? 'active' : ''}`;
+    b.textContent = i;
+    b.addEventListener('click', () => goToPage(i));
+    elements.paginationNumbers.appendChild(b);
+  }
+}
+
+function normalizeDomain(str) {
+  if (!str) return '';
+  return String(str).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').trim();
+}
+
+function findMedia(article) {
+  if (!article) return null;
+  for (const src of [article.source_media, article.source, article.Source].filter(Boolean)) {
+    const n = normalizeDomain(src);
+    if (!n) continue;
+    let f = sources.find(s => normalizeDomain(s.domain) === n);
+    if (f) return f;
+    f = sources.find(s => n.includes(normalizeDomain(s.domain)) || normalizeDomain(s.domain).includes(n));
+    if (f) return f;
+    f = sources.find(s => s.name.toLowerCase() === String(src).toLowerCase());
+    if (f) return f;
+  }
+  const url = article.url_final || article.url || article.URL;
+  if (url) {
+    try {
+      const host = normalizeDomain(new URL(url).hostname);
+      if (host) {
+        const f = sources.find(s => {
+          const d = normalizeDomain(s.domain);
+          return host === d || host.endsWith('.' + d) || d.endsWith('.' + host);
+        });
+        if (f) return f;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+function getMediaLogo(article) {
+  if (!article) return null;
+  const media = findMedia(article);
+  const key = media ? media.domain : (article.source_media || article.source || '_unknown');
+  if (mediaLogoCache[key] !== undefined) return mediaLogoCache[key];
+  let logo = null;
+  if (media && media.logo) logo = media.logo;
+  else if (media && media.domain) logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(media.domain)}&sz=64`;
+  else {
+    const url = article.url_final || article.url || article.URL;
+    if (url) { try { logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(url).hostname)}&sz=64`; } catch (e) {} }
+  }
+  mediaLogoCache[key] = logo;
+  return logo;
+}
+
+function getMediaName(article) {
+  const m = findMedia(article);
+  return m ? m.name : (article.source_media || article.source || article.Source || 'مصدر غير معروف');
+}
+
+// ===== DÉTECTION PDF =====
+function isPdfUrl(url) {
+  if (!url) return false;
+  try {
+    const u = new URL(String(url).trim(), window.location.href);
+    const path = decodeURIComponent(u.pathname || '').toLowerCase();
+    const query = (u.search || '').toLowerCase();
+    return path.endsWith('.pdf') || /(?:^|[?&])(format|type|ext)=pdf(?:&|$)/i.test(query);
+  } catch (e) {
+    return /\.pdf(?:[?#]|$)/i.test(String(url).trim());
+  }
+}
+function getPdfUrl(article) {
+  if (!article) return null;
+  const candidates = [
+    article.pdf_url, article.url_pdf, article.fichier_pdf,
+    article.document_url, article.url_document,
+    article.url_final, article.url, article.URL
+  ];
+  for (const candidate of candidates) {
+    if (candidate && isPdfUrl(candidate)) {
+      try {
+        const u = new URL(String(candidate).trim(), window.location.href);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch (e) {}
+    }
+  }
+  return null;
+}
+
+// ===== EXTRACTION DU TITRE PDF (MOBILE) =====
+function ensurePdfWorker() {
+  if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+}
+
+async function extractTitleFromPdfUrl(url) {
+  if (!url) return null;
+  if (pdfTitleCache.has(url)) return pdfTitleCache.get(url);
+
+  if (!window.pdfjsLib) {
+    await new Promise(resolve => setTimeout(resolve, 400));
+  }
+  if (!window.pdfjsLib) return null;
+  ensurePdfWorker();
+
+  let doc = null;
+  try {
+    const loadingTask = pdfjsLib.getDocument({
+      url: url,
+      withCredentials: false,
+      disableAutoFetch: true,
+      disableStream: false
+    });
+    const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000));
+    doc = await Promise.race([loadingTask.promise, timeoutPromise]);
+
+    let regeneratedTitle = '';
+    try {
+      const meta = await doc.getMetadata();
+      if (meta && meta.info && typeof meta.info.Title === 'string') {
+        const metaTitle = meta.info.Title.trim();
+        if (metaTitle && !/^untitled$/i.test(metaTitle) && !/\.pdf$/i.test(metaTitle)) {
+          regeneratedTitle = metaTitle;
+        }
+      }
+    } catch (_) {}
+
+    if (!regeneratedTitle && doc.numPages >= 1) {
+      const page = await doc.getPage(1);
+      const textContent = await page.getTextContent();
+      const lines = textContent.items
+        .map(item => (item && item.str ? item.str.trim() : ''))
+        .filter(Boolean);
+      const joined = lines.join(' ').replace(/\s+/g, ' ').trim();
+      if (joined) {
+        regeneratedTitle = joined.slice(0, 140);
+      }
+    }
+
+    if (regeneratedTitle) {
+      pdfTitleCache.set(url, regeneratedTitle);
+      return regeneratedTitle;
+    }
+  } catch (err) {
+    console.warn('Titre PDF non extrait:', url, err);
+  } finally {
+    if (doc) {
+      try { await doc.destroy(); } catch (_) {}
+    }
+  }
+  return null;
+}
+
+// ===== IMAGE =====
+function getPlaceholderSvg(source, isPdf = false) {
+  const label = (source || 'GMS Veille').replace(/[<>&"']/g, '');
+  const icon = isPdf ? '📄' : '📰';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${isPdf ? '#7f1d1d' : '#003366'}"/><stop offset="100%" stop-color="${isPdf ? '#1a0000' : '#000d1a'}"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><text x="50%" y="28%" fill="rgba(255,255,255,0.25)" font-size="26" text-anchor="middle" font-family="sans-serif">${icon}</text><text x="50%" y="45%" fill="rgba(255,255,255,0.35)" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+function getArticleImageCandidates(article) {
+  if (!article) return [];
+  const c = [];
+  if (article.img_url) {
+    const r = String(article.img_url).trim();
+    if (/^(https?:\/\/|data:)/i.test(r)) c.push(r);
+    else if (r) { const cl = r.replace(/^\/+/, ''); c.push(GITHUB_REPO_BASE + cl, cl); }
+  }
+  if (article.image_url) {
+    const r = String(article.image_url).trim();
+    if (/^(https?:\/\/|data:)/i.test(r)) c.push(r);
+    else if (r) { const cl = r.replace(/^\/+/, ''); c.push(GITHUB_REPO_BASE + cl, cl); }
+  }
+  if (article.image_url_resolue && /^https?:\/\//i.test(article.image_url_resolue)) c.push(article.image_url_resolue.trim());
+  if (article.image_brute) {
+    const r = String(article.image_brute).trim();
+    if (/^(https?:\/\/|data:)/i.test(r)) c.push(r);
+    else if (r) {
+      const n = r.replace(/^\/+/, '').replace(/^images3\//i, '');
+      CONFIG.imageFallbackPaths.forEach(b => c.push(b + n));
+      const ne = n.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+      if (ne !== n) ['.jpg','.jpeg','.png','.webp'].forEach(ext => c.push(CONFIG.imagesBasePath + ne + ext));
+    }
+  }
+  return [...new Set(c)];
+}
+
+window.handleImageFallback = function(imgEl, placeholderSrc) {
+  try {
+    const list = JSON.parse(imgEl.getAttribute('data-fallbacks') || '[]');
+    const idx = parseInt(imgEl.getAttribute('data-fallback-idx') || '0', 10) + 1;
+    if (idx < list.length) {
+      imgEl.setAttribute('data-fallback-idx', String(idx));
+      imgEl.src = list[idx];
+      return;
+    }
+  } catch (e) {}
+  imgEl.onerror = null;
+  imgEl.src = placeholderSrc;
+};
+
+function createImageElement(candidates, title, source, isPdf) {
+  const first = Array.isArray(candidates) ? candidates[0] : candidates;
+  const ph = getPlaceholderSvg(source, isPdf);
+  if (!first) return `<img src="${ph}" alt="placeholder" style="width:100%;height:100%;object-fit:cover;">`;
+  const list = Array.isArray(candidates) ? candidates : [candidates];
+  const enc = JSON.stringify(list).replace(/"/g, '&quot;');
+  const safe = ph.replace(/'/g, "&#39;");
+  return `<img src="${first}" data-fallbacks="${enc}" data-fallback-idx="0" alt="${(title||'صورة المقال').replace(/"/g,'&quot;')}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImageFallback(this, '${safe}')">`;
+}
+
+// ===== CHARGEMENT INSTANTANÉ DES DONNÉES =====
+async function loadArticles(forceRefresh = false) {
+  try {
+    showLoading(true);
+    if (forceRefresh) CONFIG.jsonUrl = GITHUB_CONFIG.rawUrl + '?t=' + Date.now();
+    const r = await fetch(CONFIG.jsonUrl, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    appState.articles = processArticleData(data);
+    appState.lastSync = new Date();
+    updateSyncInfo();
+    setPeriod(appState.activePeriod || 'month');
+  } catch (e) {
+    console.error('❌', e);
+    showError('تعذر تحميل المقالات. يرجى المحاولة مرة أخرى.');
+  } finally { showLoading(false); }
+}
+
+function updateSyncInfo() {
+  if (appState.lastSync && elements.syncInfo) {
+    const d = appState.lastSync;
+    elements.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('ar-EG')} ${d.toLocaleTimeString('ar-EG')}`;
+  }
+}
+
+function processArticleData(articles) {
+  if (!Array.isArray(articles)) return [];
+  const active = articles.filter(a => {
+    if (!a || typeof a !== 'object') return false;
+    const isActive = a.actif === true || a.actif === "TRUE" || a.actif === "true" ||
+                     a.visible === true || a.visible === "TRUE" || a.visible === "true" || a.actif === undefined;
+    return isActive && !!(a.url_final || a.url || a.URL);
+  });
+  active.sort((a, b) => {
+    const da = parseArticleDate(a["date/heure"] || a["Date/Heure"] || a.date_heure || "");
+    const db = parseArticleDate(b["date/heure"] || b["Date/Heure"] || b.date_heure || "");
+    if (!da && !db) return 0;
+    if (!da) return 1;
+    if (!db) return -1;
+    return db - da;
+  });
+  const seen = new Set(), out = [];
+  for (const a of active) {
+    const id = a.id || a.ID || a.Id;
+    if (id) { if (seen.has(String(id))) continue; seen.add(String(id)); }
+    const url = a.url_final || a.url || a.URL || "";
+    let source = a.source_media || a.Source || a.source || "مصدر غير معروف";
+    if (!a.source_media && !a.Source && !a.source && url) { try { source = new URL(url).hostname.replace('www.',''); } catch (e) {} }
+    const pdfUrl = getPdfUrl({
+      pdf_url: a.pdf_url, url_pdf: a.url_pdf, fichier_pdf: a.fichier_pdf,
+      document_url: a.document_url, url_document: a.url_document,
+      url_final: a.url_final, url: a.url, URL: a.URL
+    });
+    out.push({
+      visible: true, id: id || null,
+      date_heure: a["date/heure"] || a["Date/Heure"] || a.date_heure || "",
+      titre: a.titre || a.Titre || a.title || "بدون عنوان",
+      source, theme: a["thème"] || a.Thème || a.theme || a.categorie || a.Categorie || "",
+      mots_cles: a["mots-clés"] || a["Mots-clés"] || a.mots_cles || a.keywords || "",
+      langue: a.langue || a.Langue || "", sentiment: a.sentiment || a.Sentiment || "",
+      image_url: a.img_url || a.url_image || a.image_url || a.imageUrl || null,
+      image_brute: a.image_brute || a.image || null,
+      image_url_resolue: a.image_url_resolue || a.image_resolved || null,
+      lien_json: a.Lien_JSON || a.lien_json || null,
+      url: url || "#", is_pdf: !!pdfUrl, pdf_url: pdfUrl || null
+    });
+    if (out.length >= CONFIG.maxArticles) break;
+  }
+  return out;
+}
+
+function filterArticles() {
+  const q = (appState.searchQuery || '').toLowerCase().trim();
+  appState.filteredArticles = appState.articles.filter(a => {
+    let m = true;
+    if (q) {
+      const s = `${a.titre||''} ${a.source||''} ${a.theme||''} ${a.mots_cles||''} ${a.langue||''} ${a.sentiment||''}`.toLowerCase();
+      m = s.includes(q);
+    }
+    return m && isDateInRange(a.date_heure, appState.startDate, appState.endDate);
+  });
+  appState.currentPage = 1;
+  displayArticles(); updatePagination();
+  if (elements.downloadPdfBtn) elements.downloadPdfBtn.disabled = appState.filteredArticles.length === 0;
+}
+
+function clearSearchFilter() { elements.searchInput.value = ''; appState.searchQuery = ''; elements.clearSearch.style.display = 'none'; filterArticles(); }
+function clearDateFilters() { setPeriod('month'); }
+
+function displayArticles() {
+  elements.articlesContainer.innerHTML = '';
+  if (appState.filteredArticles.length === 0) { showNoResults(); return; }
+  const frag = document.createDocumentFragment();
+  getCurrentPageArticles().forEach(a => frag.appendChild(createArticleCard(a)));
+  elements.articlesContainer.appendChild(frag);
+}
+
+function isMobileDevice() {
+  return /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile|BlackBerry/i.test(navigator.userAgent);
+}
+
+function createArticleCard(article) {
+  const card = document.createElement('div');
+  card.className = 'article-card' + (article.is_pdf ? ' is-pdf' : '');
+
+  const isMobile = isMobileDevice();
+
+  // Sur mobile, un iframe PDF ne s'affiche pas : placeholder PDF + chargement PDF.js pour régénérer le titre.
+  const imgEl = article.is_pdf && article.pdf_url
+    ? (isMobile
+        ? `<img src="${getPlaceholderSvg(article.source || 'PDF', true)}" alt="PDF" style="width:100%;height:100%;object-fit:cover;">`
+        : createPdfPreviewElement(article.pdf_url, article.titre))
+    : createImageElement(getArticleImageCandidates(article), article.titre, article.source, false);
+
+  const logo = getMediaLogo(article);
+  const mediaName = getMediaName(article);
+  const logoHtml = logo
+    ? `<img src="${logo}" alt="${mediaName.replace(/"/g,'')}" class="article-media-logo-overlay" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="article-media-logo-fallback" style="display:none;">📰</div>`
+    : `<div class="article-media-logo-fallback">📰</div>`;
+  const themeText = String(article.theme || '').toLowerCase();
+  const themeClass = /رياض|sport/.test(themeText) ? 'theme-sport' :
+    /اقتصاد|économie|economie/.test(themeText) ? 'theme-economy' :
+    /صوت|صورة|video|multimedia/.test(themeText) ? 'theme-media' : 'theme-default';
+  const themeHtml = article.theme ? `<div class="theme-badge ${themeClass}" title="${article.theme.replace(/"/g,'')}">${truncateTitle(article.theme, 25)}</div>` : '';
+  const pdfBadge = article.is_pdf ? `<div class="pdf-badge-overlay">📄 PDF</div>` : '';
+  const dateStr = formatDateToDDMMYYYY(article.date_heure);
+  const dateHtml = dateStr ? `<div class="article-date-footer"><span class="date-icon">📅</span><span>${dateStr}</span></div>` : '';
+  const initialTitle = (article.is_pdf && article.pdf_url && pdfTitleCache.has(article.pdf_url))
+    ? pdfTitleCache.get(article.pdf_url)
+    : (article.titre || 'بدون عنوان');
+  const pdfBtn = article.is_pdf
+    ? `<button class="pdf-consult-btn" data-pdf-url="${encodeURIComponent(article.pdf_url)}" data-pdf-title="${initialTitle.replace(/"/g,'')}">👁️ Consulter le PDF</button>`
+    : '';
+  const timeAgo = getTimeAgo(article.date_heure);
+
+  card.innerHTML = `
+    <div class="article-image-container">
+      ${imgEl}
+      ${logoHtml}
+      ${themeHtml}
+      ${pdfBadge}
+      ${timeAgo ? `<div class="time-ago">${timeAgo}</div>` : ''}
+    </div>
+    <div class="article-card-footer">
+      <h2 class="article-main-title">${truncateTitle(initialTitle, 120)}</h2>
+      ${dateHtml}
+      ${pdfBtn}
+    </div>
+  `;
+
+  const titleEl = card.querySelector('.article-main-title');
+  const btnEl = card.querySelector('.pdf-consult-btn');
+
+  // Sur mobile, charger le PDF en arrière-plan pour régénérer et afficher son titre
+  if (isMobile && article.is_pdf && article.pdf_url && titleEl) {
+    extractTitleFromPdfUrl(article.pdf_url).then((newTitle) => {
+      if (newTitle) {
+        article.titre = newTitle;
+        titleEl.textContent = truncateTitle(newTitle, 120);
+        titleEl.title = newTitle;
+        if (btnEl) btnEl.setAttribute('data-pdf-title', newTitle);
+      }
+    });
+  }
+
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.pdf-consult-btn')) { e.stopPropagation(); openPdfViewer(article.pdf_url, article.titre || 'PDF'); return; }
+    if (article.is_pdf) openPdfViewer(article.pdf_url, article.titre || 'PDF');
+    else openArticleOverlay(article);
+  });
+  return card;
+}
+
+function createPdfPreviewElement(pdfUrl, title) {
+  const safeUrl = String(pdfUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const previewUrl = safeUrl + (safeUrl.includes('#') ? '&' : '#') + 'page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+  const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
+  return `
+    <iframe class="pdf-preview-frame" src="${previewUrl}" title="Aperçu PDF : ${safeTitle}"
+      loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
+`;
+}
+
+function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
+
+function openArticleOverlay(a) {
+  elements.overlayArticleTitle.textContent = a.titre || 'المقال';
+  elements.articleFrame.src = a.url || '#';
+  elements.articleOverlay.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeArticleOverlay() {
+  elements.articleOverlay.style.display = 'none';
+  elements.articleFrame.src = '';
+  document.body.style.overflow = '';
+}
+
+function showLoading(s) { elements.loadingIndicator.style.display = s ? 'block' : 'none'; }
+
+function showNoResults() {
+  elements.articlesContainer.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div><h3>لا توجد نتائج</h3><p>لا توجد مقالات تطابق معايير البحث الخاصة بك</p><button class="clear-search-btn" onclick="document.getElementById('clear-filters').click()">مسح جميع الفلاتر</button></div>`;
+  elements.paginationContainer.style.display = 'none';
+}
+
+function showError(msg) {
+  elements.articlesContainer.innerHTML = `<div class="error-state"><div class="error-icon">⚠️</div><h3>خطأ</h3><p>${msg}</p><button class="retry-button" onclick="loadArticles(true)">إعادة المحاولة</button></div>`;
+  elements.paginationContainer.style.display = 'none';
+}
+
+// ===== PDF VIEWER =====
+function setupPdfViewer() {
+  ensurePdfWorker();
+  elements.pdfPrev.addEventListener('click', () => goToPdfPage(pdfState.currentPage - 1));
+  elements.pdfNext.addEventListener('click', () => goToPdfPage(pdfState.currentPage + 1));
+  elements.pdfZoomIn.addEventListener('click', () => setPdfZoom(pdfState.scale + 0.25));
+  elements.pdfZoomOut.addEventListener('click', () => setPdfZoom(pdfState.scale - 0.25));
+  elements.pdfFitWidth.addEventListener('click', fitPdfToWidth);
+  elements.pdfFullscreen.addEventListener('click', togglePdfFullscreen);
+  elements.pdfDownload.addEventListener('click', () => {
+    if (!pdfState.currentUrl) return;
+    window.open(pdfState.currentUrl, '_blank', 'noopener,noreferrer');
+  });
+  elements.pdfOpenTab.addEventListener('click', openCurrentPdfInTab);
+  elements.pdfClose.addEventListener('click', closePdfViewer);
+  elements.pdfOpenTabError.addEventListener('click', openCurrentPdfInTab);
+  elements.pdfCloseError.addEventListener('click', closePdfViewer);
+  elements.pdfRetry.addEventListener('click', () => {
+    if (pdfState.currentUrl) loadPdfDocument(pdfState.currentUrl);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!elements.pdfViewer.classList.contains('active')) return;
+    if (e.key === 'ArrowRight') goToPdfPage(pdfState.currentPage - 1);
+    if (e.key === 'ArrowLeft') goToPdfPage(pdfState.currentPage + 1);
+    if (e.key === '+' || e.key === '=') setPdfZoom(pdfState.scale + 0.25);
+    if (e.key === '-') setPdfZoom(pdfState.scale - 0.25);
+  });
+}
+
+function openCurrentPdfInTab() {
+  if (!pdfState.currentUrl) return;
+  window.open(pdfState.currentUrl, '_blank', 'noopener');
+}
+
+function openPdfViewer(url, title) {
+  if (!url) { alert('لا يوجد رابط PDF صالح'); return; }
+  pdfState.currentUrl = url;
+  pdfState.title = pdfTitleCache.get(url) || title || 'PDF';
+  pdfState.currentPage = 1;
+  pdfState.scale = 1.0;
+  pdfState.doc = null;
+  pdfState.totalPages = 0;
+  pdfState.useIframeFallback = false;
+
+  elements.pdfTitle.textContent = pdfState.title;
+  elements.pdfViewer.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  elements.pdfProgress.style.display = 'flex';
+  elements.pdfError.style.display = 'none';
+  elements.pdfIframeContainer.classList.remove('active');
+  elements.pdfIframe.src = 'about:blank';
+  elements.pdfPageInfo.textContent = '1 / 1';
+  elements.pdfZoomInfo.textContent = '100%';
+  elements.pdfPrev.disabled = true;
+  elements.pdfNext.disabled = true;
+
+  if (isMobileDevice()) {
+    loadPdfDocument(url);
+  } else {
+    useIframeFallback(url);
+  }
+}
+
+function useIframeFallback(url) {
+  elements.pdfProgress.style.display = 'none';
+  elements.pdfError.style.display = 'none';
+  elements.pdfIframeContainer.classList.add('active');
+  elements.pdfIframe.src = url;
+  pdfState.useIframeFallback = true;
+  elements.pdfPageInfo.textContent = '— / —';
+  elements.pdfZoomInfo.textContent = '—';
+  elements.pdfPrev.disabled = true;
+  elements.pdfNext.disabled = true;
+}
+
+function closePdfViewer() {
+  elements.pdfViewer.classList.remove('active');
+  document.body.style.overflow = '';
+  if (pdfState.doc) { try { pdfState.doc.destroy(); } catch (e) {} }
+  pdfState.doc = null;
+  pdfState.currentUrl = '';
+  elements.pdfIframeContainer.classList.remove('active');
+  elements.pdfIframe.src = 'about:blank';
+  const ctx = elements.pdfCanvas.getContext('2d');
+  if (ctx) ctx.clearRect(0, 0, elements.pdfCanvas.width, elements.pdfCanvas.height);
+}
+
+async function loadPdfDocument(url) {
+  ensurePdfWorker();
+  const attempts = [{ url: url, label: 'direct' }];
+  for (let i = 0; i < attempts.length; i++) {
+    const attempt = attempts[i];
+    try {
+      const loadingTask = pdfjsLib.getDocument({ url: attempt.url, withCredentials: false, disableAutoFetch: false, disableStream: false, httpHeaders: {}, rangeChunkSize: 65536 });
+      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 25000));
+      pdfState.doc = await Promise.race([loadingTask.promise, timeoutPromise]);
+      pdfState.totalPages = pdfState.doc.numPages;
+      pdfState.currentPage = 1;
+      elements.pdfPageInfo.textContent = `1 / ${pdfState.totalPages}`;
+      elements.pdfPrev.disabled = true;
+      elements.pdfNext.disabled = pdfState.totalPages <= 1;
+
+      extractTitleFromPdfUrl(url).then((newTitle) => {
+        if (newTitle && pdfState.currentUrl === url) {
+          pdfState.title = newTitle;
+          elements.pdfTitle.textContent = newTitle;
+        }
+      });
+
+      await renderPdfPage(1);
+      return;
+    } catch (err) {
+      console.warn(`❌ PDF attempt ${attempt.label} failed:`, err.message);
+    }
+  }
+  if (isMobileDevice()) {
+    elements.pdfProgress.style.display = 'none';
+    elements.pdfError.style.display = 'flex';
+    elements.pdfErrorMsg.textContent = 'تعذر عرض ملف PDF مباشرة. يمكنك فتحه في تبويب جديد.';
+    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+    setTimeout(() => { closePdfViewer(); }, 800);
+  } else {
+    useIframeFallback(url);
+  }
+}
+
+async function renderPdfPage(pageNum) {
+  if (!pdfState.doc || pdfState.rendering) {
+    if (pdfState.rendering) pdfState.pendingPage = pageNum;
+    return;
+  }
+  if (pageNum < 1 || pageNum > pdfState.totalPages) return;
+
+  pdfState.rendering = true;
+  elements.pdfProgress.style.display = 'flex';
+  elements.pdfError.style.display = 'none';
+
+  try {
+    const page = await pdfState.doc.getPage(pageNum);
+    const cw = elements.pdfCanvasArea.clientWidth - 20;
+    const vb = page.getViewport({ scale: 1 });
+    const baseScale = cw / vb.width;
+    const scale = Math.max(0.5, baseScale * pdfState.scale);
+    const viewport = page.getViewport({ scale });
+
+    const canvas = elements.pdfCanvas;
+    const ctx = canvas.getContext('2d');
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+
+    await page.render({ canvasContext: ctx, viewport }).promise;
+
+    pdfState.currentPage = pageNum;
+    elements.pdfPageInfo.textContent = `${pageNum} / ${pdfState.totalPages}`;
+    elements.pdfZoomInfo.textContent = `${Math.round(pdfState.scale * 100)}%`;
+    elements.pdfPrev.disabled = pageNum <= 1;
+    elements.pdfNext.disabled = pageNum >= pdfState.totalPages;
+    elements.pdfProgress.style.display = 'none';
+    elements.pdfCanvasArea.scrollTop = 0;
+  } catch (err) {
+    console.error('Render error:', err);
+    useIframeFallback(pdfState.currentUrl);
+  } finally {
+    pdfState.rendering = false;
+    if (pdfState.pendingPage && pdfState.pendingPage !== pdfState.currentPage) {
+      const n = pdfState.pendingPage;
+      pdfState.pendingPage = null;
+      renderPdfPage(n);
+    } else {
+      pdfState.pendingPage = null;
+    }
+  }
+}
+
+function goToPdfPage(p) {
+  if (!pdfState.doc) return;
+  if (p < 1 || p > pdfState.totalPages) return;
+  renderPdfPage(p);
+}
+
+function setPdfZoom(s) {
+  const c = Math.max(0.5, Math.min(3.0, s));
+  if (c === pdfState.scale) return;
+  pdfState.scale = c;
+  renderPdfPage(pdfState.currentPage);
+}
+
+async function fitPdfToWidth() {
+  if (!pdfState.doc) return;
+  pdfState.scale = 1.0;
+  await renderPdfPage(pdfState.currentPage);
+}
+
+function togglePdfFullscreen() {
+  if (!document.fullscreenElement) elements.pdfViewer.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
+}
+
+// ===== EXPORT PDF (revue) =====
+async function generatePDF() {
+  try {
+    if (appState.filteredArticles.length === 0) { alert('لا توجد مقالات لتحميلها'); return; }
+    elements.downloadPdfBtn.disabled = true;
+    const orig = elements.downloadPdfBtn.innerHTML;
+    elements.downloadPdfBtn.innerHTML = '<span>⏳</span><span>جار التوليد...</span>';
+    const pdfContent = createPdfContent();
+    elements.pdfTempContainer.innerHTML = '';
+    elements.pdfTempContainer.appendChild(pdfContent);
+    await waitForImages(pdfContent);
+    const options = {
+      margin: [10,10,10,10],
+      filename: `مراجعة_الصحافة_${new Date().toISOString().split('T')[0]}.pdf`,
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    await html2pdf().set(options).from(pdfContent).save();
+    elements.pdfTempContainer.innerHTML = '';
+    elements.downloadPdfBtn.disabled = false;
+    elements.downloadPdfBtn.innerHTML = orig;
+  } catch (e) {
+    console.error('Erreur PDF:', e);
+    alert('حدث خطأ أثناء إنشاء ملف PDF');
+    elements.downloadPdfBtn.disabled = false;
+    elements.downloadPdfBtn.innerHTML = '<span>📄</span><span>تحميل PDF</span>';
+    if (elements.pdfTempContainer) elements.pdfTempContainer.innerHTML = '';
+  }
+}
+
+function waitForImages(container) {
+  return new Promise((resolve) => {
+    const imgs = container.querySelectorAll('img');
+    let l = 0; const t = imgs.length;
+    if (t === 0) { resolve(); return; }
+    const check = () => { l++; if (l >= t) setTimeout(resolve, 500); };
+    imgs.forEach(img => {
+      if (img.complete) check();
+      else { img.onload = check; img.onerror = check; }
+    });
+    setTimeout(resolve, 5000);
+  });
+}
+
+function createPdfContent() {
+  const c = document.createElement('div');
+  c.style.fontFamily = "'Tajawal', sans-serif"; c.style.direction = 'rtl'; c.style.textAlign = 'right';
+  c.style.padding = '20px'; c.style.background = 'white'; c.style.color = 'black';
+  const h = document.createElement('div');
+  h.style.textAlign = 'center'; h.style.marginBottom = '20px';
+  h.style.borderBottom = '2px solid #1a73e8'; h.style.paddingBottom = '15px';
+  const t = document.createElement('h1');
+  t.textContent = 'مراجعة الصحافة الأسبوعية'; t.style.fontSize = '24px'; t.style.color = '#1a73e8'; t.style.marginBottom = '8px';
+  const s = document.createElement('div');
+  s.textContent = 'Revue de Presse Hebdomadaire'; s.style.fontSize = '14px'; s.style.color = '#666'; s.style.marginBottom = '10px';
+  h.appendChild(t); h.appendChild(s); c.appendChild(h);
+  appState.filteredArticles.forEach((a, i) => {
+    const d = document.createElement('div');
+    d.style.marginBottom = '20px'; d.style.border = '1px solid #ddd'; d.style.borderRadius = '8px';
+    d.style.padding = '15px'; d.style.background = '#f9f9f9';
+    const ti = document.createElement('h2');
+    ti.textContent = `${i+1}. ${a.titre || 'بدون عنوان'}`; ti.style.fontSize = '16px'; ti.style.fontWeight = 'bold'; ti.style.marginBottom = '8px';
+    d.appendChild(ti);
+    const m = document.createElement('div');
+    m.style.fontSize = '12px'; m.style.color = '#666'; m.style.marginBottom = '8px';
+    const fd = formatDateToDDMMYYYY(a.date_heure) || 'تاريخ غير معروف';
+    const mn = getMediaName(a);
+    const pl = a.is_pdf ? ' — 📄 PDF' : '';
+    m.innerHTML = `<div><strong>المصدر:</strong> ${mn}${pl}</div><div><strong>التاريخ:</strong> ${fd}</div>${a.theme ? `<div><strong>الفئة:</strong> ${a.theme}</div>` : ''}${a.langue ? `<div><strong>اللغة:</strong> ${a.langue}</div>` : ''}${a.sentiment ? `<div><strong>المشاعر:</strong> ${a.sentiment}</div>` : ''}`;
+    d.appendChild(m);
+    if (a.mots_cles) {
+      const kws = a.mots_cles.split(',').map(k => k.trim()).filter(k => k);
+      if (kws.length) {
+        const kw = document.createElement('div');
+        kw.style.display = 'flex'; kw.style.flexWrap = 'wrap'; kw.style.gap = '5px'; kw.style.marginTop = '8px';
+        kws.forEach(k => {
+          const sp = document.createElement('span');
+          sp.textContent = k; sp.style.background = '#1a73e8'; sp.style.color = 'white';
+          sp.style.padding = '3px 10px'; sp.style.borderRadius = '10px'; sp.style.fontSize = '11px';
+          kw.appendChild(sp);
+        });
+        d.appendChild(kw);
+      }
+    }
+    c.appendChild(d);
+  });
+  return c;
+}
+
+function debounce(fn, w) {
+  let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), w); };
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
+```[cite: 1]
