@@ -490,7 +490,7 @@ body { background:#f2f2f2; color:#171717; }
 </style>
 </head>
 <body>
-a
+
 <!-- ===== BARRE DE PROGRESSION POUR CHANGEMENT DE MENU ===== -->
 <div id="menu-progress-bar" role="progressbar" aria-label="جاري التحديث">
   <div class="progress-fill" id="menu-progress-fill"></div>
@@ -1645,64 +1645,66 @@ function createArticleCard(article) {
   return card;
 }
 
-// ===== FONCTIONS D'AFFICHAGE DU FICHIER PDF DANS LE CADRE (DEPUIS TEST2) =====
+// ===== FONCTIONS D'AFFICHAGE DU FICHIER PDF DANS LE CADRE (RENDU PDF.JS) =====
 function createPdfCardPreview(pdfUrl, title) {
   const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
   const safeUrl = String(pdfUrl || '').trim();
-  return `<div class="pdf-card-preview" data-pdf-url="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Aperçu du document PDF">
-    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض ملف PDF...</span></div>
-    <iframe title="${safeTitle}" data-viewer-src="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
-    <div class="pdf-preview-failed"><span>تعذر عرض المعاينة تلقائياً.</span><a href="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">فتح المستند</a></div>
+  const escapedUrl = safeUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return `<div class="pdf-card-preview" data-pdf-url="${escapedUrl}" aria-label="${safeTitle}">
+    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض الصفحة الأولى من PDF...</span></div>
+    <canvas class="pdf-preview-canvas" style="position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:#fff;display:block;"></canvas>
+    <div class="pdf-preview-failed"><span>تعذر عرض المعاينة تلقائياً.</span><a href="${escapedUrl}" target="_blank" rel="noopener">فتح المستند</a></div>
   </div>`;
+}
+
+async function renderPdfCardThumb(element) {
+  if (!element || element.dataset.started === '1') return;
+  element.dataset.started = '1';
+  const pdfUrl = element.getAttribute('data-pdf-url');
+  const canvas = element.querySelector('.pdf-preview-canvas');
+  const loading = element.querySelector('.pdf-preview-loading');
+  const failed = element.querySelector('.pdf-preview-failed');
+  if (!pdfUrl || !canvas) return;
+
+  let doc = null;
+  try {
+    doc = await loadPdfDocWithFallbacks(pdfUrl);
+    if (!doc || doc.numPages < 1) throw new Error('EMPTY_PDF');
+    const page = await doc.getPage(1);
+    const boxWidth = Math.max(240, element.clientWidth || 360);
+    const unscaled = page.getViewport({ scale: 1 });
+    const renderScale = Math.min(2.0, Math.max(0.6, boxWidth / unscaled.width));
+    const viewport = page.getViewport({ scale: renderScale });
+    const ctx = canvas.getContext('2d');
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    if (loading) loading.style.display = 'none';
+    if (failed) failed.style.display = 'none';
+  } catch (err) {
+    console.warn('Aperçu carte PDF indisponible:', pdfUrl, err && err.message);
+    if (loading) loading.style.display = 'none';
+    if (failed) failed.style.display = 'flex';
+  } finally {
+    if (doc) {
+      try { await doc.destroy(); } catch (_) {}
+    }
+  }
 }
 
 function observePdfPreview(element) {
   if (!element) return;
-  const frame = element.querySelector('iframe[data-viewer-src]');
-  if (!frame || frame.dataset.started === '1') return;
-  const start = () => {
-    if (frame.dataset.started === '1') return;
-    frame.dataset.started = '1';
-    const loading = element.querySelector('.pdf-preview-loading');
-    const failed = element.querySelector('.pdf-preview-failed');
-    let settled = false;
-    const timer = setTimeout(() => {
-      if (settled) return;
-      if (loading) loading.style.display = 'none';
-      if (failed) failed.style.display = 'flex';
-    }, 25000);
-    frame.addEventListener('load', () => {
-      settled = true;
-      clearTimeout(timer);
-      if (loading) loading.style.display = 'none';
-    }, { once: true });
-    frame.src = frame.dataset.viewerSrc;
-  };
-  if (!('IntersectionObserver' in window)) { start(); return; }
+  if (element.dataset.started === '1') return;
+  if (!('IntersectionObserver' in window)) {
+    renderPdfCardThumb(element);
+    return;
+  }
   if (!pdfPreviewObserver) {
     pdfPreviewObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           observer.unobserve(entry.target);
-          const f = entry.target.querySelector('iframe[data-viewer-src]');
-          if (f && f.dataset.started !== '1') {
-            const box = entry.target;
-            const loading = box.querySelector('.pdf-preview-loading');
-            const failed = box.querySelector('.pdf-preview-failed');
-            f.dataset.started = '1';
-            let settled = false;
-            const timer = setTimeout(() => {
-              if (!settled) {
-                if (loading) loading.style.display = 'none';
-                if (failed) failed.style.display = 'flex';
-              }
-            }, 25000);
-            f.addEventListener('load', () => {
-              settled = true; clearTimeout(timer);
-              if (loading) loading.style.display = 'none';
-            }, { once: true });
-            f.src = f.dataset.viewerSrc;
-          }
+          renderPdfCardThumb(entry.target);
         }
       });
     }, { rootMargin: '500px 0px', threshold: 0.01 });
