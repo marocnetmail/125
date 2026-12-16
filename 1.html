@@ -488,7 +488,6 @@ body { background:#f2f2f2; color:#171717; }
 }
 
 </style>
-<base target="_blank">
 </head>
 <body>
 
@@ -1650,11 +1649,9 @@ function createArticleCard(article) {
 function createPdfCardPreview(pdfUrl, title) {
   const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
   const safeUrl = String(pdfUrl || '').trim();
-  const encoded = encodeURIComponent(safeUrl);
-  const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encoded;
-  return `<div class="pdf-card-preview" data-pdf-url="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Aperçu de la première page PDF">
-    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض الصفحة الأولى من PDF...</span></div>
-    <iframe title="${safeTitle}" data-viewer-src="${viewerUrl}" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+  return `<div class="pdf-card-preview" data-pdf-url="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Aperçu du document PDF">
+    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض ملف PDF...</span></div>
+    <iframe title="${safeTitle}" data-viewer-src="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
     <div class="pdf-preview-failed"><span>تعذر عرض المعاينة تلقائياً.</span><a href="${safeUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">فتح المستند</a></div>
   </div>`;
 }
@@ -1804,14 +1801,14 @@ function openPdfViewer(url, title) {
 }
 
 function getGooglePdfViewerUrl(url) {
-  return 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(url);
+  return url;
 }
 
 function useIframeFallback(url) {
   elements.pdfProgress.style.display = 'none';
   elements.pdfError.style.display = 'none';
   elements.pdfIframeContainer.classList.add('active');
-  elements.pdfIframe.src = isMobileDevice() ? getGooglePdfViewerUrl(url) : url;
+  elements.pdfIframe.src = url;
   pdfState.useIframeFallback = true;
   elements.pdfPageInfo.textContent = '— / —';
   elements.pdfZoomInfo.textContent = '—';
@@ -1837,7 +1834,7 @@ async function loadPdfDocument(url) {
   } catch (err) {
     console.warn('❌ Chargement PDF impossible:', err && err.message);
     elements.pdfProgress.style.display = 'none';
-    // Repli : visionneuse iframe native (Google gview sur mobile, URL directe sinon)
+    // Repli : visionneuse iframe native (URL directe)
     useIframeFallback(url);
     return;
   }
