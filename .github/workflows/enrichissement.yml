@@ -36,7 +36,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       # ==================================================
       # 3. VERIFICATION DES FICHIERS
@@ -45,6 +44,10 @@ jobs:
       - name: Verifier les fichiers necessaires
         run: |
 
+          echo "======================================"
+          echo "VERIFICATION DES FICHIERS"
+          echo "======================================"
+
           echo "Verification du script Python..."
 
           if [ ! -f enrichir_json.py ]; then
@@ -52,12 +55,14 @@ jobs:
             exit 1
           fi
 
-          echo "Verification des fichiers JSON..."
+          echo "Verification du premier fichier JSON..."
 
           if [ ! -f data/data_fusionnee.json ]; then
             echo "ERREUR : data/data_fusionnee.json introuvable."
             exit 1
           fi
+
+          echo "Verification du deuxieme fichier JSON..."
 
           if [ ! -f data/data_rejetes.json ]; then
             echo "ERREUR : data/data_rejetes.json introuvable."
@@ -83,23 +88,31 @@ jobs:
 
           python --version
 
+          echo "Mise a jour de PIP..."
+
           python -m pip install --upgrade pip
 
-          echo "Installation des dependances..."
+          echo "======================================"
+          echo "INSTALLATION DES DEPENDANCES"
+          echo "======================================"
 
           python -m pip install requests beautifulsoup4 pymupdf
 
-          echo "Verification des modules..."
+          echo "======================================"
+          echo "VERIFICATION DES MODULES"
+          echo "======================================"
 
           python -c "import json, os, shutil, argparse, hashlib; print('Modules standards OK')"
 
-          python -c "import requests; print('Requests OK')"
+          python -c "import requests; print('Requests OK -', requests.__version__)"
 
           python -c "from bs4 import BeautifulSoup; print('BeautifulSoup4 OK')"
 
           python -c "import fitz; print('PyMuPDF OK - Version:', fitz.VersionBind)"
 
-          echo "Toutes les dependances sont installees."
+          echo "======================================"
+          echo "TOUTES LES DEPENDANCES SONT INSTALLEES"
+          echo "======================================"
 
       # ==================================================
       # 5. CONFIGURATION GIT
@@ -123,6 +136,8 @@ jobs:
           echo "DEBUT ENRICHISSEMENT JSON"
           echo "======================================"
 
+          echo "Traitement des deux fichiers JSON..."
+
           python enrichir_json.py --option tous
 
           echo "======================================"
@@ -137,27 +152,36 @@ jobs:
         run: |
 
           # Ne publier que les deux fichiers JSON.
-          # Les fichiers .bak restent des sauvegardes locales.
+          # Les fichiers .bak et les images PDF restent locaux.
 
           for i in 1 2 3 4 5; do
 
             echo "======================================"
-            echo "TENTATIVE DE PUBLICATION : $i"
+            echo "TENTATIVE DE PUBLICATION : $i/5"
             echo "======================================"
 
             git add data/data_fusionnee.json
             git add data/data_rejetes.json
 
+            # Verifier les modifications
+
             if git diff --cached --quiet; then
+
               echo "Aucune modification JSON a publier."
+
               exit 0
+
             fi
+
+            # Commit local
 
             git commit -m "Enrichissement automatique JSON"
 
+            # Recuperer la derniere version distante
+
             git fetch origin main
 
-            # Rebase sur la derniere version distante.
+            # Synchroniser avec GitHub
 
             if ! git rebase origin/main; then
 
@@ -165,12 +189,11 @@ jobs:
 
               git rebase --abort || true
 
+              echo "Retour a la derniere version distante..."
+
               git reset --hard origin/main
 
-              echo "Nouvelle execution sur la derniere version..."
-
-              # Reinstaller les modifications sur la version distante.
-              # Les dependances sont deja installees.
+              echo "Relancement de l'enrichissement..."
 
               python enrichir_json.py --option tous
 
@@ -178,7 +201,8 @@ jobs:
 
             fi
 
-            # Publication
+            # Publier les modifications
+
             if git push origin HEAD:main; then
 
               echo "======================================"
@@ -189,13 +213,18 @@ jobs:
 
             fi
 
-            echo "Nouvelle modification distante."
-            echo "Nouvelle tentative..."
+            echo "Echec temporaire de publication."
+
+            echo "Nouvelle tentative dans 3 secondes..."
 
             sleep 3
 
           done
 
-          echo "ECHEC : publication impossible apres 5 tentatives."
+          echo "======================================"
+          echo "ECHEC DE PUBLICATION"
+          echo "======================================"
+
+          echo "Publication impossible apres 5 tentatives."
 
           exit 1
