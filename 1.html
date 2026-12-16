@@ -12,7 +12,7 @@
 <title>مراجعة الصحافة الأسبوعية</title>
 <link rel="icon" type="image/png" href="images1/00011.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800;900&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -168,14 +168,14 @@ body {
 .loading-spinner { width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--primary); border-radius: 50%; margin: 0 auto 15px; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 #articles-container { padding: 8px; display: flex; flex-direction: column; gap: 12px; max-width: 100%; margin: 0 auto; }
-.article-card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s ease; content-visibility: auto; contain-intrinsic-size: 300px; }
+.article-card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s ease;  }
 .article-card:active { transform: scale(0.985); }
 .article-card.is-pdf { border: 1px solid rgba(229,57,53,0.5); }
 .article-image-container { position: relative; width: 100%; height: 170px; background: linear-gradient(45deg, #000428, #004e92); overflow: hidden; }
 .article-image-container img.article-image, .article-image-container > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ===== APERÇU PDF DANS LE CADRE (DEPUIS TEST2) ===== */
-.article-image-container .pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; min-height:190px; overflow:hidden; background:#fff; }
+.article-image-container .pdf-card-preview { position:absolute; inset:0; width:100%; height:100%; min-height:130px; overflow:hidden; background:linear-gradient(135deg,#1e1b4b 0%,#7f1d1d 100%); }
 .pdf-card-preview iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
 .pdf-preview-loading { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#334155; background:#f8fafc; font-size:.9rem; font-weight:700; text-align:center; padding:12px; }
 .pdf-preview-loading .mini-spinner { width:28px; height:28px; border:3px solid #dbeafe; border-top-color:#2563eb; border-radius:50%; animation:spin .8s linear infinite; }
@@ -254,8 +254,8 @@ body {
   .menu-tab { font-size: 0.85rem; padding: 7px 14px; min-height: 36px; }
   #articles-container { width: 100%; padding: 7px; gap: 10px; }
   .article-card { width: 100%; min-width: 0; border-radius: 10px; }
-  .article-image-container { height: clamp(190px, 58vw, 260px); min-height: 190px; }
-  .article-image-container .pdf-card-preview, .pdf-card-preview iframe { display: block; width: 100%; height: 100%; min-height: 190px; background: #fff; border: 0; transform: translateZ(0); }
+  .article-image-container { height: clamp(140px, 42vw, 185px); min-height: 140px; }
+  .article-image-container .pdf-card-preview, .pdf-card-preview iframe { display: block; width: 100%; height: 100%; min-height: 130px; border: 0; transform: translateZ(0); }
   .article-card.is-pdf .article-image-container { background: #fff; }
   .article-media-logo-overlay, .article-media-logo-fallback { width: 40px; height: 40px; bottom: 7px; left: 7px; }
   .theme-badge { max-width: 58%; font-size: .68rem; }
@@ -392,13 +392,13 @@ body { background:#f2f2f2; color:#171717; }
 }
 .article-card {
   position:relative; display:block; width:100%; min-width:0;
-  aspect-ratio:1.40 / 1; height:auto; min-height:0;
+  aspect-ratio:1.85 / 1; height:auto; min-height:0;
   overflow:hidden; border:0; border-radius:0;
   background:#111827; box-shadow:var(--shadow);
   isolation:isolate;
 }
 .article-card:active { transform:scale(.992); }
-.article-card.is-pdf { border:0; }
+.article-card.is-pdf { border:0; aspect-ratio:auto; height:190px; }
 .article-image-container {
   position:absolute; inset:0; width:100%; height:100%;
   background:#202020; overflow:hidden;
@@ -428,12 +428,12 @@ body { background:#f2f2f2; color:#171717; }
   padding:6px 11px; border-radius:4px;
 }
 .time-ago {
-  position:absolute; z-index:3; top:auto; left:auto; right:17px; bottom:91px;
+  position:absolute; z-index:3; top:auto; left:auto; right:17px; bottom:66px;
   padding:0; background:transparent; border-radius:0;
   color:#fff; font-size:.85rem; font-weight:700;
   text-shadow:0 1px 4px rgba(0,0,0,.8);
 }
-.pdf-badge-overlay ~ .time-ago { top:auto; bottom:91px; }
+.pdf-badge-overlay ~ .time-ago { top:auto; bottom:66px; }
 .article-card-footer {
   position:absolute; z-index:3; right:0; bottom:0; left:0;
   padding:12px 17px 16px;
@@ -465,20 +465,22 @@ body { background:#f2f2f2; color:#171717; }
   .main-title img { max-width:min(100%,165px); max-height:48px; }
   .filters-container { max-height:calc(100dvh - 72px); }
   #articles-container { padding:6px 5px; gap:8px; }
-  .article-card { aspect-ratio:1.40 / 1; border-radius:0; }
+  .article-card { aspect-ratio:1.85 / 1; border-radius:0; }
+  .article-card.is-pdf { aspect-ratio:auto; height:172px; }
   .theme-badge { top:11px; right:11px; padding:6px 12px; font-size:.82rem; }
   .pdf-badge-overlay { top:11px; left:11px; }
-  .time-ago, .pdf-badge-overlay ~ .time-ago { right:13px; bottom:79px; font-size:.78rem; }
+  .time-ago, .pdf-badge-overlay ~ .time-ago { right:13px; bottom:58px; font-size:.76rem; }
   .article-card-footer { padding:9px 13px 13px; }
   .article-main-title { font-size:clamp(1.15rem,5vw,1.55rem); line-height:1.42; -webkit-line-clamp:2; }
   .pdf-consult-btn { font-size:.88rem; min-height:42px; }
 }
 @media (min-width:769px) {
   #articles-container { max-width:1000px; padding:12px; gap:14px; }
-  .article-card { aspect-ratio:1.55 / 1; }
+  .article-card { aspect-ratio:2.10 / 1; }
+  .article-card.is-pdf { aspect-ratio:auto; height:215px; }
   .article-card-footer { padding:18px 24px 22px; }
   .article-main-title { font-size:1.85rem; }
-  .time-ago, .pdf-badge-overlay ~ .time-ago { right:24px; bottom:108px; font-size:1rem; }
+  .time-ago, .pdf-badge-overlay ~ .time-ago { right:24px; bottom:82px; font-size:.92rem; }
 }
 @media print {
   .app-header, .scroll-top, .pagination-container, #pdf-viewer, #article-overlay, .menu-switcher-wrap, #menu-progress-bar { display:none !important; }
@@ -546,7 +548,7 @@ body { background:#f2f2f2; color:#171717; }
       </div>
       <div class="action-buttons">
         <button class="clear-filters-btn" id="clear-filters" type="button"><span>🗑️</span><span>مسح الكل</span></button>
-        <button class="download-pdf-btn" id="download-pdf-btn" type="button"><span>📄</span><span>تحميل PDF</span></button>
+        
       </div>
       <div id="sync-info" class="sync-info"></div>
     </div>
@@ -576,7 +578,10 @@ body { background:#f2f2f2; color:#171717; }
     <div class="overlay-header-extended">
       <div class="overlay-header-top">
         <div class="overlay-title" id="overlay-article-title"></div>
-        <button class="close-overlay" id="close-overlay" aria-label="إغلاق">×</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <a id="overlay-external-link" href="#" target="_blank" rel="noopener noreferrer" style="padding:9px 14px;border-radius:20px;background:#1a73e8;color:#fff;text-decoration:none;font-size:0.85rem;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;">فتح الرابط ↗</a>
+          <button class="close-overlay" id="close-overlay" aria-label="إغلاق">×</button>
+        </div>
       </div>
     </div>
     <div class="overlay-content">
@@ -598,12 +603,12 @@ body { background:#f2f2f2; color:#171717; }
     <button class="pdf-btn" id="pdf-zoom-in" title="تكبير">+</button>
     <button class="pdf-btn" id="pdf-fit-width" title="ملاءمة العرض">↔</button>
     <button class="pdf-btn" id="pdf-fullscreen" title="ملء الشاشة">⛶</button>
-    <button class="pdf-btn" id="pdf-download" title="تحميل">⬇</button>
-    <button class="pdf-btn" id="pdf-open-tab" title="فتح في تبويب جديد">↗</button>
+    
+    
     <button class="pdf-btn close-pdf" id="pdf-close" title="إغلاق">✕</button>
   </div>
   <div class="pdf-canvas-area" id="pdf-canvas-area">
-    <canvas id="pdf-canvas"></canvas>
+    <canvas id="pdf-canvas" oncontextmenu="return false;" draggable="false" style="user-select:none;-webkit-user-select:none;"></canvas>
     <div class="pdf-iframe-container" id="pdf-iframe-container">
       <iframe class="pdf-iframe-fallback" id="pdf-iframe" title="Lecteur PDF natif" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
     </div>
@@ -616,7 +621,7 @@ body { background:#f2f2f2; color:#171717; }
       <div class="error-msg" id="pdf-error-msg">تعذر تحميل ملف PDF.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
         <button class="pdf-btn" id="pdf-retry">إعادة المحاولة</button>
-        <button class="pdf-btn" id="pdf-open-tab-error">فتح في تبويب جديد</button>
+        
         <button class="pdf-btn" id="pdf-close-error">إغلاق</button>
       </div>
     </div>
@@ -717,8 +722,8 @@ const pdfState = {
 };
 
 const PDF_ENGINE_CONFIG = {
-  loadTimeoutMs: 45000,
-  proxyTimeoutMs: 35000,
+  loadTimeoutMs: 9000,
+  proxyTimeoutMs: 7000,
   maxBlobBytes: 80 * 1024 * 1024,
   proxyResolvers: [
     (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
@@ -767,20 +772,19 @@ async function fetchPdfBufferVia(url, timeoutMs) {
 }
 
 async function loadPdfDocWithFallbacks(url) {
-  ensurePdfWorker();
-  if (!window.pdfjsLib) throw new Error('PDFJS_NOT_LOADED');
+  await waitForPdfJs(8000);
 
-  // Stratégie 1 : streaming direct (le plus rapide quand le serveur le permet)
+  // Stratégie 1 : chargement direct via PDF.js
   try {
     const task = pdfjsLib.getDocument({
       url: url,
       withCredentials: false,
       disableAutoFetch: false,
-      disableStream: false
+      disableStream: true
     });
     return await withPdfTimeout(task, PDF_ENGINE_CONFIG.loadTimeoutMs);
   } catch (directErr) {
-    // Stratégie 2 : chargement complet en mémoire (direct puis proxies CORS)
+    // Stratégie 2 : fetch buffer direct puis proxies CORS
     const attempts = [url].concat(
       (PDF_ENGINE_CONFIG.proxyResolvers || []).map((fn) => {
         try { return fn(url); } catch (_) { return null; }
@@ -1098,7 +1102,7 @@ function setupEventListeners() {
   elements.prevBtn.addEventListener('click', () => goToPage(appState.currentPage - 1));
   elements.nextBtn.addEventListener('click', () => goToPage(appState.currentPage + 1));
   elements.lastBtn.addEventListener('click', () => goToPage(getTotalPages()));
-  elements.downloadPdfBtn.addEventListener('click', generatePDF);
+  if (elements.downloadPdfBtn) elements.downloadPdfBtn.addEventListener('click', generatePDF);
   elements.refreshBtn.addEventListener('click', async () => {
     showMenuProgress('جاري تحديث البيانات...');
     try {
@@ -1260,26 +1264,37 @@ function getMediaName(article) {
   return m ? m.name : (article.source_media || article.source || article.Source || 'مصدر غير معروف');
 }
 
-// ===== DÉTECTION PDF =====
+// ===== DÉTECTION PDF ÉLARGIE =====
 function isPdfUrl(url) {
   if (!url) return false;
   try {
     const u = new URL(String(url).trim(), window.location.href);
     const path = decodeURIComponent(u.pathname || '').toLowerCase();
     const query = (u.search || '').toLowerCase();
-    return path.endsWith('.pdf') || /(?:^|[?&])(format|type|ext)=pdf(?:&|$)/i.test(query);
+    return path.endsWith('.pdf') ||
+           /\.pdf(?:[/?#]|$)/i.test(path) ||
+           /(?:^|[?&])(format|type|ext|file|doc|pdf)=[^&]*pdf/i.test(query);
   } catch (e) {
     return /\.pdf(?:[?#]|$)/i.test(String(url).trim());
   }
 }
+
 function getPdfUrl(article) {
   if (!article) return null;
-  const candidates = [
+  const dedicatedFields = [
     article.pdf_url, article.url_pdf, article.fichier_pdf,
-    article.document_url, article.url_document,
-    article.url_final, article.url, article.URL
+    article.document_url, article.url_document
   ];
-  for (const candidate of candidates) {
+  for (const candidate of dedicatedFields) {
+    if (candidate && String(candidate).trim()) {
+      try {
+        const u = new URL(String(candidate).trim(), window.location.href);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch (e) {}
+    }
+  }
+  const generalUrls = [article.url_final, article.url, article.URL];
+  for (const candidate of generalUrls) {
     if (candidate && isPdfUrl(candidate)) {
       try {
         const u = new URL(String(candidate).trim(), window.location.href);
@@ -1295,6 +1310,15 @@ function ensurePdfWorker() {
   if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
+}
+
+async function waitForPdfJs(maxWaitMs = 10000) {
+  const start = Date.now();
+  while (!window.pdfjsLib && (Date.now() - start) < maxWaitMs) {
+    await new Promise(r => setTimeout(r, 80));
+  }
+  if (!window.pdfjsLib) throw new Error('PDFJS_NOT_LOADED');
+  ensurePdfWorker();
 }
 
 async function extractTitleFromPdfUrl(url) {
@@ -1345,8 +1369,11 @@ async function extractTitleFromPdfUrl(url) {
 // ===== IMAGE =====
 function getPlaceholderSvg(source, isPdf = false) {
   const label = (source || 'GMS Veille').replace(/[<>&"']/g, '');
-  const icon = isPdf ? '📄' : '📰';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${isPdf ? '#7f1d1d' : '#003366'}"/><stop offset="100%" stop-color="${isPdf ? '#1a0000' : '#000d1a'}"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><text x="50%" y="28%" fill="rgba(255,255,255,0.25)" font-size="26" text-anchor="middle" font-family="sans-serif">${icon}</text><text x="50%" y="45%" fill="rgba(255,255,255,0.35)" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
+  if (isPdf) {
+    const pdfSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="180" viewBox="0 0 400 180"><defs><linearGradient id="gp" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="180" fill="url(#gp)"/><g transform="translate(162,24)" opacity="0.45"><path d="M12 4H46L64 22V76C64 79.3 61.3 82 58 82H12C8.7 82 6 79.3 6 76V10C6 6.7 8.7 4 12 4Z" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><rect x="2" y="40" width="66" height="22" rx="4" fill="#ffffff"/><text x="35" y="56" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif" font-weight="900" font-size="15">PDF</text></g><text x="50%" y="78%" fill="rgba(255,255,255,0.45)" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(pdfSvg);
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#003366"/><stop offset="100%" stop-color="#000d1a"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><text x="50%" y="28%" fill="rgba(255,255,255,0.25)" font-size="26" text-anchor="middle" font-family="sans-serif">📰</text><text x="50%" y="45%" fill="rgba(255,255,255,0.35)" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
@@ -1575,10 +1602,11 @@ function createArticleCard(article) {
 
   const isMobile = isMobileDevice();
 
-  // Affichage direct du fichier PDF dans le cadre de la carte (mobile et desktop)
+  const fallbackVisual = createImageElement(getArticleImageCandidates(article), article.titre, article.source, article.is_pdf);
+  // Affichage du fichier PDF dans le cadre de la carte (rendu canvas + repli visuel/lien direct)
   const imgEl = article.is_pdf && article.pdf_url
-    ? createPdfCardPreview(article.pdf_url, article.titre)
-    : createImageElement(getArticleImageCandidates(article), article.titre, article.source, false);
+    ? createPdfCardPreview(article.pdf_url, article.titre, fallbackVisual)
+    : fallbackVisual;
 
   const logo = getMediaLogo(article);
   const mediaName = getMediaName(article);
@@ -1623,19 +1651,16 @@ function createArticleCard(article) {
   if (article.is_pdf && article.pdf_url) {
     const preview = card.querySelector('.pdf-card-preview');
     if (preview) observePdfPreview(preview);
+    const fbBtn = card.querySelector('.pdf-fallback-open-btn');
+    if (fbBtn) {
+      fbBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openPdfViewer(article.pdf_url, article.titre || 'PDF');
+      });
+    }
   }
 
-  // Sur mobile, charger le PDF en arrière-plan pour régénérer et afficher son titre
-  if (isMobile && article.is_pdf && article.pdf_url && titleEl) {
-    extractTitleFromPdfUrl(article.pdf_url).then((newTitle) => {
-      if (newTitle) {
-        article.titre = newTitle;
-        titleEl.textContent = truncateTitle(newTitle, 120);
-        titleEl.title = newTitle;
-        if (btnEl) btnEl.setAttribute('data-pdf-title', newTitle);
-      }
-    });
-  }
+
 
   card.addEventListener('click', (e) => {
     if (e.target.closest('.pdf-consult-btn')) { e.stopPropagation(); openPdfViewer(article.pdf_url, article.titre || 'PDF'); return; }
@@ -1645,15 +1670,27 @@ function createArticleCard(article) {
   return card;
 }
 
-// ===== FONCTIONS D'AFFICHAGE DU FICHIER PDF DANS LE CADRE (RENDU PDF.JS) =====
-function createPdfCardPreview(pdfUrl, title) {
+// ===== FONCTIONS D'AFFICHAGE DU FICHIER PDF DANS LE CADRE (CANVAS + REPLI VISUEL PROPRE) =====
+function createPdfCardPreview(pdfUrl, title, fallbackImgHtml = '') {
   const safeTitle = String(title || 'Document PDF').replace(/[<>&"']/g, '');
   const safeUrl = String(pdfUrl || '').trim();
   const escapedUrl = safeUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  return `<div class="pdf-card-preview" data-pdf-url="${escapedUrl}" aria-label="${safeTitle}">
-    <div class="pdf-preview-loading"><span class="mini-spinner"></span><span>جاري عرض الصفحة الأولى من PDF...</span></div>
-    <canvas class="pdf-preview-canvas" style="position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:#fff;display:block;"></canvas>
-    <div class="pdf-preview-failed"><span>تعذر عرض المعاينة تلقائياً.</span><a href="${escapedUrl}" target="_blank" rel="noopener">فتح المستند</a></div>
+  return `<div class="pdf-card-preview" data-pdf-url="${escapedUrl}" aria-label="${safeTitle}" oncontextmenu="return false;">
+    <div class="pdf-bg-watermark" aria-hidden="true" style="position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at center,rgba(229,57,53,0.22) 0%,rgba(15,23,42,0.92) 75%);">
+      <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.42;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.45));">
+        <path d="M22 10H56L74 28V82C74 85.3137 71.3137 88 68 88H22C18.6863 88 16 85.3137 16 82V16C16 12.6863 18.6863 10 22 10Z" fill="#B91C1C" stroke="#FCA5A5" stroke-width="2.5"/>
+        <path d="M56 10V28H74" fill="#7F1D1D"/>
+        <path d="M56 10L74 28H56V10Z" fill="#EF4444"/>
+        <rect x="12" y="46" width="72" height="24" rx="5" fill="#FFFFFF"/>
+        <text x="48" y="63" text-anchor="middle" fill="#B91C1C" font-family="Arial, sans-serif" font-weight="900" font-size="16" letter-spacing="1.5">PDF</text>
+      </svg>
+    </div>
+    <div class="pdf-preview-loading" style="display:flex;z-index:3;background:rgba(15,23,42,0.45);color:#fff;"><span class="mini-spinner"></span><span>جاري تحميل المعاينة...</span></div>
+    <canvas class="pdf-preview-canvas" oncontextmenu="return false;" style="position:relative;z-index:2;width:100%;height:100%;object-fit:contain;background:rgba(255,255,255,0.92);display:none;user-select:none;-webkit-user-select:none;"></canvas>
+    <div class="pdf-preview-failed" style="display:none;z-index:2;background:rgba(15,23,42,0.45);color:#fff;">
+      <div style="font-weight:800;">وثيقة PDF للمطالعة فقط</div>
+      <button type="button" style="padding:7px 14px;border-radius:8px;background:#dc2626;color:#fff;border:none;font-weight:700;cursor:pointer;pointer-events:auto;" onclick="event.stopPropagation(); openPdfViewer('${escapedUrl}', '${safeTitle.replace(/'/g, "\\'")}');">قراءة المستند</button>
+    </div>
   </div>`;
 }
 
@@ -1671,18 +1708,19 @@ async function renderPdfCardThumb(element) {
     doc = await loadPdfDocWithFallbacks(pdfUrl);
     if (!doc || doc.numPages < 1) throw new Error('EMPTY_PDF');
     const page = await doc.getPage(1);
-    const boxWidth = Math.max(240, element.clientWidth || 360);
+    const boxWidth = Math.max(320, element.clientWidth || window.innerWidth || 360);
     const unscaled = page.getViewport({ scale: 1 });
-    const renderScale = Math.min(2.0, Math.max(0.6, boxWidth / unscaled.width));
+    const renderScale = Math.min(2.0, Math.max(0.75, boxWidth / unscaled.width));
     const viewport = page.getViewport({ scale: renderScale });
     const ctx = canvas.getContext('2d');
     canvas.width = Math.floor(viewport.width);
     canvas.height = Math.floor(viewport.height);
     await page.render({ canvasContext: ctx, viewport }).promise;
+    canvas.style.display = 'block';
     if (loading) loading.style.display = 'none';
     if (failed) failed.style.display = 'none';
   } catch (err) {
-    console.warn('Aperçu carte PDF indisponible:', pdfUrl, err && err.message);
+    canvas.style.display = 'none';
     if (loading) loading.style.display = 'none';
     if (failed) failed.style.display = 'flex';
   } finally {
@@ -1693,30 +1731,27 @@ async function renderPdfCardThumb(element) {
 }
 
 function observePdfPreview(element) {
-  if (!element) return;
-  if (element.dataset.started === '1') return;
-  if (!('IntersectionObserver' in window)) {
-    renderPdfCardThumb(element);
-    return;
-  }
-  if (!pdfPreviewObserver) {
-    pdfPreviewObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          observer.unobserve(entry.target);
-          renderPdfCardThumb(entry.target);
-        }
-      });
-    }, { rootMargin: '500px 0px', threshold: 0.01 });
-  }
-  pdfPreviewObserver.observe(element);
+  if (!element || element.dataset.started === '1') return;
+  requestAnimationFrame(() => renderPdfCardThumb(element));
 }
 
 function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
 
 function openArticleOverlay(a) {
+  const targetUrl = (a && a.url && a.url !== '#') ? a.url : '';
+  if (!targetUrl) {
+    alert('رابط المقال غير متوفر');
+    return;
+  }
+  if (isPdfUrl(targetUrl)) {
+    openPdfViewer(targetUrl, a.titre || 'PDF');
+    return;
+  }
   elements.overlayArticleTitle.textContent = a.titre || 'المقال';
-  elements.articleFrame.src = a.url || '#';
+  const extLink = document.getElementById('overlay-external-link');
+  if (extLink) extLink.href = targetUrl;
+  elements.articleFrame.removeAttribute('sandbox');
+  elements.articleFrame.src = targetUrl;
   elements.articleOverlay.style.display = 'block';
   document.body.style.overflow = 'hidden';
 }
@@ -1739,7 +1774,7 @@ function showError(msg) {
   elements.paginationContainer.style.display = 'none';
 }
 
-// ===== PDF VIEWER =====
+// ===== PDF VIEWER (LECTURE SEULE SANS TÉLÉCHARGEMENT) =====
 function setupPdfViewer() {
   ensurePdfWorker();
   elements.pdfPrev.addEventListener('click', () => goToPdfPage(pdfState.currentPage - 1));
@@ -1748,29 +1783,31 @@ function setupPdfViewer() {
   elements.pdfZoomOut.addEventListener('click', () => setPdfZoom(pdfState.scale - 0.25));
   elements.pdfFitWidth.addEventListener('click', fitPdfToWidth);
   elements.pdfFullscreen.addEventListener('click', togglePdfFullscreen);
-  elements.pdfDownload.addEventListener('click', () => {
-    if (!pdfState.currentUrl) return;
-    window.open(pdfState.currentUrl, '_blank', 'noopener,noreferrer');
-  });
-  elements.pdfOpenTab.addEventListener('click', openCurrentPdfInTab);
+  if (elements.pdfDownload) elements.pdfDownload.style.display = 'none';
+  if (elements.pdfOpenTab) elements.pdfOpenTab.style.display = 'none';
+  if (elements.pdfOpenTabError) elements.pdfOpenTabError.style.display = 'none';
   elements.pdfClose.addEventListener('click', closePdfViewer);
-  elements.pdfOpenTabError.addEventListener('click', openCurrentPdfInTab);
   elements.pdfCloseError.addEventListener('click', closePdfViewer);
   elements.pdfRetry.addEventListener('click', () => {
     if (pdfState.currentUrl) loadPdfDocument(pdfState.currentUrl);
   });
+  if (elements.pdfViewer) {
+    elements.pdfViewer.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
   document.addEventListener('keydown', (e) => {
     if (!elements.pdfViewer.classList.contains('active')) return;
     if (e.key === 'ArrowRight') goToPdfPage(pdfState.currentPage - 1);
     if (e.key === 'ArrowLeft') goToPdfPage(pdfState.currentPage + 1);
     if (e.key === '+' || e.key === '=') setPdfZoom(pdfState.scale + 0.25);
     if (e.key === '-') setPdfZoom(pdfState.scale - 0.25);
+    if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'p')) {
+      e.preventDefault();
+    }
   });
 }
 
 function openCurrentPdfInTab() {
-  if (!pdfState.currentUrl) return;
-  window.open(pdfState.currentUrl, '_blank', 'noopener');
+  // Désactivé pour empêcher le téléchargement
 }
 
 function openPdfViewer(url, title) {
@@ -1789,28 +1826,33 @@ function openPdfViewer(url, title) {
   elements.pdfProgress.style.display = 'flex';
   elements.pdfError.style.display = 'none';
   elements.pdfIframeContainer.classList.remove('active');
-  elements.pdfIframe.src = 'about:blank';
+  elements.pdfIframeContainer.innerHTML = '<iframe class="pdf-iframe-fallback" id="pdf-iframe" title="Lecteur PDF natif" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>';
   elements.pdfPageInfo.textContent = '1 / 1';
   elements.pdfZoomInfo.textContent = '100%';
   elements.pdfPrev.disabled = true;
   elements.pdfNext.disabled = true;
 
-  if (isMobileDevice()) {
-    loadPdfDocument(url);
-  } else {
-    useIframeFallback(url);
-  }
+  // Toujours charger le PDF via PDF.js (canvas) sur ordinateur et mobile pour un affichage immédiat sans téléchargement
+  loadPdfDocument(url);
 }
 
 function getGooglePdfViewerUrl(url) {
-  return url;
+  return 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(url);
 }
 
 function useIframeFallback(url) {
   elements.pdfProgress.style.display = 'none';
   elements.pdfError.style.display = 'none';
   elements.pdfIframeContainer.classList.add('active');
-  elements.pdfIframe.src = url;
+  elements.pdfIframeContainer.innerHTML = `
+    <div style="display:flex;flex-direction:column;height:100%;width:100%;background:#1e293b;color:#fff;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#0f172a;border-bottom:1px solid rgba(255,255,255,0.12);font-size:0.82rem;flex-wrap:wrap;">
+        <span>عرض المستند عبر المتصفح</span>
+        <a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer" style="padding:6px 12px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;">فتح المستند في نافذة جديدة ↗</a>
+      </div>
+      <iframe class="pdf-iframe-fallback" src="${getGooglePdfViewerUrl(url).replace(/"/g, '&quot;')}" title="Lecteur PDF" style="flex:1;width:100%;height:100%;border:none;background:#fff;" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+    </div>
+  `;
   pdfState.useIframeFallback = true;
   elements.pdfPageInfo.textContent = '— / —';
   elements.pdfZoomInfo.textContent = '—';
@@ -1825,7 +1867,7 @@ function closePdfViewer() {
   pdfState.doc = null;
   pdfState.currentUrl = '';
   elements.pdfIframeContainer.classList.remove('active');
-  elements.pdfIframe.src = 'about:blank';
+  elements.pdfIframeContainer.innerHTML = '<iframe class="pdf-iframe-fallback" id="pdf-iframe" title="Lecteur PDF natif" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>';
   const ctx = elements.pdfCanvas.getContext('2d');
   if (ctx) ctx.clearRect(0, 0, elements.pdfCanvas.width, elements.pdfCanvas.height);
 }
@@ -1836,7 +1878,6 @@ async function loadPdfDocument(url) {
   } catch (err) {
     console.warn('❌ Chargement PDF impossible:', err && err.message);
     elements.pdfProgress.style.display = 'none';
-    // Repli : visionneuse iframe native (URL directe)
     useIframeFallback(url);
     return;
   }
@@ -1862,6 +1903,7 @@ async function loadPdfDocument(url) {
     useIframeFallback(url);
   }
 }
+
 async function renderPdfPage(pageNum) {
   if (!pdfState.doc || pdfState.rendering) {
     if (pdfState.rendering) pdfState.pendingPage = pageNum;
@@ -1875,7 +1917,8 @@ async function renderPdfPage(pageNum) {
 
   try {
     const page = await pdfState.doc.getPage(pageNum);
-    const cw = elements.pdfCanvasArea.clientWidth - 20;
+    const rawAreaWidth = elements.pdfCanvasArea.clientWidth || window.innerWidth || 360;
+    const cw = Math.max(220, rawAreaWidth - 20);
     const vb = page.getViewport({ scale: 1 });
     const baseScale = cw / vb.width;
     const scale = Math.max(0.5, baseScale * pdfState.scale);
