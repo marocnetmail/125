@@ -36,6 +36,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
 
       # ==================================================
       # 3. VERIFICATION DES FICHIERS
@@ -63,18 +64,42 @@ jobs:
             exit 1
           fi
 
+          echo "Creation du dossier des images PDF..."
+
+          mkdir -p data/images_pdf
+
           echo "Tous les fichiers sont presents."
 
       # ==================================================
-      # 4. VERIFICATION PYTHON
+      # 4. VERIFICATION PYTHON ET INSTALLATION
       # ==================================================
 
-      - name: Verifier Python
+      - name: Installer et verifier les dependances Python
         run: |
+
+          echo "======================================"
+          echo "VERIFICATION PYTHON"
+          echo "======================================"
 
           python --version
 
-          python -c "import json, os, shutil, argparse; print('Modules Python OK')"
+          python -m pip install --upgrade pip
+
+          echo "Installation des dependances..."
+
+          python -m pip install requests beautifulsoup4 pymupdf
+
+          echo "Verification des modules..."
+
+          python -c "import json, os, shutil, argparse, hashlib; print('Modules standards OK')"
+
+          python -c "import requests; print('Requests OK')"
+
+          python -c "from bs4 import BeautifulSoup; print('BeautifulSoup4 OK')"
+
+          python -c "import fitz; print('PyMuPDF OK - Version:', fitz.VersionBind)"
+
+          echo "Toutes les dependances sont installees."
 
       # ==================================================
       # 5. CONFIGURATION GIT
@@ -132,9 +157,7 @@ jobs:
 
             git fetch origin main
 
-            # Si GitHub a recu une modification concurrente,
-            # on repart de la derniere version et on relance
-            # l'enrichissement idempotent.
+            # Rebase sur la derniere version distante.
 
             if ! git rebase origin/main; then
 
@@ -145,6 +168,9 @@ jobs:
               git reset --hard origin/main
 
               echo "Nouvelle execution sur la derniere version..."
+
+              # Reinstaller les modifications sur la version distante.
+              # Les dependances sont deja installees.
 
               python enrichir_json.py --option tous
 
