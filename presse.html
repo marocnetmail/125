@@ -1521,14 +1521,16 @@ body {
             <path d="M7 8h10M7 12h6M7 16h10"/>
           </svg>
         </span>
-        <span>ميديا</span>
+        <div >
+صحف الوطنية  </span>
       </span>
       <span class="sidebar-nav-badge" id="sidebar-media-count">50</span>
     </button>
     <button type="button" class="sidebar-nav-item sidebar-wordcloud-item" id="menu-wordcloud" data-view="wordcloud" aria-pressed="false">
       <span class="sidebar-nav-item-main">
         <span class="sidebar-nav-icon" aria-hidden="true">☁</span>
-        <span>Nuage des mots</span>
+        <div style="text-align: riht-side-side;">
+    سحابة الكلمات</span>
       </span>
     </button>
   </nav>
@@ -3294,12 +3296,12 @@ async function renderWordCloudView() {
     ).join('');
 
     container.innerHTML = `<section class="wordcloud-panel" dir="ltr">
-      <div class="wordcloud-heading"><div><h2>☁ Nuage des mots — سحابة الكلمات</h2><p dir="rtl">الكلمات ذات المعنى الأكثر تكراراً في ملفي JSON، مع عدد مرات ظهورها.</p></div>
+      <div class="wordcloud-heading"><div><h2>☁ Nuage des mots — سحابة الكلمات</h2> </div>
       <div><strong>${rows.length.toLocaleString('fr-FR')}</strong> articles · <strong>${words.length}</strong> mots pertinents</div></div>
       <div class="wordcloud-ignore-section">
         <div class="wordcloud-ignore-header">
           <h3>Mots à ignorer</h3>
-          <span>Insensible à la casse et aux espaces superflus (sans modifier les JSON)</span>
+         
         </div>
         <div class="wordcloud-ignore-form">
           <input type="text" id="wordcloud-ignore-input" class="wordcloud-ignore-input" placeholder="Ajouter un mot à ignorer..." autocomplete="off">
