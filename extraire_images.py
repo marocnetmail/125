@@ -1,22 +1,34 @@
-
+```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 """
-EXTRACTION DES IMAGES PRINCIPALES - GITHUB ACTIONS
+SMART PRESS MEDIA
+EXTRACTION DES IMAGES PRINCIPALES
 
-Source : data/data_fusionnee.json
-Images : images/
-Sortie : data/data_fusionnee.json
+FICHIERS TRAITES :
+    - data/data_fusionnee.json
+    - data/data_rejetes.json
 
-Selection :
-1. Open Graph
-2. Twitter
-3. link_rel image_src
-4. Images HTML avec calcul du score
+IMAGES :
+    - images/
+
+SORTIE :
+    - Mise à jour des deux fichiers JSON
+
+SELECTION :
+    1. Open Graph
+    2. Twitter
+    3. link_rel image_src
+    4. Images HTML avec calcul du score
 
 PDF :
-Extraction de la premiere page en JPG.
+    Extraction de la première page en JPG.
+
+IMPORTANT :
+    - Ne remplace jamais une image déjà présente.
+    - Ne modifie pas les autres champs JSON.
+    - Utilise un nom d'image basé sur l'ID.
 """
 
 import json
@@ -32,11 +44,15 @@ from PIL import Image
 import fitz
 
 
-# ==========================================
+# ==================================================
 # CONFIGURATION
-# ==========================================
+# ==================================================
 
-FICHIER_JSON = Path("data/data_fusionnee.json")
+FICHIERS_JSON = [
+    Path("data/data_fusionnee.json"),
+    Path("data/data_rejetes.json")
+]
+
 DOSSIER_IMAGES = Path("images")
 
 GITHUB_RAW = (
@@ -67,9 +83,28 @@ HEADERS = {
 DOSSIER_IMAGES.mkdir(parents=True, exist_ok=True)
 
 
-# ==========================================
+# ==================================================
+# STATISTIQUES
+# ==================================================
+
+def nouvelles_statistiques():
+
+    return {
+        "total": 0,
+        "ok": 0,
+        "pdf": 0,
+        "deja_presente": 0,
+        "sans_image": 0,
+        "sans_url": 0,
+        "echec_pdf": 0,
+        "echec_telechargement": 0,
+        "erreur": 0
+    }
+
+
+# ==================================================
 # VERIFICATION IMAGE
-# ==========================================
+# ==================================================
 
 def est_image_valide(img, url):
 
@@ -107,9 +142,9 @@ def est_image_valide(img, url):
     return True
 
 
-# ==========================================
+# ==================================================
 # DIMENSIONS REELLES DE L'IMAGE
-# ==========================================
+# ==================================================
 
 def obtenir_dimensions(url, session):
 
@@ -150,9 +185,9 @@ def obtenir_dimensions(url, session):
         return None
 
 
-# ==========================================
+# ==================================================
 # CALCUL DU SCORE
-# ==========================================
+# ==================================================
 
 def calculer_score_image(
     url,
@@ -184,26 +219,24 @@ def calculer_score_image(
     return score
 
 
-# ==========================================
+# ==================================================
 # EXTRACTION IMAGE PRINCIPALE
-# ==========================================
+# ==================================================
 
 def trouver_image_principale(url_page):
 
     session = requests.Session()
-
     session.headers.update(HEADERS)
 
     try:
 
         response = session.get(
             url_page,
-            timeout=30
+            timeout=TIMEOUT
         )
 
         response.raise_for_status()
 
-        # Eviter de traiter un PDF comme du HTML
         content_type = response.headers.get(
             "Content-Type", ""
         ).lower()
@@ -226,9 +259,7 @@ def trouver_image_principale(url_page):
 
         return None
 
-    # --------------------------------------
-    # 1. OG IMAGE
-    # --------------------------------------
+    # 1. OPEN GRAPH
 
     og = soup.find(
         "meta",
@@ -255,9 +286,7 @@ def trouver_image_principale(url_page):
                 "dimensions": dimensions
             }
 
-    # --------------------------------------
-    # 2. TWITTER IMAGE
-    # --------------------------------------
+    # 2. TWITTER
 
     twitter = soup.find(
         "meta",
@@ -284,9 +313,7 @@ def trouver_image_principale(url_page):
                 "dimensions": dimensions
             }
 
-    # --------------------------------------
-    # 3. IMAGE SRC
-    # --------------------------------------
+    # 3. IMAGE_SRC
 
     link_image = soup.find(
         "link",
@@ -317,9 +344,7 @@ def trouver_image_principale(url_page):
                 "dimensions": dimensions
             }
 
-    # --------------------------------------
-    # 4. ANALYSE DES IMAGES HTML
-    # --------------------------------------
+    # 4. IMAGES HTML
 
     images_valides = []
 
@@ -341,9 +366,7 @@ def trouver_image_principale(url_page):
             image_url
         )
 
-        if not est_image_valide(
-            img, image_url
-        ):
+        if not est_image_valide(img, image_url):
             continue
 
         dimensions = obtenir_dimensions(
@@ -372,9 +395,7 @@ def trouver_image_principale(url_page):
             "position": position
         })
 
-    # --------------------------------------
-    # 5. SELECTION MEILLEURE IMAGE
-    # --------------------------------------
+    # 5. MEILLEURE IMAGE
 
     if images_valides:
 
@@ -388,9 +409,9 @@ def trouver_image_principale(url_page):
     return None
 
 
-# ==========================================
+# ==================================================
 # NOM DU FICHIER
-# ==========================================
+# ==================================================
 
 def nom_image(record):
 
@@ -407,9 +428,9 @@ def nom_image(record):
     return identifiant + "-image.jpg"
 
 
-# ==========================================
-# TELECHARGEMENT ET CONVERSION IMAGE
-# ==========================================
+# ==================================================
+# TELECHARGEMENT IMAGE
+# ==================================================
 
 def telecharger_image(image_url, destination):
 
@@ -445,9 +466,9 @@ def telecharger_image(image_url, destination):
         return False
 
 
-# ==========================================
+# ==================================================
 # EXTRACTION PREMIERE PAGE PDF
-# ==========================================
+# ==================================================
 
 def extraire_image_pdf(url, destination):
 
@@ -469,38 +490,40 @@ def extraire_image_pdf(url, destination):
             filetype="pdf"
         )
 
-        if document.page_count == 0:
+        try:
+
+            if document.page_count == 0:
+                return False
+
+            page = document.load_page(0)
+
+            pix = page.get_pixmap(
+                matrix=fitz.Matrix(2, 2),
+                alpha=False
+            )
+
+            image = Image.open(
+                BytesIO(pix.tobytes("png"))
+            ).convert("RGB")
+
+            if (
+                image.width < TAILLE_MIN["LARGEUR"] or
+                image.height < TAILLE_MIN["HAUTEUR"]
+            ):
+                return False
+
+            image.save(
+                destination,
+                format="JPEG",
+                quality=90,
+                optimize=True
+            )
+
+            return True
+
+        finally:
+
             document.close()
-            return False
-
-        page = document.load_page(0)
-
-        pix = page.get_pixmap(
-            matrix=fitz.Matrix(2, 2),
-            alpha=False
-        )
-
-        image = Image.open(
-            BytesIO(pix.tobytes("png"))
-        ).convert("RGB")
-
-        if (
-            image.width < TAILLE_MIN["LARGEUR"] or
-            image.height < TAILLE_MIN["HAUTEUR"]
-        ):
-            document.close()
-            return False
-
-        image.save(
-            destination,
-            format="JPEG",
-            quality=90,
-            optimize=True
-        )
-
-        document.close()
-
-        return True
 
     except Exception as e:
 
@@ -509,9 +532,9 @@ def extraire_image_pdf(url, destination):
         return False
 
 
-# ==========================================
+# ==================================================
 # TRAITEMENT ENREGISTREMENT
-# ==========================================
+# ==================================================
 
 def traiter_enregistrement(record):
 
@@ -526,9 +549,7 @@ def traiter_enregistrement(record):
 
     destination = DOSSIER_IMAGES / nom
 
-    # --------------------------------------
     # IMAGE DEJA TELECHARGEE
-    # --------------------------------------
 
     if (
         destination.exists() and
@@ -541,9 +562,7 @@ def traiter_enregistrement(record):
 
     print(f"URL : {url}")
 
-    # --------------------------------------
     # DETECTION PDF
-    # --------------------------------------
 
     chemin = urlparse(url).path.lower()
 
@@ -564,9 +583,7 @@ def traiter_enregistrement(record):
 
         return "echec_pdf"
 
-    # --------------------------------------
-    # EXTRACTION IMAGE HTML
-    # --------------------------------------
+    # EXTRACTION HTML
 
     resultat = trouver_image_principale(url)
 
@@ -584,9 +601,7 @@ def traiter_enregistrement(record):
         f"Dimensions : {resultat['dimensions']}"
     )
 
-    # --------------------------------------
     # TELECHARGEMENT
-    # --------------------------------------
 
     succes = telecharger_image(
         resultat["url"],
@@ -604,111 +619,200 @@ def traiter_enregistrement(record):
     return "echec_telechargement"
 
 
-# ==========================================
-# PROGRAMME PRINCIPAL
-# ==========================================
+# ==================================================
+# SAUVEGARDE JSON SECURISEE
+# ==================================================
 
-def main():
+def sauvegarder_json(fichier, donnees):
 
-    print("=" * 55)
-    print("EXTRACTION DES IMAGES PRINCIPALES")
-    print("=" * 55)
-
-    if not FICHIER_JSON.exists():
-
-        print("ERREUR : fichier JSON introuvable")
-
-        return
+    fichier_temp = fichier.with_suffix(
+        fichier.suffix + ".tmp"
+    )
 
     with open(
-        FICHIER_JSON,
-        "r",
+        fichier_temp,
+        "w",
         encoding="utf-8"
-    ) as fichier:
+    ) as sortie:
 
-        donnees = json.load(fichier)
+        json.dump(
+            donnees,
+            sortie,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    fichier_temp.replace(fichier)
+
+    print(f"JSON actualise : {fichier}")
+
+
+# ==================================================
+# TRAITEMENT D'UN FICHIER JSON
+# ==================================================
+
+def traiter_fichier_json(fichier_json):
+
+    print("\n" + "=" * 65)
+    print(f"TRAITEMENT : {fichier_json}")
+    print("=" * 65)
+
+    statistiques = nouvelles_statistiques()
+
+    if not fichier_json.exists():
+
+        print(f"ATTENTION : fichier introuvable : {fichier_json}")
+
+        statistiques["erreur"] += 1
+
+        return statistiques
+
+    try:
+
+        with open(
+            fichier_json,
+            "r",
+            encoding="utf-8"
+        ) as fichier:
+
+            donnees = json.load(fichier)
+
+    except Exception as e:
+
+        print(f"ERREUR LECTURE JSON : {e}")
+
+        statistiques["erreur"] += 1
+
+        return statistiques
 
     if not isinstance(donnees, list):
 
         print("ERREUR : le JSON doit contenir une liste")
 
-        return
+        statistiques["erreur"] += 1
+
+        return statistiques
 
     total = len(donnees)
 
-    statistiques = {
-        "ok": 0,
-        "pdf": 0,
-        "deja_presente": 0,
-        "sans_image": 0,
-        "sans_url": 0,
-        "echec_pdf": 0,
-        "echec_telechargement": 0
-    }
+    statistiques["total"] = total
+
+    print(f"Articles : {total}")
 
     for index, record in enumerate(donnees, 1):
 
         if not isinstance(record, dict):
             continue
 
-        print("\n" + "-" * 55)
+        print("\n" + "-" * 65)
 
         print(
             f"[{index}/{total}] "
-            f"{record.get('id', 'Sans ID')}"
+            f"ID : {record.get('id', 'Sans ID')}"
         )
 
-        resultat = traiter_enregistrement(record)
+        try:
 
-        statistiques[resultat] += 1
+            resultat = traiter_enregistrement(record)
+
+            statistiques[resultat] += 1
+
+        except Exception as e:
+
+            print(f"ERREUR ARTICLE : {e}")
+
+            statistiques["erreur"] += 1
+
+        # Sauvegarde périodique pour limiter les pertes
+        # en cas d'interruption de GitHub Actions.
+
+        if index % 50 == 0:
+
+            sauvegarder_json(
+                fichier_json,
+                donnees
+            )
 
         time.sleep(0.2)
 
-    # --------------------------------------
-    # SAUVEGARDE JSON
-    # --------------------------------------
+    # SAUVEGARDE FINALE
 
-    fichier_temp = FICHIER_JSON.with_suffix(".tmp")
+    sauvegarder_json(
+        fichier_json,
+        donnees
+    )
 
-    with open(
-        fichier_temp,
-        "w",
-        encoding="utf-8"
-    ) as fichier:
-
-        json.dump(
-            donnees,
-            fichier,
-            ensure_ascii=False,
-            indent=2
-        )
-
-    fichier_temp.replace(FICHIER_JSON)
-
-    # --------------------------------------
     # RAPPORT
-    # --------------------------------------
 
-    print("\n" + "=" * 55)
-
-    print("RAPPORT FINAL")
-
-    print("=" * 55)
-
-    print(f"Total : {total}")
+    print("\n" + "=" * 65)
+    print(f"RAPPORT : {fichier_json}")
+    print("=" * 65)
 
     for nom, valeur in statistiques.items():
 
         print(f"{nom} : {valeur}")
 
-    print("=" * 55)
+    print("=" * 65)
 
-    print("JSON actualise :", FICHIER_JSON)
+    return statistiques
 
-    print("Images :", DOSSIER_IMAGES)
 
-    print("=" * 55)
+# ==================================================
+# PROGRAMME PRINCIPAL
+# ==================================================
+
+def main():
+
+    print("\n" + "=" * 65)
+    print("SMART PRESS MEDIA")
+    print("EXTRACTION DES IMAGES PRINCIPALES")
+    print("=" * 65)
+
+    print("\nFICHIERS A TRAITER :")
+
+    for fichier in FICHIERS_JSON:
+        print(f" - {fichier}")
+
+    print(f"\nDOSSIER IMAGES : {DOSSIER_IMAGES}")
+
+    statistiques_globales = nouvelles_statistiques()
+
+    # TRAITEMENT DES DEUX FICHIERS
+
+    for fichier_json in FICHIERS_JSON:
+
+        statistiques = traiter_fichier_json(
+            fichier_json
+        )
+
+        for cle, valeur in statistiques.items():
+
+            statistiques_globales[cle] += valeur
+
+    # RAPPORT GLOBAL
+
+    print("\n" + "=" * 65)
+    print("RAPPORT GLOBAL - SMART PRESS MEDIA")
+    print("=" * 65)
+
+    print("\nFICHIERS TRAITES :")
+
+    for fichier in FICHIERS_JSON:
+        print(f" - {fichier}")
+
+    print("\nSTATISTIQUES GLOBALES :")
+
+    for nom, valeur in statistiques_globales.items():
+
+        print(f"{nom} : {valeur}")
+
+    print("\nDOSSIER DES IMAGES :", DOSSIER_IMAGES)
+
+    print("=" * 65)
+    print("TRAITEMENT TERMINE")
+    print("=" * 65)
 
 
 if __name__ == "__main__":
     main()
+```
