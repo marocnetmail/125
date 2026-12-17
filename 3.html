@@ -1245,6 +1245,35 @@ body {
  .wordcloud-word { padding:6px 9px; }
 }
 
+
+/* ===== Ajustement ciblé : centrage du menu principal ===== */
+#menu-pill,
+.menu-pill,
+#main-menu,
+.main-menu,
+.main-navigation,
+.menu-principal {
+  justify-content: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#menu-pill,
+.menu-pill {
+  width: fit-content;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  #menu-pill,
+  .menu-pill,
+  #main-menu,
+  .main-menu,
+  .main-navigation,
+  .menu-principal {
+    justify-content: center !important;
+    margin-inline: auto !important;
+  }
+}
+
 </style>
 </head>
 <body>
