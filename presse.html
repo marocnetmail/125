@@ -2514,8 +2514,7 @@ function updatePagination() {
   elements.prevBtn.disabled = c === 1;
   elements.nextBtn.disabled = c === t;
   elements.lastBtn.disabled = c === t;
-  elements.paginationInfo.textContent =
-    `الصفحة ${c} من ${t} • المعروض: ${displayedCount} مقال • الإجمالي: ${totalArticles} مقال`;
+   
   elements.paginationNumbers.innerHTML = '';
   if (t > 1) {
     let sp = Math.max(1, c - 2), ep = Math.min(t, sp + 4);
