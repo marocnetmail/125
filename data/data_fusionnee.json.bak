@@ -2057,7 +2057,9 @@
     "sentiment": "Neutre",
     "url": "http://email.mg.gmsveille.com/c/eJwcjUFrhDAQRn9NclzMzDgZDzksLEJpe257TJy4CpEta1bpvy96_b7HexqQumhzcL5jZpCmsVNwopw8MEGXM3M7UOsQNQF71Ea9nYMb3ehABIgQ2pFAIXkk6UBYo3pDzb7vl_uybnkuJV-Gx2JLmGr9XQ1eDfQG-oP4e7zqK53_scQ6TAb7zeBt-7h-w-fPl7y_GeBq8Iay2meIOpflGVOuR-W-xLmc9i3AfwAAAP__TpU84w",
     "url_final": "https://www.youtube.com/watch?v=vLAX2MYW8KI&t=38s",
-    "is_traite": "oui"
+    "is_traite": "oui",
+    "img_url": "https://i.ytimg.com/vi/vLAX2MYW8KI/hq720.jpg?sqp=-oaymwEoCMAEENAFSFryq4qpAxoIARUAAIhC0AEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLCVacwtMGXFLrXk79bG1YK9JEFNbg",
+    "image_url": "https://raw.githubusercontent.com/marocnetmail/125/main/images/20261207170000188-image.jpg"
   },
   {
     "id": "20261207170000190",
@@ -4658,7 +4660,8 @@
     "sentiment": "Neutre",
     "url": "http://email.mg.gmsveille.com/c/eJwczDtuxCAQANDTQGkxM3wLijTcA8OwRgI7Wju2cvso2z-9GkmHLDmCCwaUd0bJLWYKEHw2bXWFGnlm4ladCXoFpy3IHjVbblRJ29pUgWqgoStFO_IesVih1fM8y2ueN_cxeCnHlCNu1_V9CvoSmASmfzFy_j1-dl6OffSdBSZUaAUmAIFp5-cM1uOyXXPId8y1j_nOK19OaPWauY_PfEf8CwAA__8pFj0a",
     "url_final": "https://www.google.com/sorry/index?continue=https://www.laayoune.online/2026/11/news9682.html&q=EgQUO-t2GKW2jNkGIi0gP9PO5eD2VcaA7Z08aLHxpA_8PkHkrV8LcSbFZPw-ip5k3zPk3iP6_-GAlhQyAnJSWgFDYKOm5YumxL-8kgE",
-    "is_traite": "oui"
+    "is_traite": "oui",
+    "image_url": "https://raw.githubusercontent.com/marocnetmail/125/main/images/20261119171910599-image.jpg"
   },
   {
     "id": "20261119171910604",
