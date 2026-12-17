@@ -1293,6 +1293,206 @@ body {
   order: initial !important;
 }
 
+
+
+/* ===== LISIBILITE RENFORCEE + TITRES PDF BLEU FONCE ===== */
+.article-main-title,
+.article-image-title {
+  font-size: clamp(1.22rem, 2.1vw, 1.48rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.article-meta-row,
+.article-image-meta,
+.article-date-footer {
+  font-size: .92rem !important;
+  line-height: 1.55 !important;
+  font-weight: 700;
+}
+.article-card.is-arabic .article-main-title,
+.article-card.is-arabic .article-image-title {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Tajawal', sans-serif !important;
+}
+.article-card.is-latin .article-main-title,
+.article-card.is-latin .article-image-title {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: Arial, 'Segoe UI', sans-serif !important;
+}
+/* ===== CARTES PDF : IMAGES AGRANDIES & TITRES RÉDUITS (BLEU FONCÉ, GRAS) ===== */
+.article-card.is-pdf .article-image-container {
+  aspect-ratio: 4 / 3 !important;
+  min-height: 220px !important;
+  background: #eff6ff;
+}
+.article-card.is-pdf .article-image-container img.article-image,
+.article-card.is-pdf .article-image-container > img {
+  object-fit: cover !important;
+  object-position: top center !important;
+}
+.article-card.is-pdf .article-main-title,
+.article-card.is-pdf .article-image-title {
+  color: #082f6b !important;
+  font-size: clamp(0.88rem, 1.15vw, 1.02rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+  text-shadow: none !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.article-card.is-pdf .article-image-caption {
+  background: rgba(239, 246, 255, 0.96) !important;
+  color: #082f6b !important;
+  padding: 8px 12px 7px !important;
+  border-top: 2px solid #1e40af;
+}
+.article-card.is-pdf .article-image-meta,
+.article-card.is-pdf .article-image-meta .article-date-footer {
+  color: #1e3a8a !important;
+  font-size: 0.78rem !important;
+  line-height: 1.3 !important;
+  margin-top: 3px;
+}
+.article-card.is-pdf.no-image .article-main-title {
+  color: #082f6b !important;
+  font-size: clamp(0.92rem, 1.2vw, 1.06rem) !important;
+  line-height: 1.42 !important;
+}
+@media (min-width: 1024px) {
+  .article-card.is-pdf .article-image-container {
+    min-height: 245px !important;
+  }
+}
+@media (max-width: 640px) {
+  .article-main-title,
+  .article-image-title {
+    font-size: clamp(1.2rem, 4.8vw, 1.48rem) !important;
+    line-height: 1.75 !important;
+  }
+  .article-meta-row,
+  .article-image-meta,
+  .article-date-footer { font-size: .9rem !important; }
+  .article-card.is-pdf .article-image-container {
+    aspect-ratio: 4 / 3 !important;
+    min-height: 195px !important;
+  }
+  .article-card.is-pdf .article-main-title,
+  .article-card.is-pdf .article-image-title {
+    font-size: clamp(0.86rem, 3.6vw, 0.98rem) !important;
+    line-height: 1.38 !important;
+  }
+  .article-card.is-pdf .article-image-meta,
+  .article-card.is-pdf .article-image-meta .article-date-footer {
+    font-size: 0.76rem !important;
+  }
+}
+
+/* ===== SECTION MOTS À IGNORER (NUAGE DES MOTS) ===== */
+.wordcloud-ignore-section {
+  margin: 14px 0 18px;
+  padding: 14px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  direction: ltr;
+  text-align: left;
+}
+.wordcloud-ignore-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.wordcloud-ignore-header h3 {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #075985;
+  margin: 0;
+}
+.wordcloud-ignore-header span {
+  font-size: 0.78rem;
+  color: #527083;
+}
+.wordcloud-ignore-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.wordcloud-ignore-input {
+  flex: 1 1 200px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid #7dd3fc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f3550;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+.wordcloud-ignore-input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+}
+.wordcloud-ignore-add-btn {
+  min-height: 38px;
+  padding: 6px 16px;
+  border: 1px solid #0284c7;
+  border-radius: 8px;
+  background: #075985;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wordcloud-ignore-add-btn:hover { background: #0c4a6e; }
+.wordcloud-ignore-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ignore-word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #ffffff;
+  border: 1px solid #7dd3fc;
+  border-radius: 999px;
+  color: #075985;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.ignore-word-chip button {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0 3px;
+  line-height: 1;
+  border-radius: 4px;
+}
+.ignore-word-chip button:hover {
+  background: #e0f2fe;
+  color: #0f172a;
+}
+.ignore-word-chip button.delete-ignore-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
 </style>
 </head>
 <body>
@@ -1348,8 +1548,9 @@ body {
   <!-- ===== MENU PILULE CENTRALE ===== -->
   <div class="menu-switcher-wrap">
     <div class="menu-pill" id="menu-pill" role="tablist" aria-label="اختيار مصدر البيانات">
+	      <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">الصحافة الوطنية</button>
+
       <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">أهم الأخبار</button>
-      <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">الصحافة الوطنية</button>
     </div>
   </div>
 
@@ -1408,7 +1609,7 @@ body {
   <div class="pagination-numbers" id="pagination-numbers"></div>
   <button class="pagination-btn" id="next-btn" title="الصفحة التالية">›</button>
   <button class="pagination-btn" id="last-btn" title="الصفحة الأخيرة">»»</button>
-  <div class="pagination-info" id="pagination-info">الصفحة 1 من 1</div>
+  
 </div>
 
 <button class="scroll-top" id="scroll-top" aria-label="العودة للأعلى">↑</button>
@@ -1666,7 +1867,7 @@ const elements = {
   nextBtn: document.getElementById('next-btn'),
   lastBtn: document.getElementById('last-btn'),
   paginationNumbers: document.getElementById('pagination-numbers'),
-  paginationInfo: document.getElementById('pagination-info'),
+  
   periodPresets: document.querySelectorAll('.preset-btn[data-period]'),
   downloadPdfBtn: document.getElementById('download-pdf-btn'),
   pdfTempContainer: document.getElementById('pdf-temp-container'),
@@ -2007,8 +2208,9 @@ function renderMediaDirectory() {
             <span class="media-stat-label">أهم الأخبار</span>
           </div>
           <div class="media-stat-cell">
-            <span class="media-stat-value">${item.rejetesCount}</span>
-            <span class="media-stat-label">الصحافة الوطنية</span>
+                        <span class="media-stat-label">الصحافة الوطنية</span>
+			<span class="media-stat-value">${item.rejetesCount}</span>
+
           </div>
           <div class="media-stat-cell total">
             <span class="media-stat-value">${item.totalCount}</span>
@@ -2514,7 +2716,7 @@ function updatePagination() {
   elements.prevBtn.disabled = c === 1;
   elements.nextBtn.disabled = c === t;
   elements.lastBtn.disabled = c === t;
-   
+ 
   elements.paginationNumbers.innerHTML = '';
   if (t > 1) {
     let sp = Math.max(1, c - 2), ep = Math.min(t, sp + 4);
@@ -2736,10 +2938,16 @@ window.handleImageFallback = function(imgEl, placeholderSrc) {
   imgEl.onerror = null;
   if (placeholderSrc) {
     imgEl.src = placeholderSrc;
+  } else {
+    imgEl.src = DEFAULT_ARTICLE_LOGO;
+    imgEl.onerror = function() {
+      this.onerror = null;
+      this.src = GITHUB_REPO_BASE + DEFAULT_ARTICLE_LOGO;
+    };
   }
   const card = imgEl.closest('.article-card');
   if (card && !card.classList.contains('is-pdf')) {
-    card.classList.add('no-image');
+    card.classList.add('has-default-logo');
   }
 };
 
@@ -2805,16 +3013,29 @@ async function loadArticles(forceRefresh = false, options = {}) {
 
     if (preserveFilters) {
       appState.searchQuery = savedSearch || '';
-      appState.startDate = savedStart;
-      appState.endDate = savedEnd;
-      appState.activePeriod = savedPeriod || 'month';
+      // DIVERS : afficher tout le fichier data_rejetes.json par défaut.
+      // Les filtres de dates restent disponibles si l'utilisateur les saisit ensuite.
+      if (sourceConfig.isRejected) {
+        appState.startDate = '';
+        appState.endDate = '';
+        appState.activePeriod = 'all';
+        if (elements.startDate) elements.startDate.value = '';
+        if (elements.endDate) elements.endDate.value = '';
+        elements.periodPresets.forEach(btn => btn.classList.remove('active'));
+      } else {
+        appState.startDate = savedStart;
+        appState.endDate = savedEnd;
+        appState.activePeriod = savedPeriod || 'month';
+      }
       if (elements.searchInput) {
         elements.searchInput.value = appState.searchQuery;
         elements.clearSearch.style.display = appState.searchQuery ? 'flex' : 'none';
       }
-      if (elements.startDate && savedStart) elements.startDate.value = savedStart;
-      if (elements.endDate && savedEnd) elements.endDate.value = savedEnd;
-      elements.periodPresets.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-period') === appState.activePeriod));
+      if (!sourceConfig.isRejected) {
+        if (elements.startDate && savedStart) elements.startDate.value = savedStart;
+        if (elements.endDate && savedEnd) elements.endDate.value = savedEnd;
+        elements.periodPresets.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-period') === appState.activePeriod));
+      }
       filterArticlesInternal(preservePage ? savedPage : 1);
     } else {
       setPeriod(appState.activePeriod || 'month');
@@ -2879,14 +3100,8 @@ function processArticleData(articles, sourceConfig) {
                      a.visible === true || a.visible === "TRUE" || a.visible === "true" || a.actif === undefined;
     return isActive && !!(a.url_final || a.url || a.URL);
   });
-  active.sort((a, b) => {
-    const da = parseArticleDate(a["date/heure"] || a["Date/Heure"] || a.date_heure || "");
-    const db = parseArticleDate(b["date/heure"] || b["Date/Heure"] || b.date_heure || "");
-    if (!da && !db) return 0;
-    if (!da) return 1;
-    if (!db) return -1;
-    return db - da;
-  });
+  // ORDRE SOURCE : ne pas trier ici. Les articles conservent exactement
+  // leur ordre d'apparition dans le tableau JSON GitHub.
   const seen = new Set(), out = [];
   for (const a of active) {
     const id = a.id || a.ID || a.Id;
@@ -2967,6 +3182,42 @@ const WORDCLOUD_STOPWORDS = new Set(
   .concat('the and for with from this that have has are was were will about into after before over under les des une un dans pour par avec sur aux est sont cette ces son sa ses du de la le et en au aux ou mais plus moins selon après avant chez comme dont qui que quoi leur leurs elle elles nous vous ils elles celui celle ceux celles donc alors ainsi très tout tous toute toutes sans sous vers chez depuis pendant contre entre encore aussi être avoir faire fait cette ces ses son sa leur leurs notre nos votre vos'.split(/\s+/)));
 WORDCLOUD_STOPWORDS.add('http'); WORDCLOUD_STOPWORDS.add('https'); WORDCLOUD_STOPWORDS.add('www'); WORDCLOUD_STOPWORDS.add('com'); WORDCLOUD_STOPWORDS.add('html'); WORDCLOUD_STOPWORDS.add('jpg'); WORDCLOUD_STOPWORDS.add('png');
 
+const WORDCLOUD_IGNORE_STORAGE_KEY = 'spm_wordcloud_ignored_words';
+const DEFAULT_IGNORED_WORDS = ['Général'];
+
+function loadIgnoredWords() {
+  try {
+    const raw = localStorage.getItem(WORDCLOUD_IGNORE_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.map(w => String(w || '').trim()).filter(Boolean);
+      }
+    }
+  } catch (_) {}
+  return DEFAULT_IGNORED_WORDS.slice();
+}
+
+let customIgnoredWords = loadIgnoredWords();
+
+function saveIgnoredWords() {
+  try {
+    localStorage.setItem(WORDCLOUD_IGNORE_STORAGE_KEY, JSON.stringify(customIgnoredWords));
+  } catch (_) {}
+}
+
+function getIgnoredWordsSet() {
+  const s = new Set();
+  customIgnoredWords.forEach(w => {
+    const cleaned = String(w || '').trim().toLowerCase();
+    if (cleaned) {
+      s.add(cleaned);
+      s.add(normalizeCloudToken(cleaned));
+    }
+  });
+  return s;
+}
+
 function getWordCloudText(record) {
   if (!record || typeof record !== 'object') return '';
   const keys = ['titre','Titre','title','headline','description','resume','résumé','summary','contenu','texte','text','body','excerpt','mots_cles','mots-clés','keywords','thème','theme','categorie','category'];
@@ -2980,13 +3231,15 @@ function normalizeCloudToken(token) {
 }
 function computeWordCloud(rows) {
   const counts = new Map();
+  const ignoredSet = getIgnoredWordsSet();
   const tokenPattern = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+|[a-zA-ZÀ-ÖØ-öø-ÿ]{3,}/g;
   rows.forEach(row => {
     const text = getWordCloudText(row);
     const tokens = text.match(tokenPattern) || [];
     tokens.forEach(raw => {
+      const rawLower = String(raw || '').trim().toLowerCase();
       const word = normalizeCloudToken(raw);
-      if (word.length < 3 || WORDCLOUD_STOPWORDS.has(word) || /^\d+$/.test(word) || /^[a-z]{1,3}$/i.test(word) || /^[\u0600-\u06FF]{1,2}$/.test(word)) return;
+      if (word.length < 3 || WORDCLOUD_STOPWORDS.has(word) || ignoredSet.has(rawLower) || ignoredSet.has(word) || /^\d+$/.test(word) || /^[a-z]{1,3}$/i.test(word) || /^[\u0600-\u06FF]{1,2}$/.test(word)) return;
       counts.set(word, (counts.get(word) || 0) + 1);
     });
   });
@@ -3032,9 +3285,28 @@ async function renderWordCloudView() {
     const mediaStats = computeMediaHistogram(rows);
     const maxMedia = Math.max(1,...mediaStats.map(x=>x.count));
     const bars = mediaStats.map(x=>`<div class="source-bar-row"><div class="source-bar-name">${escapeHtmlAttr(x.name)}</div><div class="source-bar-track"><div class="source-bar-fill" style="width:${(x.count/maxMedia*100).toFixed(2)}%"></div></div><div class="source-bar-count">${x.count.toLocaleString('fr-FR')}</div></div>`).join('');
+    const ignoreChipsHtml = customIgnoredWords.map((w, idx) =>
+      `<span class="ignore-word-chip" data-idx="${idx}">
+        <span>${escapeHtmlAttr(w)}</span>
+        <button type="button" class="edit-ignore-btn" data-idx="${idx}" title="Modifier" aria-label="Modifier ${escapeHtmlAttr(w)}">✎</button>
+        <button type="button" class="delete-ignore-btn" data-idx="${idx}" title="Supprimer" aria-label="Supprimer ${escapeHtmlAttr(w)}">×</button>
+      </span>`
+    ).join('');
+
     container.innerHTML = `<section class="wordcloud-panel" dir="ltr">
       <div class="wordcloud-heading"><div><h2>☁ Nuage des mots — سحابة الكلمات</h2><p dir="rtl">الكلمات ذات المعنى الأكثر تكراراً في ملفي JSON، مع عدد مرات ظهورها.</p></div>
       <div><strong>${rows.length.toLocaleString('fr-FR')}</strong> articles · <strong>${words.length}</strong> mots pertinents</div></div>
+      <div class="wordcloud-ignore-section">
+        <div class="wordcloud-ignore-header">
+          <h3>Mots à ignorer</h3>
+          <span>Insensible à la casse et aux espaces superflus (sans modifier les JSON)</span>
+        </div>
+        <div class="wordcloud-ignore-form">
+          <input type="text" id="wordcloud-ignore-input" class="wordcloud-ignore-input" placeholder="Ajouter un mot à ignorer..." autocomplete="off">
+          <button type="button" id="wordcloud-ignore-add-btn" class="wordcloud-ignore-add-btn">Ajouter</button>
+        </div>
+        <div class="wordcloud-ignore-list" id="wordcloud-ignore-list">${ignoreChipsHtml || '<span style="font-size:.82rem;color:#64748b;">Aucun mot ignoré.</span>'}</div>
+      </div>
       <div class="wordcloud-cloud">${cloud || '<p dir="rtl">لا توجد كلمات دلالية كافية لإنشاء السحابة.</p>'}</div>
       <h3 dir="rtl" style="margin:10px 0;color:#075985;font-weight:900;text-align:left;">أكثر 30 كلمة دلالية تكراراً</h3>
       <table class="wordcloud-table" dir="rtl"><thead><tr><th>#</th><th>الكلمة</th><th>عدد التكرار</th></tr></thead><tbody>${table}</tbody></table>
@@ -3044,6 +3316,56 @@ async function renderWordCloudView() {
       </div>
       <p dir="rtl" style="margin-top:12px;color:#64748b;font-size:.78rem;text-align:right;">المصادر: data/data_fusionnee.json و data/data_rejetes.json · تم احتساب التكرار من العناوين والأوصاف والنصوص المتاحة فقط.</p>
     </section>`;
+    const ignoreInput = container.querySelector('#wordcloud-ignore-input');
+    const ignoreAddBtn = container.querySelector('#wordcloud-ignore-add-btn');
+    const addIgnoreWord = () => {
+      if (!ignoreInput) return;
+      const val = ignoreInput.value.trim();
+      if (!val) return;
+      const exists = customIgnoredWords.some(w => w.trim().toLowerCase() === val.toLowerCase());
+      if (!exists) {
+        customIgnoredWords.push(val);
+        saveIgnoredWords();
+      }
+      ignoreInput.value = '';
+      renderWordCloudView();
+    };
+    if (ignoreAddBtn) ignoreAddBtn.addEventListener('click', addIgnoreWord);
+    if (ignoreInput) {
+      ignoreInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addIgnoreWord(); }
+      });
+    }
+    container.querySelectorAll('.delete-ignore-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        if (!isNaN(idx) && idx >= 0 && idx < customIgnoredWords.length) {
+          customIgnoredWords.splice(idx, 1);
+          saveIgnoredWords();
+          renderWordCloudView();
+        }
+      });
+    });
+    container.querySelectorAll('.edit-ignore-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        if (isNaN(idx) || idx < 0 || idx >= customIgnoredWords.length) return;
+        const current = customIgnoredWords[idx];
+        const next = window.prompt('Modifier le mot à ignorer :', current);
+        if (next === null) return;
+        const cleaned = next.trim();
+        if (!cleaned) {
+          customIgnoredWords.splice(idx, 1);
+        } else {
+          const dupIdx = customIgnoredWords.findIndex((w, i) => i !== idx && w.trim().toLowerCase() === cleaned.toLowerCase());
+          if (dupIdx !== -1) customIgnoredWords.splice(idx, 1);
+          else customIgnoredWords[idx] = cleaned;
+        }
+        saveIgnoredWords();
+        renderWordCloudView();
+      });
+    });
+
     container.querySelectorAll('.wordcloud-word').forEach(btn=>btn.addEventListener('click',()=>{
       const term = btn.getAttribute('data-word') || '';
       appState.activeView = 'articles';
@@ -3059,23 +3381,27 @@ async function renderWordCloudView() {
   }
 }
 
+const DEFAULT_ARTICLE_LOGO = 'images_logos/logo_articles.webp';
+
 function createArticleCard(article) {
   const candidates = getArticleImageCandidates(article);
   const hasImageCandidate = candidates.length > 0;
-  const isNoImage = !article.is_pdf && !hasImageCandidate;
+  const isNoImage = false;
 
   const card = document.createElement('div');
   const titleForDirection = String(article.titre || '');
   const arabicTitle = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(titleForDirection);
   card.className = 'article-card' +
     (article.is_pdf ? ' is-pdf' : '') +
-    (isNoImage ? ' no-image' : '') +
+    (!hasImageCandidate && !article.is_pdf ? ' has-default-logo' : '') +
     (arabicTitle ? ' is-arabic' : ' is-latin');
 
   // Aucun chargement automatique de PDF au démarrage : aperçu statique uniquement
   const imgEl = hasImageCandidate
     ? createImageElement(candidates, article.titre, article.source, article.is_pdf)
-    : (article.is_pdf ? `<img src="${getPlaceholderSvg(article.source, true)}" alt="PDF" class="article-image" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async">` : '');
+    : (article.is_pdf
+      ? `<img src="${getPlaceholderSvg(article.source, true)}" alt="PDF" class="article-image" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async">`
+      : `<img src="${DEFAULT_ARTICLE_LOGO}" alt="${(article.titre || 'Article').replace(/"/g, '&quot;')}" class="article-image default-article-logo" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${GITHUB_REPO_BASE}${DEFAULT_ARTICLE_LOGO}';">`);
 
   const mediaName = getMediaName(article);
   const themeText = String(article.theme || '').toLowerCase();
@@ -3100,7 +3426,7 @@ function createArticleCard(article) {
       ${themeHtml}
       ${pdfBadge}
       <div class="article-image-caption">
-        <h2 class="article-image-title">${truncateTitle(initialTitle, 150)}</h2>
+        <h2 class="article-image-title" dir="${arabicTitle ? 'rtl' : 'ltr'}" lang="${arabicTitle ? 'ar' : 'fr'}">${truncateTitle(initialTitle, 150)}</h2>
         <div class="article-image-meta">
           <span>${escapeHtmlAttr(mediaName)}</span>
           ${dateHtml}
@@ -3113,7 +3439,7 @@ function createArticleCard(article) {
   card.innerHTML = `
     ${imageBlockHtml}
     <div class="article-card-footer">
-      <h2 class="article-main-title">${truncateTitle(initialTitle, 150)}</h2>
+      <h2 class="article-main-title" dir="${arabicTitle ? 'rtl' : 'ltr'}" lang="${arabicTitle ? 'ar' : 'fr'}">${truncateTitle(initialTitle, 150)}</h2>
       <div class="article-meta-row">
         <span>${escapeHtmlAttr(mediaName)}</span>
         ${dateHtml}
