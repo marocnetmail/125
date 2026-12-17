@@ -196,7 +196,12 @@ body {
   flex-shrink: 0;
 }
 .sidebar-wordcloud-item {
-  margin-top: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  align-self: stretch;
+  flex: 0 0 auto;
   direction: ltr;
   justify-content: flex-start;
   text-align: left;
@@ -1272,6 +1277,20 @@ body {
     justify-content: center !important;
     margin-inline: auto !important;
   }
+}
+
+
+/* Correction ciblée de l'espacement Media / Nuage des mots */
+.left-sidebar-nav {
+  justify-content: flex-start !important;
+  align-content: flex-start;
+  gap: 8px !important;
+}
+.left-sidebar-nav > #menu-wordcloud {
+  margin-block: 0 !important;
+  padding-block: 12px !important;
+  flex: 0 0 auto !important;
+  order: initial !important;
 }
 
 </style>
