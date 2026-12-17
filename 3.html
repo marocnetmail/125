@@ -32,7 +32,7 @@
   --accent-3: #93c5fd;
   --pdf-color: #1d4ed8;
   --shadow: 0 2px 8px rgba(29, 78, 216, 0.14);
-  --radius: 0px;
+  --radius: 10px;
   --transition: all 0.2s ease;
 }
 html {
@@ -195,6 +195,22 @@ body {
   justify-content: center;
   flex-shrink: 0;
 }
+.sidebar-wordcloud-item {
+  margin-top: auto;
+  direction: ltr;
+  justify-content: flex-start;
+  text-align: left;
+}
+.sidebar-wordcloud-item .sidebar-nav-item-main { direction: ltr; }
+.sidebar-wordcloud-item .sidebar-nav-icon {
+  font-size: 1.2rem;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+.sidebar-wordcloud-item.active {
+  background: linear-gradient(135deg, #1a73e8, #1d4ed8);
+  border-color: #38bdf8;
+}
 .sidebar-nav-badge {
   font-size: 0.75rem;
   font-weight: 800;
@@ -240,7 +256,7 @@ body {
 }
 .main-title img { display: block; width: auto; max-width: min(100%, 190px); max-height: 52px; object-fit: contain; }
 
-/* ===== MENU PILULE CENTRALE ===== */
+/* ===== MENU PILULE CENTRALE (INCHANGEÉ) ===== */
 .menu-switcher-wrap {
   display: flex; justify-content: center; align-items: center; width: 100%;
   padding: 6px 10px 10px; background: #1a73e8;
@@ -381,45 +397,48 @@ body {
 }
 .active-filter-clear:hover { background: #1d4ed8; }
 
-/* ===== CONTENEUR PRINCIPAL & GRILLE STYLE PHOTO (HESPRESS) ===== */
+/* ===== CONTENEUR PRINCIPAL & GRILLE RESPONSIVE PLEINE LARGEUR ===== */
 #articles-container {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0;
+  padding: 10px;
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 4px;
-  background: #e2e8f0;
+  gap: 12px;
 }
 @media (min-width: 640px) {
   #articles-container {
-    padding: 8px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-}
-@media (min-width: 960px) {
-  #articles-container {
     padding: 12px 16px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 }
-@media (min-width: 1320px) {
+@media (min-width: 820px) {
+  #articles-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1120px) {
+  #articles-container {
+    padding: 14px 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (min-width: 1440px) {
   #articles-container {
     padding: 16px 24px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 #articles-container.state-message-mode {
   display: flex;
   flex-direction: column;
-  background: var(--background);
 }
 
-/* ===== CARTES D'ARTICLES STYLE PHOTO (TITRE SUR L'IMAGE) ===== */
+/* ===== CARTES D'ARTICLES ===== */
 .article-card {
   position: relative;
   display: flex;
@@ -427,49 +446,37 @@ body {
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: none;
-  border-radius: 0;
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  border-radius: 12px;
   background: #0f172a;
   color: #ffffff;
+  box-shadow: var(--shadow);
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-@media (min-width: 640px) {
-  .article-card {
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-  }
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 .article-card:hover {
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
 }
-.article-card:active { opacity: 0.94; }
+.article-card:active { transform: scale(0.988); }
 
-/* Carte avec image : titre, badge et heure superposés sur la photo */
-.article-card.has-image {
-  aspect-ratio: 16 / 10.5;
-  min-height: 220px;
-}
-.article-card.has-image .article-image-container {
+.article-image-container {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 155px;
   background: linear-gradient(135deg, #1e40af, #0f172a);
   overflow: hidden;
+  flex-shrink: 0;
 }
-.article-card.has-image .article-image-container::after {
+.article-image-container::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.08) 0%,
-    rgba(0, 0, 0, 0.12) 40%,
-    rgba(0, 0, 0, 0.78) 78%,
-    rgba(0, 0, 0, 0.92) 100%
-  );
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 35%, rgba(15, 23, 42, 0.72) 100%);
 }
 .article-image-container img.article-image,
 .article-image-container > img {
@@ -479,71 +486,50 @@ body {
   display: block;
 }
 
-.article-overlay-content {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 14px 16px 16px;
-  pointer-events: none;
-}
-
 .theme-badge {
-  position: absolute;
-  z-index: 3;
-  top: 12px;
-  right: 12px;
-  max-width: 68%;
-  padding: 4px 12px;
-  border-radius: 3px;
-  background: #4e6b29;
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  position: absolute; z-index: 3; top: 10px; right: 10px;
+  max-width: 65%; padding: 5px 11px;
+  border-radius: 6px;
+  background: rgba(29, 78, 216, 0.94);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  color: #fff; font-size: 0.78rem; font-weight: 800;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.theme-badge.theme-sport { background: #9db82e; color: #0f172a; }
-.theme-badge.theme-economy { background: #1a73e8; color: #ffffff; }
-.theme-badge.theme-media { background: #2563eb; color: #ffffff; }
-.theme-badge.theme-default { background: #4e6b29; color: #ffffff; }
+.theme-badge.theme-sport { background: rgba(30, 64, 175, 0.95); }
+.theme-badge.theme-economy { background: rgba(26, 115, 232, 0.95); }
+.theme-badge.theme-media { background: rgba(37, 99, 235, 0.95); }
+.theme-badge.theme-default { background: rgba(29, 78, 216, 0.95); }
 
 .pdf-badge-overlay {
-  position: absolute;
-  z-index: 3;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  border-radius: 4px;
+  position: absolute; z-index: 3; top: 10px; left: 10px;
+  padding: 5px 10px; border-radius: 6px;
   background: rgba(29, 78, 216, 0.95);
   border: 1px solid #93c5fd;
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 800;
+  color: #ffffff; font-size: 0.75rem; font-weight: 800;
+}
+.time-ago {
+  position: absolute; z-index: 3; bottom: 8px; right: 10px;
+  padding: 3px 9px; border-radius: 6px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+  color: #e2e8f0; font-size: 0.75rem; font-weight: 700;
 }
 
-.article-time-line {
+.article-card-footer {
+  padding: 12px 14px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  flex: 1;
+  background: #0f172a;
 }
-
-.article-card.has-image .article-main-title {
+.article-main-title {
   color: #ffffff;
-  font-size: clamp(1.18rem, 3.8vw, 1.42rem);
-  font-weight: 900;
-  line-height: 1.4;
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.45;
   text-align: right;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -551,23 +537,35 @@ body {
   text-overflow: ellipsis;
   overflow-wrap: anywhere;
 }
-@media (min-width: 640px) {
-  .article-card.has-image .article-main-title {
-    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-  }
+.article-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #93c5fd;
+  padding-top: 6px;
+  border-top: 1px solid rgba(147, 197, 253, 0.16);
 }
+.article-date-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #93c5fd;
+}
+.article-date-footer .date-icon { color: #38bdf8; }
 
 .pdf-consult-btn {
-  pointer-events: auto;
-  margin-top: 8px;
+  margin-top: 4px;
   width: 100%;
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 10px 14px;
   background: linear-gradient(135deg, #1a73e8, #1d4ed8);
   color: #ffffff;
   border: 1px solid #93c5fd;
-  border-radius: 8px;
-  font-size: 0.88rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -584,24 +582,13 @@ body {
 }
 .pdf-consult-btn:active { transform: scale(0.97); }
 
-/* ===== CARTES SANS IMAGE : TEXTE SEULEMENT (AUCUNE IMAGE AFFICHÉE) ===== */
+/* ===== CARTES SANS IMAGE (.article-card.no-image) ===== */
 .article-card.no-image {
   background: #ffffff;
   color: #0f172a;
-  border-bottom: 1px solid #cbd5e1;
-  aspect-ratio: auto !important;
-  min-height: 0 !important;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-@media (min-width: 640px) {
-  .article-card.no-image {
-    border: 1px solid #93c5fd;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.08);
-  }
+  border: 1px solid #93c5fd;
+  box-shadow: 0 2px 6px rgba(26, 115, 232, 0.08);
+  min-height: 0;
 }
 .article-card.no-image:hover {
   border-color: #2563eb;
@@ -610,47 +597,25 @@ body {
 .article-card.no-image .article-image-container {
   display: none !important;
 }
-.article-card.no-image .article-text-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.article-card.no-image .theme-badge {
-  position: static;
-  box-shadow: none;
-  font-size: 0.78rem;
-  padding: 3px 10px;
+.article-card.no-image .article-card-footer {
+  background: #ffffff;
+  padding: 12px 14px;
+  gap: 6px;
 }
 .article-card.no-image .article-main-title {
   color: #0f172a;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-  font-weight: 900;
-  line-height: 1.45;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  font-weight: 800;
+  line-height: 1.42;
   text-shadow: none;
-  text-align: right;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
 }
 .article-card.no-image .article-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   color: #1e40af;
-  border-top: 1px solid #e2e8f0;
-  padding-top: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
+  border-top-color: rgba(147, 197, 253, 0.45);
+  font-size: 0.75rem;
 }
 .article-card.no-image .article-date-footer {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   color: #1d4ed8;
 }
 .article-card.no-image .article-date-footer .date-icon {
@@ -664,8 +629,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 10px;
-  background: var(--background);
 }
 .media-directory-header {
   background: #ffffff;
@@ -1028,6 +991,260 @@ body {
   #articles-container { display: block; padding: 0; }
   .article-card { break-inside: avoid; margin-bottom: 16px; }
 }
+
+/* ===== PRÉSENTATION ÉDITORIALE MOBILE : CARTES COMME LE MODÈLE ===== */
+#articles-container {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  padding: 7px 6px 12px;
+}
+.article-card {
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  background: #0f172a;
+  overflow: hidden;
+  min-width: 0;
+}
+.article-card:hover { transform: none; box-shadow: none; }
+.article-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 0;
+  background: #172554;
+  overflow: hidden;
+}
+.article-image-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.02) 28%,
+    rgba(0,0,0,.10) 48%,
+    rgba(0,0,0,.78) 100%
+  );
+}
+.article-image-container img.article-image,
+.article-image-container > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.theme-badge {
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(22, 101, 52, .94);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 900;
+  max-width: 48%;
+}
+.theme-badge.theme-sport { background: rgba(161, 98, 7, .95); }
+.theme-badge.theme-economy { background: rgba(22, 101, 52, .95); }
+.theme-badge.theme-media,
+.theme-badge.theme-default { background: rgba(22, 101, 52, .95); }
+.pdf-badge-overlay {
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+}
+.time-ago {
+  bottom: 9px;
+  right: 11px;
+  z-index: 4;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 2px 0;
+  font-size: .8rem;
+  text-shadow: 0 1px 4px #000;
+}
+.article-image-caption {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 42px 13px 27px;
+  color: #fff;
+  direction: rtl;
+  text-align: right;
+}
+.article-image-title {
+  color: #fff;
+  font-size: clamp(1.08rem, 4.4vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.55;
+  text-align: right;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 5px rgba(0,0,0,.9);
+}
+.article-image-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  color: rgba(255,255,255,.88);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.article-image-meta .article-date-footer {
+  color: #fff;
+  font-size: .72rem;
+}
+.article-card:not(.no-image) .article-card-footer { display: none; }
+
+/* Les articles sans image restent volontairement textuels, dans un cadre. */
+.article-card.no-image {
+  display: block;
+  min-height: 0;
+  background: #fff;
+  color: #172554;
+  border: 1px solid #cbd5e1;
+  border-right: 4px solid #1d4ed8;
+  border-radius: 5px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, .07);
+}
+.article-card.no-image .article-image-container { display: none !important; }
+.article-card.no-image .article-card-footer {
+  display: flex;
+  background: #fff;
+  padding: 12px 13px;
+  gap: 8px;
+}
+.article-card.no-image .article-main-title {
+  color: #172554;
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.55;
+  -webkit-line-clamp: unset;
+  display: block;
+  overflow: visible;
+}
+.article-card.no-image .article-meta-row {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 7px;
+  color: #64748b;
+  font-size: .73rem;
+}
+.article-card.no-image .article-date-footer { color: #64748b; }
+.article-card.no-image .pdf-consult-btn {
+  margin-top: 3px;
+}
+
+/* Tablettes et grands écrans : garder une lecture aérée sans petites vignettes. */
+@media (min-width: 640px) {
+  #articles-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+  .article-image-container { aspect-ratio: 16 / 11; }
+}
+@media (min-width: 1024px) {
+  #articles-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+  }
+}
+@media (max-width: 380px) {
+  #articles-container { padding: 5px 4px 10px; gap: 6px; }
+  .article-image-container { aspect-ratio: 16 / 12; }
+  .article-image-caption { padding: 38px 10px 25px; }
+  .article-image-title { font-size: 1.03rem; line-height: 1.45; }
+  .theme-badge { top: 8px; right: 8px; font-size: .75rem; }
+}
+
+
+/* ===== ALIGNEMENT AUTOMATIQUE SELON LA LANGUE ===== */
+.article-card.is-arabic { direction: rtl; text-align: right; }
+.article-card.is-latin { direction: ltr; text-align: left; }
+.article-card.is-arabic .article-image-caption,
+.article-card.is-arabic .article-main-title { direction: rtl; text-align: right; }
+.article-card.is-latin .article-image-caption,
+.article-card.is-latin .article-main-title { direction: ltr; text-align: left; }
+.article-card.is-latin .article-image-meta,
+.article-card.is-latin .article-meta-row { direction: ltr; }
+.article-card.is-arabic .article-image-meta,
+.article-card.is-arabic .article-meta-row { direction: rtl; }
+/* Titres sans image : plus grands, gras, fond bleu ciel doux */
+.article-card.no-image {
+  background: #eaf6ff;
+  border: 1px solid #b9def7;
+  border-left: 5px solid #62b5e8;
+  border-right: 1px solid #b9def7;
+  border-radius: 8px;
+  box-shadow: 0 2px 7px rgba(56, 130, 180, .10);
+}
+.article-card.no-image .article-card-footer { background: #eaf6ff; padding: 15px 16px; }
+.article-card.no-image .article-main-title {
+  color: #123b5a;
+  font-size: clamp(1.18rem, 4.8vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.65;
+  -webkit-line-clamp: unset;
+  display: block;
+  overflow: visible;
+  text-shadow: none;
+}
+.article-card.no-image.is-arabic { border-left: 1px solid #b9def7; border-right: 5px solid #62b5e8; }
+.article-card.no-image .article-meta-row { color: #42647b; border-top-color: #c9e5f7; }
+.menu-switcher-wrap { display:flex !important; justify-content:flex-start !important; align-items:center; width:100%; padding-inline:10px; }
+.menu-pill { width:100%; display:flex; flex-wrap:wrap; justify-content:flex-start !important; align-items:center; direction:ltr; gap:6px; }
+.menu-pill .menu-tab { flex:0 0 auto; }
+#articles-container.wordcloud-mode { display:block; padding: 12px; }
+.wordcloud-panel {
+  width:100%; max-width:1100px; margin:0; padding:18px;
+  background:linear-gradient(145deg,#f0f9ff,#ffffff); border:1px solid #bae6fd;
+  border-radius:16px; box-shadow:0 5px 20px rgba(14,116,144,.09); color:#0f3550;
+}
+.wordcloud-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.wordcloud-heading h2 { font-size:1.35rem; font-weight:900; color:#075985; }
+.wordcloud-heading p { font-size:.88rem; color:#527083; }
+.wordcloud-cloud { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:9px 12px; padding:18px 8px; min-height:190px; direction:ltr; }
+.wordcloud-word {
+  display:inline-flex; align-items:center; gap:6px; border:1px solid #bae6fd; border-radius:999px;
+  background:#fff; color:#075985; padding:7px 12px; font-family:inherit; font-weight:900;
+  line-height:1.25; box-shadow:0 2px 5px rgba(14,116,144,.07); cursor:pointer;
+}
+.wordcloud-word:hover { background:#e0f2fe; border-color:#38bdf8; }
+.wordcloud-word small { font-size:.68em; color:#64748b; font-weight:800; }
+.wordcloud-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.9rem; }
+.wordcloud-table th,.wordcloud-table td { padding:9px 10px; border-bottom:1px solid #e0f2fe; text-align:right; }
+.wordcloud-table th { color:#075985; background:#e0f2fe; }
+.wordcloud-source-chart { margin-top:24px; padding-top:18px; border-top:2px solid #bae6fd; direction:ltr; text-align:left; }
+.wordcloud-source-chart h3 { color:#075985; font-size:1.12rem; font-weight:900; margin:0 0 14px; }
+.source-bar-row { display:grid; grid-template-columns:minmax(95px,190px) minmax(80px,1fr) 55px; align-items:center; gap:9px; margin:9px 0; }
+.source-bar-name { direction:auto; text-align:left; font-size:.82rem; font-weight:800; color:#164e63; overflow-wrap:anywhere; }
+.source-bar-track { height:17px; background:#e0f2fe; border-radius:5px; overflow:hidden; }
+.source-bar-fill { height:100%; min-width:2px; border-radius:5px; background:linear-gradient(90deg,#38bdf8,#075985); }
+.source-bar-count { text-align:right; font-size:.82rem; font-weight:900; color:#075985; font-variant-numeric:tabular-nums; }
+.wordcloud-loading,.wordcloud-error { text-align:center; padding:30px 10px; color:#476579; }
+@media(max-width:480px) {
+ .wordcloud-panel { padding:12px; }
+ .wordcloud-cloud { gap:7px; padding:12px 2px; }
+ .source-bar-row { grid-template-columns:minmax(78px,112px) minmax(50px,1fr) 42px; gap:6px; }
+ .source-bar-name,.source-bar-count { font-size:.72rem; }
+ .wordcloud-word { padding:6px 9px; }
+}
+
 </style>
 </head>
 <body>
@@ -1059,6 +1276,12 @@ body {
         <span>ميديا</span>
       </span>
       <span class="sidebar-nav-badge" id="sidebar-media-count">50</span>
+    </button>
+    <button type="button" class="sidebar-nav-item sidebar-wordcloud-item" id="menu-wordcloud" data-view="wordcloud" aria-pressed="false">
+      <span class="sidebar-nav-item-main">
+        <span class="sidebar-nav-icon" aria-hidden="true">☁</span>
+        <span>Nuage des mots</span>
+      </span>
     </button>
   </nav>
 </aside>
@@ -1267,6 +1490,7 @@ const pdfTitleCache = new Map();
 let pdfPreviewObserver = null;
 const pdfPreviewInFlight = new Set();
 
+// Cache mémoire des deux JSON pour éviter tout rechargement inutile
 const datasetCache = {
   fusionnee: null,
   rejetes: null,
@@ -1278,7 +1502,7 @@ let appState = {
   articles: [], filteredArticles: [], searchQuery: '', startDate: null, endDate: null,
   isLoading: true, currentPage: 1, activePeriod: 'month', advancedSearchVisible: false, lastSync: null,
   activeSource: 'fusionnee',
-  activeView: 'articles',
+  activeView: 'articles', // 'articles' | 'media' | 'wordcloud'
   selectedMediaDomain: null,
   selectedMediaName: null,
   mediaSearchQuery: ''
@@ -1349,6 +1573,7 @@ async function fetchPdfBufferVia(url, timeoutMs) {
 
 async function loadPdfDocWithFallbacks(url) {
   await waitForPdfJs(8000);
+
   try {
     const task = pdfjsLib.getDocument({
       url: url,
@@ -1384,6 +1609,7 @@ const elements = {
   leftSidebarBackdrop: document.getElementById('left-sidebar-backdrop'),
   closeLeftSidebar: document.getElementById('close-left-sidebar'),
   sidebarMediaBtn: document.getElementById('sidebar-media-btn'),
+  sidebarWordcloudBtn: document.getElementById('menu-wordcloud'),
   sidebarMediaCount: document.getElementById('sidebar-media-count'),
   activeFilterBanner: document.getElementById('active-filter-banner'),
   activeFilterLabel: document.getElementById('active-filter-label'),
@@ -1430,7 +1656,10 @@ const elements = {
   pdfZoomOut: document.getElementById('pdf-zoom-out'),
   pdfFitWidth: document.getElementById('pdf-fit-width'),
   pdfFullscreen: document.getElementById('pdf-fullscreen'),
+  pdfDownload: document.getElementById('pdf-download'),
+  pdfOpenTab: document.getElementById('pdf-open-tab'),
   pdfClose: document.getElementById('pdf-close'),
+  pdfOpenTabError: document.getElementById('pdf-open-tab-error'),
   pdfCloseError: document.getElementById('pdf-close-error'),
   pdfRetry: document.getElementById('pdf-retry'),
   pdfIframeContainer: document.getElementById('pdf-iframe-container'),
@@ -1493,7 +1722,9 @@ function closeLeftSidebar() {
 
 async function openMediaDirectoryView() {
   closeLeftSidebar();
-  if (elements.filtersContainer) elements.filtersContainer.classList.remove('open');
+  if (elements.filtersContainer) {
+    elements.filtersContainer.classList.remove('open');
+  }
   appState.activeView = 'media';
   if (elements.sidebarMediaBtn) elements.sidebarMediaBtn.classList.add('active');
   updateActiveFilterBanner();
@@ -1518,6 +1749,7 @@ function exitMediaDirectoryView() {
   filterArticlesInternal(appState.currentPage || 1);
 }
 
+// ===== IDENTIFICATION DES SOURCES & STATISTIQUES MÉDIAS =====
 function extractRealDomain(input) {
   if (!input) return '';
   let raw = String(input).trim().toLowerCase();
@@ -1531,7 +1763,13 @@ function extractRealDomain(input) {
     host = host.replace(/^www\./, '').replace(/\.$/, '');
     return host;
   } catch (_) {
-    return raw.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0].split('?')[0].split('#')[0].trim();
+    return raw
+      .replace(/^https?:\/\//i, '')
+      .replace(/^www\./i, '')
+      .split('/')[0]
+      .split('?')[0]
+      .split('#')[0]
+      .trim();
   }
 }
 
@@ -1554,17 +1792,26 @@ function doesArticleMatchMediaDomain(article, targetDomain) {
   if (!cleanTarget) return false;
 
   const candidates = [
-    article.source, article.source_media, article.Source,
-    article.url_final, article.url, article.URL
+    article.source,
+    article.source_media,
+    article.Source,
+    article.url_final,
+    article.url,
+    article.URL
   ].filter(Boolean);
 
   for (const val of candidates) {
     const host = extractRealDomain(val);
     if (!host) continue;
-    if (host === cleanTarget || host.endsWith('.' + cleanTarget)) return true;
+    if (host === cleanTarget || host.endsWith('.' + cleanTarget)) {
+      return true;
+    }
+    // Vérification du domaine principal en ignorant les sous-domaines
     const hostBase = getBaseDomain(host);
     const targetBase = getBaseDomain(cleanTarget);
-    if (hostBase && targetBase && hostBase === targetBase && host === targetBase) return true;
+    if (hostBase && targetBase && hostBase === targetBase && host === targetBase) {
+      return true;
+    }
   }
   return false;
 }
@@ -1572,7 +1819,9 @@ function doesArticleMatchMediaDomain(article, targetDomain) {
 async function fetchJsonDataset(sourceKey, forceReload = false) {
   const srcConfig = DATA_SOURCES[sourceKey];
   if (!srcConfig) return [];
-  if (!forceReload && Array.isArray(datasetCache[sourceKey])) return datasetCache[sourceKey];
+  if (!forceReload && Array.isArray(datasetCache[sourceKey])) {
+    return datasetCache[sourceKey];
+  }
   const resp = await fetch(srcConfig.url + '?t=' + Date.now(), { cache: 'no-store' });
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
   const jsonData = await resp.json();
@@ -1600,24 +1849,33 @@ function computeMediaStatistics(fusionneeRaw, rejetesRaw) {
     const domain = normalizeDomain(media.domain);
     let fusionneeCount = 0;
     let rejetesCount = 0;
+
     for (let i = 0; i < fusionneeList.length; i++) {
-      if (doesArticleMatchMediaDomain(fusionneeList[i], domain)) fusionneeCount++;
+      if (doesArticleMatchMediaDomain(fusionneeList[i], domain)) {
+        fusionneeCount++;
+      }
     }
     for (let j = 0; j < rejetesList.length; j++) {
-      if (doesArticleMatchMediaDomain(rejetesList[j], domain)) rejetesCount++;
+      if (doesArticleMatchMediaDomain(rejetesList[j], domain)) {
+        rejetesCount++;
+      }
     }
+
+    const totalCount = fusionneeCount + rejetesCount;
     return {
       name: media.name,
       domain: domain,
       logo: media.logo || '',
       fusionneeCount,
       rejetesCount,
-      totalCount: fusionneeCount + rejetesCount
+      totalCount
     };
   });
 
   mediaStatsCache = stats;
-  if (elements.sidebarMediaCount) elements.sidebarMediaCount.textContent = String(stats.length);
+  if (elements.sidebarMediaCount) {
+    elements.sidebarMediaCount.textContent = String(stats.length);
+  }
   return stats;
 }
 
@@ -1643,17 +1901,26 @@ window.handleMediaDirectoryLogoError = function(imgEl, domain) {
   }
   imgEl.onerror = null;
   imgEl.style.display = 'none';
-  if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
+  if (imgEl.nextElementSibling) {
+    imgEl.nextElementSibling.style.display = 'flex';
+  }
 };
 
 function renderMediaDirectory() {
   elements.articlesContainer.classList.remove('state-message-mode');
   elements.paginationContainer.style.display = 'none';
 
-  const allStats = mediaStatsCache || computeMediaStatistics(datasetCache.fusionnee || [], datasetCache.rejetes || []);
+  const allStats = mediaStatsCache || computeMediaStatistics(
+    datasetCache.fusionnee || [],
+    datasetCache.rejetes || []
+  );
+
   const query = (appState.mediaSearchQuery || '').trim().toLowerCase();
   const filteredStats = query
-    ? allStats.filter(m => m.name.toLowerCase().includes(query) || m.domain.toLowerCase().includes(query))
+    ? allStats.filter(m =>
+        m.name.toLowerCase().includes(query) ||
+        m.domain.toLowerCase().includes(query)
+      )
     : allStats;
 
   const totalFusionnee = allStats.reduce((acc, s) => acc + s.fusionneeCount, 0);
@@ -1667,9 +1934,16 @@ function renderMediaDirectory() {
       <div class="media-card" data-domain="${escapeHtmlAttr(item.domain)}" data-name="${escapeHtmlAttr(item.name)}" role="button" tabindex="0" aria-label="${escapeHtmlAttr(item.name)}">
         <div class="media-card-top">
           <div class="media-logo-box">
-            <img src="${escapeHtmlAttr(logoSrc)}" alt="${escapeHtmlAttr(item.name)}" class="media-logo-img"
-              data-logo-step="${item.logo ? '0' : '1'}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-              onerror="window.handleMediaDirectoryLogoError(this, '${escapeJsString(item.domain)}')" />
+            <img
+              src="${escapeHtmlAttr(logoSrc)}"
+              alt="${escapeHtmlAttr(item.name)}"
+              class="media-logo-img"
+              data-logo-step="${item.logo ? '0' : '1'}"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              onerror="window.handleMediaDirectoryLogoError(this, '${escapeJsString(item.domain)}')"
+            />
             <div class="media-logo-fallback" style="display:none;">${escapeHtmlAttr(initialLetter)}</div>
           </div>
           <div class="media-identity">
@@ -1678,9 +1952,18 @@ function renderMediaDirectory() {
           </div>
         </div>
         <div class="media-stats-grid">
-          <div class="media-stat-cell"><span class="media-stat-value">${item.fusionneeCount}</span><span class="media-stat-label">أهم الأخبار</span></div>
-          <div class="media-stat-cell"><span class="media-stat-value">${item.rejetesCount}</span><span class="media-stat-label">الصحافة الوطنية</span></div>
-          <div class="media-stat-cell total"><span class="media-stat-value">${item.totalCount}</span><span class="media-stat-label">المجموع</span></div>
+          <div class="media-stat-cell">
+            <span class="media-stat-value">${item.fusionneeCount}</span>
+            <span class="media-stat-label">أهم الأخبار</span>
+          </div>
+          <div class="media-stat-cell">
+            <span class="media-stat-value">${item.rejetesCount}</span>
+            <span class="media-stat-label">الصحافة الوطنية</span>
+          </div>
+          <div class="media-stat-cell total">
+            <span class="media-stat-value">${item.totalCount}</span>
+            <span class="media-stat-label">المجموع</span>
+          </div>
         </div>
         <button type="button" class="media-card-action">تصفح مقالات المصدر (${item.totalCount})</button>
       </div>
@@ -1723,7 +2006,10 @@ function renderMediaDirectory() {
     const triggerSelect = () => selectMediaSource(domain, name);
     cardEl.addEventListener('click', triggerSelect);
     cardEl.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); triggerSelect(); }
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        triggerSelect();
+      }
     });
   });
 }
@@ -1771,6 +2057,10 @@ function clearMediaSelection() {
 
 function updateActiveFilterBanner() {
   if (!elements.activeFilterBanner || !elements.activeFilterLabel) return;
+  if (appState.activeView === 'wordcloud') {
+    elements.activeFilterBanner.classList.remove('visible');
+    return;
+  }
   if (appState.activeView === 'media') {
     elements.activeFilterBanner.classList.add('visible');
     elements.activeFilterLabel.textContent = 'المصدر المعروض: دليل الميديا والإحصائيات';
@@ -1856,11 +2146,26 @@ function updateSyncInfoAuto(newSha, oldSha) {
   }
 }
 
+// Affiche la section Nuage des mots depuis son entrée dans la barre latérale.
+function openWordCloudView() {
+  appState.activeView = 'wordcloud';
+  appState.selectedMediaDomain = null;
+  appState.selectedMediaName = null;
+  if (elements.sidebarMediaBtn) elements.sidebarMediaBtn.classList.remove('active');
+  if (elements.sidebarWordcloudBtn) elements.sidebarWordcloudBtn.classList.add('active');
+  updateMenuButtons();
+  updateActiveFilterBanner();
+  renderWordCloudView();
+  closeLeftSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 // ===== GESTION DU MENU =====
 function setupMenuSwitcher() {
   if (!elements.menuPill) return;
   elements.menuPill.querySelectorAll('.menu-tab').forEach(btn => {
     btn.addEventListener('click', function() {
+      const view = this.getAttribute('data-view');
       const src = this.getAttribute('data-source');
       if (src) {
         appState.activeView = 'articles';
@@ -1868,8 +2173,11 @@ function setupMenuSwitcher() {
         appState.selectedMediaName = null;
         if (elements.sidebarMediaBtn) elements.sidebarMediaBtn.classList.remove('active');
         updateActiveFilterBanner();
-        if (src !== appState.activeSource) switchSource(src);
-        else filterArticlesInternal(1);
+        if (src !== appState.activeSource) {
+          switchSource(src);
+        } else {
+          filterArticlesInternal(1);
+        }
       }
     });
   });
@@ -1894,12 +2202,19 @@ async function switchSource(sourceKey) {
 }
 
 function updateMenuButtons() {
-  if (!elements.menuPill) return;
-  elements.menuPill.querySelectorAll('.menu-tab').forEach(btn => {
-    const isActive = btn.getAttribute('data-source') === appState.activeSource && appState.activeView !== 'media';
-    btn.classList.toggle('active', isActive);
-    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-  });
+  if (elements.menuPill) {
+    elements.menuPill.querySelectorAll('.menu-tab').forEach(btn => {
+      const isActive = btn.getAttribute('data-source') === appState.activeSource &&
+        appState.activeView !== 'media' && appState.activeView !== 'wordcloud';
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+  if (elements.sidebarWordcloudBtn) {
+    const cloudActive = appState.activeView === 'wordcloud';
+    elements.sidebarWordcloudBtn.classList.toggle('active', cloudActive);
+    elements.sidebarWordcloudBtn.setAttribute('aria-pressed', cloudActive ? 'true' : 'false');
+  }
 }
 
 function getActiveSource() {
@@ -1909,8 +2224,13 @@ function getActiveSource() {
 function setupAdvancedSearchToggle() {
   elements.advancedSearchToggle.addEventListener('click', function() {
     appState.advancedSearchVisible = !appState.advancedSearchVisible;
-    elements.advancedFilters.classList.toggle('active', appState.advancedSearchVisible);
-    elements.advancedSearchToggle.classList.toggle('active', appState.advancedSearchVisible);
+    if (appState.advancedSearchVisible) {
+      elements.advancedFilters.classList.add('active');
+      elements.advancedSearchToggle.classList.add('active');
+    } else {
+      elements.advancedFilters.classList.remove('active');
+      elements.advancedSearchToggle.classList.remove('active');
+    }
   });
 }
 
@@ -1935,7 +2255,8 @@ function setPeriod(period) {
   switch(period) {
     case 'week': startDate.setDate(referenceDate.getDate() - 7); break;
     case 'biweekly': startDate.setDate(referenceDate.getDate() - 15); break;
-    case 'month': default: startDate.setDate(referenceDate.getDate() - 30); break;
+    case 'month': startDate.setDate(referenceDate.getDate() - 30); break;
+    default: startDate.setDate(referenceDate.getDate() - 30);
   }
   elements.startDate.value = startDate.toISOString().split('T')[0];
   appState.startDate = elements.startDate.value;
@@ -1950,24 +2271,41 @@ function setupEventListeners() {
   if (elements.menuToggle) {
     elements.menuToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (elements.leftSidebar && elements.leftSidebar.classList.contains('open')) closeLeftSidebar();
-      else openLeftSidebar();
+      if (elements.leftSidebar && elements.leftSidebar.classList.contains('open')) {
+        closeLeftSidebar();
+      } else {
+        openLeftSidebar();
+      }
     });
   }
-  if (elements.closeLeftSidebar) elements.closeLeftSidebar.addEventListener('click', closeLeftSidebar);
-  if (elements.leftSidebarBackdrop) elements.leftSidebarBackdrop.addEventListener('click', closeLeftSidebar);
-  if (elements.sidebarMediaBtn) elements.sidebarMediaBtn.addEventListener('click', openMediaDirectoryView);
+  if (elements.closeLeftSidebar) {
+    elements.closeLeftSidebar.addEventListener('click', closeLeftSidebar);
+  }
+  if (elements.leftSidebarBackdrop) {
+    elements.leftSidebarBackdrop.addEventListener('click', closeLeftSidebar);
+  }
+  if (elements.sidebarMediaBtn) {
+    elements.sidebarMediaBtn.addEventListener('click', openMediaDirectoryView);
+  }
+  if (elements.sidebarWordcloudBtn) {
+    elements.sidebarWordcloudBtn.addEventListener('click', openWordCloudView);
+  }
   if (elements.activeFilterClear) {
     elements.activeFilterClear.addEventListener('click', () => {
-      if (appState.activeView === 'media') exitMediaDirectoryView();
-      else if (appState.selectedMediaDomain) clearMediaSelection();
+      if (appState.activeView === 'media') {
+        exitMediaDirectoryView();
+      } else if (appState.selectedMediaDomain) {
+        clearMediaSelection();
+      }
     });
   }
   if (elements.headerSearchToggle && elements.filtersContainer) {
     elements.headerSearchToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const opened = elements.filtersContainer.classList.toggle('open');
-      if (opened) window.setTimeout(() => elements.searchInput && elements.searchInput.focus(), 80);
+      if (opened) {
+        window.setTimeout(() => elements.searchInput && elements.searchInput.focus(), 80);
+      }
     });
   }
   document.addEventListener('click', (event) => {
@@ -2071,16 +2409,7 @@ function getTimeAgo(dateString) {
   try {
     const d = parseArticleDate(dateString);
     if (!d) return '';
-    const diffMs = new Date() - d;
-    const diffMins = Math.floor(diffMs / 60000);
-    if (diffMins >= 0 && diffMins < 60) {
-      return diffMins <= 1 ? 'الآن' : `منذ ${diffMins} دقائق`;
-    }
-    const diffHours = Math.floor(diffMins / 60);
-    if (diffHours >= 1 && diffHours < 24) {
-      return diffHours === 1 ? 'منذ ساعة' : `منذ ${diffHours} ساعات`;
-    }
-    const diffDays = Math.floor(diffHours / 24);
+    const diffDays = Math.floor((new Date() - d) / (1000*60*60*24));
     if (diffDays === 0) return 'اليوم';
     if (diffDays === 1) return 'أمس';
     if (diffDays > 0 && diffDays < 7) return `منذ ${diffDays} أيام`;
@@ -2118,6 +2447,7 @@ function goToPage(page) {
 }
 
 function updatePagination() {
+  if (appState.activeView === 'wordcloud') { elements.paginationContainer.style.display = 'none'; return; }
   if (appState.activeView === 'media') {
     elements.paginationContainer.style.display = 'none';
     return;
@@ -2183,11 +2513,28 @@ function findMedia(article) {
   return null;
 }
 
+function getMediaLogo(article) {
+  if (!article) return null;
+  const media = findMedia(article);
+  const key = media ? media.domain : (article.source_media || article.source || '_unknown');
+  if (mediaLogoCache[key] !== undefined) return mediaLogoCache[key];
+  let logo = null;
+  if (media && media.logo) logo = media.logo;
+  else if (media && media.domain) logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(media.domain)}&sz=64`;
+  else {
+    const url = article.url_final || article.url || article.URL;
+    if (url) { try { logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(url).hostname)}&sz=64`; } catch (e) {} }
+  }
+  mediaLogoCache[key] = logo;
+  return logo;
+}
+
 function getMediaName(article) {
   const m = findMedia(article);
   return m ? m.name : (article.source_media || article.source || article.Source || 'مصدر غير معروف');
 }
 
+// ===== DÉTECTION PDF ÉLARGIE =====
 function isPdfUrl(url) {
   if (!url) return false;
   try {
@@ -2204,7 +2551,10 @@ function isPdfUrl(url) {
 
 function getPdfUrl(article) {
   if (!article) return null;
-  const dedicatedFields = [article.pdf_url, article.url_pdf, article.fichier_pdf, article.document_url, article.url_document];
+  const dedicatedFields = [
+    article.pdf_url, article.url_pdf, article.fichier_pdf,
+    article.document_url, article.url_document
+  ];
   for (const candidate of dedicatedFields) {
     if (candidate && String(candidate).trim()) {
       try {
@@ -2213,7 +2563,8 @@ function getPdfUrl(article) {
       } catch (e) {}
     }
   }
-  for (const candidate of [article.url_final, article.url, article.URL]) {
+  const generalUrls = [article.url_final, article.url, article.URL];
+  for (const candidate of generalUrls) {
     if (candidate && isPdfUrl(candidate)) {
       try {
         const u = new URL(String(candidate).trim(), window.location.href);
@@ -2224,6 +2575,7 @@ function getPdfUrl(article) {
   return null;
 }
 
+// ===== INITIALISATION PDF.JS UNIQUEMENT À LA DEMANDE =====
 function ensurePdfWorker() {
   if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -2242,9 +2594,11 @@ async function waitForPdfJs(maxWaitMs = 10000) {
 async function extractTitleFromPdfUrl(url) {
   if (!url) return null;
   if (pdfTitleCache.has(url)) return pdfTitleCache.get(url);
+
   let doc = null;
   try {
     doc = await loadPdfDocWithFallbacks(url);
+
     let regeneratedTitle = '';
     try {
       const meta = await doc.getMetadata();
@@ -2255,12 +2609,19 @@ async function extractTitleFromPdfUrl(url) {
         }
       }
     } catch (_) {}
+
     if (!regeneratedTitle && doc.numPages >= 1) {
       const page = await doc.getPage(1);
       const textContent = await page.getTextContent();
-      const joined = textContent.items.map(i => (i && i.str ? i.str.trim() : '')).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
-      if (joined) regeneratedTitle = joined.slice(0, 140);
+      const lines = textContent.items
+        .map(item => (item && item.str ? item.str.trim() : ''))
+        .filter(Boolean);
+      const joined = lines.join(' ').replace(/\s+/g, ' ').trim();
+      if (joined) {
+        regeneratedTitle = joined.slice(0, 140);
+      }
     }
+
     if (regeneratedTitle) {
       pdfTitleCache.set(url, regeneratedTitle);
       return regeneratedTitle;
@@ -2268,19 +2629,22 @@ async function extractTitleFromPdfUrl(url) {
   } catch (err) {
     console.warn('Titre PDF non extrait:', url, err && err.message);
   } finally {
-    if (doc) { try { await doc.destroy(); } catch (_) {} }
+    if (doc) {
+      try { await doc.destroy(); } catch (_) {}
+    }
   }
   return null;
 }
 
-// ===== IMAGE & GESTION DU REPLI TEXTE SEUL =====
+// ===== IMAGE & CARTES SANS IMAGE =====
 function getPlaceholderSvg(source, isPdf = false) {
   const label = (source || 'Smart Press Media').replace(/[<>&"']/g, '');
   if (isPdf) {
-    const pdfSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240"><defs><linearGradient id="gp" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e40af"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="240" fill="url(#gp)"/><g transform="translate(162,40)" opacity="0.8"><path d="M12 4H46L64 22V76C64 79.3 61.3 82 58 82H12C8.7 82 6 79.3 6 76V10C6 6.7 8.7 4 12 4Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/><rect x="2" y="40" width="66" height="22" rx="4" fill="#ffffff"/><text x="35" y="56" text-anchor="middle" fill="#1d4ed8" font-family="Arial,sans-serif" font-weight="900" font-size="15">PDF</text></g><text x="50%" y="66%" fill="#93c5fd" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
+    const pdfSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="180" viewBox="0 0 400 180"><defs><linearGradient id="gp" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e40af"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="180" fill="url(#gp)"/><g transform="translate(162,24)" opacity="0.7"><path d="M12 4H46L64 22V76C64 79.3 61.3 82 58 82H12C8.7 82 6 79.3 6 76V10C6 6.7 8.7 4 12 4Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/><rect x="2" y="40" width="66" height="22" rx="4" fill="#ffffff"/><text x="35" y="56" text-anchor="middle" fill="#1d4ed8" font-family="Arial,sans-serif" font-weight="900" font-size="15">PDF</text></g><text x="50%" y="78%" fill="#93c5fd" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(pdfSvg);
   }
-  return '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a73e8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><text x="50%" y="32%" fill="#93c5fd" font-size="24" text-anchor="middle" font-family="sans-serif">📰</text><text x="50%" y="52%" fill="#e2e8f0" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
 function getArticleImageCandidates(article) {
@@ -2310,7 +2674,6 @@ function getArticleImageCandidates(article) {
   return [...new Set(c)];
 }
 
-// Si toutes les URLs d'image échouent, on bascule la carte en mode texte uniquement (.no-image)
 window.handleImageFallback = function(imgEl, placeholderSrc) {
   try {
     const list = JSON.parse(imgEl.getAttribute('data-fallbacks') || '[]');
@@ -2322,19 +2685,12 @@ window.handleImageFallback = function(imgEl, placeholderSrc) {
     }
   } catch (e) {}
   imgEl.onerror = null;
+  if (placeholderSrc) {
+    imgEl.src = placeholderSrc;
+  }
   const card = imgEl.closest('.article-card');
   if (card && !card.classList.contains('is-pdf')) {
-    card.classList.remove('has-image');
     card.classList.add('no-image');
-    const articleData = card._articleData;
-    if (articleData) {
-      renderNoImageCardContent(card, articleData);
-    } else {
-      const imgContainer = card.querySelector('.article-image-container');
-      if (imgContainer) imgContainer.remove();
-    }
-  } else if (placeholderSrc) {
-    imgEl.src = placeholderSrc;
   }
 };
 
@@ -2343,21 +2699,22 @@ function createImageElement(candidates, title, source, isPdf) {
   const ph = isPdf ? getPlaceholderSvg(source, true) : '';
   if (!first) {
     if (isPdf) {
-      return `<img src="${ph}" alt="PDF" class="article-image" loading="lazy" decoding="async">`;
+      return `<img src="${ph}" alt="PDF" class="article-image" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async">`;
     }
     return '';
   }
   const list = Array.isArray(candidates) ? candidates : [candidates];
   const enc = JSON.stringify(list).replace(/"/g, '&quot;');
   const safe = ph.replace(/'/g, "&#39;");
-  return `<img src="${first}" data-fallbacks="${enc}" data-fallback-idx="0" alt="${(title||'صورة المقال').replace(/"/g,'&quot;')}" class="article-image" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImageFallback(this, '${safe}')">`;
+  return `<img src="${first}" data-fallbacks="${enc}" data-fallback-idx="0" alt="${(title||'صورة المقال').replace(/"/g,'&quot;')}" class="article-image" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImageFallback(this, '${safe}')">`;
 }
 
-// ===== CHARGEMENT DES DONNÉES =====
+// ===== CHARGEMENT DES DONNÉES DE LA SOURCE ACTIVE =====
 async function loadArticles(forceRefresh = false, options = {}) {
   const preserveFilters = options.preserveFilters === true;
   const preservePage = options.preservePage === true;
   const silent = options.silent === true;
+
   const sourceConfig = getActiveSource();
   const baseUrl = sourceConfig.url;
 
@@ -2369,14 +2726,19 @@ async function loadArticles(forceRefresh = false, options = {}) {
 
   try {
     if (!silent) showLoading(true);
-    if (pdfPreviewObserver) { try { pdfPreviewObserver.disconnect(); } catch (_) {} pdfPreviewObserver = null; }
+
+    if (pdfPreviewObserver) {
+      try { pdfPreviewObserver.disconnect(); } catch (_) {}
+      pdfPreviewObserver = null;
+    }
     pdfPreviewInFlight.clear();
 
     let data;
     if (!forceRefresh && Array.isArray(datasetCache[sourceConfig.id])) {
       data = datasetCache[sourceConfig.id];
     } else {
-      const r = await fetch(baseUrl + '?t=' + Date.now(), { cache: 'no-store' });
+      const url = baseUrl + '?t=' + Date.now();
+      const r = await fetch(url, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       data = await r.json();
       datasetCache[sourceConfig.id] = Array.isArray(data) ? data : [];
@@ -2408,17 +2770,23 @@ async function loadArticles(forceRefresh = false, options = {}) {
     } else {
       setPeriod(appState.activePeriod || 'month');
     }
+
     updateMenuButtons();
   } catch (e) {
     console.error('❌', e);
-    if (!silent) showError('تعذر تحميل المقالات من ' + sourceConfig.arabicLabel + '. يرجى المحاولة مرة أخرى.');
+    if (!silent) {
+      showError('تعذر تحميل المقالات من ' + sourceConfig.arabicLabel + '. يرجى المحاولة مرة أخرى.');
+    }
   } finally {
     if (!silent) showLoading(false);
   }
 }
 
 function filterArticlesInternal(targetPage) {
-  if (appState.activeView === 'media') { renderMediaDirectory(); return; }
+  if (appState.activeView === 'media') {
+    renderMediaDirectory();
+    return;
+  }
   const q = (appState.searchQuery || '').toLowerCase().trim();
   appState.filteredArticles = appState.articles.filter(a => {
     let m = true;
@@ -2426,7 +2794,9 @@ function filterArticlesInternal(targetPage) {
       const s = `${a.titre||''} ${a.source||''} ${a.theme||''} ${a.mots_cles||''} ${a.langue||''} ${a.sentiment||''}`.toLowerCase();
       m = s.includes(q);
     }
-    if (appState.selectedMediaDomain) m = m && doesArticleMatchMediaDomain(a, appState.selectedMediaDomain);
+    if (appState.selectedMediaDomain) {
+      m = m && doesArticleMatchMediaDomain(a, appState.selectedMediaDomain);
+    }
     return m && isDateInRange(a.date_heure, appState.startDate, appState.endDate);
   });
 
@@ -2499,7 +2869,11 @@ function processArticleData(articles, sourceConfig) {
 }
 
 function filterArticles() {
-  if (appState.activeView === 'media') { renderMediaDirectory(); return; }
+  if (appState.activeView === 'wordcloud') { renderWordCloudView(); return; }
+  if (appState.activeView === 'media') {
+    renderMediaDirectory();
+    return;
+  }
   const q = (appState.searchQuery || '').toLowerCase().trim();
   appState.filteredArticles = appState.articles.filter(a => {
     let m = true;
@@ -2507,7 +2881,9 @@ function filterArticles() {
       const s = `${a.titre||''} ${a.source||''} ${a.theme||''} ${a.mots_cles||''} ${a.langue||''} ${a.sentiment||''}`.toLowerCase();
       m = s.includes(q);
     }
-    if (appState.selectedMediaDomain) m = m && doesArticleMatchMediaDomain(a, appState.selectedMediaDomain);
+    if (appState.selectedMediaDomain) {
+      m = m && doesArticleMatchMediaDomain(a, appState.selectedMediaDomain);
+    }
     return m && isDateInRange(a.date_heure, appState.startDate, appState.endDate);
   });
   appState.currentPage = 1;
@@ -2517,8 +2893,16 @@ function filterArticles() {
   if (elements.downloadPdfBtn) elements.downloadPdfBtn.disabled = appState.filteredArticles.length === 0;
 }
 
+function clearSearchFilter() { elements.searchInput.value = ''; appState.searchQuery = ''; elements.clearSearch.style.display = 'none'; filterArticles(); }
+function clearDateFilters() { setPeriod('month'); }
+
 function displayArticles() {
-  if (appState.activeView === 'media') { renderMediaDirectory(); return; }
+  if (appState.activeView === 'wordcloud') { renderWordCloudView(); return; }
+  elements.articlesContainer.classList.remove('wordcloud-mode');
+  if (appState.activeView === 'media') {
+    renderMediaDirectory();
+    return;
+  }
   elements.articlesContainer.classList.remove('state-message-mode');
   elements.articlesContainer.innerHTML = '';
   if (appState.filteredArticles.length === 0) { showNoResults(); return; }
@@ -2527,88 +2911,167 @@ function displayArticles() {
   elements.articlesContainer.appendChild(frag);
 }
 
-function getThemeClass(theme) {
-  const themeText = String(theme || '').toLowerCase();
-  if (/رياض|sport/.test(themeText)) return 'theme-sport';
-  if (/اقتصاد|économie|economie/.test(themeText)) return 'theme-economy';
-  if (/صوت|صورة|video|multimedia/.test(themeText)) return 'theme-media';
-  return 'theme-default';
+
+// ===== NUAGE DES MOTS : ANALYSE DES DEUX JSON GITHUB =====
+const WORDCLOUD_STOPWORDS = new Set(
+  'التي الذي اللذان اللذين الذين اللواتي اللاتي من في على إلى عن مع هذا هذه ذلك تلك هو هي هما هم هن نحن أنا أنت انت كان كانت يكون تكون يتم تم قد لم لن لا ما إن أن أو و ثم كل بعض غير جدا أكثر أقل ضمن خلال حول ضد عبر أمام عند لدى نحن هم هن فقط أيضا عليه عليها منه منها بها به فيه فيها وقال وقالت يقول اليوم أمس غدا هناك هنا اذا إذا حتى حيث بينما لأن لان لكن لكنّ مثل نحو دون فوق تحت أول آخر جديد جديدة المغربية المغربي المغرب المملكة وزارة جهة جهات مدينة المدن عام سنة سنوات شهر أشهر يوم أيام مصدر مصادر خبر أخبار مقال مقالات الصحافة الوطنية هذا هذه تلك ذلك التي الذي انه إنها أنه إنّ كما قد سوف يمكن حيث وهي وهو ومن وفي وعلى الى إلى عن مع بعد قبل بين عند لدى تم كان وكانت يكون تكون التي الذين خبر أخبار مقال مقالات'.split(/\s+/).filter(Boolean)
+  .concat('the and for with from this that have has are was were will about into after before over under les des une un dans pour par avec sur aux est sont cette ces son sa ses du de la le et en au aux ou mais plus moins selon après avant chez comme dont qui que quoi leur leurs elle elles nous vous ils elles celui celle ceux celles donc alors ainsi très tout tous toute toutes sans sous vers chez depuis pendant contre entre encore aussi être avoir faire fait cette ces ses son sa leur leurs notre nos votre vos'.split(/\s+/)));
+WORDCLOUD_STOPWORDS.add('http'); WORDCLOUD_STOPWORDS.add('https'); WORDCLOUD_STOPWORDS.add('www'); WORDCLOUD_STOPWORDS.add('com'); WORDCLOUD_STOPWORDS.add('html'); WORDCLOUD_STOPWORDS.add('jpg'); WORDCLOUD_STOPWORDS.add('png');
+
+function getWordCloudText(record) {
+  if (!record || typeof record !== 'object') return '';
+  const keys = ['titre','title','headline','description','resume','résumé','summary','contenu','texte','text','body','excerpt','mots_cles','keywords'];
+  return keys.map(k => typeof record[k] === 'string' ? record[k] : '').filter(Boolean).join(' ');
+}
+function normalizeCloudToken(token) {
+  return String(token || '').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[’'`]/g, '').trim();
+}
+function computeWordCloud(rows) {
+  const counts = new Map();
+  const tokenPattern = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+|[a-zA-ZÀ-ÖØ-öø-ÿ]{3,}/g;
+  rows.forEach(row => {
+    const text = getWordCloudText(row);
+    const tokens = text.match(tokenPattern) || [];
+    tokens.forEach(raw => {
+      const word = normalizeCloudToken(raw);
+      if (word.length < 3 || WORDCLOUD_STOPWORDS.has(word) || /^\d+$/.test(word) || /^[a-z]{1,3}$/i.test(word) || /^[\u0600-\u06FF]{1,2}$/.test(word)) return;
+      counts.set(word, (counts.get(word) || 0) + 1);
+    });
+  });
+  return [...counts.entries()].map(([word,count])=>({word,count}))
+    .sort((a,b)=>b.count-a.count || a.word.localeCompare(b.word)).slice(0,80);
+}
+function getRawMediaLabel(record) {
+  const raw = record && (record.source_media || record.source || record.Source || record.media || record.media_name || record.nom_media);
+  if (raw && String(raw).trim()) return String(raw).trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/$/,'');
+  const url = record && (record.url_final || record.url || record.URL || record.lien);
+  if (url) { try { return new URL(url).hostname.replace(/^www\./i,''); } catch(e) {} }
+  return 'مصدر غير معروف';
+}
+function computeMediaHistogram(rows) {
+  const counts = new Map();
+  rows.forEach(row => { const name = getRawMediaLabel(row); counts.set(name,(counts.get(name)||0)+1); });
+  const sorted = [...counts.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name));
+  if (sorted.length > 15) {
+    const top = sorted.slice(0,14);
+    top.push({name:'Autres / أخرى',count:sorted.slice(14).reduce((n,x)=>n+x.count,0)});
+    return top;
+  }
+  return sorted;
+}
+async function renderWordCloudView() {
+  const container = elements.articlesContainer;
+  container.classList.add('wordcloud-mode');
+  container.classList.remove('state-message-mode');
+  elements.paginationContainer.style.display = 'none';
+  container.innerHTML = '<div class="wordcloud-panel"><div class="wordcloud-loading">جاري تحليل الكلمات ومصادر الإعلام في ملفي JSON...</div></div>';
+  try {
+    const {fusionneeRaw,rejetesRaw} = await ensureBothDatasetsLoaded(false);
+    if (appState.activeView !== 'wordcloud') return;
+    const rows = [...(fusionneeRaw || []), ...(rejetesRaw || [])];
+    const words = computeWordCloud(rows);
+    const max = words.length ? words[0].count : 1;
+    const cloud = words.slice(0,60).map((item,i) => {
+      const size = 13 + Math.round(19 * Math.sqrt(item.count / max));
+      const hue = 195 + (i % 6) * 8;
+      return `<button class="wordcloud-word" type="button" data-word="${escapeHtmlAttr(item.word)}" style="font-size:${size}px;color:hsl(${hue},78%,${Math.max(25,35-i%5*2)}%);"><span>${escapeHtmlAttr(item.word)}</span><small>${item.count}</small></button>`;
+    }).join('');
+    const table = words.slice(0,30).map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHtmlAttr(x.word)}</td><td><strong>${x.count}</strong></td></tr>`).join('');
+    const mediaStats = computeMediaHistogram(rows);
+    const maxMedia = Math.max(1,...mediaStats.map(x=>x.count));
+    const bars = mediaStats.map(x=>`<div class="source-bar-row"><div class="source-bar-name">${escapeHtmlAttr(x.name)}</div><div class="source-bar-track"><div class="source-bar-fill" style="width:${(x.count/maxMedia*100).toFixed(2)}%"></div></div><div class="source-bar-count">${x.count.toLocaleString('fr-FR')}</div></div>`).join('');
+    container.innerHTML = `<section class="wordcloud-panel" dir="ltr">
+      <div class="wordcloud-heading"><div><h2>☁ Nuage des mots — سحابة الكلمات</h2><p dir="rtl">الكلمات ذات المعنى الأكثر تكراراً في ملفي JSON، مع عدد مرات ظهورها.</p></div>
+      <div><strong>${rows.length.toLocaleString('fr-FR')}</strong> articles · <strong>${words.length}</strong> mots pertinents</div></div>
+      <div class="wordcloud-cloud">${cloud || '<p dir="rtl">لا توجد كلمات دلالية كافية لإنشاء السحابة.</p>'}</div>
+      <h3 dir="rtl" style="margin:10px 0;color:#075985;font-weight:900;text-align:left;">أكثر 30 كلمة دلالية تكراراً</h3>
+      <table class="wordcloud-table" dir="rtl"><thead><tr><th>#</th><th>الكلمة</th><th>عدد التكرار</th></tr></thead><tbody>${table}</tbody></table>
+      <div class="wordcloud-source-chart"><h3>Histogramme des sources médias — nombre d’articles</h3>
+        <p style="margin:-6px 0 14px;color:#527083;font-size:.82rem;">Répartition calculée sur les deux fichiers JSON (15 sources au maximum, le reste regroupé).</p>
+        ${bars || '<p>Aucune source média disponible.</p>'}
+      </div>
+      <p dir="rtl" style="margin-top:12px;color:#64748b;font-size:.78rem;text-align:right;">المصادر: data/data_fusionnee.json و data/data_rejetes.json · تم احتساب التكرار من العناوين والأوصاف والنصوص المتاحة فقط.</p>
+    </section>`;
+    container.querySelectorAll('.wordcloud-word').forEach(btn=>btn.addEventListener('click',()=>{
+      const term = btn.getAttribute('data-word') || '';
+      appState.activeView = 'articles';
+      if (elements.searchInput) elements.searchInput.value = term;
+      appState.searchQuery = term;
+      if (elements.clearSearch) elements.clearSearch.style.display = 'flex';
+      updateMenuButtons();
+      loadArticles(false,{preserveFilters:true,preservePage:false,silent:false});
+    }));
+  } catch (err) {
+    console.error('Word cloud error:',err);
+    container.innerHTML = `<div class="wordcloud-panel wordcloud-error">تعذر تحميل ملفي JSON لإنشاء سحابة الكلمات. ${escapeHtmlAttr(err.message || '')}</div>`;
+  }
 }
 
-function renderNoImageCardContent(card, article) {
+function createArticleCard(article) {
+  const candidates = getArticleImageCandidates(article);
+  const hasImageCandidate = candidates.length > 0;
+  const isNoImage = !article.is_pdf && !hasImageCandidate;
+
+  const card = document.createElement('div');
+  const titleForDirection = String(article.titre || '');
+  const arabicTitle = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(titleForDirection);
+  card.className = 'article-card' +
+    (article.is_pdf ? ' is-pdf' : '') +
+    (isNoImage ? ' no-image' : '') +
+    (arabicTitle ? ' is-arabic' : ' is-latin');
+
+  // Aucun chargement automatique de PDF au démarrage : aperçu statique uniquement
+  const imgEl = hasImageCandidate
+    ? createImageElement(candidates, article.titre, article.source, article.is_pdf)
+    : (article.is_pdf ? `<img src="${getPlaceholderSvg(article.source, true)}" alt="PDF" class="article-image" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async">` : '');
+
   const mediaName = getMediaName(article);
-  const themeClass = getThemeClass(article.theme);
-  const themeHtml = article.theme
-    ? `<div class="theme-badge ${themeClass}" title="${escapeHtmlAttr(article.theme)}">${truncateTitle(article.theme, 25)}</div>`
-    : '';
+  const themeText = String(article.theme || '').toLowerCase();
+  const themeClass = /رياض|sport/.test(themeText) ? 'theme-sport' :
+    /اقتصاد|économie|economie/.test(themeText) ? 'theme-economy' :
+    /صوت|صورة|video|multimedia/.test(themeText) ? 'theme-media' : 'theme-default';
+  const themeHtml = article.theme ? `<div class="theme-badge ${themeClass}" title="${escapeHtmlAttr(article.theme)}">${truncateTitle(article.theme, 25)}</div>` : '';
+  const pdfBadge = article.is_pdf ? `<div class="pdf-badge-overlay">📄 PDF</div>` : '';
   const dateStr = formatDateToDDMMYYYY(article.date_heure);
-  const timeAgo = getTimeAgo(article.date_heure);
+  const dateHtml = dateStr ? `<div class="article-date-footer"><span class="date-icon">📅</span><span>${dateStr}</span></div>` : '';
   const initialTitle = (article.is_pdf && article.pdf_url && pdfTitleCache.has(article.pdf_url))
     ? pdfTitleCache.get(article.pdf_url)
     : (article.titre || 'بدون عنوان');
   const pdfBtn = article.is_pdf
     ? `<button type="button" class="pdf-consult-btn" data-pdf-url="${encodeURIComponent(article.pdf_url)}" data-pdf-title="${escapeHtmlAttr(initialTitle)}">Consulter le PDF</button>`
     : '';
+  const timeAgo = getTimeAgo(article.date_heure);
 
-  card.innerHTML = `
-    <div class="article-text-header">
+  const imageBlockHtml = isNoImage ? '' : `
+    <div class="article-image-container">
+      ${imgEl}
       ${themeHtml}
-      ${timeAgo ? `<span style="font-size:0.8rem;color:#475569;font-weight:700;">${escapeHtmlAttr(timeAgo)}</span>` : ''}
-    </div>
-    <h2 class="article-main-title">${truncateTitle(initialTitle, 140)}</h2>
-    <div class="article-meta-row">
-      <span>${escapeHtmlAttr(mediaName)}</span>
-      ${dateStr ? `<div class="article-date-footer"><span class="date-icon">📅</span><span>${dateStr}</span></div>` : ''}
-    </div>
-    ${pdfBtn}
-  `;
-}
-
-function createArticleCard(article) {
-  const candidates = getArticleImageCandidates(article);
-  const hasImage = article.is_pdf || candidates.length > 0;
-
-  const card = document.createElement('div');
-  card.className = 'article-card' +
-    (article.is_pdf ? ' is-pdf' : '') +
-    (hasImage ? ' has-image' : ' no-image');
-  card._articleData = article;
-
-  if (!hasImage) {
-    // Article sans image : affichage texte uniquement (aucun conteneur d'image)
-    renderNoImageCardContent(card, article);
-  } else {
-    // Article avec image : style photo (badge en haut à droite, heure + titre sur l'image)
-    const imgEl = candidates.length > 0
-      ? createImageElement(candidates, article.titre, article.source, article.is_pdf)
-      : `<img src="${getPlaceholderSvg(article.source, true)}" alt="PDF" class="article-image" loading="lazy" decoding="async">`;
-
-    const themeClass = getThemeClass(article.theme);
-    const themeHtml = article.theme
-      ? `<div class="theme-badge ${themeClass}" title="${escapeHtmlAttr(article.theme)}">${truncateTitle(article.theme, 25)}</div>`
-      : '';
-    const pdfBadge = article.is_pdf ? `<div class="pdf-badge-overlay">📄 PDF</div>` : '';
-    const timeAgo = getTimeAgo(article.date_heure);
-    const initialTitle = (article.is_pdf && article.pdf_url && pdfTitleCache.has(article.pdf_url))
-      ? pdfTitleCache.get(article.pdf_url)
-      : (article.titre || 'بدون عنوان');
-    const pdfBtn = article.is_pdf
-      ? `<button type="button" class="pdf-consult-btn" data-pdf-url="${encodeURIComponent(article.pdf_url)}" data-pdf-title="${escapeHtmlAttr(initialTitle)}">Consulter le PDF</button>`
-      : '';
-
-    card.innerHTML = `
-      <div class="article-image-container">
-        ${imgEl}
-        ${themeHtml}
-        ${pdfBadge}
-        <div class="article-overlay-content">
-          ${timeAgo ? `<div class="article-time-line">${escapeHtmlAttr(timeAgo)}</div>` : ''}
-          <h2 class="article-main-title">${truncateTitle(initialTitle, 130)}</h2>
-          ${pdfBtn}
+      ${pdfBadge}
+      <div class="article-image-caption">
+        <h2 class="article-image-title">${truncateTitle(initialTitle, 150)}</h2>
+        <div class="article-image-meta">
+          <span>${escapeHtmlAttr(mediaName)}</span>
+          ${dateHtml}
         </div>
       </div>
-    `;
-  }
+      ${timeAgo ? `<div class="time-ago">${timeAgo}</div>` : ''}
+    </div>
+  `;
+
+  card.innerHTML = `
+    ${imageBlockHtml}
+    <div class="article-card-footer">
+      <h2 class="article-main-title">${truncateTitle(initialTitle, 150)}</h2>
+      <div class="article-meta-row">
+        <span>${escapeHtmlAttr(mediaName)}</span>
+        ${dateHtml}
+      </div>
+      ${pdfBtn}
+    </div>
+  `;
 
   card.addEventListener('click', (e) => {
     if (e.target.closest('.pdf-consult-btn')) {
@@ -2632,12 +3095,19 @@ function escapeJsString(s) {
     .replace(/\\/g, '\\\\').replace(/'/g, "\\'")
     .replace(/\r/g, '\\r').replace(/\n/g, '\\n').replace(/</g, '\\x3c');
 }
+
 function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
 
 function openArticleOverlay(a) {
   const targetUrl = (a && a.url && a.url !== '#') ? a.url : '';
-  if (!targetUrl) { alert('رابط المقال غير متوفر'); return; }
-  if (isPdfUrl(targetUrl)) { openPdfViewer(targetUrl, a.titre || 'PDF'); return; }
+  if (!targetUrl) {
+    alert('رابط المقال غير متوفر');
+    return;
+  }
+  if (isPdfUrl(targetUrl)) {
+    openPdfViewer(targetUrl, a.titre || 'PDF');
+    return;
+  }
   elements.overlayArticleTitle.textContent = a.titre || 'المقال';
   const extLink = document.getElementById('overlay-external-link');
   if (extLink) extLink.href = targetUrl;
@@ -2667,7 +3137,7 @@ function showError(msg) {
   elements.paginationContainer.style.display = 'none';
 }
 
-// ===== PDF VIEWER =====
+// ===== PDF VIEWER (CHARGEMENT À LA DEMANDE UNIQUEMENT) =====
 function setupPdfViewer() {
   elements.pdfPrev.addEventListener('click', () => goToPdfPage(pdfState.currentPage - 1));
   elements.pdfNext.addEventListener('click', () => goToPdfPage(pdfState.currentPage + 1));
@@ -2675,27 +3145,47 @@ function setupPdfViewer() {
   elements.pdfZoomOut.addEventListener('click', () => setPdfZoom(pdfState.scale - 0.25));
   elements.pdfFitWidth.addEventListener('click', fitPdfToWidth);
   elements.pdfFullscreen.addEventListener('click', togglePdfFullscreen);
+  if (elements.pdfDownload) elements.pdfDownload.style.display = 'none';
+  if (elements.pdfOpenTab) elements.pdfOpenTab.style.display = 'none';
+  if (elements.pdfOpenTabError) elements.pdfOpenTabError.style.display = 'none';
   elements.pdfClose.addEventListener('click', closePdfViewer);
   elements.pdfCloseError.addEventListener('click', closePdfViewer);
-  elements.pdfRetry.addEventListener('click', () => { if (pdfState.currentUrl) loadPdfDocument(pdfState.currentUrl); });
-  if (elements.pdfViewer) elements.pdfViewer.addEventListener('contextmenu', (e) => e.preventDefault());
+  elements.pdfRetry.addEventListener('click', () => {
+    if (pdfState.currentUrl) loadPdfDocument(pdfState.currentUrl);
+  });
+  if (elements.pdfViewer) {
+    elements.pdfViewer.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
   document.addEventListener('keydown', (e) => {
     if (!elements.pdfViewer.classList.contains('active')) return;
     if (e.key === 'ArrowRight') goToPdfPage(pdfState.currentPage - 1);
     if (e.key === 'ArrowLeft') goToPdfPage(pdfState.currentPage + 1);
     if (e.key === '+' || e.key === '=') setPdfZoom(pdfState.scale + 0.25);
     if (e.key === '-') setPdfZoom(pdfState.scale - 0.25);
-    if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'p')) e.preventDefault();
+    if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'p')) {
+      e.preventDefault();
+    }
   });
 }
 
 function openPdfViewer(url, title) {
   if (!url) { alert('لا يوجد رابط PDF صالح'); return; }
-  if (elements.pdfViewer.classList.contains('active') && pdfState.currentUrl === url && (pdfState.doc || pdfState.useIframeFallback)) {
+
+  // Éviter de recharger inutilement un PDF déjà ouvert
+  if (
+    elements.pdfViewer.classList.contains('active') &&
+    pdfState.currentUrl === url &&
+    (pdfState.doc || pdfState.useIframeFallback)
+  ) {
     document.body.style.overflow = 'hidden';
     return;
   }
-  if (pdfState.doc) { try { pdfState.doc.destroy(); } catch (_) {} pdfState.doc = null; }
+
+  // Libérer toute instance précédente avant d'ouvrir un autre document
+  if (pdfState.doc) {
+    try { pdfState.doc.destroy(); } catch (_) {}
+    pdfState.doc = null;
+  }
 
   pdfState.currentUrl = url;
   pdfState.title = pdfTitleCache.get(url) || title || 'PDF';
@@ -2715,6 +3205,7 @@ function openPdfViewer(url, title) {
   elements.pdfZoomInfo.textContent = '100%';
   elements.pdfPrev.disabled = true;
   elements.pdfNext.disabled = true;
+
   loadPdfDocument(url);
 }
 
@@ -2745,7 +3236,9 @@ function useIframeFallback(url) {
 function closePdfViewer() {
   elements.pdfViewer.classList.remove('active');
   document.body.style.overflow = '';
-  if (pdfState.doc) { try { pdfState.doc.destroy(); } catch (e) {} }
+  if (pdfState.doc) {
+    try { pdfState.doc.destroy(); } catch (e) {}
+  }
   pdfState.doc = null;
   pdfState.currentUrl = '';
   pdfState.totalPages = 0;
@@ -2755,7 +3248,9 @@ function closePdfViewer() {
   elements.pdfIframeContainer.classList.remove('active');
   elements.pdfIframeContainer.innerHTML = '<iframe class="pdf-iframe-fallback" id="pdf-iframe" title="Lecteur PDF natif" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>';
   const ctx = elements.pdfCanvas.getContext('2d');
-  if (ctx) ctx.clearRect(0, 0, elements.pdfCanvas.width, elements.pdfCanvas.height);
+  if (ctx) {
+    ctx.clearRect(0, 0, elements.pdfCanvas.width, elements.pdfCanvas.height);
+  }
   elements.pdfCanvas.width = 0;
   elements.pdfCanvas.height = 0;
 }
@@ -2764,24 +3259,29 @@ async function loadPdfDocument(url) {
   try {
     pdfState.doc = await loadPdfDocWithFallbacks(url);
   } catch (err) {
+    console.warn('❌ Chargement PDF impossible:', err && err.message);
     elements.pdfProgress.style.display = 'none';
     useIframeFallback(url);
     return;
   }
+
   try {
     pdfState.totalPages = pdfState.doc.numPages;
     pdfState.currentPage = 1;
     elements.pdfPageInfo.textContent = `1 / ${pdfState.totalPages}`;
     elements.pdfPrev.disabled = true;
     elements.pdfNext.disabled = pdfState.totalPages <= 1;
+
     extractTitleFromPdfUrl(url).then((newTitle) => {
       if (newTitle && pdfState.currentUrl === url) {
         pdfState.title = newTitle;
         elements.pdfTitle.textContent = newTitle;
       }
     });
+
     await renderPdfPage(1);
   } catch (err) {
+    console.warn('❌ Initialisation PDF impossible:', err && err.message);
     elements.pdfProgress.style.display = 'none';
     useIframeFallback(url);
   }
@@ -2793,28 +3293,35 @@ async function renderPdfPage(pageNum) {
     return;
   }
   if (pageNum < 1 || pageNum > pdfState.totalPages) return;
+
   pdfState.rendering = true;
   elements.pdfProgress.style.display = 'flex';
   elements.pdfError.style.display = 'none';
+
   try {
     const page = await pdfState.doc.getPage(pageNum);
     const rawAreaWidth = elements.pdfCanvasArea.clientWidth || window.innerWidth || 360;
     const cw = Math.max(200, rawAreaWidth - 20);
     const baseViewport = page.getViewport({ scale: 1 });
-    const viewport = page.getViewport({ scale: (cw / baseViewport.width) * pdfState.scale });
+    const fitScale = cw / baseViewport.width;
+    const viewport = page.getViewport({ scale: fitScale * pdfState.scale });
+
     const canvas = elements.pdfCanvas;
     const ctx = canvas.getContext('2d');
     canvas.width = Math.floor(viewport.width);
     canvas.height = Math.floor(viewport.height);
     canvas.style.width = Math.floor(viewport.width) + 'px';
     canvas.style.height = Math.floor(viewport.height) + 'px';
+
     await page.render({ canvasContext: ctx, viewport }).promise;
+
     pdfState.currentPage = pageNum;
     elements.pdfPageInfo.textContent = `${pageNum} / ${pdfState.totalPages}`;
     elements.pdfPrev.disabled = pageNum <= 1;
     elements.pdfNext.disabled = pageNum >= pdfState.totalPages;
     elements.pdfZoomInfo.textContent = Math.round(pdfState.scale * 100) + '%';
   } catch (err) {
+    console.warn('❌ Rendu PDF impossible:', err && err.message);
     elements.pdfError.style.display = 'flex';
     if (elements.pdfErrorMsg) elements.pdfErrorMsg.textContent = 'تعذر عرض الصفحة.';
   } finally {
@@ -2829,9 +3336,11 @@ async function renderPdfPage(pageNum) {
 }
 
 function goToPdfPage(pageNum) {
-  if (!pdfState.doc || pageNum < 1 || pageNum > pdfState.totalPages) return;
+  if (!pdfState.doc) return;
+  if (pageNum < 1 || pageNum > pdfState.totalPages) return;
   renderPdfPage(pageNum);
 }
+
 function setPdfZoom(newScale) {
   if (!pdfState.doc) return;
   const clamped = Math.min(3.0, Math.max(0.5, newScale));
@@ -2840,12 +3349,14 @@ function setPdfZoom(newScale) {
   elements.pdfZoomInfo.textContent = Math.round(pdfState.scale * 100) + '%';
   renderPdfPage(pdfState.currentPage);
 }
+
 function fitPdfToWidth() {
   if (!pdfState.doc) return;
   pdfState.scale = 1.0;
   elements.pdfZoomInfo.textContent = '100%';
   renderPdfPage(pdfState.currentPage);
 }
+
 function togglePdfFullscreen() {
   const el = elements.pdfViewer;
   if (!el) return;
@@ -2860,28 +3371,45 @@ function togglePdfFullscreen() {
 
 // ===== GÉNÉRATION PDF DE LA LISTE =====
 async function generatePDF() {
-  if (!window.html2pdf) { alert('مكتبة PDF غير محملة بعد. يرجى المحاولة مرة أخرى.'); return; }
-  if (!appState.filteredArticles.length) { alert('لا توجد مقالات لتحميلها.'); return; }
+  if (!window.html2pdf) {
+    alert('مكتبة PDF غير محملة بعد. يرجى المحاولة مرة أخرى.');
+    return;
+  }
+  if (!appState.filteredArticles.length) {
+    alert('لا توجد مقالات لتحميلها.');
+    return;
+  }
+
   const btn = elements.downloadPdfBtn;
   const originalHtml = btn ? btn.innerHTML : '';
   if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span><span>جاري التحميل...</span>'; }
+
   try {
     const container = document.createElement('div');
     container.dir = 'rtl';
     container.style.cssText = 'background:#fff;color:#0f172a;padding:24px;font-family:Tajawal,Arial,sans-serif;width:794px;';
+
     const header = document.createElement('div');
     header.style.cssText = 'text-align:center;margin-bottom:18px;border-bottom:2px solid #1a73e8;padding-bottom:10px;';
-    header.innerHTML = `<h1 style="font-size:20px;font-weight:900;color:#1d4ed8;margin:0;">${getActiveSource().arabicLabel}</h1><p style="font-size:12px;color:#334155;margin:4px 0 0;">عدد المقالات: ${appState.filteredArticles.length}</p>`;
+    header.innerHTML = `<h1 style="font-size:20px;font-weight:900;color:#1d4ed8;margin:0;">${getActiveSource().arabicLabel}</h1>
+      <p style="font-size:12px;color:#334155;margin:4px 0 0;">عدد المقالات: ${appState.filteredArticles.length}</p>`;
     container.appendChild(header);
+
     appState.filteredArticles.forEach((a, i) => {
       const item = document.createElement('div');
       item.style.cssText = 'border-bottom:1px solid #dbeafe;padding:10px 0;page-break-inside:avoid;';
       const dateStr = formatDateToDDMMYYYY(a.date_heure);
-      item.innerHTML = `<div style="font-size:11px;color:#1e40af;margin-bottom:4px;">${i + 1}. ${escapeHtmlAttr(a.source || '')} ${dateStr ? '• ' + dateStr : ''}${a.theme ? ' • ' + escapeHtmlAttr(a.theme) : ''}</div><div style="font-size:14px;font-weight:800;color:#0f172a;line-height:1.6;margin-bottom:4px;">${escapeHtmlAttr(a.titre || 'بدون عنوان')}</div>${a.url && a.url !== '#' ? `<div style="font-size:11px;color:#2563eb;word-break:break-all;">${escapeHtmlAttr(a.url)}</div>` : ''}`;
+      item.innerHTML = `
+        <div style="font-size:11px;color:#1e40af;margin-bottom:4px;">${i + 1}. ${escapeHtmlAttr(a.source || '')} ${dateStr ? '• ' + dateStr : ''}${a.theme ? ' • ' + escapeHtmlAttr(a.theme) : ''}</div>
+        <div style="font-size:14px;font-weight:800;color:#0f172a;line-height:1.6;margin-bottom:4px;">${escapeHtmlAttr(a.titre || 'بدون عنوان')}</div>
+        ${a.url && a.url !== '#' ? `<div style="font-size:11px;color:#2563eb;word-break:break-all;">${escapeHtmlAttr(a.url)}</div>` : ''}
+      `;
       container.appendChild(item);
     });
+
     elements.pdfTempContainer.innerHTML = '';
     elements.pdfTempContainer.appendChild(container);
+
     await html2pdf().set({
       margin: 10,
       filename: `revue_presse_${appState.activeSource}_${new Date().toISOString().slice(0,10)}.pdf`,
@@ -2889,14 +3417,17 @@ async function generatePDF() {
       html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
     }).from(container).save();
+
     elements.pdfTempContainer.innerHTML = '';
   } catch (err) {
+    console.error('Erreur génération PDF:', err);
     alert('تعذر إنشاء ملف PDF.');
   } finally {
     if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
   }
 }
 
+// ===== UTILITAIRES =====
 function debounce(func, wait) {
   let timeout;
   return function executedFunction(...args) {
