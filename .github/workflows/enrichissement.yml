@@ -1,4 +1,5 @@
-name: Enrichissement JSON Smart Press Media
+
+name: Enrichissement des fichiers JSON
 
 on:
   workflow_dispatch:
@@ -7,14 +8,16 @@ on:
     branches:
       - main
     paths:
-      - 'data/data_fusionnee.json'
-      - 'data/data_rejetes.json'
-
-  schedule:
-    - cron: '0 * * * *'
+      - "data/data_fusionnee.json"
+      - "data/data_rejetes.json"
 
 permissions:
   contents: write
+
+# Empêche deux exécutions simultanées de ce workflow.
+concurrency:
+  group: smart-press-enrichissement
+  cancel-in-progress: false
 
 jobs:
   enrichissement:
@@ -23,24 +26,72 @@ jobs:
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Installer les dépendances
         run: |
+          python -m pip install --upgrade pip
           pip install requests beautifulsoup4 pymupdf
 
-      - name: Exécuter enrichir_json.py
+      - name: Vérifier le code Python
         run: |
-          python enrichir_json.py
+          python -m py_compile extraire_images.py
 
-      - name: Enregistrer les modifications
+      - name: Synchroniser, enrichir et envoyer
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git diff --cached --quiet || git commit -m "Enrichissement automatique des JSON"
-          git push
+          set -e
+
+          for tentative in 1 2 3; do
+
+            echo "==================================="
+            echo "TENTATIVE $tentative / 3"
+            echo "==================================="
+
+            # Récupérer la dernière version distante
+            git fetch origin main
+
+            # Repartir de la dernière version GitHub
+            git reset --hard origin/main
+
+            # Relancer l'enrichissement sur les données actualisées
+            python extraire_images.py
+
+            # Ajouter les fichiers enrichis et les miniatures
+            git add data/data_fusionnee.json
+            git add data/data_rejetes.json
+            git add data/images_pdf/
+
+            # Aucun changement : terminer normalement
+            if git diff --cached --quiet; then
+              echo "Aucune modification à envoyer."
+              exit 0
+            fi
+
+            # Créer le commit
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            git commit -m "Enrichissement automatique des JSON"
+
+            # Envoyer les modifications
+            if git push origin HEAD:main; then
+              echo "Push GitHub réussi."
+              exit 0
+            fi
+
+            echo "Push refusé. Nouvelle synchronisation..."
+
+            sleep 3
+
+          done
+
+          echo "ERREUR : impossible de synchroniser après 3 tentatives."
+          exit 1
