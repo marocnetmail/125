@@ -29,35 +29,15 @@
   --background: #f2f5fa;
   --card-bg: #0f172a;
   --text: #ffffff;
-  --text-secondary: #e2e8f0;
-  --accent-1: #2563eb;
-  --accent-2: #38bdf8;
-  --accent-3: #93c5fd;
-  --pdf-color: #1d4ed8;
   --shadow: 0 2px 8px rgba(29, 78, 216, 0.14);
-  --radius: 10px;
   --transition: all 0.2s ease;
 }
-html {
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-}
+html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; }
 body {
   font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: var(--background);
-  color: #0f172a;
-  line-height: 1.45;
-  overflow-x: hidden;
-  min-height: 100vh;
-  min-height: 100dvh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
-  -webkit-overflow-scrolling: touch;
+  background: var(--background); color: #0f172a; line-height: 1.45; overflow-x: hidden;
+  min-height: 100vh; min-height: 100dvh;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
 }
 
 /* ===== BARRE DE PROGRESSION ===== */
@@ -70,651 +50,327 @@ body {
   position: absolute; top: 0; left: 0; height: 100%; width: 0%;
   background: linear-gradient(90deg, #1a73e8, #38bdf8, #1e40af, #1a73e8);
   background-size: 200% 100%; animation: progressShine 1.2s linear infinite;
-  transition: width 0.22s ease-out; box-shadow: 0 0 10px rgba(26, 115, 232, 0.65);
+  transition: width 0.22s ease-out;
 }
 #menu-progress-bar .progress-label {
   position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
   background: rgba(15, 23, 42, 0.94); color: #fff; font-size: 0.8rem; font-weight: 700;
   padding: 6px 16px; border-radius: 999px; border: 1px solid #38bdf8;
-  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35); direction: rtl; white-space: nowrap; z-index: 10000;
+  direction: rtl; white-space: nowrap; z-index: 10000;
 }
-@keyframes progressShine {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
+@keyframes progressShine { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-/* ===== MENU LATÉRAL GAUCHE (SIDEBAR) ===== */
-.left-sidebar-backdrop {
-  display: none;
+/* ===== OVERLAY RADAR SVG PLEIN ÉCRAN ===== */
+#radar-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.62);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  z-index: 1050;
-}
-.left-sidebar-backdrop.open { display: block; }
-
-.left-sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: min(325px, 86vw);
-  height: 100vh;
-  height: 100dvh;
-  background: #0f172a;
-  color: #ffffff;
-  z-index: 1060;
-  transform: translateX(-100%);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  z-index: 99999;
   display: flex;
   flex-direction: column;
-  box-shadow: 6px 0 24px rgba(15, 23, 42, 0.45);
-  border-right: 1px solid rgba(147, 197, 253, 0.25);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: calc(14px + env(safe-area-inset-bottom));
-  direction: rtl;
-  text-align: right;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(390px, 92vw);
+  max-width: 92vw;
+  padding: 24px 20px;
+  border-radius: 28px;
+  background: radial-gradient(circle at center, rgba(6, 30, 13, 0.94) 0%, rgba(2, 10, 5, 0.96) 82%);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(34, 197, 94, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+  direction: ltr;
+  text-align: center;
+}
+#radar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.radar-svg-wrap {
+  position: relative;
+  width: min(290px, 72vw);
+  height: min(290px, 72vw);
+  border-radius: 50%;
+  box-shadow: 0 0 34px rgba(34, 197, 94, 0.35), inset 0 0 26px rgba(22, 163, 74, 0.25);
+  background: #020804;
+}
+.radar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.radar-sweep-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarSweepSpin 2.2s linear infinite;
   will-change: transform;
 }
-.left-sidebar.open { transform: translateX(0); }
+@keyframes radarSweepSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.radar-blip-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarBlip 2.1s ease-in-out infinite;
+}
+@keyframes radarBlip {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  45% { opacity: 1; transform: scale(1.25); }
+}
+#radar-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(1rem, 3.2vw, 1.18rem);
+  font-weight: 900;
+  color: #4ade80;
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+}
+#radar-sub {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(0.82rem, 2.6vw, 0.92rem);
+  font-weight: 700;
+  color: #bbf7d0;
+  opacity: 0.9;
+}
+.radar-ops-badge {
+  display: none;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  color: #86efac;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.radar-ops-badge.visible {
+  display: inline-block;
+}
+.radar-toast-notice {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000;
+  background: rgba(15, 23, 42, 0.96);
+  color: #fef08a;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  direction: rtl;
+}
 
+/* ===== MENU LATÉRAL GAUCHE ===== */
+.left-sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); z-index: 1050; }
+.left-sidebar-backdrop.open { display: block; }
+.left-sidebar {
+  position: fixed; top: 0; left: 0; width: min(325px, 86vw); height: 100vh; height: 100dvh;
+  background: #0f172a; color: #fff; z-index: 1060; transform: translateX(-100%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex; flex-direction: column; box-shadow: 6px 0 24px rgba(15, 23, 42, 0.45);
+  border-right: 1px solid rgba(147, 197, 253, 0.25);
+  padding-top: env(safe-area-inset-top); padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  direction: rtl; text-align: right; will-change: transform;
+}
+.left-sidebar.open { transform: translateX(0); }
 .left-sidebar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-bottom: 1px solid rgba(147, 197, 253, 0.2);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid rgba(147, 197, 253, 0.2);
   background: linear-gradient(135deg, #1e40af, #1a73e8);
 }
-.left-sidebar-title {
-  font-size: 1rem;
-  font-weight: 900;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.left-sidebar-title { font-size: 1rem; font-weight: 900; color: #fff; }
 .left-sidebar-close {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  min-height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(15, 23, 42, 0.35);
-  color: #ffffff;
-  font-size: 1.25rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(15,23,42,0.35); color: #fff; font-size: 1.25rem; cursor: pointer;
 }
-.left-sidebar-nav {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  overflow-y: auto;
-  flex: 1;
-  justify-content: flex-start !important;
-  align-content: flex-start;
-}
-
-/* ===== ARBORESCENCE PARENT / CHILDREN : مصادر الرصد الإعلامي ===== */
-.sidebar-tree-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+.left-sidebar-nav { padding: 12px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; }
+.sidebar-tree-group { display: flex; flex-direction: column; gap: 4px; }
 .sidebar-nav-item {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(147, 197, 253, 0.2);
-  background: rgba(37, 99, 235, 0.12);
-  color: #ffffff;
-  font-family: 'Tajawal', sans-serif;
-  font-size: 0.98rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  cursor: pointer;
-  transition: var(--transition);
-  text-align: right;
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid rgba(147, 197, 253, 0.2); background: rgba(37, 99, 235, 0.12);
+  color: #fff; font-family: 'Tajawal', sans-serif; font-size: 0.98rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  cursor: pointer; transition: var(--transition); text-align: right;
 }
-.sidebar-nav-item:hover,
-.sidebar-nav-item.active {
-  background: linear-gradient(135deg, #1a73e8, #1d4ed8);
-  border-color: #38bdf8;
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+.sidebar-nav-item:hover, .sidebar-nav-item.active {
+  background: linear-gradient(135deg, #1a73e8, #1d4ed8); border-color: #38bdf8;
 }
-.sidebar-nav-item-main {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
+.sidebar-nav-item-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .sidebar-nav-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(56, 189, 248, 0.2);
-  color: #93c5fd;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 1rem;
+  width: 28px; height: 28px; border-radius: 8px; background: rgba(56, 189, 248, 0.2);
+  color: #93c5fd; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.sidebar-chevron {
-  font-size: 0.78rem;
-  color: #93c5fd;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  flex-shrink: 0;
-}
-.sidebar-parent-btn[aria-expanded="true"] .sidebar-chevron {
-  transform: rotate(180deg);
-  color: #ffffff;
-}
-
+.sidebar-chevron { font-size: 0.78rem; color: #93c5fd; transition: transform 0.24s ease; }
+.sidebar-parent-btn[aria-expanded="true"] .sidebar-chevron { transform: rotate(180deg); color: #fff; }
 .sidebar-children-collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.26s ease, opacity 0.22s ease;
 }
-.sidebar-children-collapse.open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
+.sidebar-children-collapse.open { grid-template-rows: 1fr; opacity: 1; }
 .sidebar-children-inner {
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-top: 2px;
-  padding-bottom: 4px;
-  /* Décalage vers la droite (en RTL, margin-right / padding-right crée l'indentation hiérarchique) */
-  margin-right: 16px;
-  padding-right: 12px;
+  overflow: hidden; display: flex; flex-direction: column; gap: 5px;
+  padding-top: 2px; padding-bottom: 4px; margin-right: 16px; padding-right: 12px;
   border-right: 2px solid rgba(56, 189, 248, 0.45);
 }
 .sidebar-child-item {
-  position: relative;
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 9px;
-  border: 1px solid rgba(147, 197, 253, 0.16);
-  background: rgba(15, 23, 42, 0.75);
-  color: #e2e8f0;
-  font-family: 'Tajawal', sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  cursor: pointer;
-  text-align: right;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid rgba(147, 197, 253, 0.16); background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0; font-family: 'Tajawal', sans-serif; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; cursor: pointer; text-align: right;
 }
-.sidebar-child-item::before {
-  content: "└──";
-  color: #38bdf8;
-  font-size: 0.74rem;
-  font-weight: 700;
-  margin-left: 4px;
-  flex-shrink: 0;
+.sidebar-child-item::before { content: "└──"; color: #38bdf8; font-size: 0.74rem; margin-left: 4px; }
+.sidebar-child-item:hover, .sidebar-child-item.active {
+  background: linear-gradient(135deg, #1d4ed8, #1a73e8); border-color: #38bdf8; color: #fff;
 }
-.sidebar-child-item:hover {
-  background: rgba(37, 99, 235, 0.28);
-  border-color: #38bdf8;
-  color: #ffffff;
-  transform: translateX(-2px);
-}
-.sidebar-child-item.active {
-  background: linear-gradient(135deg, #1d4ed8, #1a73e8);
-  border-color: #38bdf8;
-  color: #ffffff;
-  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.4);
-}
-.sidebar-child-texts {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  flex: 1;
-  min-width: 0;
-}
-.sidebar-child-fr {
-  font-size: 0.9rem;
-  font-weight: 800;
-  line-height: 1.25;
-}
-.sidebar-child-ar {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #93c5fd;
-  line-height: 1.2;
-}
-.sidebar-child-item.active .sidebar-child-ar {
-  color: #e0f2fe;
-}
+.sidebar-child-texts { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.sidebar-child-fr { font-size: 0.9rem; font-weight: 800; }
+.sidebar-child-ar { font-size: 0.78rem; font-weight: 700; color: #93c5fd; }
 .sidebar-child-count {
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.2);
-  color: #7dd3fc;
-  flex-shrink: 0;
+  font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.2); color: #7dd3fc;
 }
-.sidebar-child-item.active .sidebar-child-count {
-  background: #ffffff;
-  color: #0f172a;
-}
+.sidebar-nav-badge { font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #38bdf8; color: #0f172a; }
 
-.sidebar-wordcloud-item {
-  margin-top: 0;
-  margin-bottom: 0;
-  padding-top: 12px;
-  padding-bottom: 12px;
-  align-self: stretch;
-  flex: 0 0 auto;
-  direction: ltr;
-  justify-content: flex-start;
-  text-align: left;
-}
-.sidebar-wordcloud-item .sidebar-nav-item-main { direction: ltr; }
-.sidebar-wordcloud-item .sidebar-nav-icon {
-  font-size: 1.2rem;
-  background: rgba(56, 189, 248, 0.2);
-  color: #7dd3fc;
-}
-.sidebar-nav-badge {
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #38bdf8;
-  color: #0f172a;
-}
-
-/* ===== HEADER & TOPBAR ===== */
-.app-header {
-  position: sticky; top: 0; z-index: 500;
-  padding: 0; background: #1d4ed8; border: 0;
-  box-shadow: 0 2px 10px rgba(29, 78, 216, 0.28);
-  width: 100%;
-}
+/* ===== HEADER & FILTRES ===== */
+.app-header { position: sticky; top: 0; z-index: 500; background: #1d4ed8; box-shadow: 0 2px 10px rgba(29,78,216,0.28); }
 .topbar {
-  direction: ltr;
-  min-height: 74px; height: 74px;
+  direction: ltr; min-height: 74px; height: 74px;
   display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 48px;
-  align-items: center; gap: 4px;
-  padding: 0 10px; padding-top: env(safe-area-inset-top);
+  align-items: center; gap: 4px; padding: 0 10px; padding-top: env(safe-area-inset-top);
 }
 .header-icon-button {
-  width: 46px; height: 48px; min-width: 44px; min-height: 44px;
-  border: 0; border-radius: 8px;
+  width: 46px; height: 48px; border: 0; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  background: transparent; color: #fff; font-family: Arial, sans-serif;
-  font-size: 2rem; line-height: 1; cursor: pointer;
-  -webkit-appearance: none; appearance: none; transition: var(--transition);
+  background: transparent; color: #fff; font-size: 2rem; cursor: pointer;
 }
-.header-icon-button:hover { background: rgba(147, 197, 253, 0.2); }
-.header-icon-button:active { background: rgba(56, 189, 248, 0.3); transform: scale(0.95); }
-.header-icon-button svg {
-  width: 28px; height: 28px; fill: none; stroke: currentColor;
-  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block;
-}
-.main-title {
-  margin: 0; padding: 0; min-width: 0; height: 64px;
-  display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 1.15rem; font-weight: 900; text-align: center;
-  direction: rtl; overflow: hidden; white-space: nowrap;
-}
-.main-title img { display: block; width: auto; max-width: min(100%, 190px); max-height: 52px; object-fit: contain; }
-
-/* ===== MENU PILULE CENTRALE ===== */
-.menu-switcher-wrap {
-  display: flex !important; justify-content: flex-start !important; align-items: center;
-  width: 100%; padding: 6px 10px 10px; background: #1a73e8;
-}
+.header-icon-button svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.main-title { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.15rem; font-weight: 900; }
+.main-title img { max-width: min(100%, 190px); max-height: 52px; object-fit: contain; }
+.menu-switcher-wrap { display: flex; justify-content: center; width: 100%; padding: 6px 10px 10px; background: #1a73e8; }
 .menu-pill {
-  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center !important;
-  background: #ffffff; border-radius: 9999px; padding: 5px; gap: 6px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22); max-width: 100%; overflow: hidden;
-  direction: ltr; width: fit-content; margin-inline: auto !important;
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  background: #fff; border-radius: 9999px; padding: 5px; gap: 6px; direction: ltr;
 }
 .menu-tab {
   border: none; background: transparent; color: #0f172a; font-family: 'Tajawal', sans-serif;
-  font-size: 0.95rem; font-weight: 800; padding: 8px 20px; border-radius: 9999px;
-  cursor: pointer; white-space: nowrap; transition: all 0.22s ease; min-height: 40px;
-  display: inline-flex; align-items: center; justify-content: center; line-height: 1.1; flex: 0 0 auto;
+  font-size: 0.95rem; font-weight: 800; padding: 8px 20px; border-radius: 9999px; cursor: pointer; min-height: 40px;
 }
-.menu-tab:hover:not(.active) { background: rgba(26, 115, 232, 0.12); color: #1d4ed8; }
-.menu-tab.active { background: #1d4ed8; color: #ffffff; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35); }
-.menu-tab:active { transform: scale(0.97); }
-
-/* ===== FILTRES & RECHERCHE ===== */
+.menu-tab.active { background: #1d4ed8; color: #fff; }
 .filters-container {
-  display: none; position: absolute; top: 100%; right: 0; left: 0;
-  z-index: 510; margin: 0; padding: 12px 14px 16px;
-  flex-direction: column; gap: 10px;
-  background: #1e40af; color: #fff;
-  border-top: 1px solid rgba(147, 197, 253, 0.35);
-  box-shadow: 0 9px 18px rgba(15, 23, 42, 0.28);
-  max-height: calc(100dvh - 74px); overflow-y: auto;
+  display: none; position: absolute; top: 100%; inset-inline: 0; z-index: 510;
+  padding: 12px 14px 16px; flex-direction: column; gap: 10px; background: #1e40af; color: #fff;
 }
 .filters-container.open { display: flex; }
-.search-container { width: 100%; }
-.search-wrapper {
-  display: flex; align-items: center;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(147, 197, 253, 0.45);
-  border-radius: 10px; padding: 4px 6px;
-}
+.search-wrapper { display: flex; align-items: center; background: rgba(255,255,255,0.14); border: 1px solid rgba(147,197,253,0.45); border-radius: 10px; padding: 4px 6px; }
 .search-icon { padding: 0 10px; color: #93c5fd; font-size: 1.25rem; }
-#search-input {
-  flex: 1; padding: 11px 8px; background: transparent; border: none;
-  color: #fff; font-size: 16px; outline: none; font-family: inherit;
-  text-align: right; direction: rtl; width: 100%;
-}
-#search-input::placeholder { color: rgba(255, 255, 255, 0.75); }
-.clear-search {
-  padding: 8px 12px; color: #93c5fd; font-size: 1.1rem;
-  background: none; border: none; cursor: pointer; display: none;
-  min-width: 44px; min-height: 44px; align-items: center; justify-content: center;
-}
-.advanced-search-toggle {
-  width: 100%; padding: 12px; margin: 0;
-  background: rgba(255, 255, 255, 0.12); color: #93c5fd;
-  border: 1px solid rgba(147, 197, 253, 0.35); border-radius: 10px;
-  font-size: 0.92rem; font-weight: 700; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  transition: var(--transition); min-height: 44px; font-family: inherit;
-}
-.advanced-search-toggle:hover { background: rgba(56, 189, 248, 0.2); }
-.advanced-search-toggle .arrow { transition: transform 0.3s ease; }
-.advanced-search-toggle.active .arrow { transform: rotate(180deg); }
-.advanced-filters {
-  display: none; flex-direction: column; gap: 10px; margin-top: 6px; padding: 12px;
-  background: rgba(15, 23, 42, 0.32); border-radius: 10px;
-  border: 1px solid rgba(147, 197, 253, 0.25);
-}
+#search-input { flex: 1; padding: 11px 8px; background: transparent; border: none; color: #fff; font-size: 16px; outline: none; font-family: inherit; text-align: right; }
+.clear-search { padding: 8px 12px; color: #93c5fd; background: none; border: none; cursor: pointer; display: none; }
+.advanced-search-toggle { width: 100%; padding: 12px; background: rgba(255,255,255,0.12); color: #93c5fd; border: 1px solid rgba(147,197,253,0.35); border-radius: 10px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; gap: 8px; font-family: inherit; }
+.advanced-filters { display: none; flex-direction: column; gap: 10px; padding: 12px; background: rgba(15,23,42,0.32); border-radius: 10px; }
 .advanced-filters.active { display: flex; }
 .date-filters { display: flex; flex-direction: column; gap: 8px; }
 .date-group { display: flex; align-items: center; gap: 8px; }
 .date-label { font-size: 0.88rem; font-weight: 700; color: #93c5fd; min-width: 48px; }
-.date-input-wrapper {
-  flex: 1; background: rgba(255, 255, 255, 0.12);
-  border-radius: 8px; border: 1px solid rgba(147, 197, 253, 0.35);
-}
-.date-input {
-  width: 100%; padding: 11px; background: transparent; border: none;
-  color: #fff; font-size: 16px; outline: none; text-align: right;
-  direction: rtl; color-scheme: dark; font-family: inherit;
-}
-.period-presets {
-  display: flex; gap: 6px; margin-bottom: 4px; overflow-x: auto;
-  padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-}
-.period-presets::-webkit-scrollbar { display: none; }
-.preset-btn {
-  background: rgba(255, 255, 255, 0.12); color: #fff;
-  border: 1px solid rgba(147, 197, 253, 0.35); padding: 10px 14px;
-  border-radius: 8px; font-size: 0.85rem; font-weight: 700;
-  cursor: pointer; white-space: nowrap; min-height: 42px;
-  transition: var(--transition); font-family: inherit;
-}
-.preset-btn:hover { background: rgba(56, 189, 248, 0.25); }
-.preset-btn.active { background: #1a73e8; border-color: #38bdf8; color: #fff; }
-.action-buttons { display: flex; gap: 8px; margin-top: 6px; }
-.clear-filters-btn, .download-pdf-btn {
-  flex: 1; padding: 12px 10px; border-radius: 10px; font-size: 0.9rem;
-  font-weight: 700; border: 1px solid rgba(147, 197, 253, 0.35);
-  cursor: pointer; text-align: center; color: #fff;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; transition: var(--transition); font-family: inherit;
-}
-.clear-filters-btn { background: linear-gradient(135deg, #1e40af, #2563eb); }
+.date-input-wrapper { flex: 1; background: rgba(255,255,255,0.12); border-radius: 8px; border: 1px solid rgba(147,197,253,0.35); }
+.date-input { width: 100%; padding: 11px; background: transparent; border: none; color: #fff; font-size: 16px; color-scheme: dark; font-family: inherit; }
+.period-presets { display: flex; gap: 6px; overflow-x: auto; }
+.preset-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(147,197,253,0.35); padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.action-buttons { display: flex; gap: 8px; }
+.clear-filters-btn, .download-pdf-btn { flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; border: 1px solid rgba(147,197,253,0.35); cursor: pointer; font-family: inherit; }
+.clear-filters-btn { background: linear-gradient(135deg, #1e40af, #2563eb); color: #fff; }
 .download-pdf-btn { background: linear-gradient(135deg, #1a73e8, #38bdf8); color: #0f172a; font-weight: 800; }
-.download-pdf-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.sync-info { font-size: 0.78rem; color: #93c5fd; text-align: center; margin-top: 6px; }
+.sync-info { font-size: 0.78rem; color: #93c5fd; text-align: center; }
 
-/* ===== BANNIÈRE FILTRE ACTIF ===== */
+/* ===== BANNIÈRE, GRILLE & CARTES ===== */
 .active-filter-banner {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 10px 12px 0;
-  padding: 10px 14px;
-  background: #ffffff;
-  border: 1px solid #93c5fd;
-  border-right: 4px solid #1d4ed8;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.1);
-  color: #0f172a;
-  font-size: 0.92rem;
-  font-weight: 800;
+  display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 10px 12px 0; padding: 10px 14px; background: #fff; border: 1px solid #93c5fd;
+  border-right: 4px solid #1d4ed8; border-radius: 10px; font-size: 0.92rem; font-weight: 800;
 }
 .active-filter-banner.visible { display: flex; }
-.active-filter-clear {
-  min-height: 36px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid #2563eb;
-  background: #1a73e8;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.active-filter-clear:hover { background: #1d4ed8; }
+.active-filter-clear { min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #2563eb; background: #1a73e8; color: #fff; font-family: inherit; font-weight: 700; cursor: pointer; }
 
-/* ===== CONTENEUR PRINCIPAL & CARTES ===== */
-#articles-container {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 7px;
-  padding: 7px 6px 12px;
-}
-@media (min-width: 640px) {
-  #articles-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
-}
-@media (min-width: 1024px) {
-  #articles-container { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; }
-}
-#articles-container.state-message-mode { display: flex; flex-direction: column; }
-#articles-container.wordcloud-mode { display: block; padding: 12px; }
+#articles-container { width: 100%; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 7px 6px 12px; }
+@media (min-width: 640px) { #articles-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; } }
+@media (min-width: 1024px) { #articles-container { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; } }
+#articles-container.state-message-mode, #articles-container.wordcloud-mode { display: block; padding: 12px; }
 
-.article-card {
-  position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0;
-  overflow: hidden; border: 0; border-radius: 2px; background: #0f172a; color: #ffffff;
-  cursor: pointer;
-}
-.article-image-container {
-  position: relative; width: 100%; aspect-ratio: 16 / 11; background: #172554; overflow: hidden;
-}
-.article-image-container::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(0,0,0,.02) 28%, rgba(0,0,0,.10) 48%, rgba(0,0,0,.78) 100%);
-}
-.article-image-container img.article-image,
-.article-image-container > img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-}
-.theme-badge {
-  position: absolute; z-index: 4; top: 12px; right: 12px; max-width: 48%; padding: 5px 11px;
-  border-radius: 4px; background: rgba(22, 101, 52, .94); color: #fff; font-size: .82rem; font-weight: 900;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.theme-badge.theme-sport { background: rgba(161, 98, 7, .95); }
-.pdf-badge-overlay {
-  position: absolute; z-index: 4; top: 12px; left: 12px; padding: 5px 10px; border-radius: 6px;
-  background: rgba(29, 78, 216, 0.95); border: 1px solid #93c5fd; color: #ffffff; font-size: 0.75rem; font-weight: 800;
-}
-.time-ago {
-  position: absolute; z-index: 4; bottom: 9px; right: 11px; color: #fff; padding: 2px 0;
-  font-size: .8rem; font-weight: 700; text-shadow: 0 1px 4px #000;
-}
-.article-image-caption {
-  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 42px 13px 27px; color: #fff;
-}
-.article-main-title,
-.article-image-title {
-  color: #fff; font-size: clamp(1.22rem, 2.1vw, 1.48rem) !important; font-weight: 900 !important;
-  line-height: 1.7 !important; overflow-wrap: anywhere;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-  text-shadow: 0 2px 5px rgba(0,0,0,.9);
-}
-.article-image-meta,
-.article-meta-row,
-.article-date-footer {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  font-size: .92rem !important; line-height: 1.55 !important; font-weight: 700;
-}
-.article-card:not(.no-image) .article-card-footer { display: none; }
+.article-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 2px; background: #0f172a; color: #fff; cursor: pointer; }
+.article-image-container { position: relative; width: 100%; aspect-ratio: 16 / 11; background: #172554; overflow: hidden; }
+.article-image-container::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.02) 28%, rgba(0,0,0,.78) 100%); }
+.article-image-container img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.theme-badge { position: absolute; z-index: 4; top: 12px; right: 12px; padding: 5px 11px; border-radius: 4px; background: rgba(22, 101, 52, .94); color: #fff; font-size: .82rem; font-weight: 900; }
+.pdf-badge-overlay { position: absolute; z-index: 4; top: 12px; left: 12px; padding: 5px 10px; border-radius: 6px; background: rgba(29, 78, 216, 0.95); color: #fff; font-size: 0.75rem; font-weight: 800; }
+.article-image-caption { position: absolute; z-index: 3; inset-inline: 0; bottom: 0; padding: 42px 13px 27px; color: #fff; }
+.article-image-title { font-size: clamp(1.15rem, 2vw, 1.42rem); font-weight: 900; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 2px 5px rgba(0,0,0,.9); }
+.article-image-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .85rem; font-weight: 700; }
 .article-card.is-arabic { direction: rtl; text-align: right; }
 .article-card.is-latin { direction: ltr; text-align: left; }
-.article-card.is-pdf .article-image-container { aspect-ratio: 4 / 3 !important; min-height: 220px !important; background: #eff6ff; }
-.article-card.is-pdf .article-image-caption {
-  background: rgba(239, 246, 255, 0.96) !important; color: #082f6b !important;
-  padding: 8px 12px 7px !important; border-top: 2px solid #1e40af;
-}
-.article-card.is-pdf .article-main-title,
-.article-card.is-pdf .article-image-title {
-  color: #082f6b !important; font-size: clamp(0.88rem, 1.15vw, 1.02rem) !important;
-  text-shadow: none !important; -webkit-line-clamp: 2;
-}
-.pdf-consult-btn {
-  margin-top: 4px; width: 100%; min-height: 44px; padding: 10px 14px;
-  background: linear-gradient(135deg, #1a73e8, #1d4ed8); color: #ffffff;
-  border: 1px solid #93c5fd; border-radius: 10px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
-}
 
-/* ===== ANNUAIRE DES MÉDIAS ===== */
-.media-directory-wrapper { grid-column: 1 / -1; width: 100%; display: flex; flex-direction: column; gap: 14px; }
-.media-directory-header {
-  background: #ffffff; border: 1px solid #93c5fd; border-radius: 12px; padding: 14px 16px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-}
-.media-directory-title-group h2 { font-size: 1.2rem; font-weight: 900; color: #1e40af; margin-bottom: 3px; }
-.media-search-box { flex: 1 1 240px; max-width: 380px; display: flex; align-items: center; background: #f2f5fa; border: 1px solid #93c5fd; border-radius: 10px; padding: 4px 10px; }
-.media-search-box input { width: 100%; min-height: 38px; border: 0; background: transparent; color: #0f172a; font-family: inherit; font-size: 0.95rem; outline: none; }
-.media-grid { display: grid; width: 100%; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.media-card {
-  background: #ffffff; border: 1px solid #93c5fd; border-radius: 14px; padding: 18px 16px;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 14px; cursor: pointer;
-}
-.media-card-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-.media-logo-box {
-  width: 104px; height: 104px; border-radius: 16px; background: #f8fafc; border: 1.5px solid #bfdbfe;
-  display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden;
-}
+.media-directory-wrapper { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; }
+.media-directory-header { background: #fff; border: 1px solid #93c5fd; border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.media-search-box { flex: 1 1 240px; max-width: 380px; background: #f2f5fa; border: 1px solid #93c5fd; border-radius: 10px; padding: 4px 10px; }
+.media-search-box input { width: 100%; min-height: 38px; border: 0; background: transparent; outline: none; font-family: inherit; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.media-card { background: #fff; border: 1px solid #93c5fd; border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
+.media-logo-box { width: 104px; height: 104px; margin: 0 auto; border-radius: 16px; background: #f8fafc; border: 1.5px solid #bfdbfe; display: flex; align-items: center; justify-content: center; padding: 10px; }
 .media-logo-img { width: 100%; height: 100%; object-fit: contain; }
-.media-logo-fallback {
-  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #1a73e8, #1e3a8a); color: #fff; font-size: 2rem; font-weight: 900; border-radius: 10px;
-}
-.media-name { font-size: 1.2rem; font-weight: 900; color: #0a2540; overflow-wrap: anywhere; }
-.media-domain { font-size: 0.84rem; color: #2563eb; direction: ltr; overflow-wrap: anywhere; }
-.media-stats-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 6px; text-align: center;
-}
+.media-name { font-size: 1.15rem; font-weight: 900; text-align: center; color: #0a2540; }
+.media-domain { font-size: 0.82rem; text-align: center; color: #2563eb; direction: ltr; }
+.media-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #eff6ff; border-radius: 10px; padding: 10px 6px; text-align: center; }
 .media-stat-value { font-size: 1.05rem; font-weight: 900; color: #1e40af; }
-.media-stat-label { font-size: 0.72rem; font-weight: 700; color: #334155; }
-.media-card-action {
-  width: 100%; min-height: 42px; border-radius: 9px; border: 1px solid #2563eb;
-  background: #1a73e8; color: #fff; font-family: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer;
-}
+.media-card-action { width: 100%; min-height: 42px; border-radius: 9px; border: 1px solid #2563eb; background: #1a73e8; color: #fff; font-weight: 800; cursor: pointer; font-family: inherit; }
 
-/* ===== PAGINATION & OVERLAYS ===== */
-.pagination-container {
-  display: flex; justify-content: center; align-items: center;
-  padding: 14px 10px calc(18px + env(safe-area-inset-bottom)); gap: 6px; flex-wrap: wrap;
-}
-.pagination-btn, .pagination-number {
-  background: #ffffff; color: #0f172a; border: 1px solid #93c5fd; border-radius: 8px;
-  font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  min-width: 40px; height: 40px; padding: 0 10px; font-family: inherit;
-}
-.pagination-number.active { background: #1a73e8; border-color: #1e40af; color: #ffffff; }
-.pagination-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.scroll-top {
-  position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); right: calc(16px + env(safe-area-inset-right));
-  width: 46px; height: 46px; border-radius: 50%; background: #1a73e8; border: 1px solid #93c5fd;
-  color: white; font-size: 1.2rem; cursor: pointer; display: none; z-index: 99;
-}
-#loading-indicator, .no-results, .error-state {
-  text-align: center; padding: 40px 15px; color: #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 240px;
-}
-.loading-spinner {
-  width: 38px; height: 38px; border: 3px solid rgba(26, 115, 232, 0.2); border-top-color: #1a73e8;
-  border-radius: 50%; margin: 0 auto 14px; animation: spin 0.8s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-.clear-search-btn, .retry-button {
-  background: #1a73e8; color: white; border: 1px solid #93c5fd; padding: 12px 20px;
-  border-radius: 22px; cursor: pointer; margin-top: 14px; font-size: 0.95rem; font-weight: 700; font-family: inherit;
-}
+.pagination-container { display: flex; justify-content: center; align-items: center; padding: 14px 10px 24px; gap: 6px; flex-wrap: wrap; }
+.pagination-btn, .pagination-number { background: #fff; color: #0f172a; border: 1px solid #93c5fd; border-radius: 8px; font-weight: 700; cursor: pointer; min-width: 40px; height: 40px; padding: 0 10px; font-family: inherit; }
+.pagination-number.active { background: #1a73e8; color: #fff; }
+.scroll-top { position: fixed; bottom: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%; background: #1a73e8; color: #fff; border: 1px solid #93c5fd; font-size: 1.2rem; cursor: pointer; display: none; z-index: 99; }
+.no-results, .error-state { text-align: center; padding: 40px 15px; background: #fff; border-radius: 12px; border: 1px solid #cbd5e1; }
+.clear-search-btn, .retry-button { background: #1a73e8; color: #fff; border: none; padding: 12px 20px; border-radius: 22px; cursor: pointer; margin-top: 14px; font-weight: 700; font-family: inherit; }
 
-#article-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.96); z-index: 1000; }
+#article-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.96); z-index: 1000; }
 .overlay-container { width: 100%; height: 100%; display: flex; flex-direction: column; }
-.overlay-header-extended { padding: 12px; padding-top: calc(12px + env(safe-area-inset-top)); background: #1e40af; border-bottom: 1px solid rgba(147, 197, 253, 0.35); }
-.overlay-header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.overlay-title { font-size: 1rem; font-weight: 900; color: white; flex: 1; }
-.close-overlay { width: 44px; height: 44px; border-radius: 50%; background: #2563eb; border: 1px solid #93c5fd; color: white; font-size: 1.5rem; cursor: pointer; }
+.overlay-header-extended { padding: 12px; background: #1e40af; }
+.overlay-header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.overlay-title { font-size: 1rem; font-weight: 900; color: #fff; flex: 1; }
+.close-overlay { width: 44px; height: 44px; border-radius: 50%; background: #2563eb; border: 1px solid #93c5fd; color: #fff; font-size: 1.5rem; cursor: pointer; }
 .overlay-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.article-frame-container { flex: 1; position: relative; background: white; }
-#article-frame { width: 100%; height: 100%; border: none; display: block; }
+.article-frame-container { flex: 1; background: #fff; }
+#article-frame { width: 100%; height: 100%; border: none; }
 
-#pdf-viewer { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.98); z-index: 1100; flex-direction: column; }
+#pdf-viewer { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.98); z-index: 1100; flex-direction: column; }
 #pdf-viewer.active { display: flex; }
-.pdf-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; padding-top: calc(8px + env(safe-area-inset-top)); background: #1e40af; flex-wrap: wrap; justify-content: center; }
-.pdf-toolbar .pdf-title { flex: 1 1 100%; font-size: 0.88rem; font-weight: 800; color: #fff; text-align: center; order: -1; }
-.pdf-btn { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(147, 197, 253, 0.45); border-radius: 8px; min-width: 42px; min-height: 42px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.pdf-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; background: #1e40af; flex-wrap: wrap; justify-content: center; }
+.pdf-toolbar .pdf-title { flex: 1 1 100%; font-size: 0.9rem; font-weight: 800; color: #fff; text-align: center; order: -1; }
+.pdf-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(147,197,253,0.45); border-radius: 8px; min-width: 42px; min-height: 42px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-family: inherit; }
 .pdf-page-info, .pdf-zoom-info { color: #fff; font-size: 0.85rem; font-weight: 700; padding: 0 8px; }
-.pdf-canvas-area { flex: 1; overflow: auto; background: #1e293b; position: relative; display: flex; justify-content: center; align-items: flex-start; padding: 10px; }
-#pdf-canvas { max-width: 100%; height: auto; background: #fff; display: block; }
-.pdf-progress-overlay, .pdf-error-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.92); color: #fff; gap: 12px; z-index: 5; }
+.pdf-canvas-area { flex: 1; overflow: auto; background: #1e293b; position: relative; display: flex; justify-content: center; align-items: center; padding: 10px; }
+#pdf-canvas { max-width: 100%; height: auto; background: #fff; display: none; }
 .pdf-iframe-container { position: absolute; inset: 0; z-index: 4; display: none; background: #fff; }
 .pdf-iframe-container.active { display: block; }
-.pdf-iframe-fallback { width: 100%; height: 100%; border: none; background: #fff; }
+.pdf-iframe-fallback { width: 100%; height: 100%; border: none; }
 
-/* ===== NUAGE DES MOTS ===== */
-.wordcloud-panel { width:100%; max-width:1100px; margin:0 auto; padding:18px; background:linear-gradient(145deg,#f0f9ff,#ffffff); border:1px solid #bae6fd; border-radius:16px; color:#0f3550; }
-.wordcloud-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
-.wordcloud-heading h2 { font-size:1.35rem; font-weight:900; color:#075985; }
-.wordcloud-cloud { display:flex; flex-wrap:wrap; align-items:center; gap:9px 12px; padding:18px 8px; min-height:190px; direction:ltr; }
-.wordcloud-word { display:inline-flex; align-items:center; gap:6px; border:1px solid #bae6fd; border-radius:999px; background:#fff; color:#075985; padding:7px 12px; font-family:inherit; font-weight:900; cursor:pointer; }
-.wordcloud-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.9rem; }
-.wordcloud-table th,.wordcloud-table td { padding:9px 10px; border-bottom:1px solid #e0f2fe; text-align:right; }
-.wordcloud-table th { color:#075985; background:#e0f2fe; }
-.wordcloud-source-chart { margin-top:24px; padding-top:18px; border-top:2px solid #bae6fd; direction:ltr; text-align:left; }
-.source-bar-row { display:grid; grid-template-columns:minmax(95px,190px) minmax(80px,1fr) 55px; align-items:center; gap:9px; margin:9px 0; }
-.source-bar-track { height:17px; background:#e0f2fe; border-radius:5px; overflow:hidden; }
-.source-bar-fill { height:100%; border-radius:5px; background:linear-gradient(90deg,#38bdf8,#075985); }
-.wordcloud-ignore-section { margin:14px 0 18px; padding:14px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; direction:ltr; text-align:left; }
-.wordcloud-ignore-form { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-.wordcloud-ignore-input { flex:1 1 200px; min-height:38px; padding:6px 12px; border:1px solid #7dd3fc; border-radius:8px; background:#fff; }
-.wordcloud-ignore-add-btn { min-height:38px; padding:6px 16px; border:1px solid #0284c7; border-radius:8px; background:#075985; color:#fff; font-weight:800; cursor:pointer; }
-.wordcloud-ignore-list { display:flex; flex-wrap:wrap; gap:8px; }
-.ignore-word-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; background:#fff; border:1px solid #7dd3fc; border-radius:999px; color:#075985; font-size:.85rem; font-weight:700; }
-.ignore-word-chip button { border:none; background:transparent; cursor:pointer; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
+.wordcloud-panel { width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px; background: #fff; border: 1px solid #bae6fd; border-radius: 16px; }
+.wordcloud-cloud { display: flex; flex-wrap: wrap; gap: 9px 12px; padding: 14px 4px; direction: ltr; }
+.wordcloud-word { border: 1px solid #bae6fd; border-radius: 999px; background: #f0f9ff; color: #075985; padding: 7px 12px; font-weight: 900; cursor: pointer; }
+.wordcloud-ignore-section { margin: 12px 0; padding: 12px; background: #f0f9ff; border-radius: 12px; direction: ltr; }
+.wordcloud-ignore-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.wordcloud-ignore-input { flex: 1 1 200px; min-height: 38px; padding: 6px 12px; border: 1px solid #7dd3fc; border-radius: 8px; }
+.wordcloud-ignore-add-btn { min-height: 38px; padding: 6px 16px; border: none; border-radius: 8px; background: #075985; color: #fff; font-weight: 800; cursor: pointer; }
+.ignore-word-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: #fff; border: 1px solid #7dd3fc; border-radius: 999px; margin: 3px; }
+.ignore-word-chip button { border: none; background: transparent; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -722,6 +378,44 @@ body {
 <div id="menu-progress-bar" role="progressbar" aria-label="جاري التحديث">
   <div class="progress-fill" id="menu-progress-fill"></div>
   <div class="progress-label" id="menu-progress-label">جاري التحديث...</div>
+</div>
+
+<!-- ===== OVERLAY RADAR SVG ===== -->
+<div id="radar-overlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="radar-svg-wrap">
+    <svg class="radar-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="radarBgGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0b2e14"/>
+          <stop offset="70%" stop-color="#041308"/>
+          <stop offset="100%" stop-color="#020804"/>
+        </radialGradient>
+        <linearGradient id="radarSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#4ade80" stop-opacity="0.52"/>
+        </linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="196" fill="url(#radarBgGrad)" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="145" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1"/>
+      <circle cx="200" cy="200" r="100" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1"/>
+      <circle cx="200" cy="200" r="52" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1"/>
+      <line x1="10" y1="200" x2="390" y2="200" stroke="#22c55e" stroke-opacity="0.32" stroke-width="1"/>
+      <line x1="200" y1="10" x2="200" y2="390" stroke="#22c55e" stroke-opacity="0.32" stroke-width="1"/>
+      <g id="radar-ticks"></g>
+      <g id="radar-labels"></g>
+      <g class="radar-sweep-group">
+        <path d="M 200 200 L 200 10 A 190 190 0 0 0 65.6 65.6 Z" fill="url(#radarSweepGrad)"/>
+        <line x1="200" y1="200" x2="200" y2="10" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <circle class="radar-blip-pulse" cx="140" cy="128" r="4" fill="#bbf7d0"/>
+      <circle class="radar-blip-pulse" cx="272" cy="154" r="3.5" fill="#86efac" style="animation-delay:0.8s"/>
+      <circle class="radar-blip-pulse" cx="235" cy="282" r="4" fill="#bbf7d0" style="animation-delay:1.5s"/>
+      <circle cx="200" cy="200" r="6" fill="#22c55e"/>
+    </svg>
+  </div>
+  <div id="radar-title">Actualisation des données en cours...</div>
+  <div id="radar-sub">Veuillez patienter...</div>
+  <div id="radar-ops-badge" class="radar-ops-badge" aria-live="polite"></div>
 </div>
 
 <!-- ===== MENU LATÉRAL GAUCHE ===== -->
@@ -732,15 +426,8 @@ body {
     <button type="button" class="left-sidebar-close" id="close-left-sidebar" aria-label="إغلاق القائمة الجانبية">×</button>
   </div>
   <nav class="left-sidebar-nav">
-    <!-- 1. Parent unique : مصادر الرصد الإعلامي + 3 enfants hiérarchiques -->
     <div class="sidebar-tree-group" id="monitoring-tree-group">
-      <button
-        type="button"
-        class="sidebar-nav-item sidebar-parent-btn"
-        id="sidebar-monitoring-parent"
-        aria-expanded="false"
-        aria-controls="monitoring-children-collapse"
-      >
+      <button type="button" class="sidebar-nav-item sidebar-parent-btn" id="sidebar-monitoring-parent" aria-expanded="false" aria-controls="monitoring-children-collapse">
         <span class="sidebar-nav-item-main">
           <span class="sidebar-nav-icon" aria-hidden="true">📡</span>
           <span>مصادر الرصد الإعلامي</span>
@@ -751,7 +438,7 @@ body {
         <div class="sidebar-children-inner" role="group" aria-label="فئات مصادر الرصد الإعلامي">
           <button type="button" class="sidebar-child-item" data-monitoring-category="electronic">
             <span class="sidebar-nav-item-main">
-              <span aria-hidden="true">📰</span>
+              <span>📰</span>
               <span class="sidebar-child-texts">
                 <span class="sidebar-child-fr">Presse électronique</span>
                 <span class="sidebar-child-ar">الصحافة الإلكترونية</span>
@@ -761,7 +448,7 @@ body {
           </button>
           <button type="button" class="sidebar-child-item" data-monitoring-category="print">
             <span class="sidebar-nav-item-main">
-              <span aria-hidden="true">🗞️</span>
+              <span>🗞️</span>
               <span class="sidebar-child-texts">
                 <span class="sidebar-child-fr">Presse écrite</span>
                 <span class="sidebar-child-ar">الصحافة الورقية</span>
@@ -771,7 +458,7 @@ body {
           </button>
           <button type="button" class="sidebar-child-item" data-monitoring-category="tv">
             <span class="sidebar-nav-item-main">
-              <span aria-hidden="true">📺</span>
+              <span>📺</span>
               <span class="sidebar-child-texts">
                 <span class="sidebar-child-fr">Télévision</span>
                 <span class="sidebar-child-ar">القنوات التلفزيونية</span>
@@ -783,23 +470,17 @@ body {
       </div>
     </div>
 
-    <!-- Rubriques existantes conservées -->
     <button type="button" class="sidebar-nav-item" id="sidebar-media-btn" data-view="media">
       <span class="sidebar-nav-item-main">
-        <span class="sidebar-nav-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2"/>
-            <path d="M7 8h10M7 12h6M7 16h10"/>
-          </svg>
-        </span>
+        <span class="sidebar-nav-icon">📰</span>
         <span>صحف الوطنية</span>
       </span>
       <span class="sidebar-nav-badge" id="sidebar-media-count">0</span>
     </button>
 
-    <button type="button" class="sidebar-nav-item sidebar-wordcloud-item" id="menu-wordcloud" data-view="wordcloud" aria-pressed="false">
+    <button type="button" class="sidebar-nav-item" id="menu-wordcloud" data-view="wordcloud" aria-pressed="false">
       <span class="sidebar-nav-item-main">
-        <span class="sidebar-nav-icon" aria-hidden="true">☁</span>
+        <span class="sidebar-nav-icon">☁</span>
         <span>سحابة الكلمات</span>
       </span>
     </button>
@@ -808,44 +489,35 @@ body {
 
 <header class="app-header">
   <div class="topbar">
-    <button class="header-icon-button menu-button" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <button class="header-icon-button" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <h1 class="main-title">
       <img src="images/title.png" alt="المستجدات الصحفية"
         onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://raw.githubusercontent.com/marocnetmail/125/main/images/title.png';}else{this.outerHTML='المستجدات الصحفية';}">
     </h1>
-    <button class="header-icon-button" id="header-search-toggle" type="button" aria-label="البحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-    <button class="header-icon-button refresh-header-button" id="refresh-btn" type="button" aria-label="تحديث البيانات" title="تحديث البيانات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.35-5.65L20 7"/></svg></button>
+    <button class="header-icon-button" id="header-search-toggle" type="button" aria-label="البحث"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+    <button class="header-icon-button" id="refresh-btn" type="button" aria-label="تحديث البيانات"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.35-5.65L20 7"/></svg></button>
   </div>
 
   <div class="menu-switcher-wrap">
-    <div class="menu-pill" id="menu-pill" role="tablist" aria-label="اختيار مصدر البيانات">
+    <div class="menu-pill" id="menu-pill" role="tablist">
       <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">الصحافة الوطنية</button>
       <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">أهم الأخبار</button>
     </div>
   </div>
 
   <div class="filters-container" id="filters-container">
-    <div class="search-container">
-      <div class="search-wrapper">
-        <div class="search-icon">⌕</div>
-        <input type="text" id="search-input" placeholder="بحث في المقالات..." autocomplete="off" spellcheck="false" enterkeyhint="search">
-        <button class="clear-search" id="clear-search" aria-label="مسح البحث">✕</button>
-      </div>
+    <div class="search-wrapper">
+      <div class="search-icon">⌕</div>
+      <input type="text" id="search-input" placeholder="بحث في المقالات..." autocomplete="off">
+      <button class="clear-search" id="clear-search" aria-label="مسح البحث">✕</button>
     </div>
     <button class="advanced-search-toggle" id="advanced-search-toggle" type="button">
-      <span>البحث والتصفية المتقدمة</span>
-      <span class="arrow">▼</span>
+      <span>البحث والتصفية المتقدمة</span><span class="arrow">▼</span>
     </button>
     <div class="advanced-filters" id="advanced-filters">
       <div class="date-filters">
-        <div class="date-group">
-          <span class="date-label">من:</span>
-          <div class="date-input-wrapper"><input type="date" id="start-date" class="date-input" aria-label="تاريخ البداية"></div>
-        </div>
-        <div class="date-group">
-          <span class="date-label">إلى:</span>
-          <div class="date-input-wrapper"><input type="date" id="end-date" class="date-input" aria-label="تاريخ النهاية"></div>
-        </div>
+        <div class="date-group"><span class="date-label">من:</span><div class="date-input-wrapper"><input type="date" id="start-date" class="date-input"></div></div>
+        <div class="date-group"><span class="date-label">إلى:</span><div class="date-input-wrapper"><input type="date" id="end-date" class="date-input"></div></div>
       </div>
       <div class="period-presets">
         <button class="preset-btn" data-period="week" type="button">أسبوعي</button>
@@ -853,8 +525,8 @@ body {
         <button class="preset-btn" data-period="month" type="button">شهري</button>
       </div>
       <div class="action-buttons">
-        <button class="clear-filters-btn" id="clear-filters" type="button"><span>🗑️</span><span>مسح الكل</span></button>
-        <button class="download-pdf-btn" id="download-pdf-btn" type="button"><span>📄</span><span>تحميل PDF</span></button>
+        <button class="clear-filters-btn" id="clear-filters" type="button">🗑️ مسح الكل</button>
+        <button class="download-pdf-btn" id="download-pdf-btn" type="button">📄 تحميل PDF</button>
       </div>
       <div id="sync-info" class="sync-info"></div>
     </div>
@@ -866,19 +538,14 @@ body {
   <button type="button" class="active-filter-clear" id="active-filter-clear">عرض جميع المقالات</button>
 </div>
 
-<main id="articles-container">
-  <div id="loading-indicator">
-    <div class="loading-spinner"></div>
-    <p>جاري تحميل المقالات...</p>
-  </div>
-</main>
+<main id="articles-container"></main>
 
-<div class="pagination-container" id="pagination-container" style="display: none;">
-  <button class="pagination-btn" id="first-btn" title="الصفحة الأولى">««</button>
-  <button class="pagination-btn" id="prev-btn" title="الصفحة السابقة">‹</button>
+<div class="pagination-container" id="pagination-container" style="display:none;">
+  <button class="pagination-btn" id="first-btn">««</button>
+  <button class="pagination-btn" id="prev-btn">‹</button>
   <div class="pagination-numbers" id="pagination-numbers"></div>
-  <button class="pagination-btn" id="next-btn" title="الصفحة التالية">›</button>
-  <button class="pagination-btn" id="last-btn" title="الصفحة الأخيرة">»»</button>
+  <button class="pagination-btn" id="next-btn">›</button>
+  <button class="pagination-btn" id="last-btn">»»</button>
 </div>
 
 <button class="scroll-top" id="scroll-top" aria-label="العودة للأعلى">↑</button>
@@ -888,16 +555,14 @@ body {
     <div class="overlay-header-extended">
       <div class="overlay-header-top">
         <div class="overlay-title" id="overlay-article-title"></div>
-        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-          <a id="overlay-external-link" href="#" target="_blank" rel="noopener noreferrer" style="padding:9px 14px;border-radius:20px;background:#1a73e8;border:1px solid #93c5fd;color:#fff;text-decoration:none;font-size:0.85rem;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;">فتح الرابط ↗</a>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a id="overlay-external-link" href="#" target="_blank" rel="noopener noreferrer" style="padding:9px 14px;border-radius:20px;background:#1a73e8;color:#fff;text-decoration:none;font-size:0.85rem;font-weight:700;">فتح الرابط ↗</a>
           <button class="close-overlay" id="close-overlay" aria-label="إغلاق">×</button>
         </div>
       </div>
     </div>
     <div class="overlay-content">
-      <div class="article-frame-container">
-        <iframe id="article-frame" title="محتوى المقال"></iframe>
-      </div>
+      <div class="article-frame-container"><iframe id="article-frame" title="محتوى المقال"></iframe></div>
     </div>
   </div>
 </div>
@@ -905,165 +570,234 @@ body {
 <div id="pdf-viewer" aria-label="قارئ PDF">
   <div class="pdf-toolbar">
     <div class="pdf-title" id="pdf-title">المستند</div>
-    <button class="pdf-btn" id="pdf-prev" title="الصفحة السابقة">‹</button>
+    <button class="pdf-btn" id="pdf-prev">‹</button>
     <span class="pdf-page-info" id="pdf-page-info">1 / 1</span>
-    <button class="pdf-btn" id="pdf-next" title="الصفحة التالية">›</button>
-    <button class="pdf-btn" id="pdf-zoom-out" title="تصغير">−</button>
+    <button class="pdf-btn" id="pdf-next">›</button>
+    <button class="pdf-btn" id="pdf-zoom-out">−</button>
     <span class="pdf-zoom-info" id="pdf-zoom-info">100%</span>
-    <button class="pdf-btn" id="pdf-zoom-in" title="تكبير">+</button>
-    <button class="pdf-btn" id="pdf-fit-width" title="ملاءمة العرض">↔</button>
-    <button class="pdf-btn" id="pdf-fullscreen" title="ملء الشاشة">⛶</button>
-    <button class="pdf-btn close-pdf" id="pdf-close" title="إغلاق">✕</button>
+    <button class="pdf-btn" id="pdf-zoom-in">+</button>
+    <button class="pdf-btn" id="pdf-fit-width">↔</button>
+    <button class="pdf-btn" id="pdf-fullscreen">⛶</button>
+    <button class="pdf-btn" id="pdf-close">✕</button>
   </div>
   <div class="pdf-canvas-area" id="pdf-canvas-area">
-    <canvas id="pdf-canvas" oncontextmenu="return false;" draggable="false" style="user-select:none;-webkit-user-select:none;"></canvas>
-    <div class="pdf-iframe-container" id="pdf-iframe-container">
-      <iframe class="pdf-iframe-fallback" id="pdf-iframe" title="Lecteur PDF natif" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
-    </div>
-    <div class="pdf-progress-overlay" id="pdf-progress">
-      <div class="loading-spinner"></div>
-      <div>جاري تحميل المستند...</div>
-    </div>
-    <div class="pdf-error-overlay" id="pdf-error" style="display:none;">
-      <div class="error-icon">⚠️</div>
-      <div class="error-msg" id="pdf-error-msg">تعذر تحميل ملف PDF.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-        <button class="pdf-btn" id="pdf-retry">إعادة المحاولة</button>
-        <button class="pdf-btn" id="pdf-close-error">إغلاق</button>
-      </div>
-    </div>
+    <canvas id="pdf-canvas"></canvas>
+    <div class="pdf-iframe-container" id="pdf-iframe-container"></div>
   </div>
 </div>
 
 <div id="pdf-temp-container"></div>
 
 <script>
-const GITHUB_CONFIG = {
-  owner: "marocnetmail", repo: "125", branch: "main",
-  jsonPath: "data/data_fusionnee.json",
-  rawUrl: "https://raw.githubusercontent.com/marocnetmail/125/main/data/data_fusionnee.json",
-  apiUrl: "https://api.github.com/repos/marocnetmail/125/contents/data/data_fusionnee.json?ref=main"
-};
+// ===== 1. GÉNÉRATION DES GRADUATIONS ET ÉTIQUETTES SVG (generateRadarTicks) =====
+(function generateRadarTicks() {
+  const ticksGroup = document.getElementById("radar-ticks");
+  const labelsGroup = document.getElementById("radar-labels");
+  if (!ticksGroup || !labelsGroup) return;
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const CX = 200;
+  const CY = 200;
+  const R_OUTER = 190;
+  const R_INNER = 176;
+  const R_MAJOR = 168;
+  const R_LABEL = 160;
+
+  for (let deg = 0; deg < 360; deg += 5) {
+    const rad = (deg - 90) * Math.PI / 180;
+    const isMajor = deg % 30 === 0;
+    const isLabel = deg % 10 === 0;
+    const innerR = isMajor ? R_MAJOR : R_INNER;
+
+    const line = document.createElementNS(SVG_NS, "line");
+    line.setAttribute("x1", (CX + Math.cos(rad) * R_OUTER).toFixed(2));
+    line.setAttribute("y1", (CY + Math.sin(rad) * R_OUTER).toFixed(2));
+    line.setAttribute("x2", (CX + Math.cos(rad) * innerR).toFixed(2));
+    line.setAttribute("y2", (CY + Math.sin(rad) * innerR).toFixed(2));
+    line.setAttribute("stroke", isMajor ? "#4ade80" : "#22c55e");
+    line.setAttribute("stroke-opacity", isMajor ? "0.95" : "0.5");
+    line.setAttribute("stroke-width", isMajor ? "2" : "1");
+    ticksGroup.appendChild(line);
+
+    if (isLabel) {
+      const text = document.createElementNS(SVG_NS, "text");
+      text.setAttribute("x", (CX + Math.cos(rad) * R_LABEL).toFixed(2));
+      text.setAttribute("y", (CY + Math.sin(rad) * R_LABEL).toFixed(2));
+      text.setAttribute("fill", "#86efac");
+      text.setAttribute("font-size", isMajor ? "10.5" : "8.5");
+      text.setAttribute("font-weight", isMajor ? "bold" : "normal");
+      text.setAttribute("font-family", "monospace");
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "central");
+      text.textContent = String(deg);
+      labelsGroup.appendChild(text);
+    }
+  }
+})();
+
+// ===== 2. GESTIONNAIRE CENTRALISÉ DU RADAR (COMPTEUR D'OPÉRATIONS ACTIVES) =====
+const radarOverlay = document.getElementById("radar-overlay");
+const radarTitle = document.getElementById("radar-title");
+const radarSub = document.getElementById("radar-sub");
+const radarOpsBadge = document.getElementById("radar-ops-badge");
+let radarActive = false;
+
+const RadarManager = (() => {
+  let activeCount = 0;
+  const activeOps = new Map();
+  let seq = 0;
+
+  function syncDom(title, sub) {
+    if (!radarOverlay) return;
+    if (activeCount > 0) {
+      if (title !== undefined && radarTitle) radarTitle.textContent = title;
+      if (sub !== undefined && radarSub) radarSub.textContent = sub;
+      if (radarOpsBadge) {
+        if (activeCount > 1) {
+          radarOpsBadge.textContent = `${activeCount} opérations en cours`;
+          radarOpsBadge.classList.add("visible");
+        } else {
+          radarOpsBadge.textContent = "";
+          radarOpsBadge.classList.remove("visible");
+        }
+      }
+      radarOverlay.classList.add("active");
+      radarOverlay.setAttribute("aria-hidden", "false");
+      radarActive = true;
+      document.body.style.overflow = "hidden";
+    } else {
+      radarOverlay.classList.remove("active");
+      radarOverlay.setAttribute("aria-hidden", "true");
+      if (radarOpsBadge) {
+        radarOpsBadge.textContent = "";
+        radarOpsBadge.classList.remove("visible");
+      }
+      radarActive = false;
+      document.body.style.overflow = "";
+    }
+  }
+
+  function start(title, sub, timeoutMs = 25000) {
+    const id = ++seq;
+    activeCount += 1;
+    const timer = timeoutMs > 0 ? setTimeout(() => end(id), timeoutMs) : null;
+    activeOps.set(id, { title, sub, timer });
+    syncDom(title, sub);
+    return id;
+  }
+
+  function update(id, title, sub) {
+    if (!activeOps.has(id)) return;
+    const op = activeOps.get(id);
+    if (title !== undefined) op.title = title;
+    if (sub !== undefined) op.sub = sub;
+    syncDom(op.title, op.sub);
+  }
+
+  function end(id) {
+    if (!activeOps.has(id)) return;
+    const op = activeOps.get(id);
+    if (op.timer) clearTimeout(op.timer);
+    activeOps.delete(id);
+    activeCount = Math.max(0, activeOps.size);
+    const nextOp = activeCount > 0 ? [...activeOps.values()][activeOps.size - 1] : null;
+    syncDom(nextOp ? nextOp.title : undefined, nextOp ? nextOp.sub : undefined);
+  }
+
+  function resetAll() {
+    for (const op of activeOps.values()) {
+      if (op.timer) clearTimeout(op.timer);
+    }
+    activeOps.clear();
+    activeCount = 0;
+    syncDom();
+  }
+
+  async function run(title, sub, fn, timeoutMs = 25000) {
+    const opId = start(title, sub, timeoutMs);
+    try {
+      return await fn({
+        update: (t, s) => update(opId, t, s)
+      });
+    } finally {
+      end(opId);
+    }
+  }
+
+  function getCount() {
+    return activeCount;
+  }
+
+  return { start, update, end, resetAll, run, getCount };
+})();
+
+function showRadar(title, sub) {
+  return RadarManager.start(title, sub);
+}
+function hideRadar(opId) {
+  if (typeof opId === "number") RadarManager.end(opId);
+  else RadarManager.resetAll();
+}
+function updateRadar(title, sub, opId) {
+  if (!radarActive) return;
+  if (typeof opId === "number") RadarManager.update(opId, title, sub);
+  else {
+    if (radarTitle && title !== undefined) radarTitle.textContent = title;
+    if (radarSub && sub !== undefined) radarSub.textContent = sub;
+  }
+}
+
+function showRadarNotice(message) {
+  const prev = document.querySelector(".radar-toast-notice");
+  if (prev) prev.remove();
+  const el = document.createElement("div");
+  el.className = "radar-toast-notice";
+  el.textContent = message;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4500);
+}
+
+// Sécurité globale : réinitialiser le radar en cas d'erreur non gérée
+window.addEventListener("error", () => {
+  RadarManager.resetAll();
+});
+window.addEventListener("unhandledrejection", () => {
+  RadarManager.resetAll();
+});
+
+// ===== CONFIGURATION & ÉTAT GLOBAL =====
 const GITHUB_REPO_BASE = "https://raw.githubusercontent.com/marocnetmail/125/main/";
 const GITHUB_IMAGES_BASE = GITHUB_REPO_BASE + "images3/";
-const GITHUB_API_BASE = "https://api.github.com/repos/marocnetmail/125/contents/";
-
-const DATA_SOURCES = {
-  fusionnee: {
-    id: "fusionnee",
-    label: "INFORMATION DE SECTEUR",
-    arabicLabel: "أهم الأخبار",
-    path: "data/data_fusionnee.json",
-    url: GITHUB_REPO_BASE + "data/data_fusionnee.json",
-    localUrl: "data/data_fusionnee.json",
-    apiUrl: GITHUB_API_BASE + "data/data_fusionnee.json?ref=main",
-    isRejected: false
-  },
-  rejetes: {
-    id: "rejetes",
-    label: "DIVERS",
-    arabicLabel: "الصحافة الوطنية",
-    path: "data/data_rejetes.json",
-    url: GITHUB_REPO_BASE + "data/data_rejetes.json",
-    localUrl: "data/data_rejetes.json",
-    apiUrl: GITHUB_API_BASE + "data/data_rejetes.json?ref=main",
-    isRejected: true
-  }
-};
-
-// Définition des 3 sous-catégories enfants de « مصادر الرصد الإعلامي »
-const MONITORING_CATEGORIES = {
-  electronic: {
-    id: "electronic",
-    icon: "📰",
-    fr: "Presse électronique",
-    ar: "الصحافة الإلكترونية",
-    keywords: [
-      "hespress", "alyaoum24", "le360", "2m.ma", "medi1news", "snrtnews", "barlamane",
-      "hibapress", "rue20", "marrakech7", "yabiladi", "bladi", "medias24", "challenge",
-      "telquel", "lavieeco", "infomediaire", "portail", "web", "online", "الكترون", "إلكترون"
-    ]
-  },
-  print: {
-    id: "print",
-    icon: "🗞️",
-    fr: "Presse écrite",
-    ar: "الصحافة الورقية",
-    keywords: [
-      "al massae", "almassae", "assabah", "al akhbar", "alakhbar", "al bayane",
-      "liberation", "le matin", "l'économiste", "economiste", "maroc hebdo", "aujourdhui",
-      "ورقي", "يومية", "جريدة", "صحيفة", "pdf", "print", "presse écrite"
-    ]
-  },
-  tv: {
-    id: "tv",
-    icon: "📺",
-    fr: "Télévision",
-    ar: "القنوات التلفزيونية",
-    keywords: [
-      "al aoula", "alaoula", "2m", "medi1", "medi1tv", "arriadia", "tamazight",
-      "assadissa", "laayoune", "al maghribia", "maghribia", "al jazeera", "aljazeera",
-      "alarabiya", "france24", "tv5", "bfm", "تلفز", "تلفاز", "قناة", "قنوات", "tv", "television"
-    ]
-  }
-};
-
-const CONFIG = {
-  maxArticles: 1000,
-  imagesBasePath: GITHUB_IMAGES_BASE,
-  imageFallbackPaths: [
-    GITHUB_REPO_BASE + "images3/", GITHUB_REPO_BASE + "images/",
-    GITHUB_REPO_BASE + "images1/", GITHUB_REPO_BASE + "images2/", "images3/", "images/"
-  ],
-  debounceDelay: 220,
-  articlesPerPage: 35,
-  syncIntervalMs: 180000,
-  cacheTtlMs: 300000
-};
-
 const DEFAULT_ARTICLE_LOGO = "images_logos/logo_articles.webp";
 
-let sources = [];
-const mediaLogoCache = {};
-const pdfTitleCache = new Map();
-
-const datasetCache = {
-  fusionnee: null,
-  rejetes: null,
-  fetchedAt: { fusionnee: 0, rejetes: 0 }
+const DATA_SOURCES = {
+  fusionnee: { id: "fusionnee", arabicLabel: "أهم الأخبار", localUrl: "data/data_fusionnee.json", url: GITHUB_REPO_BASE + "data/data_fusionnee.json", isRejected: false },
+  rejetes: { id: "rejetes", arabicLabel: "الصحافة الوطنية", localUrl: "data/data_rejetes.json", url: GITHUB_REPO_BASE + "data/data_rejetes.json", isRejected: true }
 };
+
+const MONITORING_CATEGORIES = {
+  electronic: { icon: "📰", fr: "Presse électronique", ar: "الصحافة الإلكترونية", keywords: ["hespress", "alyaoum24", "le360", "2m.ma", "medi1news", "snrtnews", "barlamane", "hibapress", "rue20", "medias24", "challenge", "telquel", "lavieeco", "إلكترون", "الكترون"] },
+  print: { icon: "🗞️", fr: "Presse écrite", ar: "الصحافة الورقية", keywords: ["al massae", "assabah", "al akhbar", "al bayane", "liberation", "le matin", "economiste", "maroc hebdo", "ورقي", "يومية", "جريدة", "pdf"] },
+  tv: { icon: "📺", fr: "Télévision", ar: "القنوات التلفزيونية", keywords: ["al aoula", "alaoula", "medi1tv", "arriadia", "tamazight", "assadissa", "laayoune", "maghribia", "jazeera", "alarabiya", "france24", "تلفز", "تلفاز", "قناة", "tv"] }
+};
+
+const CONFIG = { maxArticles: 1000, articlesPerPage: 35, debounceDelay: 220, cacheTtlMs: 300000 };
+
+let sources = [];
+const datasetCache = { fusionnee: null, rejetes: null };
 const inflightDatasetPromises = {};
 let mediaStatsCache = null;
-let monitoringCountsCache = { electronic: 0, print: 0, tv: 0 };
 
-let appState = {
-  articles: [],
-  filteredArticles: [],
-  searchQuery: "",
-  startDate: null,
-  endDate: null,
-  isLoading: true,
-  currentPage: 1,
-  activePeriod: "month",
-  advancedSearchVisible: false,
-  lastSync: null,
-  activeSource: "fusionnee",
-  activeView: "articles", // 'articles' | 'media' | 'wordcloud'
-  selectedMediaDomain: null,
-  selectedMediaName: null,
-  mediaSearchQuery: "",
-  monitoringOpen: false,
-  selectedMonitoringCategory: null // 'electronic' | 'print' | 'tv' | null
+const appState = {
+  articles: [], filteredArticles: [], searchQuery: "", startDate: null, endDate: null,
+  currentPage: 1, activePeriod: "month", activeSource: "fusionnee",
+  activeView: "articles", selectedMediaDomain: null, selectedMediaName: null, mediaSearchQuery: "",
+  monitoringOpen: false, selectedMonitoringCategory: null, lastSync: null
 };
 
-const syncState = { shaBySource: {}, inFlight: false, timerId: null };
-const pdfState = {
-  doc: null, currentPage: 1, totalPages: 0, scale: 1.0,
-  currentUrl: "", title: "", rendering: false, pendingPage: null, useIframeFallback: false
-};
+const pdfState = { doc: null, currentPage: 1, totalPages: 0, scale: 1.0, currentUrl: "", rendering: false };
 
 const elements = {
-  filtersContainer: document.getElementById("filters-container"),
   menuToggle: document.getElementById("menu-toggle"),
   leftSidebar: document.getElementById("left-sidebar"),
   leftSidebarBackdrop: document.getElementById("left-sidebar-backdrop"),
@@ -1075,407 +809,278 @@ const elements = {
   countPrint: document.getElementById("count-monitoring-print"),
   countTv: document.getElementById("count-monitoring-tv"),
   sidebarMediaBtn: document.getElementById("sidebar-media-btn"),
-  sidebarWordcloudBtn: document.getElementById("menu-wordcloud"),
   sidebarMediaCount: document.getElementById("sidebar-media-count"),
+  sidebarWordcloudBtn: document.getElementById("menu-wordcloud"),
+  menuPill: document.getElementById("menu-pill"),
+  headerSearchToggle: document.getElementById("header-search-toggle"),
+  filtersContainer: document.getElementById("filters-container"),
+  searchInput: document.getElementById("search-input"),
+  clearSearch: document.getElementById("clear-search"),
+  advancedSearchToggle: document.getElementById("advanced-search-toggle"),
+  advancedFilters: document.getElementById("advanced-filters"),
+  startDate: document.getElementById("start-date"),
+  endDate: document.getElementById("end-date"),
+  periodPresets: document.querySelectorAll(".preset-btn[data-period]"),
+  clearFilters: document.getElementById("clear-filters"),
+  downloadPdfBtn: document.getElementById("download-pdf-btn"),
+  pdfTempContainer: document.getElementById("pdf-temp-container"),
+  refreshBtn: document.getElementById("refresh-btn"),
+  syncInfo: document.getElementById("sync-info"),
   activeFilterBanner: document.getElementById("active-filter-banner"),
   activeFilterLabel: document.getElementById("active-filter-label"),
   activeFilterClear: document.getElementById("active-filter-clear"),
-  headerSearchToggle: document.getElementById("header-search-toggle"),
-  searchInput: document.getElementById("search-input"),
-  clearSearch: document.getElementById("clear-search"),
-  startDate: document.getElementById("start-date"),
-  endDate: document.getElementById("end-date"),
-  clearFilters: document.getElementById("clear-filters"),
   articlesContainer: document.getElementById("articles-container"),
-  articleOverlay: document.getElementById("article-overlay"),
-  closeOverlay: document.getElementById("close-overlay"),
-  articleFrame: document.getElementById("article-frame"),
-  overlayArticleTitle: document.getElementById("overlay-article-title"),
-  loadingIndicator: document.getElementById("loading-indicator"),
-  scrollTop: document.getElementById("scroll-top"),
   paginationContainer: document.getElementById("pagination-container"),
   firstBtn: document.getElementById("first-btn"),
   prevBtn: document.getElementById("prev-btn"),
   nextBtn: document.getElementById("next-btn"),
   lastBtn: document.getElementById("last-btn"),
   paginationNumbers: document.getElementById("pagination-numbers"),
-  periodPresets: document.querySelectorAll(".preset-btn[data-period]"),
-  downloadPdfBtn: document.getElementById("download-pdf-btn"),
-  pdfTempContainer: document.getElementById("pdf-temp-container"),
-  advancedSearchToggle: document.getElementById("advanced-search-toggle"),
-  advancedFilters: document.getElementById("advanced-filters"),
-  refreshBtn: document.getElementById("refresh-btn"),
-  syncInfo: document.getElementById("sync-info"),
+  scrollTop: document.getElementById("scroll-top"),
+  articleOverlay: document.getElementById("article-overlay"),
+  closeOverlay: document.getElementById("close-overlay"),
+  articleFrame: document.getElementById("article-frame"),
+  overlayArticleTitle: document.getElementById("overlay-article-title"),
   pdfViewer: document.getElementById("pdf-viewer"),
+  pdfTitle: document.getElementById("pdf-title"),
   pdfCanvas: document.getElementById("pdf-canvas"),
   pdfCanvasArea: document.getElementById("pdf-canvas-area"),
-  pdfProgress: document.getElementById("pdf-progress"),
-  pdfError: document.getElementById("pdf-error"),
-  pdfErrorMsg: document.getElementById("pdf-error-msg"),
-  pdfTitle: document.getElementById("pdf-title"),
+  pdfIframeContainer: document.getElementById("pdf-iframe-container"),
   pdfPageInfo: document.getElementById("pdf-page-info"),
   pdfZoomInfo: document.getElementById("pdf-zoom-info"),
-  pdfPrev: document.getElementById("pdf-prev"),
-  pdfNext: document.getElementById("pdf-next"),
-  pdfZoomIn: document.getElementById("pdf-zoom-in"),
-  pdfZoomOut: document.getElementById("pdf-zoom-out"),
-  pdfFitWidth: document.getElementById("pdf-fit-width"),
-  pdfFullscreen: document.getElementById("pdf-fullscreen"),
-  pdfClose: document.getElementById("pdf-close"),
-  pdfCloseError: document.getElementById("pdf-close-error"),
-  pdfRetry: document.getElementById("pdf-retry"),
-  pdfIframeContainer: document.getElementById("pdf-iframe-container"),
-  menuPill: document.getElementById("menu-pill"),
   menuProgressBar: document.getElementById("menu-progress-bar"),
   menuProgressFill: document.getElementById("menu-progress-fill"),
   menuProgressLabel: document.getElementById("menu-progress-label")
 };
 
-// ===== PROGRESSION =====
+// ===== PROGRESSION & SIDEBAR =====
 let progressTimer = null, progressHideTimer = null;
 function showMenuProgress(label) {
-  if (!elements.menuProgressBar) return;
-  clearTimeout(progressHideTimer);
-  if (progressTimer) clearInterval(progressTimer);
+  clearTimeout(progressHideTimer); clearInterval(progressTimer);
   elements.menuProgressLabel.textContent = label || "جاري التحديث...";
   elements.menuProgressBar.classList.add("active");
-  let pct = 15;
-  elements.menuProgressFill.style.width = pct + "%";
-  progressTimer = setInterval(() => {
-    pct = Math.min(92, pct + 8);
-    elements.menuProgressFill.style.width = pct + "%";
-  }, 180);
+  let pct = 18; elements.menuProgressFill.style.width = pct + "%";
+  progressTimer = setInterval(() => { pct = Math.min(92, pct + 8); elements.menuProgressFill.style.width = pct + "%"; }, 180);
 }
 function finishMenuProgress() {
-  if (!elements.menuProgressBar) return;
-  if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+  clearInterval(progressTimer);
   elements.menuProgressFill.style.width = "100%";
-  progressHideTimer = setTimeout(() => {
-    elements.menuProgressBar.classList.remove("active");
-    elements.menuProgressFill.style.width = "0%";
-  }, 260);
+  progressHideTimer = setTimeout(() => { elements.menuProgressBar.classList.remove("active"); elements.menuProgressFill.style.width = "0%"; }, 240);
 }
-
-// ===== MENU LATÉRAL & ARBORESCENCE PARENT / CHILDREN =====
-function openLeftSidebar() {
-  elements.leftSidebar.classList.add("open");
-  elements.leftSidebarBackdrop.classList.add("open");
-  elements.leftSidebar.setAttribute("aria-hidden", "false");
-  elements.menuToggle.setAttribute("aria-expanded", "true");
-}
-function closeLeftSidebar() {
-  elements.leftSidebar.classList.remove("open");
-  elements.leftSidebarBackdrop.classList.remove("open");
-  elements.leftSidebar.setAttribute("aria-hidden", "true");
-  elements.menuToggle.setAttribute("aria-expanded", "false");
-}
-
+function openLeftSidebar() { elements.leftSidebar.classList.add("open"); elements.leftSidebarBackdrop.classList.add("open"); elements.menuToggle.setAttribute("aria-expanded", "true"); }
+function closeLeftSidebar() { elements.leftSidebar.classList.remove("open"); elements.leftSidebarBackdrop.classList.remove("open"); elements.menuToggle.setAttribute("aria-expanded", "false"); }
 function setMonitoringExpanded(open) {
   appState.monitoringOpen = !!open;
-  if (elements.monitoringParentBtn) {
-    elements.monitoringParentBtn.setAttribute("aria-expanded", appState.monitoringOpen ? "true" : "false");
-  }
-  if (elements.monitoringCollapse) {
-    elements.monitoringCollapse.classList.toggle("open", appState.monitoringOpen);
-  }
+  elements.monitoringParentBtn.setAttribute("aria-expanded", String(appState.monitoringOpen));
+  elements.monitoringCollapse.classList.toggle("open", appState.monitoringOpen);
 }
-
 function updateSidebarActiveStates() {
-  if (elements.monitoringParentBtn) {
-    elements.monitoringParentBtn.classList.toggle("active", !!appState.selectedMonitoringCategory);
-  }
-  elements.monitoringChildBtns.forEach(btn => {
-    const cat = btn.getAttribute("data-monitoring-category");
-    btn.classList.toggle("active", appState.selectedMonitoringCategory === cat);
+  elements.monitoringParentBtn.classList.toggle("active", !!appState.selectedMonitoringCategory);
+  elements.monitoringChildBtns.forEach(btn => btn.classList.toggle("active", appState.selectedMonitoringCategory === btn.getAttribute("data-monitoring-category")));
+  elements.sidebarMediaBtn.classList.toggle("active", appState.activeView === "media");
+  elements.sidebarWordcloudBtn.classList.toggle("active", appState.activeView === "wordcloud");
+  elements.menuPill.querySelectorAll(".menu-tab").forEach(btn => {
+    const active = btn.getAttribute("data-source") === appState.activeSource && appState.activeView === "articles" && !appState.selectedMonitoringCategory && !appState.selectedMediaDomain;
+    btn.classList.toggle("active", active);
   });
-  if (elements.sidebarMediaBtn) {
-    elements.sidebarMediaBtn.classList.toggle("active", appState.activeView === "media");
-  }
-  if (elements.sidebarWordcloudBtn) {
-    const isCloud = appState.activeView === "wordcloud";
-    elements.sidebarWordcloudBtn.classList.toggle("active", isCloud);
-    elements.sidebarWordcloudBtn.setAttribute("aria-pressed", isCloud ? "true" : "false");
-  }
-  if (elements.menuPill) {
-    elements.menuPill.querySelectorAll(".menu-tab").forEach(btn => {
-      const isActive = btn.getAttribute("data-source") === appState.activeSource &&
-        appState.activeView === "articles" && !appState.selectedMonitoringCategory && !appState.selectedMediaDomain;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", isActive ? "true" : "false");
-    });
-  }
 }
 
-// Classification rapide des articles / sources selon les 3 catégories enfants
+// ===== DONNÉES & CACHE =====
 function classifyArticleMonitoringCategory(item) {
-  if (!item || typeof item !== "object") return "electronic";
-  const rawType = String(item.type_media || item.categorie_media || item.media_type || item.categorie || item.theme || "").toLowerCase();
-  const rawSource = String(item.source_media || item.source || item.Source || item.url_final || item.url || "").toLowerCase();
-  const isPdf = !!(item.pdf_url || item.url_pdf || /\.pdf(?:[?#]|$)/i.test(rawSource));
-
-  if (/tv|télé|tele|تلفز|تلفاز|قناة|قنوات/.test(rawType)) return "tv";
-  if (/print|papier|écrite|ecrite|ورقي|صحيفة|جريدة/.test(rawType) || isPdf) return "print";
-  if (/elec|web|digital|إلكترون|الكترون/.test(rawType)) return "electronic";
-
+  const rawType = String(item?.type_media || item?.categorie_media || item?.theme || "").toLowerCase();
+  const rawSource = String(item?.source_media || item?.source || item?.url_final || item?.url || "").toLowerCase();
+  const isPdf = !!(item?.pdf_url || /\.pdf(?:[?#]|$)/i.test(rawSource));
+  if (/tv|télé|تلفز|تلفاز|قناة/.test(rawType)) return "tv";
+  if (/print|papier|ورقي|صحيفة|جريدة/.test(rawType) || isPdf) return "print";
   if (MONITORING_CATEGORIES.tv.keywords.some(k => rawSource.includes(k))) return "tv";
   if (MONITORING_CATEGORIES.print.keywords.some(k => rawSource.includes(k))) return "print";
   return "electronic";
 }
-
-function updateMonitoringCounts(fusionneeRaw, rejetesRaw) {
+function updateMonitoringCounts(fRaw, rRaw) {
   const counts = { electronic: 0, print: 0, tv: 0 };
-  const rows = [...(fusionneeRaw || []), ...(rejetesRaw || [])];
-  for (const r of rows) {
-    const cat = classifyArticleMonitoringCategory(r);
-    counts[cat] = (counts[cat] || 0) + 1;
-  }
-  monitoringCountsCache = counts;
-  if (elements.countElectronic) elements.countElectronic.textContent = String(counts.electronic);
-  if (elements.countPrint) elements.countPrint.textContent = String(counts.print);
-  if (elements.countTv) elements.countTv.textContent = String(counts.tv);
+  for (const r of [...(fRaw || []), ...(rRaw || [])]) counts[classifyArticleMonitoringCategory(r)]++;
+  elements.countElectronic.textContent = String(counts.electronic);
+  elements.countPrint.textContent = String(counts.print);
+  elements.countTv.textContent = String(counts.tv);
 }
-
-async function selectMonitoringCategory(categoryId) {
-  if (!MONITORING_CATEGORIES[categoryId]) return;
-  const catMeta = MONITORING_CATEGORIES[categoryId];
-  closeLeftSidebar();
-  showMenuProgress(`جاري عرض ${catMeta.ar}...`);
-  try {
-    const { fusionneeRaw, rejetesRaw } = await ensureBothDatasetsLoaded(false);
-    const mergedRaw = [
-      ...(fusionneeRaw || []).map(item => ({ ...item, _datasetOrigin: "fusionnee" })),
-      ...(rejetesRaw || []).map(item => ({ ...item, _datasetOrigin: "rejetes" }))
-    ];
-    const filteredRaw = mergedRaw.filter(item => classifyArticleMonitoringCategory(item) === categoryId);
-    const processed = processArticleData(filteredRaw, { isRejected: true });
-
-    appState.activeView = "articles";
-    appState.selectedMonitoringCategory = categoryId;
-    appState.selectedMediaDomain = null;
-    appState.selectedMediaName = null;
-    appState.articles = processed;
-    appState.filteredArticles = processed.slice();
-    appState.currentPage = 1;
-
-    updateSidebarActiveStates();
-    updateActiveFilterBanner();
-    displayArticles();
-    updatePagination();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } catch (err) {
-    console.error("Erreur filtrage catégorie:", err);
-    showError("تعذر تحميل مصادر هذه الفئة.");
-  } finally {
-    finishMenuProgress();
-  }
+function readSession(k) {
+  try { const p = JSON.parse(sessionStorage.getItem("spm_ds_" + k) || "null"); return p && (Date.now() - p.ts) < CONFIG.cacheTtlMs ? p.data : null; } catch (_) { return null; }
 }
-
-function clearMonitoringCategory() {
-  appState.selectedMonitoringCategory = null;
-  updateSidebarActiveStates();
-  updateActiveFilterBanner();
-  loadArticles(false, { preserveFilters: true, preservePage: false, silent: false });
+function writeSession(k, data) {
+  try { sessionStorage.setItem("spm_ds_" + k, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
 }
-
-// ===== CHARGEMENT RAPIDE + CACHE SESSION =====
-function readSessionDataset(sourceKey) {
-  try {
-    const raw = sessionStorage.getItem("spm_ds_" + sourceKey);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.data) && (Date.now() - parsed.ts) < CONFIG.cacheTtlMs) {
-      return parsed.data;
-    }
-  } catch (_) {}
-  return null;
-}
-function writeSessionDataset(sourceKey, data) {
-  try {
-    sessionStorage.setItem("spm_ds_" + sourceKey, JSON.stringify({ ts: Date.now(), data }));
-  } catch (_) {}
-}
-
 async function fetchJsonDataset(sourceKey, forceReload = false) {
-  const srcConfig = DATA_SOURCES[sourceKey];
-  if (!srcConfig) return [];
-
-  if (!forceReload && Array.isArray(datasetCache[sourceKey])) {
-    return datasetCache[sourceKey];
-  }
-  if (!forceReload) {
-    const cachedSession = readSessionDataset(sourceKey);
-    if (cachedSession) {
-      datasetCache[sourceKey] = cachedSession;
-      return cachedSession;
-    }
-  }
-  if (!forceReload && inflightDatasetPromises[sourceKey]) {
-    return inflightDatasetPromises[sourceKey];
-  }
-
-  const promise = (async () => {
-    const candidates = [...new Set([srcConfig.localUrl, srcConfig.url].filter(Boolean))];
-    let arr = null, lastError = null;
-    for (const baseUrl of candidates) {
+  const cfg = DATA_SOURCES[sourceKey];
+  if (!forceReload && Array.isArray(datasetCache[sourceKey])) return datasetCache[sourceKey];
+  if (!forceReload) { const s = readSession(sourceKey); if (s) { datasetCache[sourceKey] = s; return s; } }
+  if (!forceReload && inflightDatasetPromises[sourceKey]) return inflightDatasetPromises[sourceKey];
+  inflightDatasetPromises[sourceKey] = (async () => {
+    for (const base of [cfg.localUrl, cfg.url]) {
       try {
-        const sep = baseUrl.includes("?") ? "&" : "?";
-        const resp = await fetch(baseUrl + sep + "v=" + Math.floor(Date.now() / 30000), { cache: "default" });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        const jsonData = await resp.json();
-        if (!Array.isArray(jsonData)) throw new Error("Invalid JSON array");
-        arr = jsonData;
-        break;
-      } catch (err) { lastError = err; }
+        const resp = await fetch(base + (base.includes("?") ? "&" : "?") + "v=" + Math.floor(Date.now() / 30000), { cache: "default" });
+        if (!resp.ok) continue;
+        const text = await resp.text();
+        const arr = JSON.parse(text);
+        if (Array.isArray(arr)) { datasetCache[sourceKey] = arr; writeSession(sourceKey, arr); mediaStatsCache = null; return arr; }
+      } catch (_) {}
     }
-    if (!arr) throw (lastError || new Error("Fetch failed"));
-    datasetCache[sourceKey] = arr;
-    datasetCache.fetchedAt[sourceKey] = Date.now();
-    writeSessionDataset(sourceKey, arr);
-    mediaStatsCache = null;
-    return arr;
-  })().finally(() => {
-    delete inflightDatasetPromises[sourceKey];
-  });
-
-  inflightDatasetPromises[sourceKey] = promise;
-  return promise;
+    throw new Error("Fetch failed");
+  })().finally(() => delete inflightDatasetPromises[sourceKey]);
+  return inflightDatasetPromises[sourceKey];
 }
-
 async function ensureBothDatasetsLoaded(forceReload = false) {
-  const [fusionneeRaw, rejetesRaw] = await Promise.all([
-    fetchJsonDataset("fusionnee", forceReload),
-    fetchJsonDataset("rejetes", forceReload)
-  ]);
+  const [fusionneeRaw, rejetesRaw] = await Promise.all([fetchJsonDataset("fusionnee", forceReload), fetchJsonDataset("rejetes", forceReload)]);
   computeMediaStatistics(fusionneeRaw, rejetesRaw);
   updateMonitoringCounts(fusionneeRaw, rejetesRaw);
   return { fusionneeRaw, rejetesRaw };
 }
-
-function normalizeDomain(str) {
-  if (!str) return "";
-  return String(str).toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "").trim();
-}
-function normalizeMediaKey(value) {
-  return String(value || "").trim().toLowerCase().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/[\/#?].*$/, "").replace(/\s+/g, " ");
-}
 function extractRealDomain(input) {
-  if (!input) return "";
-  try {
-    const raw = String(input).trim().toLowerCase();
-    const u = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
-    return (u.hostname || "").replace(/^www\./, "");
-  } catch (_) {
-    return normalizeMediaKey(input);
-  }
+  try { return new URL(/^https?:\/\//i.test(input) ? input : "https://" + input).hostname.replace(/^www\./, "").toLowerCase(); }
+  catch (_) { return String(input || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0]; }
 }
-function doesArticleMatchMediaDomain(article, targetDomain) {
-  if (!article || !targetDomain) return false;
-  const target = normalizeMediaKey(targetDomain);
-  const candidates = [article.source_media, article.source, article.Source, article.url_final, article.url, article.URL].filter(Boolean);
-  return candidates.some(val => {
-    const raw = normalizeMediaKey(val);
-    if (raw === target || raw.includes(target) || target.includes(raw)) return true;
-    const host = normalizeMediaKey(extractRealDomain(val));
-    return !!host && (host === target || host.endsWith("." + target));
+function doesArticleMatchMediaDomain(article, target) {
+  const t = extractRealDomain(target);
+  return [article.source_media, article.source, article.url_final, article.url].filter(Boolean).some(v => {
+    const h = extractRealDomain(v);
+    return h === t || h.endsWith("." + t) || String(v).toLowerCase().includes(t);
   });
 }
-
-function computeMediaStatistics(fusionneeRaw, rejetesRaw) {
-  const fList = Array.isArray(fusionneeRaw) ? fusionneeRaw : [];
-  const rList = Array.isArray(rejetesRaw) ? rejetesRaw : [];
+function computeMediaStatistics(fRaw, rRaw) {
   const map = new Map();
-  for (const record of [...fList, ...rList]) {
-    if (!record || typeof record !== "object") continue;
-    const raw = record.source_media || record.Source || record.source || "";
-    const url = record.url_final || record.url || record.URL || "";
-    const domain = extractRealDomain(url || raw) || normalizeMediaKey(raw);
-    if (!domain) continue;
-    const name = String(raw || domain).trim();
-    if (!map.has(domain)) {
-      map.set(domain, { name, domain, logo: record.logo || "", fusionneeCount: 0, rejetesCount: 0, totalCount: 0 });
-    }
+  for (const r of [...(fRaw || []), ...(rRaw || [])]) {
+    const dom = extractRealDomain(r.url_final || r.url || r.source_media || "");
+    if (!dom) continue;
+    if (!map.has(dom)) map.set(dom, { name: String(r.source_media || dom).trim(), domain: dom, logo: r.logo || "", fusionneeCount: 0, rejetesCount: 0, totalCount: 0 });
   }
-  for (const record of fList) {
-    const key = extractRealDomain(record.url_final || record.url || record.source_media || "");
-    if (map.has(key)) map.get(key).fusionneeCount++;
-  }
-  for (const record of rList) {
-    const key = extractRealDomain(record.url_final || record.url || record.source_media || "");
-    if (map.has(key)) map.get(key).rejetesCount++;
-  }
-  const stats = [...map.values()]
-    .map(s => ({ ...s, totalCount: s.fusionneeCount + s.rejetesCount }))
-    .filter(s => s.totalCount > 0)
-    .sort((a, b) => b.totalCount - a.totalCount || a.name.localeCompare(b.name, "fr"));
-  sources = stats;
-  mediaStatsCache = stats;
-  if (elements.sidebarMediaCount) elements.sidebarMediaCount.textContent = String(stats.length);
+  for (const r of (fRaw || [])) { const d = extractRealDomain(r.url_final || r.url || r.source_media || ""); if (map.has(d)) map.get(d).fusionneeCount++; }
+  for (const r of (rRaw || [])) { const d = extractRealDomain(r.url_final || r.url || r.source_media || ""); if (map.has(d)) map.get(d).rejetesCount++; }
+  const stats = [...map.values()].map(s => ({ ...s, totalCount: s.fusionneeCount + s.rejetesCount })).filter(s => s.totalCount > 0).sort((a, b) => b.totalCount - a.totalCount);
+  sources = stats; mediaStatsCache = stats;
+  elements.sidebarMediaCount.textContent = String(stats.length);
   return stats;
 }
 
-function renderMediaDirectory() {
-  elements.articlesContainer.classList.remove("state-message-mode", "wordcloud-mode");
-  elements.paginationContainer.style.display = "none";
-  const allStats = mediaStatsCache || [];
-  const q = (appState.mediaSearchQuery || "").trim().toLowerCase();
-  const filtered = q ? allStats.filter(m => m.name.toLowerCase().includes(q) || m.domain.toLowerCase().includes(q)) : allStats;
-  const cardsHtml = filtered.map(item => {
-    const logoSrc = item.logo || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(item.domain)}&sz=128`;
-    const initial = (item.name || "M").trim().charAt(0).toUpperCase();
-    return `
-      <div class="media-card" data-domain="${escapeHtmlAttr(item.domain)}" data-name="${escapeHtmlAttr(item.name)}" role="button" tabindex="0">
-        <div class="media-card-top">
-          <div class="media-logo-box">
-            <img src="${escapeHtmlAttr(logoSrc)}" alt="${escapeHtmlAttr(item.name)}" class="media-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-            <div class="media-logo-fallback" style="display:none;">${escapeHtmlAttr(initial)}</div>
-          </div>
-          <div>
-            <div class="media-name">${escapeHtmlAttr(item.name)}</div>
-            <div class="media-domain">${escapeHtmlAttr(item.domain)}</div>
-          </div>
-        </div>
-        <div class="media-stats-grid">
-          <div><div class="media-stat-value">${item.fusionneeCount}</div><div class="media-stat-label">أهم الأخبار</div></div>
-          <div><div class="media-stat-value">${item.rejetesCount}</div><div class="media-stat-label">الصحافة الوطنية</div></div>
-          <div><div class="media-stat-value">${item.totalCount}</div><div class="media-stat-label">المجموع</div></div>
-        </div>
-        <button type="button" class="media-card-action">تصفح مقالات المصدر (${item.totalCount})</button>
-      </div>`;
-  }).join("");
-  elements.articlesContainer.innerHTML = `
-    <div class="media-directory-wrapper">
-      <div class="media-directory-header">
-        <div class="media-directory-title-group">
-          <h2>دليل الميديا والمصادر (${filtered.length} / ${allStats.length})</h2>
-        </div>
-        <div class="media-search-box">
-          <input type="search" id="media-directory-search" placeholder="ابحث باسم المصدر أو النطاق..." value="${escapeHtmlAttr(appState.mediaSearchQuery || "")}">
-        </div>
-      </div>
-      <div class="media-grid">${cardsHtml || '<div class="no-results">لا توجد مصادر مطابقة</div>'}</div>
-    </div>`;
-  const searchInput = document.getElementById("media-directory-search");
-  if (searchInput) {
-    searchInput.addEventListener("input", function () {
-      appState.mediaSearchQuery = this.value;
-      renderMediaDirectory();
+// ===== 3. CYCLE DE VIE AVEC APPELS RADAR =====
+function getActiveSource() { return DATA_SOURCES[appState.activeSource] || DATA_SOURCES.fusionnee; }
+function parseArticleDate(s) {
+  if (!s) return null;
+  if (s.includes("T")) { const d = new Date(s); return Number.isNaN(d.getTime()) ? null : d; }
+  const [dp, tp] = s.split(" "); const [dd, mm, yy] = dp.split("/"); const [hh, mi] = tp ? tp.split(":") : [0, 0];
+  return new Date(yy, mm - 1, dd, hh, mi);
+}
+function formatDateToDDMMYYYY(s) {
+  const d = parseArticleDate(s);
+  return d ? `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}` : (s || "");
+}
+function isDateInRange(dateStr, start, end) {
+  if (!start && !end) return true;
+  const d = parseArticleDate(dateStr); if (!d) return true;
+  if (start && d < new Date(start + "T00:00:00")) return false;
+  if (end && d > new Date(end + "T23:59:59")) return false;
+  return true;
+}
+function getPdfUrl(a) {
+  const c = a.pdf_url || a.url_pdf || (/\.pdf(?:[?#]|$)/i.test(a.url_final || a.url || "") ? (a.url_final || a.url) : null);
+  return c && /^https?:\/\//i.test(String(c).trim()) ? String(c).trim() : null;
+}
+function processArticleData(raw, cfg) {
+  const seen = new Set(), out = [];
+  for (const a of (raw || [])) {
+    if (!a || typeof a !== "object") continue;
+    if (!cfg?.isRejected) {
+      const ok = a.actif === true || a.actif === "TRUE" || a.visible === true || a.actif === undefined;
+      if (!ok || !(a.url_final || a.url)) continue;
+    }
+    if (a.id) { if (seen.has(String(a.id))) continue; seen.add(String(a.id)); }
+    const url = a.url_final || a.url || "#";
+    const pdfUrl = getPdfUrl(a);
+    out.push({
+      id: a.id || null, date_heure: a["date/heure"] || a.date_heure || "",
+      titre: a.titre || a.Titre || "بدون عنوان",
+      source: a.source_media || a.source || "مصدر غير معروف",
+      theme: a["thème"] || a.theme || "", mots_cles: a["mots-clés"] || a.mots_cles || "",
+      image_url: a.img_url || a.image_url || null, image_brute: a.image_brute || a.image || null,
+      url, is_pdf: !!pdfUrl, pdf_url: pdfUrl
     });
+    if (out.length >= CONFIG.maxArticles) break;
   }
-  elements.articlesContainer.querySelectorAll(".media-card").forEach(card => {
-    card.addEventListener("click", () => selectMediaSource(card.getAttribute("data-domain"), card.getAttribute("data-name")));
-  });
+  return out;
 }
 
+// Chargement des articles (loadArticles) : 'جاري مسح البيانات' -> 'جاري معالجة البيانات'
+async function loadArticles(forceRefresh = false, options = {}) {
+  const cfg = getActiveSource();
+  const opId = RadarManager.start("Actualisation des données en cours...", cfg.arabicLabel, 25000);
+  try {
+    const raw = await fetchJsonDataset(cfg.id, forceRefresh);
+    RadarManager.update(opId, "Traitement des données en cours...", cfg.arabicLabel);
+    appState.articles = processArticleData(raw, cfg);
+    appState.lastSync = new Date();
+    if (elements.syncInfo) elements.syncInfo.textContent = "آخر تحديث: " + appState.lastSync.toLocaleTimeString("ar-EG");
+    if (!mediaStatsCache) {
+      Promise.all([fetchJsonDataset("fusionnee", false).catch(() => []), fetchJsonDataset("rejetes", false).catch(() => [])])
+        .then(([f, r]) => { computeMediaStatistics(f, r); updateMonitoringCounts(f, r); });
+    }
+    if (options.preserveFilters) filterArticlesInternal(options.preservePage ? appState.currentPage : 1);
+    else setPeriod(appState.activePeriod || "month");
+    updateSidebarActiveStates();
+  } catch (_) {
+    showRadarNotice("Échec réseau ou JSON invalide lors du chargement des données.");
+    elements.articlesContainer.classList.add("state-message-mode");
+    elements.articlesContainer.innerHTML = `<div class="error-state"><h3>تعذر تحميل البيانات أو ملف JSON غير صالح</h3><button class="retry-button" onclick="loadArticles(true)">إعادة المحاولة</button></div>`;
+  } finally {
+    RadarManager.end(opId);
+  }
+}
+
+// Changement de source (switchSource) : 'جاري مسح البيانات'
+async function switchSource(sourceKey) {
+  if (!DATA_SOURCES[sourceKey]) return;
+  showRadar("جاري مسح البيانات", DATA_SOURCES[sourceKey].arabicLabel);
+  showMenuProgress("جاري التحميل...");
+  appState.activeSource = sourceKey;
+  appState.activeView = "articles";
+  appState.selectedMonitoringCategory = null;
+  appState.selectedMediaDomain = null;
+  updateSidebarActiveStates();
+  updateActiveFilterBanner();
+  try {
+    await loadArticles(false, { preserveFilters: true, preservePage: false });
+  } finally {
+    hideRadar();
+    finishMenuProgress();
+  }
+}
+
+// Annuaire médias (openMediaDirectoryView) : 'جاري مسح المصادر'
+async function openMediaDirectoryView() {
+  closeLeftSidebar();
+  appState.activeView = "media";
+  appState.selectedMonitoringCategory = null;
+  updateSidebarActiveStates();
+  updateActiveFilterBanner();
+  showRadar("جاري مسح المصادر", "دليل الميديا والصحف الوطنية");
+  showMenuProgress("جاري تحميل دليل الميديا...");
+  try {
+    await ensureBothDatasetsLoaded(false);
+    renderMediaDirectory();
+  } finally {
+    hideRadar();
+    finishMenuProgress();
+  }
+}
+
+// Filtrage par média (selectMediaSource) : 'جاري مسح المصدر'
 async function selectMediaSource(domain, name) {
-  if (!domain) return;
-  showMenuProgress("جاري عرض مقالات " + (name || domain) + "...");
+  showRadar("جاري مسح المصدر", name || domain);
+  showMenuProgress("جاري عرض مقالات " + name + "...");
   try {
     const { fusionneeRaw, rejetesRaw } = await ensureBothDatasetsLoaded(false);
     const matching = [...(fusionneeRaw || []), ...(rejetesRaw || [])].filter(a => doesArticleMatchMediaDomain(a, domain));
     appState.activeView = "articles";
     appState.selectedMonitoringCategory = null;
     appState.selectedMediaDomain = domain;
-    appState.selectedMediaName = name || domain;
+    appState.selectedMediaName = name;
     appState.articles = processArticleData(matching, { isRejected: true });
     appState.filteredArticles = appState.articles.slice();
     appState.currentPage = 1;
@@ -1484,482 +1089,385 @@ async function selectMediaSource(domain, name) {
     displayArticles();
     updatePagination();
   } finally {
+    hideRadar();
     finishMenuProgress();
   }
 }
 
-function updateActiveFilterBanner() {
-  if (!elements.activeFilterBanner || !elements.activeFilterLabel) return;
-  if (appState.activeView === "wordcloud") {
-    elements.activeFilterBanner.classList.remove("visible");
-    return;
-  }
-  if (appState.selectedMonitoringCategory) {
-    const meta = MONITORING_CATEGORIES[appState.selectedMonitoringCategory];
-    elements.activeFilterBanner.classList.add("visible");
-    elements.activeFilterLabel.textContent = `📡 مصادر الرصد الإعلامي ── ${meta.icon} ${meta.fr} (${meta.ar}) — ${appState.filteredArticles.length} عنصر`;
-    elements.activeFilterClear.textContent = "عرض جميع المقالات";
-    return;
-  }
-  if (appState.activeView === "media") {
-    elements.activeFilterBanner.classList.add("visible");
-    elements.activeFilterLabel.textContent = "دليل الميديا والصحف الوطنية";
-    elements.activeFilterClear.textContent = "العودة إلى المقالات";
-    return;
-  }
-  if (appState.selectedMediaDomain) {
-    elements.activeFilterBanner.classList.add("visible");
-    elements.activeFilterLabel.textContent = `المصدر المحدد: ${appState.selectedMediaName} — ${appState.filteredArticles.length} مقال`;
-    elements.activeFilterClear.textContent = "عرض جميع المقالات";
-    return;
-  }
-  elements.activeFilterBanner.classList.remove("visible");
-}
-
-function getActiveSource() {
-  return DATA_SOURCES[appState.activeSource] || DATA_SOURCES.fusionnee;
-}
-
-function parseArticleDate(dateString) {
-  if (!dateString) return null;
-  if (dateString.includes("T")) { const d = new Date(dateString); return isNaN(d.getTime()) ? null : d; }
-  const [datePart, timePart] = dateString.split(" ");
-  const [day, month, year] = datePart.split("/");
-  const [hours, minutes] = timePart ? timePart.split(":") : [0, 0];
-  return new Date(year, month - 1, day, hours, minutes);
-}
-function formatDateToDDMMYYYY(dateString) {
-  if (!dateString) return "";
-  const d = parseArticleDate(dateString);
-  if (!d) return dateString;
-  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
-}
-function isDateInRange(articleDate, startDate, endDate) {
-  if (!startDate && !endDate) return true;
-  const d = parseArticleDate(articleDate);
-  if (!d) return true;
-  if (startDate && d < new Date(startDate + "T00:00:00")) return false;
-  if (endDate && d > new Date(endDate + "T23:59:59")) return false;
-  return true;
-}
-
-function isPdfUrl(url) {
-  return !!url && /\.pdf(?:[?#]|$)/i.test(String(url).trim());
-}
-function getPdfUrl(a) {
-  const cand = a.pdf_url || a.url_pdf || a.fichier_pdf || a.document_url || (isPdfUrl(a.url_final || a.url || a.URL) ? (a.url_final || a.url || a.URL) : null);
-  return cand && /^https?:\/\//i.test(String(cand).trim()) ? String(cand).trim() : null;
-}
-
-function processArticleData(articles, sourceConfig) {
-  if (!Array.isArray(articles)) return [];
-  const seen = new Set(), out = [];
-  for (const a of articles) {
-    if (!a || typeof a !== "object") continue;
-    if (!sourceConfig?.isRejected) {
-      const active = a.actif === true || a.actif === "TRUE" || a.visible === true || a.actif === undefined;
-      if (!active || !(a.url_final || a.url || a.URL)) continue;
-    }
-    const id = a.id || a.ID;
-    if (id) { if (seen.has(String(id))) continue; seen.add(String(id)); }
-    const url = a.url_final || a.url || a.URL || "#";
-    const source = a.source_media || a.Source || a.source || "مصدر غير معروف";
-    const pdfUrl = getPdfUrl(a);
-    out.push({
-      id: id || null,
-      date_heure: a["date/heure"] || a.date_heure || "",
-      titre: a.titre || a.Titre || a.title || "بدون عنوان",
-      source,
-      theme: a["thème"] || a.theme || "",
-      mots_cles: a["mots-clés"] || a.mots_cles || "",
-      image_url: a.img_url || a.image_url || null,
-      image_brute: a.image_brute || a.image || null,
-      url,
-      is_pdf: !!pdfUrl,
-      pdf_url: pdfUrl
-    });
-    if (out.length >= CONFIG.maxArticles) break;
-  }
-  return out;
-}
-
-async function loadArticles(forceRefresh = false, options = {}) {
-  const preserveFilters = options.preserveFilters === true;
-  const preservePage = options.preservePage === true;
-  const silent = options.silent === true;
-  const srcConfig = getActiveSource();
+async function selectMonitoringCategory(catId) {
+  const meta = MONITORING_CATEGORIES[catId];
+  if (!meta) return;
+  closeLeftSidebar();
+  showRadar("جاري مسح البيانات", `${meta.fr} — ${meta.ar}`);
+  showMenuProgress("جاري عرض " + meta.ar + "...");
   try {
-    if (!silent) showLoading(true);
-    const data = await fetchJsonDataset(srcConfig.id, forceRefresh);
-    appState.articles = processArticleData(data, srcConfig);
-    appState.lastSync = new Date();
-    updateSyncInfo();
-
-    // Calcul des compteurs de catégories en arrière-plan sans bloquer l'affichage initial
-    if (!mediaStatsCache) {
-      Promise.all([
-        fetchJsonDataset("fusionnee", false).catch(() => []),
-        fetchJsonDataset("rejetes", false).catch(() => [])
-      ]).then(([f, r]) => {
-        computeMediaStatistics(f, r);
-        updateMonitoringCounts(f, r);
-      });
-    }
-
-    if (preserveFilters) {
-      filterArticlesInternal(preservePage ? appState.currentPage : 1);
-    } else {
-      setPeriod(appState.activePeriod || "month");
-    }
+    const { fusionneeRaw, rejetesRaw } = await ensureBothDatasetsLoaded(false);
+    const rows = [...(fusionneeRaw || []), ...(rejetesRaw || [])].filter(r => classifyArticleMonitoringCategory(r) === catId);
+    appState.activeView = "articles";
+    appState.selectedMonitoringCategory = catId;
+    appState.selectedMediaDomain = null;
+    appState.articles = processArticleData(rows, { isRejected: true });
+    appState.filteredArticles = appState.articles.slice();
+    appState.currentPage = 1;
     updateSidebarActiveStates();
-  } catch (e) {
-    if (!silent) showError("تعذر تحميل المقالات. يرجى المحاولة مرة أخرى.");
+    updateActiveFilterBanner();
+    displayArticles();
+    updatePagination();
   } finally {
-    if (!silent) showLoading(false);
+    hideRadar();
+    finishMenuProgress();
   }
 }
 
-function filterArticlesInternal(targetPage = 1) {
-  if (appState.activeView === "media") { renderMediaDirectory(); return; }
-  if (appState.activeView === "wordcloud") { renderWordCloudView(); return; }
-  const q = (appState.searchQuery || "").toLowerCase().trim();
-  appState.filteredArticles = appState.articles.filter(a => {
-    if (q) {
-      const hay = `${a.titre} ${a.source} ${a.theme} ${a.mots_cles}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    if (appState.selectedMediaDomain && !doesArticleMatchMediaDomain(a, appState.selectedMediaDomain)) return false;
-    return isDateInRange(a.date_heure, appState.startDate, appState.endDate);
-  });
-  appState.currentPage = Math.max(1, Math.min(targetPage, getTotalPages()));
-  updateActiveFilterBanner();
-  displayArticles();
-  updatePagination();
-  if (elements.downloadPdfBtn) elements.downloadPdfBtn.disabled = appState.filteredArticles.length === 0;
-}
-
-function filterArticles() { filterArticlesInternal(1); }
-
-function getTotalPages() { return Math.ceil(appState.filteredArticles.length / CONFIG.articlesPerPage) || 1; }
-function goToPage(p) {
-  if (p < 1 || p > getTotalPages()) return;
-  appState.currentPage = p;
-  displayArticles();
-  updatePagination();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-function updatePagination() {
-  if (appState.activeView !== "articles" || appState.filteredArticles.length === 0) {
-    elements.paginationContainer.style.display = "none";
-    return;
-  }
-  const total = getTotalPages(), cur = appState.currentPage;
-  elements.paginationContainer.style.display = "flex";
-  elements.firstBtn.disabled = cur === 1;
-  elements.prevBtn.disabled = cur === 1;
-  elements.nextBtn.disabled = cur === total;
-  elements.lastBtn.disabled = cur === total;
-  elements.paginationNumbers.innerHTML = "";
-  const sp = Math.max(1, cur - 2), ep = Math.min(total, sp + 4);
-  for (let i = sp; i <= ep; i++) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "pagination-number" + (i === cur ? " active" : "");
-    b.textContent = i;
-    b.addEventListener("click", () => goToPage(i));
-    elements.paginationNumbers.appendChild(b);
-  }
-}
-
-function getImageCandidates(a) {
-  const list = [];
-  for (const field of [a.image_url, a.image_brute]) {
-    if (!field) continue;
-    const s = String(field).trim();
-    if (/^(https?:\/\/|data:)/i.test(s)) list.push(s);
-    else list.push(GITHUB_IMAGES_BASE + s.replace(/^\/+/, "").replace(/^images3\//i, ""));
-  }
-  return [...new Set(list)];
-}
-
-function createArticleCard(article) {
-  const card = document.createElement("div");
-  const isArabic = /[\u0600-\u06FF]/.test(article.titre || "");
-  card.className = "article-card" + (article.is_pdf ? " is-pdf" : "") + (isArabic ? " is-arabic" : " is-latin");
-  const cands = getImageCandidates(article);
-  const imgSrc = cands[0] || DEFAULT_ARTICLE_LOGO;
-  const dateStr = formatDateToDDMMYYYY(article.date_heure);
-  card.innerHTML = `
-    <div class="article-image-container">
-      <img src="${escapeHtmlAttr(imgSrc)}" alt="${escapeHtmlAttr(article.titre)}" class="article-image" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${GITHUB_REPO_BASE}${DEFAULT_ARTICLE_LOGO}';">
-      ${article.theme ? `<div class="theme-badge">${escapeHtmlAttr(article.theme)}</div>` : ""}
-      ${article.is_pdf ? `<div class="pdf-badge-overlay">📄 PDF</div>` : ""}
-      <div class="article-image-caption">
-        <h2 class="article-image-title">${escapeHtmlAttr(article.titre)}</h2>
-        <div class="article-image-meta">
-          <span>${escapeHtmlAttr(article.source)}</span>
-          <span>${dateStr ? "📅 " + dateStr : ""}</span>
-        </div>
-      </div>
-    </div>`;
-  card.addEventListener("click", () => {
-    if (article.is_pdf && article.pdf_url) openPdfViewer(article.pdf_url, article.titre);
-    else openArticleOverlay(article);
-  });
-  return card;
-}
-
-function displayArticles() {
-  if (appState.activeView === "media") { renderMediaDirectory(); return; }
-  if (appState.activeView === "wordcloud") { renderWordCloudView(); return; }
-  elements.articlesContainer.classList.remove("state-message-mode", "wordcloud-mode");
-  if (!appState.filteredArticles.length) {
-    elements.articlesContainer.classList.add("state-message-mode");
-    elements.articlesContainer.innerHTML = `<div class="no-results"><h3>لا توجد نتائج</h3><button class="clear-search-btn" onclick="clearMonitoringCategory()">عرض جميع المقالات</button></div>`;
-    elements.paginationContainer.style.display = "none";
-    return;
-  }
-  const start = (appState.currentPage - 1) * CONFIG.articlesPerPage;
-  const slice = appState.filteredArticles.slice(start, start + CONFIG.articlesPerPage);
-  const frag = document.createDocumentFragment();
-  slice.forEach(a => frag.appendChild(createArticleCard(a)));
-  elements.articlesContainer.innerHTML = "";
-  elements.articlesContainer.appendChild(frag);
-}
-
-// ===== NUAGE DES MOTS =====
-const WORDCLOUD_IGNORE_KEY = "spm_wordcloud_ignored_words";
-let customIgnoredWords = (() => {
-  try {
-    const p = JSON.parse(localStorage.getItem(WORDCLOUD_IGNORE_KEY) || "[]");
-    return Array.isArray(p) && p.length ? p : ["Général"];
-  } catch (_) { return ["Général"]; }
-})();
+// Nuage de mots (renderWordCloudView) : 'جاري تحليل الكلمات'
+const IGNORE_KEY = "spm_wordcloud_ignored_words";
+let customIgnoredWords = (() => { try { const p = JSON.parse(localStorage.getItem(IGNORE_KEY) || "[]"); return Array.isArray(p) && p.length ? p : ["Général"]; } catch (_) { return ["Général"]; } })();
 
 async function renderWordCloudView() {
   elements.articlesContainer.classList.add("wordcloud-mode");
-  elements.articlesContainer.classList.remove("state-message-mode");
   elements.paginationContainer.style.display = "none";
-  elements.articlesContainer.innerHTML = `<div class="wordcloud-panel">جاري تحليل الكلمات...</div>`;
+  showRadar("جاري تحليل الكلمات", "سحابة الكلمات ومصادر الإعلام");
   try {
     const { fusionneeRaw, rejetesRaw } = await ensureBothDatasetsLoaded(false);
     const rows = [...(fusionneeRaw || []), ...(rejetesRaw || [])];
     const ignored = new Set(customIgnoredWords.map(w => String(w).toLowerCase().trim()));
     const counts = new Map();
     for (const r of rows) {
-      const txt = `${r.titre || ""} ${r.theme || ""} ${r.mots_cles || ""}`;
-      const tokens = txt.match(/[\u0600-\u06FF]{3,}|[a-zA-ZÀ-ÿ]{3,}/g) || [];
-      for (const t of tokens) {
+      for (const t of (`${r.titre || ""} ${r.theme || ""} ${r.mots_cles || ""}`.match(/[\u0600-\u06FF]{3,}|[a-zA-ZÀ-ÿ]{3,}/g) || [])) {
         const low = t.toLowerCase();
-        if (ignored.has(low)) continue;
-        counts.set(low, (counts.get(low) || 0) + 1);
+        if (!ignored.has(low)) counts.set(low, (counts.get(low) || 0) + 1);
       }
     }
     const words = [...counts.entries()].map(([word, count]) => ({ word, count })).sort((a, b) => b.count - a.count).slice(0, 50);
     const max = words[0]?.count || 1;
-    const cloudHtml = words.map(w => `<button type="button" class="wordcloud-word" style="font-size:${13 + Math.round(16 * Math.sqrt(w.count / max))}px">${escapeHtmlAttr(w.word)} <small>${w.count}</small></button>`).join("");
-    const chipsHtml = customIgnoredWords.map((w, i) => `<span class="ignore-word-chip">${escapeHtmlAttr(w)} <button type="button" data-del="${i}">×</button></span>`).join("");
     elements.articlesContainer.innerHTML = `
       <section class="wordcloud-panel" dir="ltr">
-        <div class="wordcloud-heading"><h2>☁ سحابة الكلمات</h2><div>${rows.length} articles</div></div>
+        <h2>☁ سحابة الكلمات (${rows.length} articles)</h2>
         <div class="wordcloud-ignore-section">
           <div class="wordcloud-ignore-form">
             <input type="text" id="wc-ignore-input" class="wordcloud-ignore-input" placeholder="Ajouter un mot à ignorer...">
             <button type="button" id="wc-ignore-add" class="wordcloud-ignore-add-btn">Ajouter</button>
           </div>
-          <div class="wordcloud-ignore-list">${chipsHtml}</div>
+          <div>${customIgnoredWords.map((w, i) => `<span class="ignore-word-chip">${escapeHtml(w)} <button type="button" data-del="${i}">×</button></span>`).join("")}</div>
         </div>
-        <div class="wordcloud-cloud">${cloudHtml}</div>
+        <div class="wordcloud-cloud">${words.map(w => `<button type="button" class="wordcloud-word" style="font-size:${13 + Math.round(16 * Math.sqrt(w.count / max))}px">${escapeHtml(w.word)} <small>${w.count}</small></button>`).join("")}</div>
       </section>`;
     document.getElementById("wc-ignore-add")?.addEventListener("click", () => {
       const inp = document.getElementById("wc-ignore-input");
       const val = inp?.value.trim();
-      if (val && !customIgnoredWords.includes(val)) {
-        customIgnoredWords.push(val);
-        localStorage.setItem(WORDCLOUD_IGNORE_KEY, JSON.stringify(customIgnoredWords));
-        renderWordCloudView();
-      }
+      if (val && !customIgnoredWords.includes(val)) { customIgnoredWords.push(val); localStorage.setItem(IGNORE_KEY, JSON.stringify(customIgnoredWords)); renderWordCloudView(); }
     });
-    elements.articlesContainer.querySelectorAll("[data-del]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = parseInt(btn.getAttribute("data-del"), 10);
-        if (!Number.isNaN(idx)) {
-          customIgnoredWords.splice(idx, 1);
-          localStorage.setItem(WORDCLOUD_IGNORE_KEY, JSON.stringify(customIgnoredWords));
-          renderWordCloudView();
-        }
-      });
-    });
-  } catch (_) {
-    elements.articlesContainer.innerHTML = `<div class="wordcloud-panel">تعذر تحميل البيانات.</div>`;
+    elements.articlesContainer.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
+      customIgnoredWords.splice(Number(b.dataset.del), 1); localStorage.setItem(IGNORE_KEY, JSON.stringify(customIgnoredWords)); renderWordCloudView();
+    }));
+  } finally {
+    hideRadar();
   }
 }
 
-// ===== OVERLAY & PDF =====
+// Export PDF (downloadPageAsPdf) : 'جاري تصدير PDF'
+async function downloadPageAsPdf() {
+  if (!window.html2pdf || !appState.filteredArticles.length) return;
+  showRadar("جاري تصدير PDF", `عدد المقالات: ${appState.filteredArticles.length}`);
+  try {
+    const container = document.createElement("div");
+    container.dir = "rtl";
+    container.style.cssText = "background:#fff;color:#0f172a;padding:24px;font-family:Tajawal,Arial,sans-serif;width:794px;";
+    container.innerHTML = `<h1 style="text-align:center;color:#1d4ed8;margin-bottom:14px;">${getActiveSource().arabicLabel}</h1>` +
+      appState.filteredArticles.map((a, i) => `<div style="border-bottom:1px solid #dbeafe;padding:8px 0;"><strong>${i + 1}. ${escapeHtml(a.titre)}</strong><div style="font-size:11px;color:#1e40af;">${escapeHtml(a.source)} • ${formatDateToDDMMYYYY(a.date_heure)}</div></div>`).join("");
+    elements.pdfTempContainer.innerHTML = "";
+    elements.pdfTempContainer.appendChild(container);
+    await html2pdf().set({
+      margin: 10,
+      filename: `revue_presse_${appState.activeSource}_${new Date().toISOString().slice(0, 10)}.pdf`,
+      image: { type: "jpeg", quality: 0.92 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    }).from(container).save();
+    elements.pdfTempContainer.innerHTML = "";
+  } finally {
+    hideRadar();
+  }
+}
+
+function getTotalPages() { return Math.ceil(appState.filteredArticles.length / CONFIG.articlesPerPage) || 1; }
+function goToPage(p) { if (p >= 1 && p <= getTotalPages()) { appState.currentPage = p; displayArticles(); updatePagination(); window.scrollTo({ top: 0, behavior: "smooth" }); } }
+function updatePagination() {
+  if (appState.activeView !== "articles" || !appState.filteredArticles.length) { elements.paginationContainer.style.display = "none"; return; }
+  const total = getTotalPages(), cur = appState.currentPage;
+  elements.paginationContainer.style.display = "flex";
+  elements.firstBtn.disabled = cur === 1; elements.prevBtn.disabled = cur === 1;
+  elements.nextBtn.disabled = cur === total; elements.lastBtn.disabled = cur === total;
+  elements.paginationNumbers.innerHTML = "";
+  for (let i = Math.max(1, cur - 2); i <= Math.min(total, Math.max(1, cur - 2) + 4); i++) {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "pagination-number" + (i === cur ? " active" : ""); b.textContent = i;
+    b.addEventListener("click", () => goToPage(i)); elements.paginationNumbers.appendChild(b);
+  }
+}
+function updateActiveFilterBanner() {
+  if (appState.activeView === "wordcloud") { elements.activeFilterBanner.classList.remove("visible"); return; }
+  if (appState.selectedMonitoringCategory) {
+    const m = MONITORING_CATEGORIES[appState.selectedMonitoringCategory];
+    elements.activeFilterBanner.classList.add("visible");
+    elements.activeFilterLabel.textContent = `📡 مصادر الرصد الإعلامي ── ${m.icon} ${m.fr} (${m.ar}) — ${appState.filteredArticles.length}`;
+    elements.activeFilterClear.textContent = "عرض جميع المقالات"; return;
+  }
+  if (appState.activeView === "media") {
+    elements.activeFilterBanner.classList.add("visible");
+    elements.activeFilterLabel.textContent = "دليل الميديا والصحف الوطنية";
+    elements.activeFilterClear.textContent = "العودة إلى المقالات"; return;
+  }
+  if (appState.selectedMediaDomain) {
+    elements.activeFilterBanner.classList.add("visible");
+    elements.activeFilterLabel.textContent = `المصدر: ${appState.selectedMediaName} — ${appState.filteredArticles.length}`;
+    elements.activeFilterClear.textContent = "عرض جميع المقالات"; return;
+  }
+  elements.activeFilterBanner.classList.remove("visible");
+}
+function filterArticlesInternal(targetPage = 1) {
+  if (appState.activeView === "media") { renderMediaDirectory(); return; }
+  if (appState.activeView === "wordcloud") { renderWordCloudView(); return; }
+  const q = (appState.searchQuery || "").toLowerCase().trim();
+  appState.filteredArticles = appState.articles.filter(a => {
+    if (q && !`${a.titre} ${a.source} ${a.theme} ${a.mots_cles}`.toLowerCase().includes(q)) return false;
+    if (appState.selectedMediaDomain && !doesArticleMatchMediaDomain(a, appState.selectedMediaDomain)) return false;
+    return isDateInRange(a.date_heure, appState.startDate, appState.endDate);
+  });
+  appState.currentPage = Math.max(1, Math.min(targetPage, getTotalPages()));
+  updateActiveFilterBanner(); displayArticles(); updatePagination();
+  if (elements.downloadPdfBtn) elements.downloadPdfBtn.disabled = !appState.filteredArticles.length;
+}
+function displayArticles() {
+  elements.articlesContainer.classList.remove("state-message-mode", "wordcloud-mode");
+  if (!appState.filteredArticles.length) {
+    elements.articlesContainer.classList.add("state-message-mode");
+    elements.articlesContainer.innerHTML = `<div class="no-results"><h3>لا توجد نتائج</h3><button class="clear-search-btn" onclick="clearCustomFilters()">عرض جميع المقالات</button></div>`;
+    elements.paginationContainer.style.display = "none"; return;
+  }
+  const start = (appState.currentPage - 1) * CONFIG.articlesPerPage;
+  const frag = document.createDocumentFragment();
+  for (const a of appState.filteredArticles.slice(start, start + CONFIG.articlesPerPage)) {
+    const card = document.createElement("div");
+    const isAr = /[\u0600-\u06FF]/.test(a.titre || "");
+    card.className = "article-card" + (isAr ? " is-arabic" : " is-latin");
+    const rawImg = a.image_url || a.image_brute || "";
+    const imgSrc = rawImg ? (/^(https?:\/\/|data:)/i.test(rawImg) ? rawImg : GITHUB_IMAGES_BASE + rawImg.replace(/^\/+/, "").replace(/^images3\//i, "")) : DEFAULT_ARTICLE_LOGO;
+    const dateStr = formatDateToDDMMYYYY(a.date_heure);
+    card.innerHTML = `
+      <div class="article-image-container">
+        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.titre)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${GITHUB_REPO_BASE}${DEFAULT_ARTICLE_LOGO}';">
+        ${a.theme ? `<div class="theme-badge">${escapeHtml(a.theme)}</div>` : ""}
+        ${a.is_pdf ? `<div class="pdf-badge-overlay">📄 PDF</div>` : ""}
+        <div class="article-image-caption">
+          <h2 class="article-image-title">${escapeHtml(a.titre)}</h2>
+          <div class="article-image-meta"><span>${escapeHtml(a.source)}</span><span>${dateStr ? "📅 " + dateStr : ""}</span></div>
+        </div>
+      </div>`;
+    card.addEventListener("click", () => a.is_pdf && a.pdf_url ? openPdfViewer(a.pdf_url, a.titre) : openArticleOverlay(a));
+    frag.appendChild(card);
+  }
+  elements.articlesContainer.innerHTML = "";
+  elements.articlesContainer.appendChild(frag);
+}
+function renderMediaDirectory() {
+  elements.articlesContainer.classList.remove("state-message-mode", "wordcloud-mode");
+  elements.paginationContainer.style.display = "none";
+  const all = mediaStatsCache || [];
+  const q = (appState.mediaSearchQuery || "").toLowerCase().trim();
+  const list = q ? all.filter(m => m.name.toLowerCase().includes(q) || m.domain.toLowerCase().includes(q)) : all;
+  elements.articlesContainer.innerHTML = `
+    <div class="media-directory-wrapper">
+      <div class="media-directory-header">
+        <h2>دليل الميديا والمصادر (${list.length} / ${all.length})</h2>
+        <div class="media-search-box"><input type="search" id="media-directory-search" placeholder="ابحث باسم المصدر..." value="${escapeHtml(appState.mediaSearchQuery)}"></div>
+      </div>
+      <div class="media-grid">${list.map(m => `
+        <div class="media-card" data-domain="${escapeHtml(m.domain)}" data-name="${escapeHtml(m.name)}">
+          <div class="media-logo-box"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(m.domain)}&sz=128" class="media-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+          <div class="media-name">${escapeHtml(m.name)}</div>
+          <div class="media-domain">${escapeHtml(m.domain)}</div>
+          <div class="media-stats-grid">
+            <div><div class="media-stat-value">${m.fusionneeCount}</div><small>أهم الأخبار</small></div>
+            <div><div class="media-stat-value">${m.rejetesCount}</div><small>الوطنية</small></div>
+            <div><div class="media-stat-value">${m.totalCount}</div><small>المجموع</small></div>
+          </div>
+          <button type="button" class="media-card-action">تصفح المقالات (${m.totalCount})</button>
+        </div>`).join("")}</div>
+    </div>`;
+  document.getElementById("media-directory-search")?.addEventListener("input", e => { appState.mediaSearchQuery = e.target.value; renderMediaDirectory(); });
+  elements.articlesContainer.querySelectorAll(".media-card").forEach(c => c.addEventListener("click", () => selectMediaSource(c.dataset.domain, c.dataset.name)));
+}
+function clearCustomFilters() {
+  appState.selectedMonitoringCategory = null; appState.selectedMediaDomain = null; appState.activeView = "articles";
+  updateSidebarActiveStates(); updateActiveFilterBanner(); loadArticles(false, { preserveFilters: true, preservePage: false });
+}
+
+let articleFrameOpId = null;
+let articleFrameSafetyTimer = null;
+
+function clearArticleFrameRadar() {
+  if (articleFrameSafetyTimer) { clearTimeout(articleFrameSafetyTimer); articleFrameSafetyTimer = null; }
+  if (articleFrameOpId !== null) { RadarManager.end(articleFrameOpId); articleFrameOpId = null; }
+}
+
 function openArticleOverlay(a) {
   if (!a.url || a.url === "#") return;
+  clearArticleFrameRadar();
   elements.overlayArticleTitle.textContent = a.titre || "";
-  document.getElementById("overlay-external-link").href = a.url;
-  elements.articleFrame.src = a.url;
+  const extLink = document.getElementById("overlay-external-link");
+  extLink.href = a.url;
+  extLink.onclick = () => {
+    // Nouvel onglet : restrictions navigateur -> pas de fausse détection de chargement
+    showRadarNotice("Ouverture dans un nouvel onglet (suivi de chargement non disponible).");
+  };
   elements.articleOverlay.style.display = "block";
   document.body.style.overflow = "hidden";
+
+  articleFrameOpId = RadarManager.start("Connexion au site en cours...", a.source || a.url, 12000);
+  articleFrameSafetyTimer = setTimeout(() => {
+    clearArticleFrameRadar();
+  }, 12000);
+
+  const onDone = () => {
+    elements.articleFrame.removeEventListener("load", onDone);
+    elements.articleFrame.removeEventListener("error", onErr);
+    clearArticleFrameRadar();
+  };
+  const onErr = () => {
+    elements.articleFrame.removeEventListener("load", onDone);
+    elements.articleFrame.removeEventListener("error", onErr);
+    clearArticleFrameRadar();
+    showRadarNotice("Impossible de vérifier le chargement de la page dans l'aperçu.");
+  };
+  elements.articleFrame.addEventListener("load", onDone, { once: true });
+  elements.articleFrame.addEventListener("error", onErr, { once: true });
+  elements.articleFrame.src = a.url;
 }
 function closeArticleOverlay() {
+  clearArticleFrameRadar();
   elements.articleOverlay.style.display = "none";
   elements.articleFrame.src = "";
   document.body.style.overflow = "";
 }
-function openPdfViewer(url, title) {
-  pdfState.currentUrl = url;
+
+async function openPdfViewer(url, title) {
+  pdfState.currentUrl = url; pdfState.scale = 1.0;
   elements.pdfTitle.textContent = title || "PDF";
   elements.pdfViewer.classList.add("active");
-  elements.pdfProgress.style.display = "none";
-  elements.pdfIframeContainer.classList.add("active");
-  elements.pdfIframeContainer.innerHTML = `<iframe class="pdf-iframe-fallback" src="https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}" allowfullscreen></iframe>`;
-  document.body.style.overflow = "hidden";
+  elements.pdfIframeContainer.classList.remove("active");
+  elements.pdfIframeContainer.innerHTML = "";
+  elements.pdfCanvas.style.display = "none";
+  const opId = RadarManager.start("Chargement du document PDF...", title || "PDF", 25000);
+  try {
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const task = pdfjsLib.getDocument({ url, withCredentials: false });
+      pdfState.doc = await task.promise;
+      pdfState.totalPages = pdfState.doc.numPages;
+      pdfState.currentPage = 1;
+      await renderPdfPage(1);
+      elements.pdfCanvas.style.display = "block";
+      return;
+    }
+    throw new Error("PDF.js indisponible");
+  } catch (_) {
+    showRadarNotice("Erreur lors du chargement du PDF : affichage alternatif activé.");
+    elements.pdfIframeContainer.classList.add("active");
+    const iframe = document.createElement("iframe");
+    iframe.className = "pdf-iframe-fallback";
+    iframe.src = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(url);
+    iframe.allowFullscreen = true;
+    elements.pdfIframeContainer.appendChild(iframe);
+  } finally {
+    RadarManager.end(opId);
+  }
+}
+async function renderPdfPage(num) {
+  if (!pdfState.doc || pdfState.rendering) return;
+  pdfState.rendering = true;
+  try {
+    const page = await pdfState.doc.getPage(num);
+    const areaW = Math.max(220, (elements.pdfCanvasArea.clientWidth || window.innerWidth) - 24);
+    const baseVp = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: (areaW / baseVp.width) * pdfState.scale });
+    const ctx = elements.pdfCanvas.getContext("2d");
+    elements.pdfCanvas.width = Math.floor(vp.width);
+    elements.pdfCanvas.height = Math.floor(vp.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    pdfState.currentPage = num;
+    elements.pdfPageInfo.textContent = `${num} / ${pdfState.totalPages}`;
+    elements.pdfZoomInfo.textContent = Math.round(pdfState.scale * 100) + "%";
+  } finally { pdfState.rendering = false; }
 }
 function closePdfViewer() {
   elements.pdfViewer.classList.remove("active");
   elements.pdfIframeContainer.innerHTML = "";
+  if (pdfState.doc) { try { pdfState.doc.destroy(); } catch (_) {} pdfState.doc = null; }
   document.body.style.overflow = "";
 }
 
 function setPeriod(period) {
-  let refDate = new Date();
+  let ref = new Date();
   const dates = appState.articles.map(a => parseArticleDate(a.date_heure)).filter(Boolean);
-  if (dates.length) refDate = new Date(Math.max(...dates));
-  const start = new Date(refDate);
-  elements.endDate.value = refDate.toISOString().split("T")[0];
-  start.setDate(refDate.getDate() - (period === "week" ? 7 : period === "biweekly" ? 15 : 30));
+  if (dates.length) ref = new Date(Math.max(...dates));
+  const start = new Date(ref);
+  elements.endDate.value = ref.toISOString().split("T")[0];
+  start.setDate(ref.getDate() - (period === "week" ? 7 : period === "biweekly" ? 15 : 30));
   elements.startDate.value = start.toISOString().split("T")[0];
-  appState.startDate = elements.startDate.value;
-  appState.endDate = elements.endDate.value;
-  appState.activePeriod = period;
-  filterArticles();
+  appState.startDate = elements.startDate.value; appState.endDate = elements.endDate.value; appState.activePeriod = period;
+  filterArticlesInternal(1);
 }
-
-function showLoading(s) { elements.loadingIndicator.style.display = s ? "block" : "none"; }
-function showError(msg) {
-  elements.articlesContainer.classList.add("state-message-mode");
-  elements.articlesContainer.innerHTML = `<div class="error-state"><h3>خطأ</h3><p>${escapeHtmlAttr(msg)}</p><button class="retry-button" onclick="loadArticles(true)">إعادة المحاولة</button></div>`;
-}
-function updateSyncInfo() {
-  if (appState.lastSync && elements.syncInfo) {
-    elements.syncInfo.textContent = "آخر تحديث: " + appState.lastSync.toLocaleTimeString("ar-EG");
-  }
-}
-function escapeHtmlAttr(s) {
+function escapeHtml(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-function debounce(fn, wait) {
-  let t;
-  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
-}
+function debounce(fn, wait) { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); }; }
 
 function setupEventListeners() {
-  elements.menuToggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    elements.leftSidebar.classList.contains("open") ? closeLeftSidebar() : openLeftSidebar();
-  });
+  elements.menuToggle.addEventListener("click", e => { e.stopPropagation(); elements.leftSidebar.classList.contains("open") ? closeLeftSidebar() : openLeftSidebar(); });
   elements.closeLeftSidebar.addEventListener("click", closeLeftSidebar);
   elements.leftSidebarBackdrop.addEventListener("click", closeLeftSidebar);
-
-  // Parent « مصادر الرصد الإعلامي » : toggle accordéon uniquement
-  elements.monitoringParentBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setMonitoringExpanded(!appState.monitoringOpen);
-  });
-
-  // Enfants hiérarchiques : sélection + filtrage de la zone principale
-  elements.monitoringChildBtns.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const cat = btn.getAttribute("data-monitoring-category");
-      selectMonitoringCategory(cat);
-    });
-  });
-
-  elements.sidebarMediaBtn.addEventListener("click", async () => {
-    closeLeftSidebar();
-    appState.activeView = "media";
-    appState.selectedMonitoringCategory = null;
-    updateSidebarActiveStates();
-    updateActiveFilterBanner();
-    showMenuProgress("جاري تحميل دليل الميديا...");
-    try { await ensureBothDatasetsLoaded(false); renderMediaDirectory(); } finally { finishMenuProgress(); }
-  });
-
+  elements.monitoringParentBtn.addEventListener("click", e => { e.stopPropagation(); setMonitoringExpanded(!appState.monitoringOpen); });
+  elements.monitoringChildBtns.forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); selectMonitoringCategory(btn.dataset.monitoringCategory); }));
+  elements.sidebarMediaBtn.addEventListener("click", openMediaDirectoryView);
   elements.sidebarWordcloudBtn.addEventListener("click", () => {
-    closeLeftSidebar();
-    appState.activeView = "wordcloud";
-    appState.selectedMonitoringCategory = null;
-    updateSidebarActiveStates();
-    updateActiveFilterBanner();
-    renderWordCloudView();
+    closeLeftSidebar(); appState.activeView = "wordcloud"; appState.selectedMonitoringCategory = null;
+    updateSidebarActiveStates(); updateActiveFilterBanner(); renderWordCloudView();
   });
+  elements.activeFilterClear.addEventListener("click", clearCustomFilters);
+  elements.menuPill.querySelectorAll(".menu-tab").forEach(btn => btn.addEventListener("click", () => switchSource(btn.dataset.source)));
+  elements.headerSearchToggle.addEventListener("click", e => { e.stopPropagation(); elements.filtersContainer.classList.toggle("open"); });
+  elements.searchInput.addEventListener("input", debounce(e => { appState.searchQuery = e.target.value; elements.clearSearch.style.display = appState.searchQuery ? "flex" : "none"; filterArticlesInternal(1); }, CONFIG.debounceDelay));
+  elements.clearSearch.addEventListener("click", () => { elements.searchInput.value = ""; appState.searchQuery = ""; elements.clearSearch.style.display = "none"; filterArticlesInternal(1); });
+  elements.advancedSearchToggle.addEventListener("click", () => { elements.advancedFilters.classList.toggle("active"); elements.advancedSearchToggle.classList.toggle("active"); });
+  elements.periodPresets.forEach(btn => btn.addEventListener("click", () => setPeriod(btn.dataset.period)));
+  elements.clearFilters.addEventListener("click", () => { elements.searchInput.value = ""; appState.searchQuery = ""; clearCustomFilters(); });
+  elements.downloadPdfBtn.addEventListener("click", downloadPageAsPdf);
 
-  elements.activeFilterClear.addEventListener("click", () => {
-    if (appState.selectedMonitoringCategory) clearMonitoringCategory();
-    else {
-      appState.activeView = "articles";
-      appState.selectedMediaDomain = null;
-      updateSidebarActiveStates();
-      updateActiveFilterBanner();
-      loadArticles(false, { preserveFilters: true, preservePage: false });
-    }
-  });
-
-  elements.menuPill.querySelectorAll(".menu-tab").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      const src = btn.getAttribute("data-source");
-      appState.activeSource = src;
-      appState.activeView = "articles";
-      appState.selectedMonitoringCategory = null;
-      appState.selectedMediaDomain = null;
-      updateSidebarActiveStates();
-      updateActiveFilterBanner();
-      showMenuProgress("جاري التحميل...");
-      try { await loadArticles(false, { preserveFilters: true, preservePage: false, silent: true }); } finally { finishMenuProgress(); }
-    });
-  });
-
-  elements.headerSearchToggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    elements.filtersContainer.classList.toggle("open");
-  });
-  elements.searchInput.addEventListener("input", debounce((e) => {
-    appState.searchQuery = e.target.value;
-    elements.clearSearch.style.display = appState.searchQuery ? "flex" : "none";
-    filterArticles();
-  }, CONFIG.debounceDelay));
-  elements.clearSearch.addEventListener("click", () => {
-    elements.searchInput.value = ""; appState.searchQuery = ""; elements.clearSearch.style.display = "none"; filterArticles();
-  });
-  elements.advancedSearchToggle.addEventListener("click", () => {
-    elements.advancedFilters.classList.toggle("active");
-    elements.advancedSearchToggle.classList.toggle("active");
-  });
-  elements.periodPresets.forEach(btn => btn.addEventListener("click", () => setPeriod(btn.getAttribute("data-period"))));
-  elements.clearFilters.addEventListener("click", () => {
-    appState.selectedMonitoringCategory = null;
-    appState.selectedMediaDomain = null;
-    setPeriod("month");
-  });
+  // Rafraîchissement manuel (refreshBtn) : 'جاري المسح'
   elements.refreshBtn.addEventListener("click", async () => {
+    showRadar("جاري المسح", "تحديث جميع البيانات");
     showMenuProgress("جاري التحديث...");
+    datasetCache.fusionnee = null; datasetCache.rejetes = null; mediaStatsCache = null;
     try {
-      datasetCache.fusionnee = null; datasetCache.rejetes = null; mediaStatsCache = null;
-      await ensureBothDatasetsLoaded(true);
       if (appState.selectedMonitoringCategory) await selectMonitoringCategory(appState.selectedMonitoringCategory);
-      else if (appState.activeView === "media") renderMediaDirectory();
-      else if (appState.activeView === "wordcloud") await renderWordCloudView();
-      else await loadArticles(true, { preserveFilters: true, preservePage: true, silent: true });
-    } finally { finishMenuProgress(); }
+      else if (appState.activeView === "media") { await ensureBothDatasetsLoaded(true); renderMediaDirectory(); }
+      else if (appState.activeView === "wordcloud") { await ensureBothDatasetsLoaded(true); await renderWordCloudView(); }
+      else await loadArticles(true, { preserveFilters: true, preservePage: true });
+    } finally {
+      hideRadar();
+      finishMenuProgress();
+    }
   });
 
   elements.closeOverlay.addEventListener("click", closeArticleOverlay);
   document.getElementById("pdf-close").addEventListener("click", closePdfViewer);
-  elements.pdfCloseError.addEventListener("click", closePdfViewer);
+  document.getElementById("pdf-prev").addEventListener("click", () => { if (pdfState.currentPage > 1) renderPdfPage(pdfState.currentPage - 1); });
+  document.getElementById("pdf-next").addEventListener("click", () => { if (pdfState.currentPage < pdfState.totalPages) renderPdfPage(pdfState.currentPage + 1); });
+  document.getElementById("pdf-zoom-in").addEventListener("click", () => { pdfState.scale = Math.min(3, pdfState.scale + 0.25); renderPdfPage(pdfState.currentPage); });
+  document.getElementById("pdf-zoom-out").addEventListener("click", () => { pdfState.scale = Math.max(0.5, pdfState.scale - 0.25); renderPdfPage(pdfState.currentPage); });
+  document.getElementById("pdf-fit-width").addEventListener("click", () => { pdfState.scale = 1; renderPdfPage(pdfState.currentPage); });
+  document.getElementById("pdf-fullscreen").addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen?.() : elements.pdfViewer.requestFullscreen?.());
   elements.firstBtn.addEventListener("click", () => goToPage(1));
   elements.prevBtn.addEventListener("click", () => goToPage(appState.currentPage - 1));
   elements.nextBtn.addEventListener("click", () => goToPage(appState.currentPage + 1));
@@ -1970,7 +1478,7 @@ function setupEventListeners() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   setupEventListeners();
-  await loadArticles(false, { preserveFilters: false, silent: false });
+  await loadArticles(false, { preserveFilters: false });
 });
 </script>
 </body>
