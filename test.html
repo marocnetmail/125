@@ -72,10 +72,11 @@ body {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  width: min(390px, 92vw);
-  max-width: 92vw;
-  padding: 24px 20px;
-  border-radius: 28px;
+  width: min(290px, 84vw);
+  max-width: 84vw;
+  padding: 14px 14px;
+  gap: 9px;
+  border-radius: 20px;
   background: radial-gradient(circle at center, rgba(6, 30, 13, 0.94) 0%, rgba(2, 10, 5, 0.96) 82%);
   border: 1px solid rgba(74, 222, 128, 0.35);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(34, 197, 94, 0.28);
@@ -96,8 +97,8 @@ body {
 }
 .radar-svg-wrap {
   position: relative;
-  width: min(290px, 72vw);
-  height: min(290px, 72vw);
+  width: min(178px, 54vw);
+  height: min(178px, 54vw);
   border-radius: 50%;
   box-shadow: 0 0 34px rgba(34, 197, 94, 0.35), inset 0 0 26px rgba(22, 163, 74, 0.25);
   background: #020804;
@@ -108,8 +109,9 @@ body {
   display: block;
 }
 .radar-sweep-group {
-  transform-box: fill-box;
-  transform-origin: center;
+  /* Rotation exactement autour du centre du radar (200, 200). */
+  transform-box: view-box;
+  transform-origin: 50% 50%;
   animation: radarSweepSpin 2.2s linear infinite;
   will-change: transform;
 }
@@ -128,14 +130,14 @@ body {
 }
 #radar-title {
   font-family: 'Tajawal', sans-serif;
-  font-size: clamp(1rem, 3.2vw, 1.18rem);
+  font-size: clamp(0.88rem, 2.8vw, 1rem);
   font-weight: 900;
   color: #4ade80;
   text-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
 }
 #radar-sub {
   font-family: 'Tajawal', sans-serif;
-  font-size: clamp(0.82rem, 2.6vw, 0.92rem);
+  font-size: clamp(0.74rem, 2.3vw, 0.82rem);
   font-weight: 700;
   color: #bbf7d0;
   opacity: 0.9;
@@ -781,7 +783,7 @@ const MONITORING_CATEGORIES = {
   tv: { icon: "📺", fr: "Télévision", ar: "القنوات التلفزيونية", keywords: ["al aoula", "alaoula", "medi1tv", "arriadia", "tamazight", "assadissa", "laayoune", "maghribia", "jazeera", "alarabiya", "france24", "تلفز", "تلفاز", "قناة", "tv"] }
 };
 
-const CONFIG = { maxArticles: 1000, articlesPerPage: 35, debounceDelay: 220, cacheTtlMs: 300000 };
+const CONFIG = { maxArticles: 1000, articlesPerPage: 35, debounceDelay: 220, cacheTtlMs: 120000, autoRefreshMs: 300000 };
 
 let sources = [];
 const datasetCache = { fusionnee: null, rejetes: null };
@@ -1025,9 +1027,8 @@ async function loadArticles(forceRefresh = false, options = {}) {
     else setPeriod(appState.activePeriod || "month");
     updateSidebarActiveStates();
   } catch (_) {
-    showRadarNotice("Échec réseau ou JSON invalide lors du chargement des données.");
     elements.articlesContainer.classList.add("state-message-mode");
-    elements.articlesContainer.innerHTML = `<div class="error-state"><h3>تعذر تحميل البيانات أو ملف JSON غير صالح</h3><button class="retry-button" onclick="loadArticles(true)">إعادة المحاولة</button></div>`;
+    elements.articlesContainer.innerHTML = `<div class="error-state"><h3>تعذر تحديث البيانات حالياً</h3><p>يرجى المحاولة بعد قليل.</p><button class="retry-button" onclick="loadArticles(true)">إعادة المحاولة</button></div>`;
   } finally {
     RadarManager.end(opId);
   }
@@ -1372,7 +1373,6 @@ async function openPdfViewer(url, title) {
     }
     throw new Error("PDF.js indisponible");
   } catch (_) {
-    showRadarNotice("Erreur lors du chargement du PDF : affichage alternatif activé.");
     elements.pdfIframeContainer.classList.add("active");
     const iframe = document.createElement("iframe");
     iframe.className = "pdf-iframe-fallback";
@@ -1476,9 +1476,26 @@ function setupEventListeners() {
   window.addEventListener("scroll", () => { elements.scrollTop.style.display = window.scrollY > 300 ? "flex" : "none"; }, { passive: true });
 }
 
+let automaticRefreshRunning = false;
+async function automaticRefresh() {
+  if (automaticRefreshRunning || document.hidden || RadarManager.getCount() > 0) return;
+  if (appState.activeView !== "articles") return;
+  automaticRefreshRunning = true;
+  try {
+    datasetCache.fusionnee = null;
+    datasetCache.rejetes = null;
+    mediaStatsCache = null;
+    await loadArticles(true, { preserveFilters: true, preservePage: true });
+  } finally {
+    automaticRefreshRunning = false;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   setupEventListeners();
   await loadArticles(false, { preserveFilters: false });
+  // Synchronisation automatique des données JSON toutes les cinq minutes.
+  window.setInterval(automaticRefresh, CONFIG.autoRefreshMs);
 });
 </script>
 </body>
