@@ -1,31 +1,20 @@
-name: Enrichissement des fichiers JSON et extraction des images
+
+name: Extraction URL finales GMS Veille
 
 on:
   workflow_dispatch:
-
-  schedule:
-    - cron: "0 */6 * * *"
-
-  push:
-    branches:
-      - main
-    paths:
-      - "data/data_fusionnee.json"
-      - "data/data_rejetes.json"
-      - "extraire_images.py"
-      - ".github/workflows/enrichissement.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: smart-press-enrichissement
+  group: smart-press-extraction-url
   cancel-in-progress: false
 
 jobs:
-  enrichissement:
+  extraction:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
 
     steps:
       # 1. RÉCUPÉRER LE DÉPÔT
@@ -37,91 +26,69 @@ jobs:
           persist-credentials: true
 
       # 2. INSTALLER PYTHON
-    - name: Set up Python
-  uses: actions/setup-python@v5
-  with:
-    python-version: "3.11"
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       # 3. INSTALLER LES DÉPENDANCES
       - name: Installer les dépendances
         run: |
           python -m pip install --upgrade pip
-          python -m pip install requests beautifulsoup4 Pillow PyMuPDF
+          python -m pip install requests beautifulsoup4
 
-      # 4. VÉRIFIER LES DÉPENDANCES
-      - name: Vérifier les dépendances
+      # 4. VÉRIFIER LES FICHIERS
+      - name: Vérifier les fichiers nécessaires
         run: |
-          python -c "import requests, bs4, PIL, fitz; print('Toutes les dépendances sont installées.')"
+          echo "Vérification du dépôt..."
 
-      # 5. VÉRIFIER LE SCRIPT PYTHON
-      - name: Vérifier le code Python
-        run: |
-          if [ ! -f extraire_images.py ]; then
-            echo "ERREUR : extraire_images.py introuvable"
+          if [ ! -f extraire_url.py ]; then
+            echo "ERREUR : extraire_url.py introuvable"
             exit 1
           fi
 
-          if grep -nE '^```' extraire_images.py; then
-            echo "ERREUR : balises Markdown détectées dans le script Python"
+          if [ ! -f data/data_fusionnee.json ]; then
+            echo "ERREUR : data/data_fusionnee.json introuvable"
             exit 1
           fi
 
-          python -m py_compile extraire_images.py
+          echo "Fichiers nécessaires présents."
+
+      # 5. VÉRIFIER LA SYNTAXE PYTHON
+      - name: Vérifier le script Python
+        run: |
+          if grep -nE '^```' extraire_url.py; then
+            echo "ERREUR : balises Markdown détectées"
+            exit 1
+          fi
+
+          python -m py_compile extraire_url.py
           echo "Syntaxe Python valide."
 
-      # 6. VÉRIFIER LES FICHIERS JSON AVANT EXTRACTION
-      - name: Vérifier les fichiers JSON
+      # 6. EXTRAIRE LES URL FINALES
+      - name: Exécuter extraction URL GMS Veille
+        run: |
+          python extraire_url.py
+
+      # 7. VALIDER LE JSON
+      - name: Vérifier le JSON après extraction
         run: |
           python - <<'PY'
           import json
-          from pathlib import Path
 
-          fichiers = [
-              Path("data/data_fusionnee.json"),
-              Path("data/data_rejetes.json")
-          ]
+          chemin = "data/data_fusionnee.json"
 
-          for fichier in fichiers:
-              if not fichier.exists():
-                  raise FileNotFoundError(f"Fichier introuvable : {fichier}")
+          with open(chemin, "r", encoding="utf-8") as f:
+              donnees = json.load(f)
 
-              with fichier.open("r", encoding="utf-8") as f:
-                  donnees = json.load(f)
+          if not isinstance(donnees, list):
+              raise ValueError("Le JSON principal doit contenir une liste.")
 
-              if not isinstance(donnees, list):
-                  raise ValueError(f"{fichier} doit contenir une liste JSON")
-
-              print(f"VALIDÉ : {fichier} ({len(donnees)} articles)")
+          print(f"JSON valide : {len(donnees)} articles.")
           PY
 
-      # 7. EXTRAIRE LES IMAGES
-      - name: Extraire les images principales
-        run: |
-          python extraire_images.py
-
-      # 8. VÉRIFIER LES JSON APRÈS EXTRACTION
-      - name: Vérifier les JSON après extraction
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          fichiers = [
-              Path("data/data_fusionnee.json"),
-              Path("data/data_rejetes.json")
-          ]
-
-          for fichier in fichiers:
-              with fichier.open("r", encoding="utf-8") as f:
-                  donnees = json.load(f)
-
-              if not isinstance(donnees, list):
-                  raise ValueError(f"Format JSON incorrect : {fichier}")
-
-              print(f"JSON valide : {fichier}")
-          PY
-
-      # 9. ENREGISTRER LES MODIFICATIONS
-      - name: Synchroniser les résultats avec GitHub
+      # 8. ENREGISTRER LES MODIFICATIONS
+      - name: Enregistrer les résultats sur GitHub
         shell: bash
         run: |
           set -e
@@ -129,24 +96,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -A -- \
-            data/data_fusionnee.json \
-            data/data_rejetes.json
+          git add -A -- data/data_fusionnee.json
 
-          if [ -d images ]; then
-            git add -A -- images/
-          fi
-
-          if [ -d data/images_pdf ]; then
-            git add -A -- data/images_pdf/
+          if [ -f data/data_fusionner_backup.json ]; then
+            git add -A -- data/data_fusionner_backup.json
           fi
 
           if git diff --cached --quiet; then
-            echo "Aucune modification à envoyer."
+            echo "Aucune modification à enregistrer."
             exit 0
           fi
 
-          git commit -m "Enrichissement automatique des images et JSON"
+          git commit -m "Extraction des URL finales GMS Veille"
 
           for tentative in 1 2 3; do
             echo "Synchronisation : tentative $tentative / 3"
@@ -154,7 +115,7 @@ jobs:
             git fetch origin main
 
             if git pull --rebase origin main && git push origin HEAD:main; then
-              echo "SUCCÈS : modifications envoyées sur GitHub."
+              echo "SUCCÈS : modifications enregistrées."
               exit 0
             fi
 
