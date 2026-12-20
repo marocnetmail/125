@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""
 SMART PRESS MEDIA
 EXTRACTION DES IMAGES PRINCIPALES
 
