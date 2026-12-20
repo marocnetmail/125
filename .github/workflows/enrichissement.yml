@@ -1,5 +1,5 @@
 
-name: Enrichissement des fichiers JSON
+name: Enrichissement des fichiers JSON et extraction des images
 
 on:
   workflow_dispatch:
@@ -11,11 +11,12 @@ on:
       - "data/data_fusionnee.json"
       - "data/data_rejetes.json"
       - "extraire_images.py"
-      - "enrichissement.yml"
+      - ".github/workflows/enrichissement.yml"
 
 permissions:
   contents: write
 
+# Éviter les exécutions simultanées
 concurrency:
   group: smart-press-enrichissement
   cancel-in-progress: false
@@ -25,94 +26,195 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Récupération du dépôt
+
+      # ======================================
+      # 1. RECUPERATION DU DEPOT
+      # ======================================
+
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
-      # 2. Installation Python
+      # ======================================
+      # 2. INSTALLATION PYTHON
+      # ======================================
+
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
-      # 3. Installation des dépendances
+      # ======================================
+      # 3. INSTALLATION DEPENDANCES
+      # ======================================
+
       - name: Installer les dépendances
         run: |
           python -m pip install --upgrade pip
-          python -m pip install requests beautifulsoup4 Pillow PyMuPDF
 
-      # 4. Vérification des dépendances
+          python -m pip install \
+            requests \
+            beautifulsoup4 \
+            Pillow \
+            PyMuPDF
+
+      # ======================================
+      # 4. VERIFICATION DEPENDANCES
+      # ======================================
+
       - name: Vérifier les dépendances
         run: |
-          python -c "import requests, bs4, fitz, PIL; print('Dépendances OK')"
+          python -c "
+          import requests
+          import bs4
+          import PIL
+          import fitz
 
-      # 5. Vérification du script
+          print('Requests : OK')
+          print('BeautifulSoup : OK')
+          print('Pillow : OK')
+          print('PyMuPDF : OK')
+          "
+
+      # ======================================
+      # 5. VERIFICATION SYNTAXE PYTHON
+      # ======================================
+
       - name: Vérifier le code Python
         run: |
+          echo "Vérification des balises Markdown"
+
           if grep -nE '^```' extraire_images.py; then
-            echo "ERREUR : balises Markdown détectées"
+            echo "ERREUR : balises Markdown présentes"
             exit 1
           fi
 
+          echo "Compilation Python"
+
           python -m py_compile extraire_images.py
 
-      # 6. Vérification des fichiers JSON
+          echo "Syntaxe Python valide"
+
+      # ======================================
+      # 6. VERIFICATION DES FICHIERS JSON
+      # ======================================
+
       - name: Vérifier les fichiers JSON
         run: |
-          python -c "import json; json.load(open('data/data_fusionnee.json', encoding='utf-8'))"
-          python -c "import json; json.load(open('data/data_rejetes.json', encoding='utf-8'))"
+          python - <<'PY'
+          import json
+          from pathlib import Path
 
-      # 7. Enrichissement
-      - name: Extraire les images
+          fichiers = [
+              Path("data/data_fusionnee.json"),
+              Path("data/data_rejetes.json")
+          ]
+
+          for fichier in fichiers:
+              if not fichier.exists():
+                  print(f"Fichier absent : {fichier}")
+                  continue
+
+              with fichier.open("r", encoding="utf-8") as f:
+                  donnees = json.load(f)
+
+              print(f"{fichier} : JSON valide")
+
+              if not isinstance(donnees, list):
+                  raise ValueError(
+                      f"{fichier} doit contenir une liste"
+                  )
+          PY
+
+      # ======================================
+      # 7. EXTRACTION DES IMAGES
+      # ======================================
+
+      - name: Extraire les images principales
         run: |
           python extraire_images.py
 
-      # 8. Vérification après traitement
-      - name: Vérifier le JSON après enrichissement
-        run: |
-          python -c "import json; json.load(open('data/data_fusionnee.json', encoding='utf-8'))"
-          python -c "import json; json.load(open('data/data_rejetes.json', encoding='utf-8'))"
+      # ======================================
+      # 8. VALIDATION APRES EXTRACTION
+      # ======================================
 
-      # 9. Synchronisation et envoi GitHub
+      - name: Vérifier le JSON après extraction
+        run: |
+          python - <<'PY'
+          import json
+
+          fichiers = [
+              "data/data_fusionnee.json",
+              "data/data_rejetes.json"
+          ]
+
+          for chemin in fichiers:
+              try:
+                  with open(chemin, "r", encoding="utf-8") as f:
+                      donnees = json.load(f)
+
+                  print(f"VALIDÉ : {chemin}")
+
+              except Exception as e:
+                  print(f"ERREUR : {chemin} : {e}")
+                  raise
+          PY
+
+      # ======================================
+      # 9. SYNCHRONISATION GITHUB
+      # ======================================
+
       - name: Synchroniser et envoyer les modifications
         shell: bash
         run: |
           set -e
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/data_fusionnee.json
-          git add images/
-          git add data/images_pdf/
+          # Ajouter les fichiers réellement utilisés
+          git add -A -- \
+            data/data_fusionnee.json \
+            images/ \
+            data/images_pdf/
 
+          # Vérifier les modifications
           if git diff --cached --quiet; then
             echo "Aucune modification à envoyer."
             exit 0
           fi
 
+          # Créer un commit
           git commit -m "Enrichissement automatique des images et JSON"
 
+          # Envoyer avec gestion des conflits
           for tentative in 1 2 3; do
-            echo "Tentative de synchronisation $tentative/3"
+
+            echo "=================================="
+            echo "SYNCHRONISATION $tentative / 3"
+            echo "=================================="
 
             git fetch origin main
 
             if git push origin HEAD:main; then
-              echo "Synchronisation réussie."
+              echo "SUCCES : modifications envoyées."
               exit 0
             fi
 
-            echo "Push refusé, tentative suivante..."
+            echo "Push refusé : synchronisation nécessaire."
+
+            if ! git pull --rebase origin main; then
+              echo "ERREUR : conflit pendant le rebase."
+              git rebase --abort || true
+              exit 1
+            fi
+
             sleep 3
 
-            # Rejouer le commit sur la dernière version distante
-            git pull --rebase origin main
           done
 
-          echo "ERREUR : échec de synchronisation."
+          echo "ERREUR : échec après trois tentatives."
           exit 1
