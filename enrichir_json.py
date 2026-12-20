@@ -25,7 +25,6 @@ import hashlib
 import json
 import os
 import shutil
-import sys
 import time
 
 from urllib.parse import urljoin, urlparse
