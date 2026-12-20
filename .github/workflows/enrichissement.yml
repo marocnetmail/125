@@ -1,5 +1,5 @@
 
-name: Enrichissement des fichiers JSON et extraction des images
+name: Smart Press Media - Enrichissement sélectif
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
     paths:
       - "data/data_fusionnee.json"
       - "data/data_rejetes.json"
-      - "extraire_images.py"
+      - "enrichir_json.py"
       - ".github/workflows/enrichissement.yml"
 
 permissions:
@@ -29,7 +29,8 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      # 1. RÉCUPÉRER LE DÉPÔT
+
+      # 1. RÉCUPÉRATION DU DÉPÔT
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
         with:
@@ -37,40 +38,41 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
 
-      # 2. INSTALLER PYTHON
+      # 2. INSTALLATION PYTHON
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      # 3. INSTALLER LES DÉPENDANCES
+      # 3. INSTALLATION DES DÉPENDANCES
       - name: Installer les dépendances
         run: |
           python -m pip install --upgrade pip
           python -m pip install requests beautifulsoup4 Pillow PyMuPDF
 
-      # 4. VÉRIFIER LES DÉPENDANCES
+      # 4. VÉRIFICATION DES DÉPENDANCES
       - name: Vérifier les dépendances
         run: |
-          python -c "import requests, bs4, PIL, fitz; print('Toutes les dépendances sont installées.')"
+          python -c "import requests, bs4, PIL, fitz; print('Dépendances OK')"
 
-      # 5. VÉRIFIER LE SCRIPT PYTHON
-      - name: Vérifier le code Python
+      # 5. VÉRIFICATION DU SCRIPT
+      - name: Vérifier enrichir_json.py
         run: |
-          if [ ! -f extraire_images.py ]; then
-            echo "ERREUR : extraire_images.py introuvable"
+          if [ ! -f enrichir_json.py ]; then
+            echo "ERREUR : enrichir_json.py introuvable à la racine."
             exit 1
           fi
 
-          if grep -nE '^```' extraire_images.py; then
-            echo "ERREUR : balises Markdown détectées dans le script Python"
+          if grep -nE '^```' enrichir_json.py; then
+            echo "ERREUR : balises Markdown dans le script."
             exit 1
           fi
 
-          python -m py_compile extraire_images.py
-          echo "Syntaxe Python valide."
+          python -m py_compile enrichir_json.py
 
-      # 6. VÉRIFIER LES FICHIERS JSON AVANT EXTRACTION
+          echo "Script Python valide."
+
+      # 6. VALIDATION DES FICHIERS JSON
       - name: Vérifier les fichiers JSON
         run: |
           python - <<'PY'
@@ -84,45 +86,57 @@ jobs:
 
           for fichier in fichiers:
               if not fichier.exists():
-                  raise FileNotFoundError(f"Fichier introuvable : {fichier}")
+                  raise FileNotFoundError(f"Introuvable : {fichier}")
 
-              with fichier.open("r", encoding="utf-8") as f:
-                  donnees = json.load(f)
+              with fichier.open("r", encoding="utf-8-sig") as f:
+                  data = json.load(f)
 
-              if not isinstance(donnees, list):
-                  raise ValueError(f"{fichier} doit contenir une liste JSON")
+              if isinstance(data, list):
+                  articles = data
+              elif isinstance(data, dict):
+                  articles = data.get("articles")
+              else:
+                  articles = None
 
-              print(f"VALIDÉ : {fichier} ({len(donnees)} articles)")
+              if not isinstance(articles, list):
+                  raise ValueError(f"Structure incorrecte : {fichier}")
+
+              print(f"VALIDÉ : {fichier} - {len(articles)} articles")
           PY
 
-      # 7. EXTRAIRE LES IMAGES
-      - name: Extraire les images principales
+      # 7. ENRICHISSEMENT AVEC FILTRAGE INTELLIGENT
+      - name: Enrichissement sélectif
         run: |
-          python extraire_images.py
+          echo "===================================="
+          echo "SMART PRESS MEDIA"
+          echo "ENRICHISSEMENT SÉLECTIF"
+          echo "===================================="
 
-      # 8. VÉRIFIER LES JSON APRÈS EXTRACTION
-      - name: Vérifier les JSON après extraction
+          python -u enrichir_json.py --option tous
+
+      # 8. VALIDATION APRÈS TRAITEMENT
+      - name: Vérifier les JSON après enrichissement
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
 
-          fichiers = [
+          for fichier in [
               Path("data/data_fusionnee.json"),
               Path("data/data_rejetes.json")
-          ]
+          ]:
+              with fichier.open("r", encoding="utf-8-sig") as f:
+                  data = json.load(f)
 
-          for fichier in fichiers:
-              with fichier.open("r", encoding="utf-8") as f:
-                  donnees = json.load(f)
+              articles = data if isinstance(data, list) else data.get("articles")
 
-              if not isinstance(donnees, list):
-                  raise ValueError(f"Format JSON incorrect : {fichier}")
+              if not isinstance(articles, list):
+                  raise ValueError(f"JSON incorrect : {fichier}")
 
-              print(f"JSON valide : {fichier}")
+              print(f"OK : {fichier} - {len(articles)} articles")
           PY
 
-      # 9. ENREGISTRER LES MODIFICATIONS
+      # 9. SAUVEGARDE SUR GITHUB
       - name: Synchroniser les résultats avec GitHub
         shell: bash
         run: |
@@ -131,42 +145,44 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -A -- \
+          git add -- \
             data/data_fusionnee.json \
             data/data_rejetes.json
-
-          if [ -d images ]; then
-            git add -A -- images/
-          fi
 
           if [ -d data/images_pdf ]; then
             git add -A -- data/images_pdf/
           fi
 
+          if [ -d images ]; then
+            git add -A -- images/
+          fi
+
           if git diff --cached --quiet; then
-            echo "Aucune modification à envoyer."
+            echo "Aucune modification : rien à envoyer."
             exit 0
           fi
 
-          git commit -m "Enrichissement automatique des images et JSON"
+          git commit -m "Smart Press Media - Enrichissement sélectif"
 
           for tentative in 1 2 3; do
-            echo "Synchronisation : tentative $tentative / 3"
+
+            echo "Synchronisation : $tentative/3"
 
             git fetch origin main
 
-            if git pull --rebase origin main && git push origin HEAD:main; then
-              echo "SUCCÈS : modifications envoyées sur GitHub."
-              exit 0
+            if git pull --rebase origin main; then
+              if git push origin HEAD:main; then
+                echo "SUCCÈS : JSON synchronisés."
+                exit 0
+              fi
             fi
 
-            echo "Échec de synchronisation."
+            git rebase --abort || true
 
             if [ "$tentative" -lt 3 ]; then
-              git rebase --abort || true
               sleep 3
             fi
           done
 
-          echo "ERREUR : impossible d'envoyer les modifications."
+          echo "ERREUR : synchronisation impossible."
           exit 1
