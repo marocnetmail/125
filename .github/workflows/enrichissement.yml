@@ -1,3 +1,4 @@
+
 name: Smart Press Media - Enrichissement sélectif
 
 on:
@@ -27,6 +28,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # ==========================================
+      # 1. RECUPERATION DU DEPOT
+      # ==========================================
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
         with:
@@ -34,121 +38,201 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
 
+      # ==========================================
+      # 2. INSTALLATION PYTHON
+      # ==========================================
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      # ==========================================
+      # 3. INSTALLATION DES BIBLIOTHEQUES
+      # ==========================================
       - name: Installer les dépendances
         run: |
           python -m pip install --upgrade pip
           python -m pip install requests beautifulsoup4 Pillow PyMuPDF
 
-      - name: Vérifier les dépendances
+      # ==========================================
+      # 4. VERIFICATION DES DEPENDANCES
+      # ==========================================
+      - name: Vérifier les bibliothèques
         run: |
-          python -c "import requests, bs4, PIL, fitz; print('Toutes les dépendances sont disponibles.')"
+          python -c "import requests, bs4, PIL, fitz; print('Dépendances OK')"
 
-      - name: Vérifier les fichiers nécessaires
+      # ==========================================
+      # 5. VERIFICATION DES FICHIERS
+      # ==========================================
+      - name: Vérifier les fichiers du projet
         run: |
-          test -f enrichir_json.py || { echo "ERREUR : enrichir_json.py introuvable"; exit 1; }
-          test -f data/data_fusionnee.json || { echo "ERREUR : data/data_fusionnee.json introuvable"; exit 1; }
-          test -f data/data_rejetes.json || { echo "ERREUR : data/data_rejetes.json introuvable"; exit 1; }
+          echo "===================================="
+          echo "SMART PRESS MEDIA"
+          echo "VERIFICATION DES FICHIERS"
+          echo "===================================="
 
-      - name: Vérifier la syntaxe Python
+          test -f enrichir_json.py || {
+            echo "ERREUR : enrichir_json.py absent"
+            exit 1
+          }
+
+          test -f data/data_fusionnee.json || {
+            echo "ERREUR : data_fusionnee.json absent"
+            exit 1
+          }
+
+          test -f data/data_rejetes.json || {
+            echo "ERREUR : data_rejetes.json absent"
+            exit 1
+          }
+
+          mkdir -p data/images_pdf
+
+          echo "Tous les fichiers sont présents."
+
+      # ==========================================
+      # 6. VERIFICATION SYNTAXE PYTHON
+      # ==========================================
+      - name: Vérifier le script Python
         run: |
-          echo "Compilation du script..."
           python -m py_compile enrichir_json.py
-          echo "Syntaxe Python valide."
+          echo "Syntaxe Python correcte."
 
+      # ==========================================
+      # 7. VALIDATION JSON AVANT TRAITEMENT
+      # ==========================================
       - name: Vérifier les fichiers JSON
         run: |
           python - <<'PY'
           import json
-          from pathlib import Path
 
-          for fichier in [
-              Path("data/data_fusionnee.json"),
-              Path("data/data_rejetes.json")
-          ]:
-              with fichier.open("r", encoding="utf-8-sig") as f:
-                  donnees = json.load(f)
+          fichiers = [
+              "data/data_fusionnee.json",
+              "data/data_rejetes.json"
+          ]
 
-              if isinstance(donnees, list):
-                  total = len(donnees)
-              elif isinstance(donnees, dict) and isinstance(donnees.get("articles"), list):
-                  total = len(donnees["articles"])
+          for fichier in fichiers:
+              with open(fichier, "r", encoding="utf-8-sig") as f:
+                  data = json.load(f)
+
+              if isinstance(data, list):
+                  articles = data
+              elif isinstance(data, dict):
+                  articles = data.get("articles")
+                  if not isinstance(articles, list):
+                      raise ValueError(
+                          f"Structure incorrecte : {fichier}"
+                      )
               else:
-                  raise ValueError(f"Structure JSON invalide : {fichier}")
+                  raise ValueError(
+                      f"Format JSON incorrect : {fichier}"
+                  )
 
-              print(f"{fichier} : JSON valide | {total} articles")
+              print(f"{fichier} : {len(articles)} articles")
           PY
 
-      - name: Enrichissement sélectif
+      # ==========================================
+      # 8. EXECUTION DU SCRIPT
+      # ==========================================
+      - name: Enrichir les données
         run: |
           echo "===================================="
           echo "SMART PRESS MEDIA"
-          echo "ENRICHISSEMENT SÉLECTIF"
-          echo "===================================="
-          echo "Lancement du script..."
-          python -u -X faulthandler enrichir_json.py --option tous
-          echo "===================================="
-          echo "FIN DE L'ENRICHISSEMENT"
+          echo "ENRICHISSEMENT SELECTIF"
           echo "===================================="
 
-      - name: Vérifier les JSON après traitement
+          python -u -X faulthandler enrichir_json.py --option tous
+
+          echo "===================================="
+          echo "ENRICHISSEMENT TERMINE"
+          echo "===================================="
+
+      # ==========================================
+      # 9. VALIDATION JSON APRES TRAITEMENT
+      # ==========================================
+      - name: Valider les JSON après traitement
         run: |
           python - <<'PY'
           import json
-          from pathlib import Path
 
-          for fichier in [
-              Path("data/data_fusionnee.json"),
-              Path("data/data_rejetes.json")
-          ]:
-              with fichier.open("r", encoding="utf-8-sig") as f:
-                  donnees = json.load(f)
+          fichiers = [
+              "data/data_fusionnee.json",
+              "data/data_rejetes.json"
+          ]
 
-              if isinstance(donnees, list):
-                  total = len(donnees)
-              elif isinstance(donnees, dict) and isinstance(donnees.get("articles"), list):
-                  total = len(donnees["articles"])
+          for fichier in fichiers:
+              with open(fichier, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+
+              if isinstance(data, list):
+                  articles = data
+              elif isinstance(data, dict):
+                  articles = data.get("articles")
+                  if not isinstance(articles, list):
+                      raise ValueError(
+                          f"Structure incorrecte : {fichier}"
+                      )
               else:
-                  raise ValueError(f"Structure JSON invalide : {fichier}")
+                  raise ValueError(
+                      f"Format JSON incorrect : {fichier}"
+                  )
 
-              print(f"OK : {fichier} | {total} articles")
+              print(
+                  f"JSON valide : {fichier} "
+                  f"({len(articles)} articles)"
+              )
           PY
 
-      - name: Synchroniser les modifications avec GitHub
-        shell: bash
+      # ==========================================
+      # 10. COMMIT ET SYNCHRONISATION
+      # ==========================================
+      - name: Commit et synchronisation GitHub
         run: |
           set -e
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -- data/data_fusionnee.json data/data_rejetes.json data/images_pdf/
+          git add -- \
+            data/data_fusionnee.json \
+            data/data_rejetes.json \
+            data/images_pdf/
 
           if git diff --cached --quiet; then
-            echo "Aucune modification à envoyer."
+            echo "Aucune modification à publier."
             exit 0
           fi
 
           git commit -m "Smart Press Media : enrichissement sélectif"
 
           for tentative in 1 2 3; do
-            echo "Synchronisation $tentative / 3"
+
+            echo "===================================="
+            echo "SYNCHRONISATION $tentative / 3"
+            echo "===================================="
 
             git fetch origin main
 
-            if git pull --rebase origin main && git push origin HEAD:main; then
-              echo "SUCCÈS : modifications envoyées."
+            # Rejouer le commit sur la dernière version de main.
+            if ! git rebase origin/main; then
+              echo "Conflit détecté pendant le rebase."
+
+              git rebase --abort || true
+
+              echo "Impossible de synchroniser automatiquement."
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              echo "Publication GitHub réussie."
               exit 0
             fi
 
-            echo "Nouvelle tentative..."
-            git rebase --abort || true
+            echo "Push refusé : nouvelle tentative."
             sleep 3
+
           done
 
-          echo "ERREUR : synchronisation impossible après 3 tentatives."
+          echo "ERREUR : publication impossible après 3 tentatives."
           exit 1
