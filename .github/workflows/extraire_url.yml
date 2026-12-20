@@ -1,4 +1,3 @@
-
 name: Extraction URL finales GMS Veille
 
 on:
@@ -7,27 +6,40 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: smart-press-extraction-url
+  cancel-in-progress: false
+
 jobs:
   extraction:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Recuperer le depot
+      # 1. RÉCUPÉRER LE DÉPÔT
+      - name: Récupérer le dépôt
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
+          persist-credentials: true
 
+      # 2. INSTALLER PYTHON
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Verifier les fichiers
+      # 3. INSTALLER LES DÉPENDANCES
+      - name: Installer les dépendances
         run: |
-          echo "Verification du depot..."
-          pwd
-          ls -la
-          ls -la data
+          python -m pip install --upgrade pip
+          python -m pip install requests beautifulsoup4
+
+      # 4. VÉRIFIER LES FICHIERS
+      - name: Vérifier les fichiers nécessaires
+        run: |
+          echo "Vérification du dépôt..."
 
           if [ ! -f extraire_url.py ]; then
             echo "ERREUR : extraire_url.py introuvable"
@@ -35,28 +47,84 @@ jobs:
           fi
 
           if [ ! -f data/data_fusionnee.json ]; then
-            echo "ERREUR : JSON principal introuvable"
+            echo "ERREUR : data/data_fusionnee.json introuvable"
             exit 1
           fi
 
-      - name: Executer extraction URL
+          echo "Fichiers nécessaires présents."
+
+      # 5. VÉRIFIER LA SYNTAXE PYTHON
+      - name: Vérifier le script Python
+        run: |
+          if grep -nE '^```' extraire_url.py; then
+            echo "ERREUR : balises Markdown détectées"
+            exit 1
+          fi
+
+          python -m py_compile extraire_url.py
+          echo "Syntaxe Python valide."
+
+      # 6. EXTRAIRE LES URL FINALES
+      - name: Exécuter extraction URL GMS Veille
         run: |
           python extraire_url.py
 
-      - name: Enregistrer les modifications sur GitHub
+      # 7. VALIDER LE JSON
+      - name: Vérifier le JSON après extraction
         run: |
+          python - <<'PY'
+          import json
+
+          chemin = "data/data_fusionnee.json"
+
+          with open(chemin, "r", encoding="utf-8") as f:
+              donnees = json.load(f)
+
+          if not isinstance(donnees, list):
+              raise ValueError("Le JSON principal doit contenir une liste.")
+
+          print(f"JSON valide : {len(donnees)} articles.")
+          PY
+
+      # 8. ENREGISTRER LES MODIFICATIONS
+      - name: Enregistrer les résultats sur GitHub
+        shell: bash
+        run: |
+          set -e
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/data_fusionnee.json
+          git add -A -- data/data_fusionnee.json
 
           if [ -f data/data_fusionner_backup.json ]; then
-            git add data/data_fusionner_backup.json
+            git add -A -- data/data_fusionner_backup.json
           fi
 
-          if ! git diff --cached --quiet; then
-            git commit -m "Extraction URL finales et noms des medias"
-            git push origin HEAD:main
-          else
-            echo "Aucune modification a enregistrer."
+          if git diff --cached --quiet; then
+            echo "Aucune modification à enregistrer."
+            exit 0
           fi
+
+          git commit -m "Extraction des URL finales GMS Veille"
+
+          for tentative in 1 2 3; do
+            echo "Synchronisation : tentative $tentative / 3"
+
+            git fetch origin main
+
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "SUCCÈS : modifications enregistrées."
+              exit 0
+            fi
+
+            echo "Échec de synchronisation."
+
+            if [ "$tentative" -lt 3 ]; then
+              git rebase --abort || true
+              sleep 3
+            fi
+          done
+
+          echo "ERREUR : impossible d'envoyer les modifications."
+          exit 1
