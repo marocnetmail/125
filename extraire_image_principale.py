@@ -2,7 +2,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""
 EXTRACTION DES IMAGES PRINCIPALES - GITHUB ACTIONS
 
 Source : data/data_fusionnee.json
