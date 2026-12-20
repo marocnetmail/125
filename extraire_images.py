@@ -1,32 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
-FICHIERS TRAITES :
-    - data/data_fusionnee.json
-    - data/data_rejetes.json
-
-DOSSIER IMAGES :
-    - images/
-
-SORTIE :
-    - images/{ID}-image.jpg
-    - Ajout de l'URL dans le champ img_url
-
-REGLES :
-    - Ne remplace jamais img_url ou image_url déjà renseigné.
-    - Ne modifie aucun autre champ JSON.
-    - Conserve les champs existants, y compris image_brute.
-    - Détecte les PDF même sans extension .pdf.
-    - Sélectionne les images selon l'ordre :
-        1. Open Graph
-        2. Twitter
-        3. link rel=image_src
-        4. Images HTML avec calcul du score
-    - Extrait la première page des PDF en JPG.
-    - Sauvegarde les JSON périodiquement.
-    - Ne sauvegarde un JSON que s'il a été modifié.
-"""
-
 import hashlib
 import json
 import re
