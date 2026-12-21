@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="nkmh-dkvkCtUECBJ541XPZeGnQOxWMxrvmqNhcckXyM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<meta name="theme-color" content="#1a73e8">
+<meta name="theme-color" content="#1F2937">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
@@ -1512,6 +1512,492 @@ body {
 }
 
 </style>
+
+<style id="theme-graphite-menthe">
+
+
+/* ===== THEME GRAPHITE & MENTHE — appliqué depuis le profil de référence ===== */
+:root {
+  --primary: #1F2937;
+  --primary-dark: #111827;
+  --blue-600: #10B981;
+  --blue-800: #059669;
+  --blue-400: #34D399;
+  --blue-300: #A7F3D0;
+  --background: #F8FAFC;
+  --card-bg: #FFFFFF;
+  --text: #111827;
+  --text-secondary: #6B7280;
+  --accent-1: #10B981;
+  --accent-2: #34D399;
+  --accent-3: #A7F3D0;
+  --pdf-color: #1F2937;
+  --shadow: 0 2px 10px rgba(17,24,39,.08);
+  --radius: 14px;
+  --transition: all .2s ease;
+  --principal: #1F2937;
+  --principal-2: #111827;
+  --accent: #10B981;
+  --accent-2: #34D399;
+  --fond: #F8FAFC;
+  --carte: #FFFFFF;
+  --texte: #111827;
+  --texte-clair: #6B7280;
+  --bordures: #E5E7EB;
+  --ombre: 0 2px 10px rgba(17,24,39,.08);
+}
+/* Règles de référence : en-tête, navigation, cartes, pagination, panneau latéral et PDF. */
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root {
+  --principal:#1F2937;
+  --principal-2:#111827;
+  --accent:#10B981;
+  --accent-2:#34D399;
+  --fond:#F8FAFC;
+  --carte:#FFFFFF;
+  --texte:#111827;
+  --texte-clair:#6B7280;
+  --bordures:#E5E7EB;
+  --ombre:0 2px 10px rgba(17,24,39,.08);
+  --radius:14px;
+  --transition:all .2s ease;
+}
+html { font-size:16px; scroll-behavior:smooth; overflow-x:hidden; }
+body {
+  font-family:'Tajawal',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--fond); color:var(--texte); line-height:1.5;
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  position:sticky; top:0; z-index:500;
+  background:var(--principal);
+  box-shadow:0 2px 12px rgba(17,24,39,.25);
+}
+.topbar {
+  direction:ltr; height:70px;
+  display:grid; grid-template-columns:48px 1fr 48px 48px;
+  align-items:center; gap:4px; padding:0 10px;
+  padding-top:env(safe-area-inset-top);
+}
+.header-icon-button {
+  width:44px; height:44px; border:0; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background:transparent; color:#fff; font-size:1.5rem;
+  cursor:pointer; transition:var(--transition);
+}
+.header-icon-button:hover { background:rgba(16,185,129,.18); }
+.header-icon-button:active { background:rgba(16,185,129,.3); transform:scale(.95); }
+.header-icon-button svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.main-title {
+  margin:0; min-width:0; height:60px;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:1.15rem; font-weight:900;
+  text-align:center; direction:rtl; overflow:hidden; white-space:nowrap;
+}
+
+/* ===== MENU ===== */
+.menu-switcher-wrap {
+  display:flex; justify-content:center; align-items:center;
+  padding:6px 10px 12px; background:var(--principal);
+}
+.menu-pill {
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--carte); border-radius:9999px; padding:5px;
+  box-shadow:0 4px 14px rgba(17,24,39,.2);
+  max-width:100%; overflow:hidden;
+}
+.menu-tab {
+  border:none; background:transparent; color:var(--texte);
+  font-family:'Tajawal',sans-serif; font-size:.95rem; font-weight:800;
+  padding:8px 20px; border-radius:9999px; cursor:pointer;
+  white-space:nowrap; min-height:40px; transition:var(--transition);
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.menu-tab:hover:not(.active) { background:rgba(16,185,129,.12); color:var(--accent); }
+.menu-tab.active {
+  background:var(--accent); color:#fff;
+  box-shadow:0 3px 10px rgba(16,185,129,.35);
+}
+
+/* ===== GRILLE ===== */
+#articles-container {
+  width:100%; max-width:100%; margin:0 auto;
+  padding:12px;
+  display:grid; grid-template-columns:1fr; gap:12px;
+}
+@media (min-width:640px) {
+  #articles-container { grid-template-columns:repeat(2,1fr); gap:14px; padding:14px 16px; }
+}
+@media (min-width:1024px) {
+  #articles-container { grid-template-columns:repeat(3,1fr); gap:16px; padding:16px 20px; }
+}
+@media (min-width:1440px) {
+  #articles-container { grid-template-columns:repeat(4,1fr); gap:18px; padding:18px 24px; }
+}
+
+/* ===== CARTES ===== */
+.article-card {
+  position:relative; display:flex; flex-direction:column;
+  background:var(--carte); border:1px solid var(--bordures);
+  border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--ombre); cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.article-card:hover {
+  transform:translateY(-3px); border-color:var(--accent);
+  box-shadow:0 12px 26px rgba(16,185,129,.14);
+}
+.article-image-container {
+  position:relative; width:100%; aspect-ratio:16/10;
+  min-height:165px; overflow:hidden;
+  background:linear-gradient(135deg,var(--principal),var(--principal-2));
+}
+.article-image-container::after {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(17,24,39,.02) 35%, rgba(17,24,39,.78) 100%);
+}
+.article-image-container img { width:100%; height:100%; object-fit:cover; display:block; }
+
+.theme-badge {
+  position:absolute; z-index:3; top:12px; right:12px;
+  padding:5px 11px; border-radius:6px;
+  background:rgba(31,41,55,.94); color:#fff;
+  border:1px solid var(--accent);
+  font-size:.75rem; font-weight:900;
+  max-width:60%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.time-ago {
+  position:absolute; z-index:3; bottom:10px; right:12px;
+  padding:3px 10px; border-radius:6px;
+  background:rgba(17,24,39,.8);
+  border:1px solid rgba(229,231,235,.3);
+  color:#E5E7EB; font-size:.72rem; font-weight:700;
+}
+
+.article-card-footer {
+  padding:14px 16px; display:flex; flex-direction:column;
+  gap:8px; flex:1; background:var(--carte);
+}
+.article-main-title {
+  color:var(--texte); font-size:clamp(1.05rem,1.5vw,1.28rem);
+  font-weight:900; line-height:1.55; text-align:right;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;
+  overflow:hidden; overflow-wrap:anywhere;
+}
+.article-meta-row {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px; font-size:.82rem; color:var(--texte-clair);
+  padding-top:8px; border-top:1px solid var(--bordures);
+}
+.article-date-footer {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:.82rem; color:var(--texte-clair);
+}
+.article-date-footer .date-icon { color:var(--accent); }
+
+.pdf-consult-btn {
+  margin-top:4px; width:100%; min-height:44px; padding:10px 14px;
+  background:var(--accent); color:#fff;
+  border:1px solid var(--accent-2); border-radius:10px;
+  font-size:.9rem; font-weight:800; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:var(--transition); font-family:inherit;
+  box-shadow:0 3px 10px rgba(16,185,129,.25);
+}
+.pdf-consult-btn:hover { background:#059669; border-color:var(--accent); }
+
+/* ===== CARTES SANS IMAGE ===== */
+.article-card.no-image {
+  background:linear-gradient(180deg,#FFFFFF,#ECFDF5);
+  border:1px solid var(--bordures);
+  border-right:5px solid var(--accent);
+}
+.article-card.no-image .article-image-container { display:none !important; }
+.article-card.no-image .article-card-footer { background:transparent; padding:16px 18px; }
+.article-card.no-image .article-main-title {
+  color:var(--principal);
+  font-size:clamp(1.15rem,2vw,1.38rem);
+  -webkit-line-clamp:unset; display:block; overflow:visible;
+}
+
+/* ===== PAGINATION ===== */
+.pagination-container {
+  display:flex; justify-content:center; align-items:center;
+  padding:16px 10px calc(20px + env(safe-area-inset-bottom));
+  gap:6px; margin-top:8px; flex-wrap:wrap; background:var(--fond);
+}
+.pagination-btn,.pagination-number {
+  background:var(--carte); color:var(--texte);
+  border:1px solid var(--bordures); border-radius:8px;
+  font-weight:700; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:var(--transition); font-family:inherit;
+}
+.pagination-btn { padding:8px 12px; font-size:.88rem; min-width:42px; min-height:42px; }
+.pagination-number { width:40px; height:40px; font-size:.9rem; }
+.pagination-number:hover,.pagination-btn:hover:not(:disabled) {
+  background:#ECFDF5; border-color:var(--accent); color:var(--accent);
+}
+.pagination-number.active {
+  background:var(--accent); border-color:var(--accent); color:#fff;
+}
+.pagination-btn:disabled { opacity:.35; cursor:not-allowed; }
+
+/* ===== SCROLL TOP ===== */
+.scroll-top {
+  position:fixed; bottom:calc(16px + env(safe-area-inset-bottom));
+  right:calc(16px + env(safe-area-inset-right));
+  width:46px; height:46px; border-radius:50%;
+  background:var(--accent); border:1px solid var(--accent-2);
+  color:#fff; font-size:1.2rem; cursor:pointer;
+  display:none; z-index:99;
+  box-shadow:0 4px 12px rgba(16,185,129,.35);
+  transition:var(--transition);
+}
+.scroll-top:hover { background:#059669; }
+
+/* ===== OVERLAY & PDF ===== */
+#article-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(17,24,39,.96); z-index:1000;
+}
+.overlay-container { width:100%; height:100%; display:flex; flex-direction:column; }
+.overlay-header-extended {
+  padding:12px; padding-top:calc(12px + env(safe-area-inset-top));
+  background:var(--principal);
+  border-bottom:1px solid var(--accent); flex-shrink:0;
+}
+.overlay-header-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.overlay-title { font-size:1rem; font-weight:900; color:#fff; flex:1; line-height:1.35; }
+.close-overlay {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--accent); border:1px solid #fff;
+  color:#fff; font-size:1.5rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.overlay-content { flex:1; display:flex; flex-direction:column; min-height:0; }
+.article-frame-container { flex:1; position:relative; background:#fff; }
+#article-frame { width:100%; height:100%; border:none; display:block; }
+
+#pdf-viewer {
+  display:none; position:fixed; inset:0;
+  background:rgba(17,24,39,.98); z-index:1100;
+  flex-direction:column;
+}
+#pdf-viewer.active { display:flex; }
+.pdf-toolbar {
+  display:flex; align-items:center; gap:6px; padding:8px;
+  padding-top:calc(8px + env(safe-area-inset-top));
+  background:var(--principal);
+  border-bottom:1px solid var(--accent);
+  flex-shrink:0; flex-wrap:wrap; justify-content:center;
+}
+.pdf-toolbar .pdf-title {
+  flex:1 1 100%; font-size:.88rem; font-weight:800; color:#fff;
+  text-align:center; padding:4px 8px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; order:-1;
+}
+.pdf-btn {
+  background:rgba(255,255,255,.12); color:#fff;
+  border:1px solid var(--accent); border-radius:8px;
+  min-width:42px; min-height:42px; padding:6px 10px;
+  font-size:.88rem; font-weight:700; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  transition:var(--transition); font-family:inherit;
+}
+.pdf-btn:hover:not(:disabled) { background:var(--accent); border-color:#fff; }
+.pdf-btn.close-pdf { background:var(--accent); border-color:#fff; }
+.pdf-page-info { color:#fff; font-size:.85rem; font-weight:700; padding:0 8px; min-width:80px; text-align:center; }
+.pdf-zoom-info { color:var(--accent-2); font-size:.82rem; font-weight:700; padding:0 6px; min-width:52px; text-align:center; }
+.pdf-canvas-area {
+  flex:1; overflow:auto; background:#111827; position:relative;
+  display:flex; justify-content:center; align-items:flex-start; padding:10px;
+}
+#pdf-canvas { max-width:100%; height:auto; box-shadow:0 4px 20px rgba(0,0,0,.5); background:#fff; display:block; }
+
+/* ===== SIDEBAR ===== */
+.left-sidebar-backdrop {
+  display:none; position:fixed; inset:0;
+  background:rgba(17,24,39,.6);
+  backdrop-filter:blur(2px); z-index:1050;
+}
+.left-sidebar-backdrop.open { display:block; }
+.left-sidebar {
+  position:fixed; top:0; left:0;
+  width:min(310px,84vw); height:100vh;
+  background:var(--principal); color:#fff;
+  z-index:1060; transform:translateX(-100%);
+  transition:transform .26s cubic-bezier(.22,1,.36,1);
+  display:flex; flex-direction:column;
+  box-shadow:6px 0 24px rgba(17,24,39,.45);
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(14px + env(safe-area-inset-bottom));
+  direction:rtl; text-align:right;
+}
+.left-sidebar.open { transform:translateX(0); }
+.left-sidebar-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(16,185,129,.3);
+  background:var(--principal-2);
+}
+.left-sidebar-title { font-size:1rem; font-weight:900; color:#fff; }
+.left-sidebar-close {
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(17,24,39,.4); color:#fff;
+  font-size:1.25rem; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.left-sidebar-nav { padding:12px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; flex:1; }
+.sidebar-nav-item {
+  width:100%; min-height:48px; padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(16,185,129,.25);
+  background:rgba(16,185,129,.08);
+  color:#fff; font-family:'Tajawal',sans-serif;
+  font-size:1rem; font-weight:800;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  cursor:pointer; transition:var(--transition); text-align:right;
+}
+.sidebar-nav-item:hover,.sidebar-nav-item.active {
+  background:var(--accent); border-color:#fff;
+  box-shadow:0 4px 12px rgba(16,185,129,.35);
+}
+.sidebar-nav-badge {
+  font-size:.75rem; font-weight:800; padding:2px 8px;
+  border-radius:999px; background:var(--accent); color:#fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:480px) {
+  .topbar { height:64px; grid-template-columns:44px 1fr 44px 44px; padding-left:6px; padding-right:6px; }
+  .header-icon-button { width:40px; height:40px; font-size:1.4rem; }
+  .main-title { height:56px; font-size:1rem; }
+  .menu-tab { font-size:.85rem; padding:7px 14px; min-height:38px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+
+</style>
+
+<style id="radar-overlay-styles">
+/* ===== OVERLAY RADAR SVG PLEIN ÉCRAN ===== */
+#radar-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: min(290px, 84vw);
+  max-width: 84vw;
+  padding: 14px 14px;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, rgba(6, 30, 13, 0.94) 0%, rgba(2, 10, 5, 0.96) 82%);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(34, 197, 94, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+  direction: ltr;
+  text-align: center;
+}
+#radar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.radar-svg-wrap {
+  position: relative;
+  width: min(178px, 54vw);
+  height: min(178px, 54vw);
+  border-radius: 50%;
+  box-shadow: 0 0 34px rgba(34, 197, 94, 0.35), inset 0 0 26px rgba(22, 163, 74, 0.25);
+  background: #020804;
+}
+.radar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.radar-sweep-group {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: radarSweepSpin 2.2s linear infinite;
+  will-change: transform;
+}
+@keyframes radarSweepSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.radar-blip-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarBlip 2.1s ease-in-out infinite;
+}
+@keyframes radarBlip {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  45% { opacity: 1; transform: scale(1.25); }
+}
+#radar-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(0.88rem, 2.8vw, 1rem);
+  font-weight: 900;
+  color: #4ade80;
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+}
+#radar-sub {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(0.74rem, 2.3vw, 0.82rem);
+  font-weight: 700;
+  color: #bbf7d0;
+  opacity: 0.9;
+}
+.radar-ops-badge {
+  display: none;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  color: #86efac;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.radar-ops-badge.visible {
+  display: inline-block;
+}
+.radar-toast-notice {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000;
+  background: rgba(15, 23, 42, 0.96);
+  color: #fef08a;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  direction: rtl;
+}
+</style>
 </head>
 <body>
 
@@ -1519,6 +2005,44 @@ body {
 <div id="menu-progress-bar" role="progressbar" aria-label="جاري التحديث">
   <div class="progress-fill" id="menu-progress-fill"></div>
   <div class="progress-label" id="menu-progress-label">جاري التحديث...</div>
+</div>
+
+<!-- ===== OVERLAY RADAR SVG ===== -->
+<div id="radar-overlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="radar-svg-wrap">
+    <svg class="radar-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="radarBgGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0b2e14"/>
+          <stop offset="70%" stop-color="#041308"/>
+          <stop offset="100%" stop-color="#020804"/>
+        </radialGradient>
+        <linearGradient id="radarSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#4ade80" stop-opacity="0.52"/>
+        </linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="196" fill="url(#radarBgGrad)" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="145" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1"/>
+      <circle cx="200" cy="200" r="100" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1"/>
+      <circle cx="200" cy="200" r="52" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1"/>
+      <line x1="10" y1="200" x2="390" y2="200" stroke="#22c55e" stroke-opacity="0.32" stroke-width="1"/>
+      <line x1="200" y1="10" x2="200" y2="390" stroke="#22c55e" stroke-opacity="0.32" stroke-width="1"/>
+      <g id="radar-ticks"></g>
+      <g id="radar-labels"></g>
+      <g class="radar-sweep-group">
+        <path d="M 200 200 L 200 10 A 190 190 0 0 0 65.6 65.6 Z" fill="url(#radarSweepGrad)"/>
+        <line x1="200" y1="200" x2="200" y2="10" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <circle class="radar-blip-pulse" cx="140" cy="128" r="4" fill="#bbf7d0"/>
+      <circle class="radar-blip-pulse" cx="272" cy="154" r="3.5" fill="#86efac" style="animation-delay:0.8s"/>
+      <circle class="radar-blip-pulse" cx="235" cy="282" r="4" fill="#bbf7d0" style="animation-delay:1.5s"/>
+      <circle cx="200" cy="200" r="6" fill="#22c55e"/>
+    </svg>
+  </div>
+  <div id="radar-title">Actualisation des données en cours...</div>
+  <div id="radar-sub">Veuillez patienter...</div>
+  <div id="radar-ops-badge" class="radar-ops-badge" aria-live="polite"></div>
 </div>
 
 <!-- ===== MENU LATÉRAL GAUCHE (CONTIENT EXCLUSIVEMENT « ميديا ») ===== -->
@@ -1689,6 +2213,200 @@ body {
 <div id="pdf-temp-container"></div>
 
 <script>
+// ===== 1. GÉNÉRATION DES GRADUATIONS ET ÉTIQUETTES SVG (generateRadarTicks) =====
+(function generateRadarTicks() {
+  const ticksGroup = document.getElementById("radar-ticks");
+  const labelsGroup = document.getElementById("radar-labels");
+  if (!ticksGroup || !labelsGroup) return;
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const CX = 200;
+  const CY = 200;
+  const R_OUTER = 190;
+  const R_INNER = 176;
+  const R_MAJOR = 168;
+  const R_LABEL = 160;
+
+  for (let deg = 0; deg < 360; deg += 5) {
+    const rad = (deg - 90) * Math.PI / 180;
+    const isMajor = deg % 30 === 0;
+    const isLabel = deg % 10 === 0;
+    const innerR = isMajor ? R_MAJOR : R_INNER;
+
+    const line = document.createElementNS(SVG_NS, "line");
+    line.setAttribute("x1", (CX + Math.cos(rad) * R_OUTER).toFixed(2));
+    line.setAttribute("y1", (CY + Math.sin(rad) * R_OUTER).toFixed(2));
+    line.setAttribute("x2", (CX + Math.cos(rad) * innerR).toFixed(2));
+    line.setAttribute("y2", (CY + Math.sin(rad) * innerR).toFixed(2));
+    line.setAttribute("stroke", isMajor ? "#4ade80" : "#22c55e");
+    line.setAttribute("stroke-opacity", isMajor ? "0.95" : "0.5");
+    line.setAttribute("stroke-width", isMajor ? "2" : "1");
+    ticksGroup.appendChild(line);
+
+    if (isLabel) {
+      const text = document.createElementNS(SVG_NS, "text");
+      text.setAttribute("x", (CX + Math.cos(rad) * R_LABEL).toFixed(2));
+      text.setAttribute("y", (CY + Math.sin(rad) * R_LABEL).toFixed(2));
+      text.setAttribute("fill", "#86efac");
+      text.setAttribute("font-size", isMajor ? "10.5" : "8.5");
+      text.setAttribute("font-weight", isMajor ? "bold" : "normal");
+      text.setAttribute("font-family", "monospace");
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "central");
+      text.textContent = String(deg);
+      labelsGroup.appendChild(text);
+    }
+  }
+})();
+
+// ===== 2. GESTIONNAIRE CENTRALISÉ DU RADAR (RadarManager) =====
+const radarOverlay = document.getElementById("radar-overlay");
+const radarTitle = document.getElementById("radar-title");
+const radarSub = document.getElementById("radar-sub");
+const radarOpsBadge = document.getElementById("radar-ops-badge");
+let radarActive = false;
+
+const RADAR_HIDE_THRESHOLD = 80;
+
+const RadarManager = (() => {
+  let activeCount = 0;
+  const activeOps = new Map();
+  let seq = 0;
+  let globalProgress = 0;
+
+  function syncDom(title, sub) {
+    if (!radarOverlay) return;
+    if (activeCount > 0 && globalProgress < RADAR_HIDE_THRESHOLD) {
+      if (title !== undefined && radarTitle) radarTitle.textContent = title;
+      if (sub !== undefined && radarSub) radarSub.textContent = sub;
+      if (radarOpsBadge) {
+        if (activeCount > 1) {
+          radarOpsBadge.textContent = `${activeCount} opérations en cours`;
+          radarOpsBadge.classList.add("visible");
+        } else {
+          radarOpsBadge.textContent = "";
+          radarOpsBadge.classList.remove("visible");
+        }
+      }
+      radarOverlay.classList.add("active");
+      radarOverlay.setAttribute("aria-hidden", "false");
+      radarActive = true;
+      document.body.style.overflow = "hidden";
+    } else {
+      radarOverlay.classList.remove("active");
+      radarOverlay.setAttribute("aria-hidden", "true");
+      if (radarOpsBadge) {
+        radarOpsBadge.textContent = "";
+        radarOpsBadge.classList.remove("visible");
+      }
+      radarActive = false;
+      document.body.style.overflow = "";
+    }
+  }
+
+  function setProgress(pct, id) {
+    const val = Math.max(0, Math.min(100, Number(pct) || 0));
+    globalProgress = val;
+    if (typeof id === "number" && activeOps.has(id)) {
+      activeOps.get(id).progress = val;
+    }
+    if (val >= RADAR_HIDE_THRESHOLD) {
+      resetAll();
+      return;
+    }
+    const lastOp = activeCount > 0 ? [...activeOps.values()][activeOps.size - 1] : null;
+    syncDom(lastOp ? lastOp.title : undefined, lastOp ? lastOp.sub : undefined);
+  }
+
+  function start(title, sub, timeoutMs = 25000) {
+    globalProgress = 0;
+    const id = ++seq;
+    activeCount += 1;
+    const timer = timeoutMs > 0 ? setTimeout(() => end(id), timeoutMs) : null;
+    activeOps.set(id, { title, sub, timer, progress: 0 });
+    syncDom(title, sub);
+    return id;
+  }
+
+  function update(id, title, sub) {
+    if (!activeOps.has(id)) return;
+    const op = activeOps.get(id);
+    if (title !== undefined) op.title = title;
+    if (sub !== undefined) op.sub = sub;
+    syncDom(op.title, op.sub);
+  }
+
+  function end(id) {
+    if (!activeOps.has(id)) return;
+    const op = activeOps.get(id);
+    if (op.timer) clearTimeout(op.timer);
+    activeOps.delete(id);
+    activeCount = Math.max(0, activeOps.size);
+    const nextOp = activeCount > 0 ? [...activeOps.values()][activeOps.size - 1] : null;
+    syncDom(nextOp ? nextOp.title : undefined, nextOp ? nextOp.sub : undefined);
+  }
+
+  function resetAll() {
+    for (const op of activeOps.values()) {
+      if (op.timer) clearTimeout(op.timer);
+    }
+    activeOps.clear();
+    activeCount = 0;
+    syncDom();
+  }
+
+  async function run(title, sub, fn, timeoutMs = 25000) {
+    const opId = start(title, sub, timeoutMs);
+    try {
+      return await fn({
+        update: (t, s) => update(opId, t, s),
+        setProgress: (pct) => setProgress(pct, opId)
+      });
+    } finally {
+      end(opId);
+    }
+  }
+
+  function getCount() {
+    return activeCount;
+  }
+
+  return { start, update, end, resetAll, run, getCount, setProgress };
+})();
+
+function showRadar(title, sub) {
+  return RadarManager.start(title, sub);
+}
+function hideRadar(opId) {
+  if (typeof opId === "number") RadarManager.end(opId);
+  else RadarManager.resetAll();
+}
+function updateRadar(title, sub, opId) {
+  if (!radarActive) return;
+  if (typeof opId === "number") RadarManager.update(opId, title, sub);
+  else {
+    if (radarTitle && title !== undefined) radarTitle.textContent = title;
+    if (radarSub && sub !== undefined) radarSub.textContent = sub;
+  }
+}
+
+function showRadarNotice(message) {
+  const prev = document.querySelector(".radar-toast-notice");
+  if (prev) prev.remove();
+  const el = document.createElement("div");
+  el.className = "radar-toast-notice";
+  el.textContent = message;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4500);
+}
+
+window.addEventListener("error", () => {
+  RadarManager.resetAll();
+});
+window.addEventListener("unhandledrejection", () => {
+  RadarManager.resetAll();
+});
+
 // ===== CONFIGURATION GITHUB =====
 const GITHUB_CONFIG = {
     owner: "marocnetmail", repo: "125", branch: "main",
@@ -1937,20 +2655,23 @@ function showMenuProgress(label) {
   elements.menuProgressLabel.textContent = label || 'جاري التحديث...';
   elements.menuProgressBar.classList.add('active');
   elements.menuProgressFill.style.width = '8%';
+  RadarManager.setProgress(8);
   let pct = 8;
   progressTimer = setInterval(() => {
     if (pct < 92) {
-      pct += Math.max(1, Math.random() * 6);
+      pct += Math.max(2, Math.random() * 10);
       if (pct > 92) pct = 92;
       elements.menuProgressFill.style.width = pct + '%';
+      RadarManager.setProgress(pct);
     }
-  }, 220);
+  }, 180);
 }
 
 function finishMenuProgress() {
   if (!elements.menuProgressBar) return;
   if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
   elements.menuProgressFill.style.width = '100%';
+  RadarManager.setProgress(100);
   progressHideTimer = setTimeout(() => {
     elements.menuProgressBar.classList.remove('active');
     elements.menuProgressFill.style.width = '0%';
@@ -1984,6 +2705,7 @@ async function openMediaDirectoryView() {
   updateActiveFilterBanner();
   elements.paginationContainer.style.display = 'none';
 
+  const opId = showRadar('جاري مسح المصادر', 'دليل الميديا والصحف الوطنية');
   showMenuProgress('جاري تحميل دليل الميديا والإحصائيات...');
   try {
     await ensureBothDatasetsLoaded(false);
@@ -1992,6 +2714,7 @@ async function openMediaDirectoryView() {
     console.error('❌ Erreur chargement annuaire médias:', err);
     showError('تعذر تحميل إحصائيات الميديا من الملفات JSON.');
   } finally {
+    hideRadar(opId);
     finishMenuProgress();
   }
 }
@@ -2046,13 +2769,24 @@ function normalizeMediaKey(value) {
     .replace(/[\/#?].*$/, '').replace(/\s+/g, ' ');
 }
 
+function getArticleUrl(record) {
+  if (!record || typeof record !== 'object') return '';
+  const candidates = [record.url_final, record.url, record.URL, record.lien];
+  for (const c of candidates) {
+    if (typeof c === 'string' && c.trim() !== '') {
+      return c.trim();
+    }
+  }
+  return '';
+}
+
 function doesArticleMatchMediaDomain(article, targetDomain) {
   if (!article || !targetDomain) return false;
   const target = normalizeMediaKey(targetDomain);
   if (!target) return false;
   const candidates = [article.source_media, article.source, article.Source,
     article.media, article.media_name, article.nom_media,
-    article.url_final, article.url, article.URL].filter(Boolean);
+    getArticleUrl(article)].filter(Boolean);
   return candidates.some(value => {
     const raw = normalizeMediaKey(value);
     if (!raw) return false;
@@ -2067,7 +2801,7 @@ function doesArticleMatchMediaDomain(article, targetDomain) {
 function getDynamicMediaIdentity(record) {
   const raw = record && (record.source_media || record.Source || record.source ||
     record.media || record.media_name || record.nom_media || record.editeur || record.publisher);
-  const url = record && (record.url_final || record.url || record.URL || record.lien);
+  const url = getArticleUrl(record);
   let domain = '';
   if (url) {
     try { domain = new URL(/^https?:\/\//i.test(url) ? url : 'https://' + url).hostname.replace(/^www\./i, '').toLowerCase(); }
@@ -2288,6 +3022,7 @@ function renderMediaDirectory() {
 
 async function selectMediaSource(domain, name) {
   if (!domain) return;
+  const opId = showRadar('جاري مسح المصدر', name || domain);
   showMenuProgress('جاري عرض مقالات ' + (name || domain) + '...');
   try {
     const { fusionneeRaw, rejetesRaw } = await ensureBothDatasetsLoaded(false);
@@ -2314,6 +3049,7 @@ async function selectMediaSource(domain, name) {
     console.error('❌ Erreur filtrage par média:', err);
     showError('تعذر تحميل مقالات هذا المصدر.');
   } finally {
+    hideRadar(opId);
     finishMenuProgress();
   }
 }
@@ -2458,6 +3194,7 @@ function setupMenuSwitcher() {
 async function switchSource(sourceKey) {
   if (!DATA_SOURCES[sourceKey]) return;
   const targetSource = DATA_SOURCES[sourceKey];
+  const opId = showRadar('جاري مسح البيانات', targetSource.arabicLabel);
   showMenuProgress('جاري تحميل ' + targetSource.arabicLabel + '...');
   appState.activeSource = sourceKey;
   appState.activeView = 'articles';
@@ -2469,6 +3206,7 @@ async function switchSource(sourceKey) {
   try {
     await loadArticles(true, { preserveFilters: true, preservePage: false, silent: true });
   } finally {
+    hideRadar(opId);
     finishMenuProgress();
   }
 }
@@ -2628,6 +3366,7 @@ function setupEventListeners() {
   elements.lastBtn.addEventListener('click', () => goToPage(getTotalPages()));
   if (elements.downloadPdfBtn) elements.downloadPdfBtn.addEventListener('click', generatePDF);
   elements.refreshBtn.addEventListener('click', async () => {
+    const opId = showRadar('جاري المسح', 'تحديث جميع البيانات');
     showMenuProgress('جاري تحديث البيانات...');
     try {
       syncState.shaBySource[appState.activeSource] = null;
@@ -2640,6 +3379,7 @@ function setupEventListeners() {
         if (s) syncState.shaBySource[appState.activeSource] = s;
       } catch (_) {}
     } finally {
+      hideRadar(opId);
       finishMenuProgress();
     }
   });
@@ -2768,7 +3508,7 @@ function findMedia(article) {
     f = sources.find(s => s.name.toLowerCase() === String(src).toLowerCase());
     if (f) return f;
   }
-  const url = article.url_final || article.url || article.URL;
+  const url = getArticleUrl(article);
   if (url) {
     try {
       const host = normalizeDomain(new URL(url).hostname);
@@ -2793,7 +3533,7 @@ function getMediaLogo(article) {
   if (media && media.logo) logo = media.logo;
   else if (media && media.domain) logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(media.domain)}&sz=64`;
   else {
-    const url = article.url_final || article.url || article.URL;
+    const url = getArticleUrl(article);
     if (url) { try { logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(url).hostname)}&sz=64`; } catch (e) {} }
   }
   mediaLogoCache[key] = logo;
@@ -2834,7 +3574,7 @@ function getPdfUrl(article) {
       } catch (e) {}
     }
   }
-  const generalUrls = [article.url_final, article.url, article.URL];
+  const generalUrls = [getArticleUrl(article)];
   for (const candidate of generalUrls) {
     if (candidate && isPdfUrl(candidate)) {
       try {
@@ -3001,6 +3741,7 @@ async function loadArticles(forceRefresh = false, options = {}) {
   const savedEnd = appState.endDate;
   const savedPeriod = appState.activePeriod;
 
+  const opId = !silent ? RadarManager.start('Actualisation des données en cours...', sourceConfig.arabicLabel, 25000) : null;
   try {
     if (!silent) showLoading(true);
 
@@ -3027,6 +3768,7 @@ async function loadArticles(forceRefresh = false, options = {}) {
       computeMediaStatistics(datasetCache.fusionnee, datasetCache.rejetes);
     }
 
+    if (opId !== null) RadarManager.update(opId, 'Traitement des données en cours...', sourceConfig.arabicLabel);
     appState.articles = processArticleData(data, sourceConfig);
     appState.lastSync = new Date();
     updateSyncInfo();
@@ -3068,6 +3810,7 @@ async function loadArticles(forceRefresh = false, options = {}) {
       showError('تعذر تحميل المقالات من ' + sourceConfig.arabicLabel + '. يرجى المحاولة مرة أخرى.');
     }
   } finally {
+    if (opId !== null) RadarManager.end(opId);
     if (!silent) showLoading(false);
   }
 }
@@ -3113,12 +3856,13 @@ function processArticleData(articles, sourceConfig) {
   if (!Array.isArray(articles)) return [];
   const active = articles.filter(a => {
     if (!a || typeof a !== 'object') return false;
+    const resolvedUrl = getArticleUrl(a);
     if (sourceConfig && sourceConfig.isRejected) {
-      return !!(a.url_final || a.url || a.URL || a.titre || a.Titre || a.title);
+      return !!(resolvedUrl || a.titre || a.Titre || a.title);
     }
     const isActive = a.actif === true || a.actif === "TRUE" || a.actif === "true" ||
                      a.visible === true || a.visible === "TRUE" || a.visible === "true" || a.actif === undefined;
-    return isActive && !!(a.url_final || a.url || a.URL);
+    return isActive && !!resolvedUrl;
   });
   // ORDRE SOURCE : ne pas trier ici. Les articles conservent exactement
   // leur ordre d'apparition dans le tableau JSON GitHub.
@@ -3126,13 +3870,13 @@ function processArticleData(articles, sourceConfig) {
   for (const a of active) {
     const id = a.id || a.ID || a.Id;
     if (id) { if (seen.has(String(id))) continue; seen.add(String(id)); }
-    const url = a.url_final || a.url || a.URL || "";
+    const url = getArticleUrl(a);
     let source = a.source_media || a.Source || a.source || "مصدر غير معروف";
     if (!a.source_media && !a.Source && !a.source && url) { try { source = new URL(url).hostname.replace('www.',''); } catch (e) {} }
     const pdfUrl = getPdfUrl({
       pdf_url: a.pdf_url, url_pdf: a.url_pdf, fichier_pdf: a.fichier_pdf,
       document_url: a.document_url, url_document: a.url_document,
-      url_final: a.url_final, url: a.url, URL: a.URL
+      url_final: a.url_final || a.url || "", url: a.url || a.url_final || "", URL: a.URL
     });
     out.push({
       visible: true, id: id || null,
@@ -3269,7 +4013,7 @@ function computeWordCloud(rows) {
 function getRawMediaLabel(record) {
   const raw = record && (record.source_media || record.source || record.Source || record.media || record.media_name || record.nom_media);
   if (raw && String(raw).trim()) return String(raw).trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/$/,'');
-  const url = record && (record.url_final || record.url || record.URL || record.lien);
+  const url = getArticleUrl(record);
   if (url) { try { return new URL(url).hostname.replace(/^www\./i,''); } catch(e) {} }
   return 'مصدر غير معروف';
 }
@@ -3289,6 +4033,7 @@ async function renderWordCloudView() {
   container.classList.add('wordcloud-mode');
   container.classList.remove('state-message-mode');
   elements.paginationContainer.style.display = 'none';
+  const opId = showRadar('جاري تحليل الكلمات', 'سحابة الكلمات ومصادر الإعلام');
   container.innerHTML = '<div class="wordcloud-panel"><div class="wordcloud-loading">جاري تحليل الكلمات ومصادر الإعلام في ملفي JSON...</div></div>';
   try {
     const {fusionneeRaw,rejetesRaw} = await ensureBothDatasetsLoaded(false);
@@ -3398,6 +4143,8 @@ async function renderWordCloudView() {
   } catch (err) {
     console.error('Word cloud error:',err);
     container.innerHTML = `<div class="wordcloud-panel wordcloud-error">تعذر تحميل ملفي JSON لإنشاء سحابة الكلمات. ${escapeHtmlAttr(err.message || '')}</div>`;
+  } finally {
+    hideRadar(opId);
   }
 }
 
@@ -3493,6 +4240,14 @@ function escapeJsString(s) {
 
 function truncateTitle(t, m = 100) { return !t || t.length <= m ? t : t.substring(0, m) + '...'; }
 
+let articleFrameOpId = null;
+let articleFrameSafetyTimer = null;
+
+function clearArticleFrameRadar() {
+  if (articleFrameSafetyTimer) { clearTimeout(articleFrameSafetyTimer); articleFrameSafetyTimer = null; }
+  if (articleFrameOpId !== null) { RadarManager.end(articleFrameOpId); articleFrameOpId = null; }
+}
+
 function openArticleOverlay(a) {
   const targetUrl = (a && a.url && a.url !== '#') ? a.url : '';
   if (!targetUrl) {
@@ -3503,16 +4258,42 @@ function openArticleOverlay(a) {
     openPdfViewer(targetUrl, a.titre || 'PDF');
     return;
   }
+  clearArticleFrameRadar();
   elements.overlayArticleTitle.textContent = a.titre || 'المقال';
   const extLink = document.getElementById('overlay-external-link');
-  if (extLink) extLink.href = targetUrl;
-  elements.articleFrame.removeAttribute('sandbox');
-  elements.articleFrame.src = targetUrl;
+  if (extLink) {
+    extLink.href = targetUrl;
+    extLink.onclick = () => {
+      showRadarNotice("Ouverture dans un nouvel onglet (suivi de chargement non disponible).");
+    };
+  }
   elements.articleOverlay.style.display = 'block';
   document.body.style.overflow = 'hidden';
+
+  articleFrameOpId = RadarManager.start("Connexion au site en cours...", a.source || targetUrl, 12000);
+  articleFrameSafetyTimer = setTimeout(() => {
+    clearArticleFrameRadar();
+  }, 12000);
+
+  const onDone = () => {
+    elements.articleFrame.removeEventListener("load", onDone);
+    elements.articleFrame.removeEventListener("error", onErr);
+    clearArticleFrameRadar();
+  };
+  const onErr = () => {
+    elements.articleFrame.removeEventListener("load", onDone);
+    elements.articleFrame.removeEventListener("error", onErr);
+    clearArticleFrameRadar();
+    showRadarNotice("Impossible de vérifier le chargement de la page dans l'aperçu.");
+  };
+  elements.articleFrame.addEventListener("load", onDone, { once: true });
+  elements.articleFrame.addEventListener("error", onErr, { once: true });
+  elements.articleFrame.removeAttribute('sandbox');
+  elements.articleFrame.src = targetUrl;
 }
 
 function closeArticleOverlay() {
+  clearArticleFrameRadar();
   elements.articleOverlay.style.display = 'none';
   elements.articleFrame.src = '';
   document.body.style.overflow = '';
@@ -3651,6 +4432,7 @@ function closePdfViewer() {
 }
 
 async function loadPdfDocument(url) {
+  const opId = RadarManager.start("Chargement du document PDF...", pdfState.title || "PDF", 25000);
   try {
     pdfState.doc = await loadPdfDocWithFallbacks(url);
   } catch (err) {
@@ -3658,6 +4440,8 @@ async function loadPdfDocument(url) {
     elements.pdfProgress.style.display = 'none';
     useIframeFallback(url);
     return;
+  } finally {
+    RadarManager.end(opId);
   }
 
   try {
@@ -3778,6 +4562,7 @@ async function generatePDF() {
   const btn = elements.downloadPdfBtn;
   const originalHtml = btn ? btn.innerHTML : '';
   if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span><span>جاري التحميل...</span>'; }
+  const opId = showRadar('جاري تصدير PDF', `عدد المقالات: ${appState.filteredArticles.length}`);
 
   try {
     const container = document.createElement('div');
@@ -3818,6 +4603,7 @@ async function generatePDF() {
     console.error('Erreur génération PDF:', err);
     alert('تعذر إنشاء ملف PDF.');
   } finally {
+    hideRadar(opId);
     if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
   }
 }
