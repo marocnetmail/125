@@ -2266,14 +2266,17 @@ const radarSub = document.getElementById("radar-sub");
 const radarOpsBadge = document.getElementById("radar-ops-badge");
 let radarActive = false;
 
+const RADAR_HIDE_THRESHOLD = 80;
+
 const RadarManager = (() => {
   let activeCount = 0;
   const activeOps = new Map();
   let seq = 0;
+  let globalProgress = 0;
 
   function syncDom(title, sub) {
     if (!radarOverlay) return;
-    if (activeCount > 0) {
+    if (activeCount > 0 && globalProgress < RADAR_HIDE_THRESHOLD) {
       if (title !== undefined && radarTitle) radarTitle.textContent = title;
       if (sub !== undefined && radarSub) radarSub.textContent = sub;
       if (radarOpsBadge) {
@@ -2301,11 +2304,26 @@ const RadarManager = (() => {
     }
   }
 
+  function setProgress(pct, id) {
+    const val = Math.max(0, Math.min(100, Number(pct) || 0));
+    globalProgress = val;
+    if (typeof id === "number" && activeOps.has(id)) {
+      activeOps.get(id).progress = val;
+    }
+    if (val >= RADAR_HIDE_THRESHOLD) {
+      resetAll();
+      return;
+    }
+    const lastOp = activeCount > 0 ? [...activeOps.values()][activeOps.size - 1] : null;
+    syncDom(lastOp ? lastOp.title : undefined, lastOp ? lastOp.sub : undefined);
+  }
+
   function start(title, sub, timeoutMs = 25000) {
+    globalProgress = 0;
     const id = ++seq;
     activeCount += 1;
     const timer = timeoutMs > 0 ? setTimeout(() => end(id), timeoutMs) : null;
-    activeOps.set(id, { title, sub, timer });
+    activeOps.set(id, { title, sub, timer, progress: 0 });
     syncDom(title, sub);
     return id;
   }
@@ -2341,7 +2359,8 @@ const RadarManager = (() => {
     const opId = start(title, sub, timeoutMs);
     try {
       return await fn({
-        update: (t, s) => update(opId, t, s)
+        update: (t, s) => update(opId, t, s),
+        setProgress: (pct) => setProgress(pct, opId)
       });
     } finally {
       end(opId);
@@ -2352,7 +2371,7 @@ const RadarManager = (() => {
     return activeCount;
   }
 
-  return { start, update, end, resetAll, run, getCount };
+  return { start, update, end, resetAll, run, getCount, setProgress };
 })();
 
 function showRadar(title, sub) {
@@ -2636,20 +2655,23 @@ function showMenuProgress(label) {
   elements.menuProgressLabel.textContent = label || 'جاري التحديث...';
   elements.menuProgressBar.classList.add('active');
   elements.menuProgressFill.style.width = '8%';
+  RadarManager.setProgress(8);
   let pct = 8;
   progressTimer = setInterval(() => {
     if (pct < 92) {
-      pct += Math.max(1, Math.random() * 6);
+      pct += Math.max(2, Math.random() * 10);
       if (pct > 92) pct = 92;
       elements.menuProgressFill.style.width = pct + '%';
+      RadarManager.setProgress(pct);
     }
-  }, 220);
+  }, 180);
 }
 
 function finishMenuProgress() {
   if (!elements.menuProgressBar) return;
   if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
   elements.menuProgressFill.style.width = '100%';
+  RadarManager.setProgress(100);
   progressHideTimer = setTimeout(() => {
     elements.menuProgressBar.classList.remove('active');
     elements.menuProgressFill.style.width = '0%';
