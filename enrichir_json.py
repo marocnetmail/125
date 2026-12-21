@@ -25,12 +25,20 @@ import hashlib
 import json
 import os
 import shutil
+import sys
 import time
 
 from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
+
+# Sortie immédiate dans les journaux GitHub Actions.
+try:
+    sys.stdout.reconfigure(line_buffering=True, write_through=True)
+    sys.stderr.reconfigure(line_buffering=True, write_through=True)
+except (AttributeError, OSError):
+    pass
 
 
 # ============================================================
@@ -187,34 +195,40 @@ def requete_get(url, stream=False):
 # ============================================================
 
 def article_a_traiter(article, mode_rejetes=False):
-    """Filtre les articles AVANT toute requête réseau."""
+    """Détermine les champs manquants avant toute requête réseau.
+
+    Pour data_rejetes, une URL GMS manquante reste prioritaire même si
+    l'article possède déjà une image ou porte deja le marqueur traite=oui.
+    Le marqueur traite ne bloque que la reprise de l'extraction d'image.
+    """
     if not isinstance(article, dict):
         return False
 
-    # DATA_REJETES : ne reprendre ni les articles déjà traités,
-    # ni ceux qui possèdent déjà une image.
+    url_originale = article.get("url")
+    url_finale = article.get("url_final")
+    url_finale_manquante = champ_absent(article, "url_final")
+    image_manquante = champ_absent(article, "img_url")
+
     if mode_rejetes:
-        deja_traite = str(article.get("traite", "")).strip().lower() == "oui"
-        if deja_traite:
-            return False
+        # Ne jamais laisser le marqueur traite empêcher la résolution
+        # d'une URL GMS encore absente.
+        if url_finale_manquante and est_url_suivi(url_originale):
+            return True
 
-        if not champ_absent(article, "img_url"):
-            return False
-
-        # Une URL finale valide est prioritaire. Sinon, l'URL d'origine
-        # peut être utilisée ou résolue si c'est une URL de suivi GMS.
-        return (
-            est_url_valide(article.get("url_final"))
-            or est_url_valide(article.get("url"))
+        deja_traite = (
+            str(article.get("traite", "")).strip().lower() == "oui"
         )
 
-    # DATA_FUSIONNEE : ne traiter que les champs réellement manquants.
-    url_finale = article.get("url_final")
-    url_originale = article.get("url")
+        # Le marqueur traite évite seulement de répéter l'extraction image.
+        if image_manquante and not deja_traite:
+            return (
+                est_url_valide(url_finale)
+                or est_url_valide(url_originale)
+            )
 
-    image_manquante = champ_absent(article, "img_url")
-    url_finale_manquante = champ_absent(article, "url_final")
+        return False
 
+    # Fichier fusionné : traiter indépendamment URL finale et image.
     if image_manquante and (
         est_url_valide(url_finale) or est_url_valide(url_originale)
     ):
@@ -758,6 +772,7 @@ def enrichir_fichier(fichier, mode_rejetes=False):
     print(f"Total dans le JSON   : {len(articles)}")
     print(f"Articles candidats   : {len(candidats)}")
     print(f"Articles ignorés     : {ignores}")
+    print("INFO : seuls les candidats déclenchent des requêtes HTTP.")
     if mode_rejetes:
         deja_marques = sum(
             1 for a in articles
@@ -800,7 +815,7 @@ def enrichir_fichier(fichier, mode_rejetes=False):
 
     for index, article in enumerate(candidats, start=1):
         identifiant = article.get("id", "sans_id") if isinstance(article, dict) else "invalide"
-        print(f"\nTRAITEMENT {index}/{len(candidats)} | ID : {identifiant}")
+        print(f"\nTRAITEMENT {index}/{len(candidats)} | ID : {identifiant}", flush=True)
 
         try:
             resultat = traiter_article(article, mode_rejetes=mode_rejetes)
@@ -843,6 +858,7 @@ def enrichir_fichier(fichier, mode_rejetes=False):
     print(f"Total articles       : {len(articles)}")
     print(f"Articles traités     : {len(candidats)}")
     print(f"Articles ignorés     : {ignores}")
+    print("INFO : seuls les candidats déclenchent des requêtes HTTP.")
 
     print(
         f"URL finales ajoutées : "
@@ -864,6 +880,10 @@ def enrichir_fichier(fichier, mode_rejetes=False):
 # ============================================================
 
 def main():
+
+    print("[DÉMARRAGE] Script enrichir_json.py chargé.", flush=True)
+    print(f"[DOSSIER] {BASE_DIR}", flush=True)
+    print(f"[PYTHON] {sys.version.split()[0]}", flush=True)
 
     parser = argparse.ArgumentParser(
         description=(
