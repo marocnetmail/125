@@ -1005,7 +1005,9 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczUGS9BAUAODTsNMlj_BbWPwb93h46ZhBupCcf6r6BF_2Sjvk5DfrrJRWW81PfxjrKEdLKI2DfdulMhFMxqTjvpHhxUfEFM3h8j9ltJVucwoRNLjdJOsAmZbvNh8qtdIrXY1Xf671mUz9ZxAYhEqZ5u-rIYNA_ToOBgGruNrATuKhewnqCfOgISZN8RnXD60p8i1OvJeYC3su_c0g8OExl9oGRlr2K2OpX_Xx8BcAAP__pxpHdg",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://ledesk.ma/enoff/al-omrane-veut-encadrer-ses-projets-du-haut-standing/",
+        "img_url": "https://ledesk.ma/wp-content/uploads/2025/05/Projet-oasis-City-1024x641.jpg"
     },
     {
         "ID": "20261211113636015",
@@ -1359,7 +1361,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://hadat.ma/politice/36093/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://hadat.ma/wp-content/uploads/2026/12/images-5-300x200.jpg"
     },
     {
         "ID": "20261209170031030",
@@ -1422,7 +1425,8 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "https://industries.ma/a-casablanca-les-maires-francophones-face-au-defi-de-linformalite-urbaine/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://industries.ma/wp-content/uploads/2026/12/Photo-eclaircie-textes-arabes-et-francais.jpg"
     },
     {
         "ID": "20261209170033035",
@@ -1447,7 +1451,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://hadat.ma/politice/36093/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://hadat.ma/wp-content/uploads/2026/12/images-5-300x200.jpg"
     },
     {
         "ID": "20261209170033037",
@@ -1510,7 +1515,8 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "https://industries.ma/a-casablanca-les-maires-francophones-face-au-defi-de-linformalite-urbaine/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://industries.ma/wp-content/uploads/2026/12/Photo-eclaircie-textes-arabes-et-francais.jpg"
     },
     {
         "ID": "20261209170031084",
@@ -1547,7 +1553,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://alaan.ma/?p=93718",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261209170031090",
@@ -1623,7 +1630,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://alaan.ma/?p=93718",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261209170033109",
@@ -1968,7 +1976,9 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczsttxCAQANBq8A1rGD62DxxyoY9hGXZRwI7An_ajpIAnveS12Whir5bNLVZZbaaPt-DAOopuiZQsqRQTgLFZW51WNm4qPkfanGIAzVYnMGBeROsarcqZbTbCwPM887uNm0utPL-ONlX_Oc-fIfSXwCAwVE48vudGAgMCOoFBocAAi8DQjj2x7FenKivJehQ5ri7r1SPtZTSWgzvJzncZzJJ3iYB_cOqeUqmtU-RzEQbejUr9D9wefwMAAP__RHVJ7g",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://ledesk.ma/2026/12/07/monde-rural-la-loi-sur-lurbanisme-sera-revisee-en-2027/",
+        "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2025/03/DSCF0389.jpg"
     },
     {
         "ID": "20261208173854066",
@@ -2096,7 +2106,8 @@
         "Langue": "AR",
         "Sentiment": "Positif",
         "URL": "https://sadatanja.com/715/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://sadatanja.com/wp-content/uploads/2026/12/IMG_5702.jpeg"
     },
     {
         "ID": "20261208173854076",
@@ -2308,7 +2319,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://rissala24.info/?p=239403",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://rissala24.info/wp-content/uploads/2026/12/bouznika.jpg"
     },
     {
         "ID": "20261207170000085",
@@ -2345,7 +2357,8 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwcjUFrhDAQRn9NclzMzDgZDzksLEJpe257TJy4CpEta1bpvy96_b7HexqQumhzcL5jZpCmsVNwopw8MEGXM3M7UOsQNQF71Ea9nYMb3ehABIgQ2pFAIXkk6UBYo3pDzb7vl_uybnkuJV-Gx2JLmGr9XQ1eDfQG-oP4e7zqK53_scQ6TAb7zeBt-7h-w-fPl7y_GeBq8Iay2meIOpflGVOuR-W-xLmc9i3AfwAAAP__TpU84w",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://www.youtube.com/watch?v=vLAX2MYW8KI&t=38s"
     },
     {
         "ID": "20261207170000190",
@@ -2628,7 +2641,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://journal24.ma/2026/12/02/%D8%A8%D9%84%D9%81%D9%82%D9%8A%D9%87-%D9%8A%D8%B3%D8%AA%D8%B9%D8%B1%D8%B6-%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%87-%D9%81%D9%8A-%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D9%88/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://journal24.ma/wp-content/uploads/2026/12/belfqih.jpg"
     },
     {
         "ID": "20261203172003104",
@@ -2653,7 +2667,9 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczLFywyAMANCvgTEHkmxgYOjCf2CQE93JcRpo_Pu9dn_3ekZK1XL2Ia3oIzmyj0xIW6eAEbjFhItvbfE1OQRH1Hu0krfkmfbqOq11xZY2WltCXCKHsAOBIXdd1-1-jA-LKt_aeVjNjzlfw-CXgWKgKI_Bzyms8tzPP2KgvE6VKd8_bKBAjM4nA8W-c-2ix7tuPIMhdz-q6H_6yfAbAAD__69oO2k",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://lessentielinfo.com/politique/288019/",
+        "img_url": "https://api.lessentielinfo.com/media/uploads/da1daade-ca51-40ac-bcd6-6d5af27f12e2/131ed051-0868-4f84-a170-4096b2ae3434.webp"
     },
     {
         "ID": "20261203172003106",
@@ -2730,7 +2746,9 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczjF2hCAQANDTYMc-hRGloEjjPQZmcHkB3AWyXj8vKX_3yWmwOLFbNmv0ssMM09NFDcqQt1H7aCBaY_dtobCuiw4QA0_JebswRJwJDBodrAcTrNbrztsWFSgB833fj7P0D6ec-RGuMmX3HOPVhf4S6hDqyEzcvx8FhToIB_5JqCPWRPyWfeBZWRZKb0nsr0YsM8ucxrgaZlmvRrJxxDRk5y5fGWuX9NM81tQLC3VMzSGlXBp6HpuA-SyY8v_l49RvAAAA___ns1HG",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://ledesk.ma/datadesk/fnideq-stagne-mdiq-deborde-le-littoral-nord-refait-ses-plans-durbanisme/",
+        "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2026/12/Datadesk-Littoral-Nord-VF.jpg"
     },
     {
         "ID": "20261203172003112",
@@ -2806,7 +2824,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://nichan.ma/378686/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://nichan.ma/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-07.43.38.jpeg"
     },
     {
         "ID": "20261202194046115",
@@ -3024,7 +3043,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://alaan.ma/?p=93448",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261202165755296",
@@ -3128,7 +3148,9 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczMFtxSAMANBp4BiBIeH7wKEX9jDG_j8StFGIko5fqQu8lkNEspJ9ws3HdQNnP1mBQ4DV4VYFNSjqCqKJKjKzRrJ7buRfNSBQY3SQGmuKEDcmQfXM1UT3PM_yHvOWvXdZ-GfYnj_XdUwTvgwUA0V-j1PmvO5lkIHyLc80UPyaEr4MFHtmansfJ1W5konuPWjv_9Kd4S8AAP__I0I5MQ",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://expresstv.ma/news/157798/",
+        "img_url": "https://expresstv.ma/wp-content/uploads/2026/11/IMG-20261130-WA0415-1024x682-1.jpg"
     },
     {
         "ID": "20261201172019318",
@@ -3344,7 +3366,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://alaan.ma/?p=93195",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261129174501146",
@@ -3600,7 +3623,8 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "https://industries.ma/el-jadida-samir-belfkih-et-fatima-saadi-inaugurent-la-20%E1%B5%89-edition-du-salon-international-du-batiment/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://industries.ma/wp-content/uploads/2026/11/large_33b5237f_1644_4f43_8054_40fc61078a14_85c94dcc24.jpeg"
     },
     {
         "ID": "20261126170605157",
@@ -3651,7 +3675,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://www.hibazoom.com/article-219212/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://www.hibazoom.com/wp-content/uploads/2026/11/belaf9Eh.jpg"
     },
     {
         "ID": "20261126170605161",
@@ -3663,7 +3688,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://lemaroc35.ma/139107",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://lemaroc35.ma/wp-content/uploads/2026/11/img-20261125-wa0023.webp"
     },
     {
         "ID": "20261126170605162",
@@ -3868,7 +3894,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://assafir24.ma/219306/",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://assafir24.ma/wp-content/uploads/2026/11/images.jpg"
     },
     {
         "ID": "20261126170605444",
@@ -4382,7 +4409,9 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczrFywyAMANCvwZtyIHAIA0MX_4ewhE0PbB8hST-_1-5veBytCzRJND7MJni8-2mPvObZJpuNTtomFq-NNh6RAj_cTGYqMaPHhwTLyKJNtkKY54RG5zWk8HDK6c_nc9va8y2lVrmtZ5tq3Me4nsp-KVwULn9i3alWOTa5NVK4bJ0OBqnwTVyY4HXA1c-tU2sC1FIZRV4_wAIIrfEOLFzkCfQClrfU87qkyTFgSO9lnL1QBYv34J3CZeqRuNTWKcnwyumtUan_t3fE3wAAAP__KDNWtQ",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://www.challenge.ma/grand-el-jadida-un-programme-ambitieux-de-2-mmdh-dedies-au-developpement-territorial-326974/",
+        "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/El-Jadida.jpeg"
     },
     {
         "ID": "20261120175426568",
@@ -4803,7 +4832,9 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwszkFuhCAUgOHT4I4JPFBgwaIb7_GAp5IBnAjV6zdtuv2TP_mSV9rhRF4aNwtQxtnp8M5qG4WR2xZmcpIWCkAaZUrLLBSqKXu5kVOWtInR2iCFnUMIxhGmRRo0jmnxPM9rr_2mXAq94lmn4o8xPp2pLwYrg7VQov5-VWSwUotnG7l9M1g_17lfWCvx-_ftvGPrPOR0tv8QqGzvfPCKuY1MbfBC8SBskXgiDgIsg3W6PKZc6oWBhmFa7BVz-aPcHn4CAAD__-wIUVk",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://ledesk.ma/encontinu/programme-villes-sans-bidonvilles-belfkih-maintient-lecheance-de-2028/",
+        "img_url": "https://ledesk.ma/wp-content/uploads/2026/11/belfkih_1_020225_recadre.jpg"
     },
     {
         "ID": "20261118174317206",
@@ -4853,7 +4884,9 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczEFOxSAQANDTwLKBATqwYOGGewAz_k8CthZsPb6JF3gUjQ1ZctQYnAKDwct39FzDvjtDwKQKoiuWdHFIlchna2SL-pOD8WyxVu-LVt6VUjBwpl1jxiCsep5ne415c-udt3oM2eN7rXMK8yEgCUj8e14857q3kQWkL36mgHQeva32_cMCkna7ckpAklfM1Pq4cuGFwqrXyK3_q3eEvwAAAP__pCQ8ww",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://expresstv.ma/news/politique/156050/",
+        "img_url": "https://expresstv.ma/wp-content/uploads/2026/11/IMG_86beea35-29dc-466e-9290-bf4af1d1c56b.jpg"
     },
     {
         "ID": "20261118174317210",
@@ -4928,7 +4961,9 @@
         "Langue": "FR",
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwczjGSpSAQANDTYIYFjQoEBJtwjwZaP7WAvwT1-lMzyYtfcmqxOJGT2q4ClLZm-jgLxhCmFJSATWy7CFLuCsSKv4CaspM7WWVo0TEaE6QwawhBW8K0SY3askW87zsftT-US6E5nnUq7jPGtzP1j4Fn4Asl6v_nigw8tXi2kdvNwGNOxPHm5TyoUhs8YsdQsEXkEb-DuFpWnqjzfoeH2shn6zxdiHzgngsWGlxsDPx0OUy51AsDDc0WcVTM5S_zOPgJAAD__4qsUHg",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://ledesk.ma/encontinu/aide-au-logement-casablanca-capte-345-des-subventions-draa-tafilalet-06/",
+        "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2025/08/L1100375.jpg"
     },
     {
         "ID": "20261118174317216",
@@ -5041,7 +5076,9 @@
         "Langue": "AR",
         "Sentiment": "Positif",
         "URL": "http://email.mg.gmsveille.com/c/eJxkkNGugyAMhp8G71wAC5QLLjgxvkfVOk0w52Qz8_VPrNlispsv_ORrKR1TA5EqTiZEQAgem2pODh0503Ow_UQDY8Co0XkNk55Yw1gtyTpPAw0YB2DtXePJwBhQ94HBGtAK9L7vt_v6fPFSCt-G37Uqad62v6dqsrKdst1h9EvZaeT5EI7bFlVG1UaFIDRCK8zCUL8Dqh8jBV0tIV7q4ml5IYoVzub1O5wuqtwI20vDcJ6_1fPVfBknf9TPtMf3qkeicSnrg3reggJ9X2kpsoZXsv8BAAD__w4CXYw",
-        "Actif": true
+        "Actif": true,
+        "url_final": "https://www.bilwadeh.com/%D8%A8%D9%84%D9%81%D9%82%D9%8A%D9%87-%D9%8A%D8%B1%D8%AF-%D8%B9%D9%84%D9%89-%D9%86%D9%88%D8%A7%D8%A8-%D8%A7%D9%84%D8%A3%D8%AD%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D9%81%D9%8A/",
+        "img_url": "https://www.bilwadeh.com/wp-content/uploads/2026/11/399d8f38-68b2-47d0-a0ba-8cb527f3af79.jpeg"
     },
     {
         "ID": "20261116080231221",
