@@ -1,5 +1,17 @@
 [
   {
+    "ID": 20261222082616000,
+    "Date/Heure": "2026-12-22 08:26:00",
+    "Source": "GMS Veille",
+    "Titre": "Pouvoir d’achat : Fatima Ezzahra El Mansouri déroule son plan pour le pouvoir d’achat",
+    "Thème": "Habitat",
+    "Mots-clés": "Pouvoir, d’achat, Fatima",
+    "Langue": "FR",
+    "Sentiment": "Positif",
+    "URL": "http://email.mg.gmsveille.com/c/eJxUzrFqwzAQANCvkccgnxzfadBQCIIWSkOh0HY7606JioyDZdL07wvZMr_lSXCD505Djx49oEfszqH3RErZ9Rkyikvo7GgTkZDlbJ3tSkgj5hF7QNLJ84DTfs9u8MgoeRBiM9jT3K5aatVdWuauhvO2XZpxTwaigfigBmLblpVPaiDmUrUZiGBhNBB7MBCPvKQbLsDL4fld20_RNsu33KYDHV__xt_Pl7ePL0m0u0ju1sBS6rzypBveI1zqPXEN8B8AAP__Pb9KUQ",
+    "Actif": true
+  },
+  {
     "ID": "20261221193350001",
     "Date/Heure": "2026-12-21 19:33:00",
     "Source": "GMS Veille",
@@ -45,6 +57,18 @@
     "Langue": "FR",
     "Sentiment": "Neutre",
     "URL": "http://email.mg.gmsveille.com/c/eJxkzr1uwyAQAOCnOY-WOQiHB4YoLYn6q0ptMx8BHCugRDayqz59pa7Zv-ELVqqem2gF9WSM0FI0Zys3PghDnlGY0JMyMgllvJInGZD7vhktSUa5icqbpDtBhIo7ioRaex8SMqhuXdd2KPMSx5xje7qWJttzrbcZ5BbQAbo7Aejmep14iIAujTnOgA471IBOIKAz6fv1-VK-Xo7T9vBzSMvD8LvbxU-F_uNinjS_7Y_vj_va3kJqJsthzGViHyuB6obCY_6PLBb_AgAA__9dYUwC",
+    "Actif": true
+  },
+  {
+    "ID": 20261221193350000,
+    "Date/Heure": "2026-12-21 19:33:00",
+    "Source": "GMS Veille",
+    "Titre": "2,2 milliards de dirhams pour transformer le visage de la capitale économique",
+    "Thème": "Général",
+    "Mots-clés": "milliards, dirhams, transformer",
+    "Langue": "FR",
+    "Sentiment": "Neutre",
+    "URL": "http://email.mg.gmsveille.com/c/eJxkzrFOhjAQAOCnOUZSrtcWhg6_MdU4GKMmxvGgVyCUQAAh-vQmru7f8EWvqeFCfOUaV9eV1VUx-M4kJOnQOtNGjoyNIaZONHWEJmExeqcZtRFq62RV5RwSKycOrW3bmJCB1HVdZT_vp4w5S9ktc5H9cBzrDvoGGADDPwEY9mPZuBfAkMYsO2BAhRYwVAgYztvT4_Pr-_C23H2Tkq-Xz-ujvz9lvfRyTg9m-pmUauq6XGMqNs9xzPPGrRwOSPUzj_kvcnr8DQAA__8KSE0f",
     "Actif": true
   },
   {
@@ -5493,30 +5517,6 @@
     "Langue": "FR",
     "Sentiment": "Neutre",
     "URL": "http://email.mg.gmsveille.com/c/eJwczT2uhCAQAODTQIfRYQApKF7DPUZ-VhIQg-56_ZfYf8kXnURLPLnFWDRaWtR8d1ollXUINKuYg4wzSLssmtBIm2lVvDgMxhqDuK5JGalj3MAk2CRA3qxMiuH8PM_0adcvlVrTFHrj1e33fV5M_jHwDPwOWI7cp0YMfKPRAwN_0U6DxEmjXIK-4qx0iEjfux-9lSReR-Vg4PlwFEttg7Z0G4bzp1Gpb_Vz8B8AAP__jd5Edg",
-    "Actif": true
-  },
-  {
-    "ID": 20261222082616000,
-    "Date/Heure": "2026-12-22 08:26:00",
-    "Source": "GMS Veille",
-    "Titre": "Pouvoir d’achat : Fatima Ezzahra El Mansouri déroule son plan pour le pouvoir d’achat",
-    "Thème": "Habitat",
-    "Mots-clés": "Pouvoir, d’achat, Fatima",
-    "Langue": "FR",
-    "Sentiment": "Positif",
-    "URL": "http://email.mg.gmsveille.com/c/eJxUzrFqwzAQANCvkccgnxzfadBQCIIWSkOh0HY7606JioyDZdL07wvZMr_lSXCD505Djx49oEfszqH3RErZ9Rkyikvo7GgTkZDlbJ3tSkgj5hF7QNLJ84DTfs9u8MgoeRBiM9jT3K5aatVdWuauhvO2XZpxTwaigfigBmLblpVPaiDmUrUZiGBhNBB7MBCPvKQbLsDL4fld20_RNsu33KYDHV__xt_Pl7ePL0m0u0ju1sBS6rzypBveI1zqPXEN8B8AAP__Pb9KUQ",
-    "Actif": true
-  },
-  {
-    "ID": 20261221193350000,
-    "Date/Heure": "2026-12-21 19:33:00",
-    "Source": "GMS Veille",
-    "Titre": "2,2 milliards de dirhams pour transformer le visage de la capitale économique",
-    "Thème": "Général",
-    "Mots-clés": "milliards, dirhams, transformer",
-    "Langue": "FR",
-    "Sentiment": "Neutre",
-    "URL": "http://email.mg.gmsveille.com/c/eJxkzrFOhjAQAOCnOUZSrtcWhg6_MdU4GKMmxvGgVyCUQAAh-vQmru7f8EWvqeFCfOUaV9eV1VUx-M4kJOnQOtNGjoyNIaZONHWEJmExeqcZtRFq62RV5RwSKycOrW3bmJCB1HVdZT_vp4w5S9ktc5H9cBzrDvoGGADDPwEY9mPZuBfAkMYsO2BAhRYwVAgYztvT4_Pr-_C23H2Tkq-Xz-ujvz9lvfRyTg9m-pmUauq6XGMqNs9xzPPGrRwOSPUzj_kvcnr8DQAA__8KSE0f",
     "Actif": true
   }
 ]
