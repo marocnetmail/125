@@ -2358,7 +2358,8 @@
         "Sentiment": "Neutre",
         "URL": "http://email.mg.gmsveille.com/c/eJwcjUFrhDAQRn9NclzMzDgZDzksLEJpe257TJy4CpEta1bpvy96_b7HexqQumhzcL5jZpCmsVNwopw8MEGXM3M7UOsQNQF71Ea9nYMb3ehABIgQ2pFAIXkk6UBYo3pDzb7vl_uybnkuJV-Gx2JLmGr9XQ1eDfQG-oP4e7zqK53_scQ6TAb7zeBt-7h-w-fPl7y_GeBq8Iay2meIOpflGVOuR-W-xLmc9i3AfwAAAP__TpU84w",
         "Actif": true,
-        "url_final": "https://www.youtube.com/watch?v=vLAX2MYW8KI&t=38s"
+        "url_final": "https://www.youtube.com/watch?v=vLAX2MYW8KI&t=38s",
+        "img_url": "https://i.ytimg.com/vi/vLAX2MYW8KI/hq720.jpg?sqp=-oaymwEoCMAEENAFSFryq4qpAxoIARUAAIhC0AEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLCVacwtMGXFLrXk79bG1YK9JEFNbg"
     },
     {
         "ID": "20261207170000190",
@@ -5145,7 +5146,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://alaan.ma/?p=92526",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261115173225226",
@@ -5208,7 +5210,8 @@
         "Langue": "AR",
         "Sentiment": "Neutre",
         "URL": "https://alaan.ma/?p=92529",
-        "Actif": true
+        "Actif": true,
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261113170538227",
@@ -11037,7 +11040,7 @@
         "URL": "http://email.mg.gmsveille.com/c/eJwcjUFrhDAQRn9NclzMzDgZDzksLEJpe257TJy4CpEta1bpvy96_b7HexqQumhzcL5jZpCmsVNwopw8MEGXM3M7UOsQNQF71Ea9nYMb3ehABIgQ2pFAIXkk6UBYo3pDzb7vl_uybnkuJV-Gx2JLmGr9XQ1eDfQG-oP4e7zqK53_scQ6TAb7zeBt-7h-w-fPl7y_GeBq8Iay2meIOpflGVOuR-W-xLmc9i3AfwAAAP__TpU84w",
         "Actif": true,
         "url_final": "https://www.youtube.com/watch?v=vLAX2MYW8KI&t=38s",
-        "img_url": "",
+        "img_url": "https://i.ytimg.com/vi/vLAX2MYW8KI/hq720.jpg?sqp=-oaymwEoCMAEENAFSFryq4qpAxoIARUAAIhC0AEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLCVacwtMGXFLrXk79bG1YK9JEFNbg",
         "image_brute": "",
         "source_media": "email.mg.gmsveille.com"
     },
