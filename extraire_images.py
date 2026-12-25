@@ -1,28 +1,57 @@
+
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import hashlib
+
+"""
+SMART PRESS MEDIA
+EXTRACTION DES IMAGES PRINCIPALES - GITHUB ACTIONS
+
+SOURCE :
+    data/data_fusionnee.json
+
+IMAGES :
+    images/
+
+SORTIE :
+    data/data_fusionnee.json
+
+EXTRACTION :
+    1. Open Graph
+    2. Twitter
+    3. link_rel image_src
+    4. Images HTML avec calcul du score
+    5. Première page PDF en JPG
+
+GESTION GMS :
+    - HTTP 403 : traite = "error"
+    - Un article error n'est jamais retraité.
+    - Un article oui n'est jamais retraité.
+    - Une erreur réseau temporaire reste réessayable.
+    - Une URL GMS déjà résolue n'est pas résolue à nouveau.
+
+SAUVEGARDE :
+    - JSON atomique après chaque article.
+    - Conservation des données existantes.
+"""
+
 import json
 import re
 import time
-
-from io import BytesIO
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
+from io import BytesIO
 
 import requests
 from bs4 import BeautifulSoup
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 import fitz
 
 
-# ============================================================
+# ==================================================
 # CONFIGURATION
-# ============================================================
+# ==================================================
 
-FICHIERS_JSON = [
-    Path("data/data_fusionnee.json"),
-    Path("data/data_rejetes.json"),
-]
+FICHIER_JSON = Path("data/data_fusionnee.json")
 
 DOSSIER_IMAGES = Path("images")
 
@@ -31,23 +60,10 @@ GITHUB_RAW = (
     "marocnetmail/125/main/images/"
 )
 
-# Champ dans lequel enregistrer l'URL de l'image téléchargée.
-# Pour conserver le format utilisé par Smart Press Media :
-CHAMP_IMAGE_SORTIE = "img_url"
-
-# Champs qui indiquent qu'une image finale existe déjà.
-# Si l'un de ces champs est renseigné, l'article est ignoré.
-CHAMPS_IMAGE_EXISTANTS = (
-    "img_url",
-    "image_url",
-)
-
 TAILLE_MIN = {
     "LARGEUR": 200,
-    "HAUTEUR": 200,
+    "HAUTEUR": 200
 }
-
-TAILLE_MAX_PDF = 25 * 1024 * 1024
 
 MOTS_EXCLUS = [
     "icon",
@@ -58,101 +74,202 @@ MOTS_EXCLUS = [
     "spacer",
     "pixel",
     "banner",
-    "background",
+    "background"
 ]
 
 TIMEOUT = 30
-PAUSE_ENTRE_ARTICLES = 0.2
-SAUVEGARDE_INTERVALLE = 50
+
+PAUSE = 0.2
+
+GMS_DOMAINES = {
+    "email.mg.gmsveille.com",
+    "mg.gmsveille.com"
+}
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0 Safari/537.36"
     ),
     "Accept": (
-        "text/html,application/xhtml+xml,application/xml,"
-        "image/avif,image/webp,image/apng,*/*;q=0.8"
+        "text/html,application/xhtml+xml,"
+        "application/pdf,image/avif,image/webp,*/*"
     ),
+    "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8"
 }
 
 DOSSIER_IMAGES.mkdir(
     parents=True,
-    exist_ok=True,
+    exist_ok=True
 )
 
 
-# ============================================================
-# STATISTIQUES
-# ============================================================
-
-def nouvelles_statistiques():
-
-    return {
-        "total": 0,
-        "ok": 0,
-        "pdf": 0,
-        "deja_presente": 0,
-        "sans_image": 0,
-        "sans_url": 0,
-        "echec_pdf": 0,
-        "echec_telechargement": 0,
-        "erreur": 0,
-    }
-
-
-# ============================================================
+# ==================================================
 # SESSION HTTP
-# ============================================================
+# ==================================================
 
-def creer_session():
+SESSION = requests.Session()
 
-    session = requests.Session()
-    session.headers.update(HEADERS)
-
-    return session
+SESSION.headers.update(HEADERS)
 
 
-# ============================================================
-# VERIFICATION DES CHAMPS IMAGE
-# ============================================================
+# ==================================================
+# SAUVEGARDE JSON ATOMIQUE
+# ==================================================
 
-def image_deja_presente(record):
+def sauvegarder_json(donnees):
 
-    for champ in CHAMPS_IMAGE_EXISTANTS:
+    fichier_temp = FICHIER_JSON.with_suffix(".tmp")
 
-        valeur = record.get(champ)
+    try:
 
-        if valeur is not None and str(valeur).strip():
-            return True
+        with open(
+            fichier_temp,
+            "w",
+            encoding="utf-8"
+        ) as fichier:
+
+            json.dump(
+                donnees,
+                fichier,
+                ensure_ascii=False,
+                indent=2
+            )
+
+            fichier.flush()
+
+            import os
+            os.fsync(fichier.fileno())
+
+        fichier_temp.replace(FICHIER_JSON)
+
+        return True
+
+    except Exception as e:
+
+        print(f"ERREUR SAUVEGARDE JSON : {e}")
+
+        return False
+
+
+# ==================================================
+# VERIFICATION STATUT ARTICLE
+# ==================================================
+
+def article_deja_traite(record):
+
+    statut = str(
+        record.get("traite", "")
+    ).strip().lower()
+
+    if statut in ("error", "oui", "yes", "true"):
+
+        return True
 
     return False
 
 
-# ============================================================
-# VERIFICATION DES URLS
-# ============================================================
+# ==================================================
+# DETECTION DOMAINE GMS
+# ==================================================
 
-def url_valide(url):
-
-    if not url:
-        return False
+def est_url_gms(url):
 
     try:
 
-        resultat = urlparse(str(url).strip())
+        domaine = urlparse(url).hostname
 
-        return resultat.scheme in ("http", "https") and bool(
-            resultat.netloc
-        )
+        if not domaine:
+            return False
+
+        return domaine.lower() in GMS_DOMAINES
 
     except Exception:
+
         return False
 
 
-# ============================================================
-# VERIFICATION DES IMAGES HTML
-# ============================================================
+# ==================================================
+# RESOLUTION URL GMS
+# ==================================================
+
+def resoudre_url_gms(url):
+
+    print("Resolution de l'URL GMS...")
+
+    try:
+
+        response = SESSION.get(
+            url,
+            timeout=15,
+            allow_redirects=True,
+            stream=True
+        )
+
+        # ------------------------------------------
+        # HTTP 403 : ABANDON DEFINITIF
+        # ------------------------------------------
+
+        if response.status_code == 403:
+
+            response.close()
+
+            print(
+                "Resolution GMS refusee : HTTP 403"
+            )
+
+            return "HTTP_403"
+
+        response.raise_for_status()
+
+        url_finale = response.url
+
+        response.close()
+
+        if not url_finale:
+
+            print("URL finale GMS vide.")
+
+            return None
+
+        print("URL GMS resolue.")
+
+        print(f"URL finale : {url_finale}")
+
+        return url_finale
+
+    except requests.exceptions.HTTPError as e:
+
+        if (
+            e.response is not None
+            and e.response.status_code == 403
+        ):
+
+            print("Resolution GMS refusee : HTTP 403")
+
+            return "HTTP_403"
+
+        print(f"Erreur HTTP GMS : {e}")
+
+        return None
+
+    except requests.exceptions.RequestException as e:
+
+        print(f"Erreur reseau GMS : {e}")
+
+        return None
+
+    except Exception as e:
+
+        print(f"Erreur inattendue GMS : {e}")
+
+        return None
+
+
+# ==================================================
+# VERIFICATION IMAGE
+# ==================================================
 
 def est_image_valide(img, url):
 
@@ -161,33 +278,24 @@ def est_image_valide(img, url):
 
     url_min = url.lower()
 
-    if url_min.startswith("data:image/"):
+    if url_min.startswith("data:image/gif"):
         return False
 
-    if url_min.startswith("blob:"):
-        return False
-
-    alt = str(
-        img.get("alt", "")
+    alt = (
+        img.get("alt") or ""
     ).lower()
 
-    classes = img.get("class", [])
-
-    if isinstance(classes, list):
-        classes = " ".join(classes)
-
-    classes = str(classes).lower()
+    classes = " ".join(
+        img.get("class", [])
+    ).lower()
 
     parent_classes = ""
 
     if img.parent:
 
-        parent_classes = img.parent.get("class", [])
-
-        if isinstance(parent_classes, list):
-            parent_classes = " ".join(parent_classes)
-
-        parent_classes = str(parent_classes).lower()
+        parent_classes = " ".join(
+            img.parent.get("class", [])
+        ).lower()
 
     for mot in MOTS_EXCLUS:
 
@@ -197,14 +305,15 @@ def est_image_valide(img, url):
             or mot in classes
             or mot in parent_classes
         ):
+
             return False
 
     return True
 
 
-# ============================================================
-# TELECHARGEMENT ET VERIFICATION D'UNE IMAGE
-# ============================================================
+# ==================================================
+# DIMENSIONS REELLES DE L'IMAGE
+# ==================================================
 
 def obtenir_dimensions(url, session):
 
@@ -212,56 +321,52 @@ def obtenir_dimensions(url, session):
 
         response = session.get(
             url,
-            timeout=TIMEOUT,
-            stream=True,
+            timeout=15
         )
 
         response.raise_for_status()
 
         content_type = response.headers.get(
-            "Content-Type", ""
+            "Content-Type",
+            ""
         ).lower()
 
         if not content_type.startswith("image/"):
+
             return None
 
-        contenu = response.content
+        image = Image.open(
+            BytesIO(response.content)
+        )
 
-        if not contenu:
-            return None
-
-        with Image.open(BytesIO(contenu)) as image:
-
-            image.verify()
-
-        with Image.open(BytesIO(contenu)) as image:
-
-            largeur, hauteur = image.size
+        largeur, hauteur = image.size
 
         if (
             largeur < TAILLE_MIN["LARGEUR"]
             or hauteur < TAILLE_MIN["HAUTEUR"]
         ):
+
             return None
 
         return {
             "largeur": largeur,
-            "hauteur": hauteur,
+            "hauteur": hauteur
         }
 
     except Exception:
+
         return None
 
 
-# ============================================================
-# CALCUL DU SCORE IMAGE
-# ============================================================
+# ==================================================
+# CALCUL DU SCORE
+# ==================================================
 
 def calculer_score_image(
     url,
     largeur,
     hauteur,
-    position,
+    position
 ):
 
     score = 0
@@ -270,60 +375,61 @@ def calculer_score_image(
 
     score += surface / 10000
 
-    score += max(0, 100 - position) / 10
+    score += (100 - position) / 10
 
     url_min = url.lower()
 
     if any(
         mot in url_min
-        for mot in ("high", "large", "original")
+        for mot in ["high", "large", "original"]
     ):
+
         score += 20
 
-    extension = urlparse(url).path.lower()
+    if url_min.split("?")[0].endswith(
+        (".jpg", ".jpeg", ".png")
+    ):
 
-    if extension.endswith((".jpg", ".jpeg", ".png", ".webp")):
         score += 10
 
     return score
 
 
-# ============================================================
-# EXTRACTION D'UNE IMAGE PRINCIPALE
-# ============================================================
+# ==================================================
+# EXTRACTION IMAGE PRINCIPALE
+# ==================================================
 
 def trouver_image_principale(url_page):
 
-    session = creer_session()
+    session = requests.Session()
+
+    session.headers.update(HEADERS)
 
     try:
 
         response = session.get(
             url_page,
-            timeout=TIMEOUT,
+            timeout=TIMEOUT
         )
 
         response.raise_for_status()
 
         content_type = response.headers.get(
-            "Content-Type", ""
+            "Content-Type",
+            ""
         ).lower()
 
-        # Détection PDF par le type MIME ou la signature.
         if (
             "application/pdf" in content_type
-            or response.content.startswith(b"%PDF")
             or urlparse(response.url).path.lower().endswith(".pdf")
+            or response.content.startswith(b"%PDF")
         ):
 
-            return {
-                "type": "pdf",
-                "contenu": response.content,
-            }
+            return None
 
         soup = BeautifulSoup(
             response.text,
-            "html.parser",
+            "html.parser"
         )
 
     except Exception as e:
@@ -332,25 +438,25 @@ def trouver_image_principale(url_page):
 
         return None
 
-    # --------------------------------------------------------
+    # ------------------------------------------
     # 1. OPEN GRAPH
-    # --------------------------------------------------------
+    # ------------------------------------------
 
     og = soup.find(
         "meta",
-        property="og:image",
+        property="og:image"
     )
 
     if og and og.get("content"):
 
         image_url = urljoin(
             response.url,
-            og["content"],
+            og["content"]
         )
 
         dimensions = obtenir_dimensions(
             image_url,
-            session,
+            session
         )
 
         if dimensions:
@@ -359,28 +465,28 @@ def trouver_image_principale(url_page):
                 "type": "og",
                 "url": image_url,
                 "source": "meta_og",
-                "dimensions": dimensions,
+                "dimensions": dimensions
             }
 
-    # --------------------------------------------------------
+    # ------------------------------------------
     # 2. TWITTER
-    # --------------------------------------------------------
+    # ------------------------------------------
 
     twitter = soup.find(
         "meta",
-        attrs={"name": "twitter:image"},
+        attrs={"name": "twitter:image"}
     )
 
     if twitter and twitter.get("content"):
 
         image_url = urljoin(
             response.url,
-            twitter["content"],
+            twitter["content"]
         )
 
         dimensions = obtenir_dimensions(
             image_url,
-            session,
+            session
         )
 
         if dimensions:
@@ -389,35 +495,32 @@ def trouver_image_principale(url_page):
                 "type": "twitter",
                 "url": image_url,
                 "source": "meta_twitter",
-                "dimensions": dimensions,
+                "dimensions": dimensions
             }
 
-    # --------------------------------------------------------
-    # 3. LINK REL IMAGE_SRC
-    # --------------------------------------------------------
+    # ------------------------------------------
+    # 3. LINK IMAGE SRC
+    # ------------------------------------------
 
     link_image = soup.find(
         "link",
-        rel=lambda value: (
-            value
-            and (
-                "image_src" in value
-                if isinstance(value, list)
-                else value == "image_src"
-            )
-        ),
+        rel=lambda value: value and (
+            "image_src" in value
+            if isinstance(value, list)
+            else value == "image_src"
+        )
     )
 
     if link_image and link_image.get("href"):
 
         image_url = urljoin(
             response.url,
-            link_image["href"],
+            link_image["href"]
         )
 
         dimensions = obtenir_dimensions(
             image_url,
-            session,
+            session
         )
 
         if dimensions:
@@ -426,22 +529,23 @@ def trouver_image_principale(url_page):
                 "type": "link",
                 "url": image_url,
                 "source": "link_rel",
-                "dimensions": dimensions,
+                "dimensions": dimensions
             }
 
-    # --------------------------------------------------------
+    # ------------------------------------------
     # 4. IMAGES HTML
-    # --------------------------------------------------------
+    # ------------------------------------------
 
     images_valides = []
 
-    for position, img in enumerate(soup.find_all("img")):
+    for position, img in enumerate(
+        soup.find_all("img")
+    ):
 
         image_url = (
             img.get("src")
             or img.get("data-src")
             or img.get("data-lazy-src")
-            or img.get("data-original")
         )
 
         if not image_url:
@@ -449,48 +553,60 @@ def trouver_image_principale(url_page):
 
         image_url = urljoin(
             response.url,
-            image_url,
+            image_url
         )
 
-        if not est_image_valide(img, image_url):
+        if not est_image_valide(
+            img,
+            image_url
+        ):
+
             continue
 
         dimensions = obtenir_dimensions(
             image_url,
-            session,
+            session
         )
 
         if not dimensions:
             continue
 
         largeur = dimensions["largeur"]
+
         hauteur = dimensions["hauteur"]
 
         score = calculer_score_image(
             image_url,
             largeur,
             hauteur,
-            position,
+            position
         )
 
         images_valides.append({
+
             "type": "html",
+
             "url": image_url,
+
             "source": "body_image",
+
             "dimensions": dimensions,
+
             "score": score,
-            "position": position,
+
+            "position": position
+
         })
 
-    # --------------------------------------------------------
-    # 5. SELECTION DE LA MEILLEURE IMAGE
-    # --------------------------------------------------------
+    # ------------------------------------------
+    # 5. MEILLEURE IMAGE
+    # ------------------------------------------
 
     if images_valides:
 
         images_valides.sort(
             key=lambda x: x["score"],
-            reverse=True,
+            reverse=True
         )
 
         return images_valides[0]
@@ -498,162 +614,135 @@ def trouver_image_principale(url_page):
     return None
 
 
-# ============================================================
+# ==================================================
 # NOM DU FICHIER IMAGE
-# ============================================================
+# ==================================================
 
 def nom_image(record):
 
     identifiant = str(
-        record.get("id", "")
-    ).strip()
-
-    if not identifiant:
-
-        url = str(
-            record.get("url_final")
-            or record.get("url")
-            or "sans_url"
-        )
-
-        identifiant = hashlib.sha1(
-            url.encode("utf-8")
-        ).hexdigest()[:16]
+        record.get("id", "sans_id")
+    )
 
     identifiant = re.sub(
         r"[^a-zA-Z0-9_-]",
         "_",
-        identifiant,
+        identifiant
     )
 
     return identifiant + "-image.jpg"
 
 
-# ============================================================
-# SAUVEGARDE IMAGE JPEG
-# ============================================================
-
-def sauvegarder_image_jpeg(contenu, destination):
-
-    try:
-
-        with Image.open(BytesIO(contenu)) as image:
-
-            image.verify()
-
-        with Image.open(BytesIO(contenu)) as image:
-
-            image = image.convert("RGB")
-
-            if (
-                image.width < TAILLE_MIN["LARGEUR"]
-                or image.height < TAILLE_MIN["HAUTEUR"]
-            ):
-                return False
-
-            fichier_temp = destination.with_suffix(".jpg.tmp")
-
-            image.save(
-                fichier_temp,
-                format="JPEG",
-                quality=90,
-                optimize=True,
-            )
-
-            fichier_temp.replace(destination)
-
-        return True
-
-    except Exception as e:
-
-        print(f"Erreur sauvegarde image : {e}")
-
-        return False
-
-
-# ============================================================
+# ==================================================
 # TELECHARGEMENT IMAGE
-# ============================================================
+# ==================================================
 
 def telecharger_image(image_url, destination):
 
-    session = creer_session()
-
     try:
 
-        response = session.get(
+        response = SESSION.get(
             image_url,
-            timeout=TIMEOUT,
+            timeout=TIMEOUT
         )
 
         response.raise_for_status()
 
         content_type = response.headers.get(
-            "Content-Type", ""
+            "Content-Type",
+            ""
         ).lower()
 
         if not content_type.startswith("image/"):
+
+            print("Le fichier recu n'est pas une image.")
+
             return False
 
-        return sauvegarder_image_jpeg(
-            response.content,
-            destination,
+        image = Image.open(
+            BytesIO(response.content)
         )
+
+        image = image.convert("RGB")
+
+        image.save(
+            destination,
+            format="JPEG",
+            quality=90,
+            optimize=True
+        )
+
+        return True
 
     except Exception as e:
 
-        print(f"Erreur téléchargement image : {e}")
+        print(f"Erreur telechargement image : {e}")
 
         return False
 
 
-# ============================================================
-# EXTRACTION PDF
-# ============================================================
+# ==================================================
+# EXTRACTION PREMIERE PAGE PDF
+# ==================================================
 
-def extraire_image_pdf_depuis_contenu(
-    contenu,
-    destination,
-):
+def extraire_image_pdf(url, destination):
 
     try:
 
-        if not contenu.startswith(b"%PDF"):
-            return False
+        response = SESSION.get(
+            url,
+            timeout=TIMEOUT
+        )
 
-        if len(contenu) > TAILLE_MAX_PDF:
+        response.raise_for_status()
 
-            print("PDF ignoré : taille supérieure à 25 Mo")
+        if not response.content.startswith(b"%PDF"):
+
+            print("Fichier PDF invalide.")
 
             return False
 
         document = fitz.open(
-            stream=contenu,
-            filetype="pdf",
+            stream=response.content,
+            filetype="pdf"
         )
 
-        try:
-
-            if document.page_count == 0:
-                return False
-
-            page = document.load_page(0)
-
-            pix = page.get_pixmap(
-                matrix=fitz.Matrix(2, 2),
-                alpha=False,
-            )
-
-            contenu_image = pix.tobytes("png")
-
-            return sauvegarder_image_jpeg(
-                contenu_image,
-                destination,
-            )
-
-        finally:
+        if document.page_count == 0:
 
             document.close()
+
+            return False
+
+        page = document.load_page(0)
+
+        pix = page.get_pixmap(
+            matrix=fitz.Matrix(2, 2),
+            alpha=False
+        )
+
+        image = Image.open(
+            BytesIO(pix.tobytes("png"))
+        ).convert("RGB")
+
+        if (
+            image.width < TAILLE_MIN["LARGEUR"]
+            or image.height < TAILLE_MIN["HAUTEUR"]
+        ):
+
+            document.close()
+
+            return False
+
+        image.save(
+            destination,
+            format="JPEG",
+            quality=90,
+            optimize=True
+        )
+
+        document.close()
+
+        return True
 
     except Exception as e:
 
@@ -662,58 +751,45 @@ def extraire_image_pdf_depuis_contenu(
         return False
 
 
-# ============================================================
-# EXTRACTION PDF PAR URL
-# ============================================================
-
-def extraire_image_pdf(url, destination):
-
-    try:
-
-        session = creer_session()
-
-        response = session.get(
-            url,
-            timeout=TIMEOUT,
-        )
-
-        response.raise_for_status()
-
-        return extraire_image_pdf_depuis_contenu(
-            response.content,
-            destination,
-        )
-
-    except Exception as e:
-
-        print(f"Erreur téléchargement PDF : {e}")
-
-        return False
-
-
-# ============================================================
-# TRAITEMENT D'UN ARTICLE
-# ============================================================
+# ==================================================
+# TRAITEMENT D'UN ENREGISTREMENT
+# ==================================================
 
 def traiter_enregistrement(record):
 
-    # Ne jamais remplacer une image déjà renseignée.
-    if image_deja_presente(record):
+    # ------------------------------------------
+    # 1. IGNORER LES ARTICLES DEJA TRAITES
+    # ------------------------------------------
 
-        print("Image déjà présente : article ignoré")
+    if article_deja_traite(record):
 
-        return "deja_presente"
+        statut = str(
+            record.get("traite", "")
+        ).strip().lower()
 
-    # Priorité à url_final si disponible.
+        if statut == "error":
+
+            print(
+                "ARTICLE DEJA EN ERROR : IGNORE DEFINITIVEMENT"
+            )
+
+            return "deja_error"
+
+        print("ARTICLE DEJA TRAITE : IGNORE")
+
+        return "deja_traite"
+
+    # ------------------------------------------
+    # 2. VERIFIER URL
+    # ------------------------------------------
+
     url = str(
-        record.get("url_final")
-        or record.get("url")
-        or ""
+        record.get("url", "")
     ).strip()
 
-    if not url_valide(url):
+    if not url.startswith(("http://", "https://")):
 
-        print("Aucune URL valide")
+        print("URL ABSENTE OU INVALIDE")
 
         return "sans_url"
 
@@ -721,176 +797,187 @@ def traiter_enregistrement(record):
 
     destination = DOSSIER_IMAGES / nom
 
-    # --------------------------------------------------------
-    # IMAGE DÉJÀ TÉLÉCHARGÉE DANS LE DOSSIER
-    # --------------------------------------------------------
+    # ------------------------------------------
+    # 3. IMAGE DEJA TELECHARGEE
+    # ------------------------------------------
 
     if (
         destination.exists()
         and destination.stat().st_size > 0
     ):
 
-        print("Image locale déjà disponible")
+        record["image_url"] = GITHUB_RAW + nom
 
-        record[CHAMP_IMAGE_SORTIE] = GITHUB_RAW + nom
+        record["traite"] = "oui"
+
+        print("IMAGE DEJA PRESENTE")
 
         return "deja_presente"
 
-    print(f"URL : {url}")
+    # ------------------------------------------
+    # 4. RESOLUTION GMS
+    # ------------------------------------------
 
-    # --------------------------------------------------------
-    # DÉTECTION PDF PAR EXTENSION
-    # --------------------------------------------------------
+    if est_url_gms(url):
+
+        # Utiliser une URL finale deja disponible
+        url_finale_existante = str(
+            record.get("url_final", "")
+        ).strip()
+
+        if url_finale_existante.startswith(
+            ("http://", "https://")
+        ):
+
+            print("URL FINALE DEJA ENREGISTREE")
+
+            url = url_finale_existante
+
+        else:
+
+            url_finale = resoudre_url_gms(url)
+
+            # ----------------------------------
+            # HTTP 403 : MARQUER ERROR
+            # ----------------------------------
+
+            if url_finale == "HTTP_403":
+
+                record["traite"] = "error"
+
+                record["erreur"] = "HTTP 403 - GMS"
+
+                print(
+                    "ARTICLE MARQUE ERROR : "
+                    "AUCUNE NOUVELLE TENTATIVE"
+                )
+
+                return "http_403"
+
+            # ----------------------------------
+            # ERREUR TEMPORAIRE
+            # ----------------------------------
+
+            if not url_finale:
+
+                print(
+                    "URL GMS NON RESOLUE : "
+                    "REESSAI POSSIBLE PLUS TARD"
+                )
+
+                return "echec_gms"
+
+            # ----------------------------------
+            # URL RESOLUE
+            # ----------------------------------
+
+            record["url_final"] = url_finale
+
+            url = url_finale
+
+    # ------------------------------------------
+    # 5. DETECTION PDF
+    # ------------------------------------------
 
     chemin = urlparse(url).path.lower()
 
     if chemin.endswith(".pdf"):
 
+        print("DOCUMENT PDF DETECTE")
+
         succes = extraire_image_pdf(
             url,
-            destination,
+            destination
         )
 
         if succes:
 
-            record[CHAMP_IMAGE_SORTIE] = GITHUB_RAW + nom
+            record["image_url"] = GITHUB_RAW + nom
 
-            print("PDF : première page extraite")
+            record["traite"] = "oui"
+
+            print("PDF : IMAGE EXTRAITE")
 
             return "pdf"
 
         return "echec_pdf"
 
-    # --------------------------------------------------------
-    # EXTRACTION HTML OU DÉTECTION PDF SANS EXTENSION
-    # --------------------------------------------------------
+    # ------------------------------------------
+    # 6. EXTRACTION IMAGE HTML
+    # ------------------------------------------
+
+    print("Recherche de l'image principale...")
 
     resultat = trouver_image_principale(url)
 
     if not resultat:
 
-        print("Aucune image principale trouvée")
+        print("AUCUNE IMAGE PRINCIPALE TROUVEE")
 
         return "sans_image"
 
-    # --------------------------------------------------------
-    # PDF DÉTECTÉ PAR SON CONTENU
-    # --------------------------------------------------------
-
-    if resultat["type"] == "pdf":
-
-        succes = extraire_image_pdf_depuis_contenu(
-            resultat["contenu"],
-            destination,
-        )
-
-        if succes:
-
-            record[CHAMP_IMAGE_SORTIE] = GITHUB_RAW + nom
-
-            print("PDF : première page extraite")
-
-            return "pdf"
-
-        return "echec_pdf"
-
-    # --------------------------------------------------------
-    # IMAGE HTML TROUVÉE
-    # --------------------------------------------------------
-
     print(
-        f"Image sélectionnée : {resultat['source']}"
+        f"Image selectionnee : {resultat['source']}"
     )
 
     print(
         f"Dimensions : {resultat['dimensions']}"
     )
 
+    # ------------------------------------------
+    # 7. TELECHARGEMENT
+    # ------------------------------------------
+
     succes = telecharger_image(
         resultat["url"],
-        destination,
+        destination
     )
 
     if succes:
 
-        record[CHAMP_IMAGE_SORTIE] = GITHUB_RAW + nom
+        record["image_url"] = GITHUB_RAW + nom
 
-        print(f"IMAGE ENREGISTRÉE : {nom}")
+        record["traite"] = "oui"
+
+        print(f"IMAGE ENREGISTREE : {nom}")
 
         return "ok"
 
     return "echec_telechargement"
 
 
-# ============================================================
-# SAUVEGARDE JSON SÉCURISÉE
-# ============================================================
+# ==================================================
+# PROGRAMME PRINCIPAL
+# ==================================================
 
-def sauvegarder_json(fichier, donnees):
+def main():
 
-    fichier_temp = fichier.with_suffix(
-        fichier.suffix + ".tmp"
-    )
-
-    try:
-
-        with open(
-            fichier_temp,
-            "w",
-            encoding="utf-8",
-        ) as sortie:
-
-            json.dump(
-                donnees,
-                sortie,
-                ensure_ascii=False,
-                indent=2,
-            )
-
-        fichier_temp.replace(fichier)
-
-        print(f"JSON actualisé : {fichier}")
-
-        return True
-
-    except Exception as e:
-
-        print(f"ERREUR SAUVEGARDE JSON : {e}")
-
-        if fichier_temp.exists():
-            fichier_temp.unlink()
-
-        return False
-
-
-# ============================================================
-# TRAITEMENT D'UN FICHIER JSON
-# ============================================================
-
-def traiter_fichier_json(fichier_json):
-
-    print("\n" + "=" * 65)
-    print(f"TRAITEMENT : {fichier_json}")
     print("=" * 65)
 
-    statistiques = nouvelles_statistiques()
+    print("SMART PRESS MEDIA")
 
-    if not fichier_json.exists():
+    print("EXTRACTION DES IMAGES PRINCIPALES")
 
-        print(
-            f"ATTENTION : fichier introuvable : {fichier_json}"
-        )
+    print("GESTION HTTP 403 : ABANDON DEFINITIF")
 
-        statistiques["erreur"] += 1
+    print("=" * 65)
 
-        return statistiques
+    # ------------------------------------------
+    # VERIFICATION JSON
+    # ------------------------------------------
+
+    if not FICHIER_JSON.exists():
+
+        print("ERREUR : FICHIER JSON INTROUVABLE")
+
+        return
 
     try:
 
         with open(
-            fichier_json,
+            FICHIER_JSON,
             "r",
-            encoding="utf-8",
+            encoding="utf-8"
         ) as fichier:
 
             donnees = json.load(fichier)
@@ -899,164 +986,157 @@ def traiter_fichier_json(fichier_json):
 
         print(f"ERREUR LECTURE JSON : {e}")
 
-        statistiques["erreur"] += 1
-
-        return statistiques
+        return
 
     if not isinstance(donnees, list):
 
-        print("ERREUR : le JSON doit contenir une liste")
+        print("ERREUR : LE JSON DOIT CONTENIR UNE LISTE")
 
-        statistiques["erreur"] += 1
-
-        return statistiques
+        return
 
     total = len(donnees)
 
-    statistiques["total"] = total
+    statistiques = {
 
-    print(f"Articles : {total}")
+        "ok": 0,
 
-    fichier_modifie = False
+        "pdf": 0,
+
+        "deja_presente": 0,
+
+        "deja_traite": 0,
+
+        "deja_error": 0,
+
+        "http_403": 0,
+
+        "sans_image": 0,
+
+        "sans_url": 0,
+
+        "echec_gms": 0,
+
+        "echec_pdf": 0,
+
+        "echec_telechargement": 0
+
+    }
+
+    erreurs_execution = 0
+
+    # ------------------------------------------
+    # BOUCLE PRINCIPALE
+    # ------------------------------------------
 
     for index, record in enumerate(donnees, 1):
 
         if not isinstance(record, dict):
+
             continue
 
-        print("\n" + "-" * 65)
+        print("\n" + "=" * 65)
 
         print(
-            f"[{index}/{total}] "
+            f"TRAITEMENT {index}/{total} | "
             f"ID : {record.get('id', 'Sans ID')}"
         )
+
+        print("=" * 65)
 
         try:
 
             resultat = traiter_enregistrement(record)
 
-            statistiques[resultat] += 1
+            if resultat in statistiques:
 
-            if resultat in ("ok", "pdf"):
-                fichier_modifie = True
+                statistiques[resultat] += 1
 
-            # Une image locale préexistante peut être réutilisée.
-            if (
-                resultat == "deja_presente"
-                and record.get(CHAMP_IMAGE_SORTIE)
-                and not image_deja_presente(record)
-            ):
-                fichier_modifie = True
+            else:
+
+                print(
+                    f"STATUT NON REPERTORIE : {resultat}"
+                )
+
+                erreurs_execution += 1
 
         except Exception as e:
 
             print(f"ERREUR ARTICLE : {e}")
 
-            statistiques["erreur"] += 1
+            erreurs_execution += 1
 
-        # Sauvegarde périodique uniquement si nécessaire.
-        if (
-            index % SAUVEGARDE_INTERVALLE == 0
-            and fichier_modifie
-        ):
+        # --------------------------------------
+        # SAUVEGARDE APRES CHAQUE ARTICLE
+        # --------------------------------------
 
-            if sauvegarder_json(
-                fichier_json,
-                donnees,
-            ):
-                fichier_modifie = False
+        if not sauvegarder_json(donnees):
 
-        time.sleep(PAUSE_ENTRE_ARTICLES)
+            print(
+                "ATTENTION : ECHEC SAUVEGARDE JSON"
+            )
 
-    # Sauvegarde finale uniquement si des articles ont changé.
-    if fichier_modifie:
+            print(
+                "ARRET POUR EVITER LA PERTE DES DONNEES"
+            )
 
-        sauvegarder_json(
-            fichier_json,
-            donnees,
-        )
+            return
 
-    else:
+        time.sleep(PAUSE)
 
-        print("\nAucune modification JSON nécessaire.")
+    # ------------------------------------------
+    # RAPPORT FINAL
+    # ------------------------------------------
 
-    # --------------------------------------------------------
-    # RAPPORT
-    # --------------------------------------------------------
+    print("\n")
 
-    print("\n" + "=" * 65)
-    print(f"RAPPORT : {fichier_json}")
     print("=" * 65)
+
+    print("RAPPORT FINAL - EXTRACTION IMAGES")
+
+    print("=" * 65)
+
+    print(f"TOTAL ARTICLES : {total}")
 
     for nom, valeur in statistiques.items():
 
         print(f"{nom} : {valeur}")
 
-    print("=" * 65)
+    print(
+        f"erreurs_execution : {erreurs_execution}"
+    )
 
-    return statistiques
+    print("-" * 65)
 
+    print(
+        "ARTICLES HTTP 403 : "
+        f"{statistiques['http_403']}"
+    )
 
-# ============================================================
-# PROGRAMME PRINCIPAL
-# ============================================================
+    print(
+        "ARTICLES DEJA ERROR IGNORES : "
+        f"{statistiques['deja_error']}"
+    )
 
-def main():
-
-    print("\n" + "=" * 65)
-    print("SMART PRESS MEDIA")
-    print("EXTRACTION DES IMAGES PRINCIPALES")
-    print("=" * 65)
-
-    print("\nFICHIERS À TRAITER :")
-
-    for fichier in FICHIERS_JSON:
-        print(f" - {fichier}")
-
-    print(f"\nDOSSIER IMAGES : {DOSSIER_IMAGES}")
-
-    statistiques_globales = nouvelles_statistiques()
-
-    # --------------------------------------------------------
-    # TRAITEMENT DES DEUX FICHIERS
-    # --------------------------------------------------------
-
-    for fichier_json in FICHIERS_JSON:
-
-        statistiques = traiter_fichier_json(
-            fichier_json
-        )
-
-        for cle, valeur in statistiques.items():
-
-            statistiques_globales[cle] += valeur
-
-    # --------------------------------------------------------
-    # RAPPORT GLOBAL
-    # --------------------------------------------------------
-
-    print("\n" + "=" * 65)
-    print("RAPPORT GLOBAL - SMART PRESS MEDIA")
-    print("=" * 65)
-
-    print("\nFICHIERS TRAITÉS :")
-
-    for fichier in FICHIERS_JSON:
-        print(f" - {fichier}")
-
-    print("\nSTATISTIQUES GLOBALES :")
-
-    for nom, valeur in statistiques_globales.items():
-
-        print(f"{nom} : {valeur}")
-
-    print("\nDOSSIER DES IMAGES :", DOSSIER_IMAGES)
+    print(
+        "ARTICLES DEJA TRAITES IGNORES : "
+        f"{statistiques['deja_traite']}"
+    )
 
     print("=" * 65)
-    print("TRAITEMENT TERMINÉ")
+
+    print("JSON ACTUALISE :", FICHIER_JSON)
+
+    print("DOSSIER IMAGES :", DOSSIER_IMAGES)
+
     print("=" * 65)
 
+    print("TRAITEMENT TERMINE")
+
+
+# ==================================================
+# DEMARRAGE
+# ==================================================
 
 if __name__ == "__main__":
-    main()
 
+    main()
