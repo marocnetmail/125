@@ -151,15 +151,15 @@ body {
   padding: 6px 10px 12px; background: var(--primary);
 }
 .menu-pill {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  background: var(--card-bg); border-radius: 9999px; padding: 5px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  background: var(--card-bg); border-radius: 9999px; padding: 3px;
   box-shadow: 0 4px 14px rgba(17, 24, 39, 0.2); max-width: 100%; overflow: hidden;
 }
 .menu-tab {
   border: none; background: transparent; color: var(--text); font-family: 'Tajawal', sans-serif;
-  font-size: 0.95rem; font-weight: 800; padding: 8px 20px; border-radius: 9999px;
+  font-size: 0.95rem; font-weight: 800; padding: 8px 14px; border-radius: 9999px;
   cursor: pointer; white-space: nowrap; min-height: 40px; transition: var(--transition);
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
 }
 .menu-tab:hover:not(.active) { background: rgba(16, 185, 129, 0.12); color: var(--accent); }
 .menu-tab.active { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35); }
@@ -558,13 +558,11 @@ body {
 
   <div class="menu-switcher-wrap">
     <div class="menu-pill" id="menu-pill" role="tablist">
-     
       <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">
-        <span> زارة التعمير والإسكان</span>
+        <span>وزارة  الإسكان و التعمير </span>
         <span class="tab-new-dot" id="dot-fusionnee" aria-hidden="true"></span>
       </button>
-	  
-	   <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">
+      <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">
         <span>الصحافة الوطنية</span>
         <span class="tab-new-dot" id="dot-rejetes" aria-hidden="true"></span>
       </button>
@@ -606,14 +604,12 @@ body {
   </div>
 </header>
 
-<div class="sync-status-strip" id="sync-status-strip" aria-live="polite">
-  <div class="sync-status-left">
+  <div class="sync-status-right">
     <span class="sync-pulse-dot" id="sync-pulse-dot"></span>
-      </div>
+  </div>
   <div class="sync-status-right">
     <span id="last-sync-clock">آخر تحديث: --:--:--</span>
   </div>
-</div>
 
 <div class="active-filter-banner" id="active-filter-banner">
   <span id="active-filter-label"></span>
