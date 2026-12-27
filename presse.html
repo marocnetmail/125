@@ -11,6 +11,9 @@
 <meta name="description" content="مراجعة الصحافة الأسبوعية - Smart Press Media">
 <title>مراجعة الصحافة الأسبوعية</title>
 <link rel="icon" type="image/png" href="images1/00011.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800;900&display=swap" rel="stylesheet">
@@ -276,13 +279,14 @@ body {
   background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden; box-shadow: var(--shadow); cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  content-visibility: auto; contain-intrinsic-size: auto 320px;
 }
 .article-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 26px rgba(16,185,129,0.14); }
 .article-image-container {
   position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 165px; overflow: hidden;
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
 }
-.article-image-container::after {
+.article-card:not(.is-pdf) .article-image-container::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(17,24,39,0.02) 35%, rgba(17,24,39,0.78) 100%);
 }
@@ -312,6 +316,20 @@ body {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   margin-top: 6px; color: rgba(255,255,255,0.9); font-size: 0.78rem; font-weight: 700;
 }
+/* Pour les articles PDF : aucune écriture ni légende/badge superposé sur l'image */
+.article-card.is-pdf .article-image-container {
+  background: #F1F5F9;
+}
+.article-card.is-pdf .article-image-container img {
+  object-fit: contain;
+}
+.article-card.is-pdf .article-image-caption,
+.article-card.is-pdf .theme-badge,
+.article-card.is-pdf .pdf-badge-overlay,
+.article-card.is-pdf .time-ago {
+  display: none;
+}
+
 .article-card-footer {
   padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--card-bg);
 }
@@ -540,13 +558,15 @@ body {
 
   <div class="menu-switcher-wrap">
     <div class="menu-pill" id="menu-pill" role="tablist">
-      <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">
+     
+      <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">
+        <span> أخبار وزارة التعمير والإسكان</span>
+        <span class="tab-new-dot" id="dot-fusionnee" aria-hidden="true"></span>
+      </button>
+	  
+	   <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">
         <span>الصحافة الوطنية</span>
         <span class="tab-new-dot" id="dot-rejetes" aria-hidden="true"></span>
-      </button>
-      <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">
-        <span>وزارة إعداد التراب الوطني والتعمير والإسكان وسياسة المدينة </span>
-        <span class="tab-new-dot" id="dot-fusionnee" aria-hidden="true"></span>
       </button>
     </div>
   </div>
@@ -589,9 +609,9 @@ body {
 <div class="sync-status-strip" id="sync-status-strip" aria-live="polite">
   <div class="sync-status-left">
     <span class="sync-pulse-dot" id="sync-pulse-dot"></span>
-    
+      </div>
   <div class="sync-status-right">
-    <span id="last-sync-clock">آخر مزامنة: --:--:--</span>
+    <span id="last-sync-clock">آخر تحديث: --:--:--</span>
   </div>
 </div>
 
@@ -702,8 +722,15 @@ const DATA_SOURCES = {
 
 const CONFIG = {
   maxArticles: 1000,
-  imageFallbackPaths: [GITHUB_REPO_BASE + "images3/", GITHUB_REPO_BASE + "images/", GITHUB_REPO_BASE + "images1/", GITHUB_REPO_BASE + "images2/", "images3/", "images/"],
-  debounceDelay: 300,
+  imageFallbackPaths: [
+    GITHUB_REPO_BASE + "images3/",
+    GITHUB_REPO_BASE + "images/",
+    GITHUB_REPO_BASE + "images1/",
+    GITHUB_REPO_BASE + "images2/",
+    "images3/",
+    "images/"
+  ],
+  debounceDelay: 250,
   articlesPerPage: 35,
   syncIntervalMs: 60000
 };
@@ -806,8 +833,12 @@ function showRadar(title, sub) {
   if (el.radarTitle && title) el.radarTitle.textContent = title;
   if (el.radarSub && sub) el.radarSub.textContent = sub;
   el.radarOverlay?.classList.add('active');
+  el.radarOverlay?.setAttribute('aria-hidden', 'false');
 }
-function hideRadar() { el.radarOverlay?.classList.remove('active'); }
+function hideRadar() {
+  el.radarOverlay?.classList.remove('active');
+  el.radarOverlay?.setAttribute('aria-hidden', 'true');
+}
 
 function showDiscreteNotification(message, durationMs = 5500) {
   if (!el.discreteToast || !el.discreteToastText) return;
@@ -822,14 +853,16 @@ function setSyncClock(dateObj, state = 'ok', customText = '') {
   watchState.lastSyncAt = d;
   appState.lastSync = d;
   const formatted = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  if (el.lastSyncClock) el.lastSyncClock.textContent = `  تحديث: ${formatted}`;
-  if (el.syncInfo) el.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('fr-FR')} ${formatted} —  `;
+  if (el.lastSyncClock) el.lastSyncClock.textContent = `آخر تحديث: ${formatted}`;
+  if (el.syncInfo) el.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('fr-FR')} ${formatted}`;
   if (el.syncPulseDot) {
     el.syncPulseDot.classList.remove('checking', 'error');
     if (state === 'checking') el.syncPulseDot.classList.add('checking');
     if (state === 'error') el.syncPulseDot.classList.add('error');
   }
-  if (el.syncStatusText && customText) el.syncStatusText.textContent = customText;
+  if (el.syncStatusText && customText) {
+    el.syncStatusText.textContent = customText;
+  }
 }
 
 function updateSourceDots() {
@@ -921,7 +954,7 @@ async function syncBothSourcesSimultaneously(options = {}) {
   const silent = options.silent !== false;
   if (watchState.inFlight) return;
   watchState.inFlight = true;
-  setSyncClock(watchState.lastSyncAt || new Date(), 'checking', 'جاري التحقق من data_fusionnee.json و data_rejetes.json...');
+  setSyncClock(watchState.lastSyncAt || new Date(), 'checking', 'جاري التحقق من التحديثات...');
   try {
     const [shaF, shaR] = await Promise.all([
       fetchFileSha(DATA_SOURCES.fusionnee.apiUrl),
@@ -959,7 +992,7 @@ async function syncBothSourcesSimultaneously(options = {}) {
     setSyncClock(new Date(), 'ok', '');
   } catch (e) {
     console.warn('Erreur sync:', e);
-    setSyncClock(new Date(), 'error', 'تعذر التحقق من أحد الملفين — إعادة المحاولة تلقائياً');
+    setSyncClock(new Date(), 'error', 'تعذر التحقق من أحد الملفين');
   } finally {
     watchState.inFlight = false;
   }
@@ -976,7 +1009,9 @@ function refreshActiveRubricPreservingState() {
 
 function setupAutoSync() {
   clearInterval(watchState.timerId);
-  watchState.timerId = setInterval(() => syncBothSourcesSimultaneously({ silent: true }), CONFIG.syncIntervalMs);
+  watchState.timerId = setInterval(() => {
+    if (document.visibilityState === 'visible') syncBothSourcesSimultaneously({ silent: true });
+  }, CONFIG.syncIntervalMs);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') syncBothSourcesSimultaneously({ silent: true });
   });
@@ -994,7 +1029,9 @@ function doesArticleMatchMediaDomain(article, targetDomain) {
 }
 function computeMediaStatistics(fusionRows, rejetesRows) {
   const map = new Map();
-  [...(fusionRows || []), ...(rejetesRows || [])].forEach(r => {
+  const fRows = Array.isArray(fusionRows) ? fusionRows : [];
+  const rRows = Array.isArray(rejetesRows) ? rejetesRows : [];
+  [...fRows, ...rRows].forEach(r => {
     if (!r || typeof r !== 'object') return;
     const url = getArticleUrl(r);
     let domain = '';
@@ -1006,8 +1043,9 @@ function computeMediaStatistics(fusionRows, rejetesRows) {
   });
   sources = [...map.values()];
   sources.forEach(m => {
-    m.fusionneeCount = (fusionRows || []).filter(a => doesArticleMatchMediaDomain(a, m.domain || m.name)).length;
-    m.rejetesCount = (rejetesRows || []).filter(a => doesArticleMatchMediaDomain(a, m.domain || m.name)).length;
+    const target = m.domain || m.name;
+    m.fusionneeCount = fRows.filter(a => doesArticleMatchMediaDomain(a, target)).length;
+    m.rejetesCount = rRows.filter(a => doesArticleMatchMediaDomain(a, target)).length;
     m.totalCount = m.fusionneeCount + m.rejetesCount;
   });
   mediaStatsCache = sources.filter(m => m.totalCount > 0).sort((a, b) => b.totalCount - a.totalCount);
@@ -1047,6 +1085,13 @@ function sortArticlesByDateAndId(articles) {
   });
 }
 
+function getPdfUrl(article) {
+  const dedicated = [article?.pdf_url, article?.url_pdf, article?.fichier_pdf, article?.document_url].find(v => typeof v === 'string' && v.trim());
+  if (dedicated) return dedicated.trim();
+  const u = getArticleUrl(article);
+  return u && /\.pdf(?:[?#]|$)/i.test(u) ? u : null;
+}
+
 function processArticleData(articles, sourceConfig) {
   if (!Array.isArray(articles)) return [];
   const active = articles.filter(a => {
@@ -1064,10 +1109,12 @@ function processArticleData(articles, sourceConfig) {
     let source = a.source_media || a.Source || a.source || 'مصدر غير معروف';
     if (!a.source_media && !a.Source && !a.source && url) { try { source = new URL(url).hostname.replace('www.', ''); } catch (_) {} }
     const pdfUrl = getPdfUrl(a);
+    const rawTitle = String(a.titre || a.Titre || a.title || 'بدون عنوان');
     out.push({
       id: id || null,
       date_heure: a['date/heure'] || a['Date/Heure'] || a.date_heure || '',
-      titre: a.titre || a.Titre || a.title || 'بدون عنوان',
+      titre: rawTitle,
+      _search: `${rawTitle} ${source} ${a['thème'] || a.Thème || a.theme || a.categorie || ''} ${a['mots-clés'] || a.mots_cles || ''}`.toLowerCase(),
       source,
       theme: a['thème'] || a.Thème || a.theme || a.categorie || '',
       mots_cles: a['mots-clés'] || a.mots_cles || '',
@@ -1078,13 +1125,6 @@ function processArticleData(articles, sourceConfig) {
     });
   }
   return sortArticlesByDateAndId(out).slice(0, CONFIG.maxArticles);
-}
-
-function getPdfUrl(article) {
-  const dedicated = [article?.pdf_url, article?.url_pdf, article?.fichier_pdf, article?.document_url].find(v => typeof v === 'string' && v.trim());
-  if (dedicated) return dedicated.trim();
-  const u = getArticleUrl(article);
-  return u && /\.pdf(?:[?#]|$)/i.test(u) ? u : null;
 }
 
 function parseArticleDate(s) {
@@ -1139,7 +1179,7 @@ function filterArticlesInternal(targetPage = 1) {
   const q = (appState.searchQuery || '').toLowerCase().trim();
   const filtered = appState.articles.filter(a => {
     let ok = true;
-    if (q) ok = `${a.titre} ${a.source} ${a.theme} ${a.mots_cles}`.toLowerCase().includes(q);
+    if (q) ok = (a._search || `${a.titre} ${a.source} ${a.theme} ${a.mots_cles}`.toLowerCase()).includes(q);
     if (appState.selectedMediaDomain) ok = ok && doesArticleMatchMediaDomain(a, appState.selectedMediaDomain);
     return ok && isDateInRange(a.date_heure, appState.startDate, appState.endDate);
   });
@@ -1219,7 +1259,8 @@ function displayArticles() {
   el.articlesContainer.innerHTML = '';
   if (!appState.filteredArticles.length) {
     el.articlesContainer.classList.add('state-message-mode');
-    el.articlesContainer.innerHTML = `<div class="no-results"><h3>لا توجد نتائج</h3><button class="clear-search-btn" onclick="document.getElementById('clear-filters').click()">مسح جميع الفلاتر</button></div>`;
+    el.articlesContainer.innerHTML = `<div class="no-results"><h3>لا توجد نتائج</h3><button class="clear-search-btn" id="empty-clear-btn" type="button">مسح جميع الفلاتر</button></div>`;
+    document.getElementById('empty-clear-btn')?.addEventListener('click', () => el.clearFilters?.click());
     return;
   }
   const frag = document.createDocumentFragment();
@@ -1230,22 +1271,34 @@ function displayArticles() {
     card.className = `article-card ${a.is_pdf ? 'is-pdf' : ''} ${isAr ? 'is-arabic' : 'is-latin'}`;
     const dStr = formatDate(a.date_heure);
     const tAgo = getTimeAgo(a.date_heure);
-    card.innerHTML = `
-      <div class="article-image-container">
-        <img src="${esc(candidates[0] || DEFAULT_ARTICLE_LOGO)}" data-fallbacks="${esc(JSON.stringify(candidates))}" data-idx="0" alt="${esc(a.titre)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.handleImgErr(this)">
-        ${a.theme ? `<div class="theme-badge">${esc(trunc(a.theme, 25))}</div>` : ''}
-        ${a.is_pdf ? `<div class="pdf-badge-overlay">📄 PDF</div>` : ''}
-        <div class="article-image-caption">
-          <h2 class="article-image-title" dir="${isAr ? 'rtl' : 'ltr'}">${esc(trunc(a.titre, 140))}</h2>
-          <div class="article-image-meta"><span>${esc(a.source)}</span>${dStr ? `<span>📅 ${dStr}</span>` : ''}</div>
+
+    if (a.is_pdf) {
+      // Article PDF : image propre sans aucun texte, badge ou légende superposée
+      card.innerHTML = `
+        <div class="article-image-container">
+          <img src="${esc(candidates[0] || DEFAULT_ARTICLE_LOGO)}" data-fallbacks="${esc(JSON.stringify(candidates))}" data-idx="0" alt="${esc(a.titre)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImgErr(this)">
         </div>
-        ${tAgo ? `<div class="time-ago">${tAgo}</div>` : ''}
-      </div>
-      <div class="article-card-footer">
-        <h2 class="article-main-title">${esc(trunc(a.titre, 140))}</h2>
-        <div class="article-meta-row"><span>${esc(a.source)}</span>${dStr ? `<span>📅 ${dStr}</span>` : ''}</div>
-        ${a.is_pdf ? `<button type="button" class="pdf-consult-btn">Consulter le PDF</button>` : ''}
-      </div>`;
+        <div class="article-card-footer">
+          <h2 class="article-main-title">${esc(trunc(a.titre, 140))}</h2>
+          <div class="article-meta-row"><span>${esc(a.source)}</span>${dStr ? `<span>📅 ${dStr}</span>` : ''}</div>
+          <button type="button" class="pdf-consult-btn">Consulter le PDF</button>
+        </div>`;
+    } else {
+      card.innerHTML = `
+        <div class="article-image-container">
+          <img src="${esc(candidates[0] || DEFAULT_ARTICLE_LOGO)}" data-fallbacks="${esc(JSON.stringify(candidates))}" data-idx="0" alt="${esc(a.titre)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImgErr(this)">
+          ${a.theme ? `<div class="theme-badge">${esc(trunc(a.theme, 25))}</div>` : ''}
+          <div class="article-image-caption">
+            <h2 class="article-image-title" dir="${isAr ? 'rtl' : 'ltr'}">${esc(trunc(a.titre, 140))}</h2>
+            <div class="article-image-meta"><span>${esc(a.source)}</span>${dStr ? `<span>📅 ${dStr}</span>` : ''}</div>
+          </div>
+          ${tAgo ? `<div class="time-ago">${tAgo}</div>` : ''}
+        </div>
+        <div class="article-card-footer">
+          <h2 class="article-main-title">${esc(trunc(a.titre, 140))}</h2>
+          <div class="article-meta-row"><span>${esc(a.source)}</span>${dStr ? `<span>📅 ${dStr}</span>` : ''}</div>
+        </div>`;
+    }
     card.addEventListener('click', () => a.is_pdf && a.pdf_url ? openPdfViewer(a.pdf_url, a.titre) : openArticleOverlay(a));
     frag.appendChild(card);
   });
@@ -1270,7 +1323,7 @@ function renderMediaDirectory() {
       const logo = m.logo || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(m.domain)}&sz=128`;
       return `<div class="media-card" data-domain="${esc(m.domain)}" data-name="${esc(m.name)}">
         <div class="media-card-top">
-          <div class="media-logo-box"><img src="${esc(logo)}" class="media-logo-img" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="media-logo-fallback" style="display:none;">${esc(m.name.charAt(0).toUpperCase())}</div></div>
+          <div class="media-logo-box"><img src="${esc(logo)}" class="media-logo-img" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="media-logo-fallback" style="display:none;">${esc(m.name.charAt(0).toUpperCase())}</div></div>
           <div class="media-name">${esc(m.name)}</div>
           <div class="media-domain">${esc(m.domain)}</div>
         </div>
@@ -1282,7 +1335,8 @@ function renderMediaDirectory() {
         <button type="button" class="media-card-action">تصفح (${m.totalCount})</button>
       </div>`;
     }).join('')}</div></div>`;
-  document.getElementById('media-search-inp')?.addEventListener('input', function() { appState.mediaSearchQuery = this.value; renderMediaDirectory(); });
+  const searchInp = document.getElementById('media-search-inp');
+  searchInp?.addEventListener('input', debounce(function() { appState.mediaSearchQuery = this.value; renderMediaDirectory(); }, 180));
   el.articlesContainer.querySelectorAll('.media-card').forEach(c => c.addEventListener('click', () => {
     const domain = c.dataset.domain, name = c.dataset.name;
     const merged = [...(datasetCache.fusionnee || []), ...(datasetCache.rejetes || [])].filter(r => doesArticleMatchMediaDomain(r, domain));
@@ -1413,14 +1467,21 @@ function setPeriod(period) {
   filterArticlesInternal(1);
 }
 
+function setSidebarOpen(open) {
+  el.leftSidebar?.classList.toggle('open', open);
+  el.leftSidebarBackdrop?.classList.toggle('open', open);
+  el.leftSidebar?.setAttribute('aria-hidden', String(!open));
+  el.menuToggle?.setAttribute('aria-expanded', String(open));
+}
+
 function setupEvents() {
-  el.menuToggle?.addEventListener('click', () => { el.leftSidebar.classList.toggle('open'); el.leftSidebarBackdrop.classList.toggle('open'); });
-  el.closeLeftSidebar?.addEventListener('click', () => { el.leftSidebar.classList.remove('open'); el.leftSidebarBackdrop.classList.remove('open'); });
-  el.leftSidebarBackdrop?.addEventListener('click', () => { el.leftSidebar.classList.remove('open'); el.leftSidebarBackdrop.classList.remove('open'); });
-  el.sidebarMediaBtn?.addEventListener('click', () => { el.leftSidebar.classList.remove('open'); el.leftSidebarBackdrop.classList.remove('open'); appState.activeView = 'media'; updateActiveFilterBanner(); renderMediaDirectory(); });
-  el.sidebarWordcloudBtn?.addEventListener('click', () => { el.leftSidebar.classList.remove('open'); el.leftSidebarBackdrop.classList.remove('open'); appState.activeView = 'wordcloud'; updateMenuButtons(); renderWordCloudView(); });
+  el.menuToggle?.addEventListener('click', () => setSidebarOpen(!el.leftSidebar?.classList.contains('open')));
+  el.closeLeftSidebar?.addEventListener('click', () => setSidebarOpen(false));
+  el.leftSidebarBackdrop?.addEventListener('click', () => setSidebarOpen(false));
+  el.sidebarMediaBtn?.addEventListener('click', () => { setSidebarOpen(false); appState.activeView = 'media'; updateMenuButtons(); updateActiveFilterBanner(); renderMediaDirectory(); });
+  el.sidebarWordcloudBtn?.addEventListener('click', () => { setSidebarOpen(false); appState.activeView = 'wordcloud'; updateActiveFilterBanner(); updateMenuButtons(); renderWordCloudView(); });
   el.discreteToastClose?.addEventListener('click', () => el.discreteToast.classList.remove('visible'));
-  el.activeFilterClear?.addEventListener('click', () => { appState.activeView = 'articles'; appState.selectedMediaDomain = null; appState.selectedMediaName = null; filterArticlesInternal(1); });
+  el.activeFilterClear?.addEventListener('click', () => { appState.activeView = 'articles'; appState.selectedMediaDomain = null; appState.selectedMediaName = null; updateMenuButtons(); filterArticlesInternal(1); });
   el.headerSearchToggle?.addEventListener('click', e => { e.stopPropagation(); el.filtersContainer.classList.toggle('open'); });
   el.advancedSearchToggle?.addEventListener('click', () => { el.advancedFilters.classList.toggle('active'); el.advancedSearchToggle.classList.toggle('active'); });
   el.periodPresets.forEach(b => b.addEventListener('click', () => setPeriod(b.dataset.period)));
@@ -1428,7 +1489,7 @@ function setupEvents() {
   el.clearSearch?.addEventListener('click', () => { el.searchInput.value = ''; appState.searchQuery = ''; el.clearSearch.style.display = 'none'; filterArticlesInternal(1); });
   el.startDate?.addEventListener('change', () => { appState.startDate = el.startDate.value; appState.activePeriod = 'custom'; el.periodPresets.forEach(b => b.classList.remove('active')); filterArticlesInternal(1); });
   el.endDate?.addEventListener('change', () => { appState.endDate = el.endDate.value; appState.activePeriod = 'custom'; el.periodPresets.forEach(b => b.classList.remove('active')); filterArticlesInternal(1); });
-  el.clearFilters?.addEventListener('click', () => { el.searchInput.value = ''; appState.searchQuery = ''; appState.selectedMediaDomain = null; appState.selectedMediaName = null; setPeriod('month'); });
+  el.clearFilters?.addEventListener('click', () => { el.searchInput.value = ''; appState.searchQuery = ''; el.clearSearch.style.display = 'none'; appState.selectedMediaDomain = null; appState.selectedMediaName = null; setPeriod('month'); });
   el.closeOverlay?.addEventListener('click', closeArticleOverlay);
   el.scrollTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   window.addEventListener('scroll', () => { el.scrollTop.style.display = window.scrollY > 300 ? 'flex' : 'none'; }, { passive: true });
@@ -1457,6 +1518,13 @@ function setupEvents() {
   el.pdfClose?.addEventListener('click', closePdfViewer);
   el.pdfCloseError?.addEventListener('click', closePdfViewer);
   el.pdfRetry?.addEventListener('click', () => loadPdfDoc(pdfState.currentUrl));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (el.pdfViewer?.classList.contains('active')) closePdfViewer();
+      else if (el.articleOverlay?.style.display === 'block') closeArticleOverlay();
+      else if (el.leftSidebar?.classList.contains('open')) setSidebarOpen(false);
+    }
+  });
 }
 
 function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
@@ -1479,9 +1547,11 @@ async function initApp() {
     appState.articles = processArticleData(fusionRows, DATA_SOURCES.fusionnee);
     setPeriod('month');
   } catch (e) {
-    el.articlesContainer.innerHTML = `<div class="error-state"><h3>تعذر تحميل البيانات</h3><button class="retry-button" onclick="location.reload()">إعادة المحاولة</button></div>`;
+    el.articlesContainer.classList.add('state-message-mode');
+    el.articlesContainer.innerHTML = `<div class="error-state"><h3>تعذر تحميل البيانات</h3><button class="retry-button" id="retry-reload-btn" type="button">إعادة المحاولة</button></div>`;
+    document.getElementById('retry-reload-btn')?.addEventListener('click', () => location.reload());
   } finally {
-    el.loadingIndicator.style.display = 'none';
+    if (el.loadingIndicator) el.loadingIndicator.style.display = 'none';
     hideRadar();
   }
 }
