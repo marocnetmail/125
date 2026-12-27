@@ -589,8 +589,7 @@ body {
 <div class="sync-status-strip" id="sync-status-strip" aria-live="polite">
   <div class="sync-status-left">
     <span class="sync-pulse-dot" id="sync-pulse-dot"></span>
-    <span id="sync-status-text">مراقبة مزدوجة: data_fusionnee.json و data_rejetes.json</span>
-  </div>
+    
   <div class="sync-status-right">
     <span id="last-sync-clock">آخر مزامنة: --:--:--</span>
   </div>
@@ -822,9 +821,9 @@ function setSyncClock(dateObj, state = 'ok', customText = '') {
   const d = dateObj instanceof Date ? dateObj : new Date();
   watchState.lastSyncAt = d;
   appState.lastSync = d;
-  const formatted = d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  if (el.lastSyncClock) el.lastSyncClock.textContent = `آخر مزامنة: ${formatted}`;
-  if (el.syncInfo) el.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('ar-EG')} ${formatted} — مراقبة مزدوجة مفعّلة`;
+  const formatted = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  if (el.lastSyncClock) el.lastSyncClock.textContent = `  تحديث: ${formatted}`;
+  if (el.syncInfo) el.syncInfo.textContent = `آخر تحديث: ${d.toLocaleDateString('fr-FR')} ${formatted} —  `;
   if (el.syncPulseDot) {
     el.syncPulseDot.classList.remove('checking', 'error');
     if (state === 'checking') el.syncPulseDot.classList.add('checking');
@@ -957,7 +956,7 @@ async function syncBothSourcesSimultaneously(options = {}) {
     } else if (!silent) {
       showDiscreteNotification('لا توجد تغييرات جديدة في الملفين.', 2500);
     }
-    setSyncClock(new Date(), 'ok', 'مراقبة مزدوجة: data_fusionnee.json و data_rejetes.json');
+    setSyncClock(new Date(), 'ok', '');
   } catch (e) {
     console.warn('Erreur sync:', e);
     setSyncClock(new Date(), 'error', 'تعذر التحقق من أحد الملفين — إعادة المحاولة تلقائياً');
@@ -1476,7 +1475,7 @@ async function initApp() {
     diffDataset('fusionnee', fusionRows);
     diffDataset('rejetes', rejetesRows);
     computeMediaStatistics(fusionRows, rejetesRows);
-    setSyncClock(new Date(), 'ok', 'مراقبة مزدوجة: data_fusionnee.json و data_rejetes.json');
+    setSyncClock(new Date(), 'ok', '');
     appState.articles = processArticleData(fusionRows, DATA_SOURCES.fusionnee);
     setPeriod('month');
   } catch (e) {
