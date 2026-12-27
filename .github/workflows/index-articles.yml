@@ -22,28 +22,111 @@ concurrency:
 
 jobs:
   build-index:
+    name: Construire l'index des articles
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Recuperer le depot
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
-      - name: Construire l'index
-        run: python index_articles_smart_press.py --build-index
+      - name: Verifier les fichiers sources
+        run: |
+          echo "===================================="
+          echo "SMART PRESS MEDIA"
+          echo "VERIFICATION DES FICHIERS"
+          echo "===================================="
 
-      - name: Enregistrer le resultat
+          test -f data/data_fusionnee.json || {
+            echo "ERREUR : data/data_fusionnee.json introuvable"
+            exit 1
+          }
+
+          test -f data/data_rejetes.json || {
+            echo "ERREUR : data/data_rejetes.json introuvable"
+            exit 1
+          }
+
+          test -f index_articles_smart_press.py || {
+            echo "ERREUR : index_articles_smart_press.py introuvable"
+            exit 1
+          }
+
+          echo "Fichiers sources disponibles."
+
+      - name: Verifier les fichiers JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          fichiers = [
+              Path("data/data_fusionnee.json"),
+              Path("data/data_rejetes.json")
+          ]
+
+          for fichier in fichiers:
+              with fichier.open("r", encoding="utf-8") as f:
+                  donnees = json.load(f)
+
+              if not isinstance(donnees, list):
+                  raise ValueError(
+                      f"{fichier} doit contenir une liste JSON."
+                  )
+
+              print(f"{fichier} : {len(donnees)} articles")
+          PY
+
+      - name: Construire l'index
+        run: |
+          python index_articles_smart_press.py --build-index
+
+      - name: Verifier l'index genere
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          fichier = Path("data/index_articles.json")
+
+          if not fichier.exists():
+              raise FileNotFoundError(
+                  "ERREUR : data/index_articles.json n'a pas ete genere."
+              )
+
+          with fichier.open("r", encoding="utf-8") as f:
+              donnees = json.load(f)
+
+          if not isinstance(donnees, list):
+              raise ValueError("L'index doit contenir une liste JSON.")
+
+          print("====================================")
+          print("SMART PRESS MEDIA")
+          print("INDEX VERIFIE")
+          print("Articles uniques indexes :", len(donnees))
+          print("Fichier genere :", fichier)
+          print("Taille :", fichier.stat().st_size, "octets")
+          print("====================================")
+          PY
+
+      - name: Enregistrer le resultat sur GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/index_articles.json
+
           if git diff --cached --quiet; then
-            echo "Aucune modification."
+            echo "Aucune modification de l'index."
           else
-            git commit -m "Mise a jour automatique de l'index"
-            git push
+            git commit -m "Mise a jour automatique de l'index des articles"
+            git push origin HEAD:main
+            echo "Index publie avec succes."
           fi
