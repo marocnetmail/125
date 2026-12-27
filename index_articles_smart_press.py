@@ -187,6 +187,105 @@ def write_json_atomic(path, data):
 
 
 # =====================================================
+# CONSTRUCTION AUTOMATIQUE DE L'INDEX
+# =====================================================
+
+def construire_index():
+
+    print("====================================")
+    print("SMART PRESS MEDIA - CONSTRUCTION INDEX")
+    print("====================================")
+
+    INDEX_FILE = DATA_DIR / "index_articles.json"
+
+    by_id = {}
+
+    total_lus = 0
+
+    for key in ("fusion", "rejetes"):
+
+        path = FILES[key]
+
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Fichier introuvable : {path}"
+            )
+
+        records = read_json(path)
+
+        print(f"{path.name} : {len(records)} articles")
+
+        for item in records:
+
+            if not isinstance(item, dict):
+                continue
+
+            article_id = get_field(item, ID_FIELDS)
+            titre = get_field(item, TITLE_FIELDS)
+
+            if not article_id or not titre:
+                continue
+
+            total_lus += 1
+
+            timestamp = parse_date(item, article_id)
+
+            image = get_field(item, IMAGE_FIELDS)
+
+            if article_id not in by_id:
+
+                by_id[article_id] = {
+                    "id": article_id,
+                    "titre": titre,
+                    "date_sort": timestamp,
+                    "img_url": image
+                }
+
+            else:
+
+                existing = by_id[article_id]
+
+                # Conserver la date la plus récente
+                if timestamp > existing["date_sort"]:
+
+                    existing["date_sort"] = timestamp
+                    existing["titre"] = titre
+
+                # Compléter l'image si elle manque
+                if not existing["img_url"] and image:
+
+                    existing["img_url"] = image
+
+    # Tri : date décroissante, puis ID croissant
+    articles = sorted(
+        by_id.values(),
+        key=cmp_to_key(compare_ids)
+    )
+
+    articles.sort(
+        key=lambda article: article["date_sort"],
+        reverse=True
+    )
+
+    # Génération JSON
+    write_json_atomic(
+        INDEX_FILE,
+        articles
+    )
+
+    print("------------------------------------")
+    print("CONSTRUCTION TERMINEE")
+    print("------------------------------------")
+    print("Articles lus :", total_lus)
+    print("Articles uniques :", len(articles))
+    print("Doublons :", total_lus - len(articles))
+    print("Fichier :", INDEX_FILE)
+    print("Taille :", INDEX_FILE.stat().st_size, "octets")
+    print("====================================")
+
+    return articles
+
+# =====================================================
 # APPLICATION PRINCIPALE
 # =====================================================
 
@@ -1284,7 +1383,38 @@ class ArticleIndexApp:
 # DEMARRAGE
 # =====================================================
 
+
+# =====================================================
+# DEMARRAGE
+# =====================================================
+
 if __name__ == "__main__":
+
+    import sys
+
+    # MODE GITHUB ACTIONS
+    if "--build-index" in sys.argv:
+
+        try:
+
+            construire_index()
+
+            print("INDEX GENERE AVEC SUCCES.")
+
+        except Exception as error:
+
+            print("ERREUR DE CONSTRUCTION :", error)
+
+            sys.exit(1)
+
+    # MODE WINDOWS : INTERFACE GRAPHIQUE
+    else:
+
+        root = tk.Tk()
+
+        app = ArticleIndexApp(root)
+
+        root.mainloop()
     import sys
 
     # MODE AUTOMATIQUE : GITHUB ACTIONS
