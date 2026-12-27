@@ -4,41 +4,34 @@
 
 """
 SMART PRESS MEDIA
-ENRICHISSEMENT DES FICHIERS JSON
+ENRICHISSEMENT REEL DES FICHIERS JSON
 
-Fichiers traités :
+Fichiers :
 - data/data_fusionnee.json
 - data/data_rejetes.json
 
-Fonctionnalités :
-- Résolution des URL de suivi GMS uniquement.
-- Extraction des images HTML.
-- Génération des miniatures PDF.
-- Conservation des données existantes.
-- Gestion des erreurs HTTP sans interrompre le traitement.
-- Sauvegarde .bak avant modification.
-- Enregistrement JSON atomique.
+Traitements :
+1. Résolution des liens GMS.
+2. Extraction des images HTML.
+3. Création des miniatures PDF.
+4. Conservation des données existantes.
+5. Sauvegarde automatique .bak.
+6. Enregistrement JSON atomique.
+7. Relance possible après un échec temporaire.
 """
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
 import sys
+import json
 import time
+import shutil
+import hashlib
+import argparse
 
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse, urljoin
 
 import requests
 from bs4 import BeautifulSoup
-
-# Sortie immédiate dans les journaux GitHub Actions.
-try:
-    sys.stdout.reconfigure(line_buffering=True, write_through=True)
-    sys.stderr.reconfigure(line_buffering=True, write_through=True)
-except (AttributeError, OSError):
-    pass
 
 
 # ============================================================
@@ -47,49 +40,74 @@ except (AttributeError, OSError):
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-FICHIERS_JSON = {
+FICHIERS = {
     "fusionnee": os.path.join(
         BASE_DIR, "data", "data_fusionnee.json"
     ),
     "rejetes": os.path.join(
         BASE_DIR, "data", "data_rejetes.json"
-    ),
+    )
 }
 
 DOSSIER_IMAGES_PDF = os.path.join(
     BASE_DIR, "data", "images_pdf"
 )
 
-TIMEOUT = 25
-NOMBRE_TENTATIVES = 2
-DELAI_ENTRE_TENTATIVES = 2
-
+TIMEOUT = 30
+TENTATIVES = 2
+DELAI = 2
 TAILLE_MAX_PDF = 25 * 1024 * 1024
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
+        "AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
     ),
     "Accept": (
-        "text/html,application/xhtml+xml,application/xml;"
-        "q=0.9,image/avif,image/webp,*/*;q=0.8"
+        "text/html,application/xhtml+xml,application/pdf,"
+        "image/webp,image/*,*/*"
     ),
-    "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
-    "Connection": "keep-alive",
+    "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8"
 }
 
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+except Exception:
+    pass
+
 
 # ============================================================
-# OUTILS GENERAUX
+# GESTION DES CHAMPS
 # ============================================================
 
-def champ_absent(article, champ):
-    valeur = article.get(champ)
+def trouver_cle(article, nom):
+    """Trouve un champ sans tenir compte des majuscules."""
+
+    if nom in article:
+        return nom
+
+    for cle in article:
+        if str(cle).lower() == nom.lower():
+            return cle
+
+    return nom
+
+
+def lire_champ(article, nom, defaut=None):
+    cle = trouver_cle(article, nom)
+    return article.get(cle, defaut)
+
+
+def ecrire_champ(article, nom, valeur):
+    cle = trouver_cle(article, nom)
+    article[cle] = valeur
+
+
+def champ_absent(article, nom):
+    valeur = lire_champ(article, nom)
 
     return (
         valeur is None
@@ -98,9 +116,8 @@ def champ_absent(article, champ):
     )
 
 
-def est_url_valide(url):
-
-    if not isinstance(url, str) or not url.strip():
+def url_valide(url):
+    if not isinstance(url, str):
         return False
 
     try:
@@ -115,10 +132,8 @@ def est_url_valide(url):
         return False
 
 
-def est_url_suivi(url):
-    """Détecte exclusivement les domaines de suivi GMS."""
-
-    if not est_url_valide(url):
+def url_gms(url):
+    if not url_valide(url):
         return False
 
     domaine = (urlparse(url).hostname or "").lower()
@@ -131,58 +146,44 @@ def est_url_suivi(url):
     )
 
 
-def est_probablement_pdf(url, content_type=""):
-
-    chemin = urlparse(url).path.lower()
-    type_contenu = (content_type or "").lower()
-
+def url_pdf(url, content_type=""):
     return (
-        chemin.endswith(".pdf")
-        or "application/pdf" in type_contenu
+        urlparse(url).path.lower().endswith(".pdf")
+        or "application/pdf" in (content_type or "").lower()
     )
 
 
-def afficher_erreur_http(prefixe, erreur):
+# ============================================================
+# REQUETES HTTP
+# ============================================================
 
-    response = getattr(erreur, "response", None)
-
-    if response is not None and response.status_code:
-        print(
-            f"{prefixe} HTTP "
-            f"{response.status_code} : {erreur}"
-        )
-    else:
-        print(f"{prefixe} : {erreur}")
-
-
-def requete_get(url, stream=False):
+def telecharger(url, stream=False):
 
     derniere_erreur = None
 
-    for tentative in range(1, NOMBRE_TENTATIVES + 1):
+    for tentative in range(1, TENTATIVES + 1):
 
         try:
-
-            return SESSION.get(
+            reponse = SESSION.get(
                 url,
                 timeout=TIMEOUT,
                 allow_redirects=True,
-                stream=stream,
+                stream=stream
             )
+
+            return reponse
 
         except requests.RequestException as erreur:
 
             derniere_erreur = erreur
 
-            if tentative < NOMBRE_TENTATIVES:
+            print(
+                f"Erreur réseau ({tentative}/{TENTATIVES}) : "
+                f"{erreur}"
+            )
 
-                print(
-                    f"Réseau indisponible "
-                    f"({tentative}/{NOMBRE_TENTATIVES}). "
-                    f"Nouvel essai..."
-                )
-
-                time.sleep(DELAI_ENTRE_TENTATIVES)
+            if tentative < TENTATIVES:
+                time.sleep(DELAI)
 
     if derniere_erreur:
         raise derniere_erreur
@@ -191,104 +192,57 @@ def requete_get(url, stream=False):
 
 
 # ============================================================
-# FILTRAGE
+# RESOLUTION DES URL GMS
 # ============================================================
 
-def article_a_traiter(article, mode_rejetes=False):
-    """Filtre les articles avant toute requête réseau.
+def resoudre_gms(url):
 
-    - Un HTTP 403 GMS marqué "error" n'est jamais retenté.
-    - Dans data_rejetes, un article déjà traité ou déjà illustré est ignoré.
-    - Les erreurs réseau temporaires restent candidates au prochain lancement.
-    """
-    if not isinstance(article, dict):
-        return False
-
-    statut_traitement = str(article.get("traite", "")).strip().lower()
-
-    # Erreur définitive (notamment HTTP 403 GMS) : aucun nouvel essai.
-    if statut_traitement == "error":
-        return False
-
-    if mode_rejetes:
-        if statut_traitement == "oui":
-            return False
-
-        if not champ_absent(article, "img_url"):
-            return False
-
-        return (
-            est_url_valide(article.get("url_final"))
-            or est_url_valide(article.get("url"))
-        )
-
-    url_finale = article.get("url_final")
-    url_originale = article.get("url")
-    image_manquante = champ_absent(article, "img_url")
-    url_finale_manquante = champ_absent(article, "url_final")
-
-    if image_manquante and (
-        est_url_valide(url_finale) or est_url_valide(url_originale)
-    ):
-        return True
-
-    if url_finale_manquante and est_url_suivi(url_originale):
-        return True
-
-    return False
-
-
-# ============================================================
-# RESOLUTION URL GMS
-# ============================================================
-
-def recuperer_url_finale(url):
-
-    if not est_url_suivi(url):
+    if not url_gms(url):
         return None
 
     reponse = None
 
     try:
 
-        reponse = requete_get(url, stream=True)
+        print("Résolution du lien GMS...")
+
+        reponse = telecharger(url, stream=True)
 
         if reponse is None:
             return None
 
-        url_finale = reponse.url
-        statut = reponse.status_code
-
-        # HTTP 403 est considéré comme définitif pour cette URL GMS :
-        # on le signale au traitement appelant pour marquer traite="error".
-        if statut == 403:
-            print("Résolution GMS refusée : HTTP 403 (erreur définitive).")
+        if reponse.status_code == 403:
+            print("GMS : HTTP 403 - accès refusé.")
             return "HTTP_403"
 
+        if reponse.status_code >= 400:
+            print(
+                f"GMS : HTTP {reponse.status_code}"
+            )
+            return None
+
+        url_finale = reponse.url
+
         if (
-            url_finale
-            and url_finale != url
-            and statut < 400
+            url_valide(url_finale)
+            and not url_gms(url_finale)
         ):
-            print(f"URL finale : {url_finale}")
+            print("URL finale trouvée :", url_finale)
             return url_finale
 
-        if statut >= 400:
-            print(f"Résolution GMS refusée : HTTP {statut}")
+        print("Aucune redirection finale exploitable.")
+
+        return None
 
     except requests.RequestException as erreur:
 
-        afficher_erreur_http(
-            "ERREUR REDIRECTION",
-            erreur
-        )
+        print("Erreur résolution GMS :", erreur)
+        return None
 
     finally:
 
         if reponse is not None:
             reponse.close()
-
-    return None
 
 
 # ============================================================
@@ -297,25 +251,22 @@ def recuperer_url_finale(url):
 
 def extraire_image_html(url):
 
-    if not est_url_valide(url):
-        return None
-
     reponse = None
 
     try:
 
-        reponse = requete_get(url)
+        print("Lecture de la page HTML :", url)
+
+        reponse = telecharger(url)
 
         if reponse is None:
             return None
 
         if reponse.status_code >= 400:
-
             print(
-                f"ACCÈS MÉDIA REFUSÉ : "
-                f"HTTP {reponse.status_code}"
+                f"Page inaccessible : HTTP "
+                f"{reponse.status_code}"
             )
-
             return None
 
         content_type = reponse.headers.get(
@@ -323,11 +274,10 @@ def extraire_image_html(url):
         ).lower()
 
         if (
-            "text/html" not in content_type
-            and "application/xhtml" not in content_type
+            "html" not in content_type
+            and "xhtml" not in content_type
         ):
-
-            print(f"Réponse non HTML : {content_type}")
+            print("Le contenu reçu n'est pas une page HTML.")
             return None
 
         soup = BeautifulSoup(
@@ -335,11 +285,12 @@ def extraire_image_html(url):
             "html.parser"
         )
 
+        # Priorité aux images déclarées dans les métadonnées.
         selecteurs = [
             ("property", "og:image"),
             ("property", "og:image:secure_url"),
             ("name", "twitter:image"),
-            ("name", "twitter:image:src"),
+            ("name", "twitter:image:src")
         ]
 
         for attribut, valeur in selecteurs:
@@ -353,67 +304,58 @@ def extraire_image_html(url):
 
                 image = balise["content"].strip()
 
-                if (
-                    image
-                    and not image.startswith("data:")
-                    and est_url_valide(
-                        urljoin(reponse.url, image)
-                    )
-                ):
+                image = urljoin(reponse.url, image)
 
-                    return urljoin(reponse.url, image)
+                if url_valide(image):
+                    return image
 
-        attributs_image = (
+        # Recherche dans les balises img.
+        attributs = [
             "src",
             "data-src",
             "data-original",
             "data-lazy-src",
-            "data-srcset",
-        )
+            "data-srcset"
+        ]
 
         for balise in soup.find_all("img"):
 
-            image = None
-
-            for attribut in attributs_image:
+            for attribut in attributs:
 
                 valeur = balise.get(attribut)
 
-                if valeur:
+                if not valeur:
+                    continue
 
-                    image = (
-                        valeur.split(",")[0]
-                        .strip()
-                        .split(" ")[0]
-                    )
+                image = valeur.split(",")[0].strip()
+                image = image.split(" ")[0]
 
-                    break
+                if image.startswith("data:"):
+                    continue
 
-            if not image or image.startswith("data:"):
-                continue
+                image = urljoin(reponse.url, image)
 
-            image_finale = urljoin(reponse.url, image)
+                if url_valide(image):
+                    return image
 
-            if est_url_valide(image_finale):
-                return image_finale
+        print("Aucune image trouvée dans la page.")
+
+        return None
 
     except requests.RequestException as erreur:
 
-        afficher_erreur_http(
-            "ERREUR HTML",
-            erreur
-        )
+        print("Erreur HTTP HTML :", erreur)
+        return None
 
     except Exception as erreur:
 
-        print(f"ERREUR EXTRACTION HTML : {erreur}")
+        print("Erreur extraction HTML :", erreur)
+        return None
 
     finally:
 
         if reponse is not None:
             reponse.close()
-
-    return None
 
 
 # ============================================================
@@ -428,10 +370,9 @@ def extraire_image_pdf(url):
     except ImportError:
 
         print(
-            "PyMuPDF absent : "
-            "pip install pymupdf"
+            "PyMuPDF absent. Installer avec : "
+            "py -m pip install pymupdf"
         )
-
         return None
 
     reponse = None
@@ -439,30 +380,28 @@ def extraire_image_pdf(url):
 
     try:
 
-        reponse = requete_get(url)
+        print("Téléchargement du PDF :", url)
+
+        reponse = telecharger(url)
 
         if reponse is None:
             return None
 
         if reponse.status_code >= 400:
-
             print(
-                f"PDF inaccessible : "
-                f"HTTP {reponse.status_code}"
+                f"PDF inaccessible : HTTP "
+                f"{reponse.status_code}"
             )
-
             return None
 
         contenu = reponse.content
 
         if len(contenu) > TAILLE_MAX_PDF:
-
-            print("PDF trop volumineux : limite 25 Mo.")
+            print("PDF supérieur à 25 Mo.")
             return None
 
         if not contenu.startswith(b"%PDF"):
-
-            print("Contenu reçu non PDF.")
+            print("Le fichier reçu n'est pas un PDF.")
             return None
 
         document = fitz.open(
@@ -496,23 +435,19 @@ def extraire_image_pdf(url):
 
         pixmap.save(chemin)
 
-        print(f"Miniature PDF créée : {chemin}")
-
-        return os.path.relpath(
+        chemin_relatif = os.path.relpath(
             chemin,
             BASE_DIR
         ).replace("\\", "/")
 
-    except requests.RequestException as erreur:
+        print("Miniature PDF créée :", chemin_relatif)
 
-        afficher_erreur_http(
-            "ERREUR TELECHARGEMENT PDF",
-            erreur
-        )
+        return chemin_relatif
 
     except Exception as erreur:
 
-        print(f"ERREUR PDF : {erreur}")
+        print("Erreur PDF :", erreur)
+        return None
 
     finally:
 
@@ -522,23 +457,23 @@ def extraire_image_pdf(url):
         if reponse is not None:
             reponse.close()
 
-    return None
-
 
 # ============================================================
-# DETECTION AUTOMATIQUE HTML / PDF
+# EXTRACTION AUTOMATIQUE HTML / PDF
 # ============================================================
 
-def extraire_img_url(url):
+def extraire_image(url):
 
-    if not est_url_valide(url):
+    if not url_valide(url):
         return None
 
     reponse = None
 
     try:
 
-        reponse = requete_get(
+        print("Identification du type de document...")
+
+        reponse = telecharger(
             url,
             stream=True
         )
@@ -548,40 +483,32 @@ def extraire_img_url(url):
 
         statut = reponse.status_code
 
+        url_reelle = reponse.url
+
         content_type = reponse.headers.get(
             "Content-Type", ""
-        ).lower()
-
-        url_reelle = reponse.url
+        )
 
         reponse.close()
         reponse = None
 
         if statut >= 400:
-
-            print(
-                f"ACCÈS REFUSÉ : HTTP {statut} "
-                f"— {url_reelle}"
-            )
-
+            print("Accès refusé :", statut)
             return None
 
-        if est_probablement_pdf(
-            url_reelle,
-            content_type
-        ):
+        if url_pdf(url_reelle, content_type):
+
+            print("Document PDF détecté.")
 
             return extraire_image_pdf(url_reelle)
 
+        print("Page HTML détectée.")
+
         return extraire_image_html(url_reelle)
 
-    except requests.RequestException as erreur:
+    except Exception as erreur:
 
-        afficher_erreur_http(
-            "ERREUR DETECTION",
-            erreur
-        )
-
+        print("Erreur détection document :", erreur)
         return None
 
     finally:
@@ -591,75 +518,181 @@ def extraire_img_url(url):
 
 
 # ============================================================
-# TRAITEMENT ARTICLE
+# DETERMINER LES ARTICLES A TRAITER
+# ============================================================
+
+def article_a_traiter(article, mode_rejetes=False):
+
+    if not isinstance(article, dict):
+        return False
+
+    statut = str(
+        lire_champ(article, "traite", "")
+    ).strip().lower()
+
+    if statut == "error":
+        return False
+
+    url_originale = lire_champ(article, "url")
+    url_finale = lire_champ(article, "url_final")
+
+    image_manquante = champ_absent(
+        article, "img_url"
+    )
+
+    url_finale_manquante = (
+        champ_absent(article, "url_final")
+    )
+
+    # Priorité à la résolution GMS.
+    besoin_url = (
+        url_finale_manquante
+        and url_gms(url_originale)
+    )
+
+    # Extraction image possible avec une URL exploitable.
+    url_extraction = (
+        url_finale
+        if url_valide(url_finale)
+        else url_originale
+    )
+
+    besoin_image = (
+        image_manquante
+        and url_valide(url_extraction)
+        and not (
+            url_gms(url_extraction)
+            and not url_valide(url_finale)
+        )
+    )
+
+    # Un article rejeté déjà traité n'est ignoré que si
+    # aucune opération ne reste à effectuer.
+    if mode_rejetes:
+
+        if statut == "oui" and not besoin_url:
+            return False
+
+        return besoin_url or besoin_image
+
+    return besoin_url or besoin_image
+
+
+# ============================================================
+# TRAITEMENT D'UN ARTICLE
 # ============================================================
 
 def traiter_article(article, mode_rejetes=False):
-    if not isinstance(article, dict):
-        return {
-            "url_ajoutee": False,
-            "image_ajoutee": False,
-            "erreur": True,
-        }
 
-    url_ajoutee = False
-    image_ajoutee = False
-    erreur = False
+    resultat = {
+        "url_ajoutee": False,
+        "image_ajoutee": False,
+        "erreur": False,
+        "403": False
+    }
 
-    url_originale = article.get("url")
-    url_finale = article.get("url_final")
+    url_originale = lire_champ(article, "url")
+    url_finale = lire_champ(article, "url_final")
 
-    # 1. Résoudre uniquement les URL de suivi GMS.
-    if not est_url_valide(url_finale) and est_url_suivi(url_originale):
-        print("Résolution URL GMS...")
-        url_resolue = recuperer_url_finale(url_originale)
+    # --------------------------------------------------------
+    # 1. Résolution GMS
+    # --------------------------------------------------------
+
+    if (
+        not url_valide(url_finale)
+        and url_gms(url_originale)
+    ):
+
+        url_resolue = resoudre_gms(url_originale)
 
         if url_resolue == "HTTP_403":
-            article["traite"] = "error"
-            article["erreur"] = "HTTP 403 - GMS"
-            print("Article marqué traite=error : il ne sera plus retenté.")
-            return {
-                "url_ajoutee": False,
-                "image_ajoutee": False,
-                "erreur": True,
-            }
+
+            ecrire_champ(article, "traite", "error")
+            ecrire_champ(
+                article,
+                "erreur",
+                "HTTP 403 - GMS"
+            )
+
+            resultat["erreur"] = True
+            resultat["403"] = True
+
+            return resultat
 
         if url_resolue:
-            article["url_final"] = url_resolue
+
+            ecrire_champ(
+                article,
+                "url_final",
+                url_resolue
+            )
+
             url_finale = url_resolue
-            url_ajoutee = True
+
+            resultat["url_ajoutee"] = True
+
         else:
-            print("URL finale GMS non résolue.")
 
-    # 2. Extraire une image seulement si img_url est vide.
+            print("URL GMS non résolue.")
+
+            resultat["erreur"] = True
+
+    # --------------------------------------------------------
+    # 2. Extraction image
+    # --------------------------------------------------------
+
     if champ_absent(article, "img_url"):
-        url_source = url_finale if est_url_valide(url_finale) else url_originale
 
-        # Si le lien GMS n'a pas été résolu, ne pas faire une deuxième
-        # requête inutile sur le même lien de suivi.
-        if est_url_suivi(url_source) and not est_url_valide(url_finale):
-            print("Extraction ignorée : URL GMS non résolue.")
-            erreur = True
-        elif est_url_valide(url_source):
-            print(f"Extraction image depuis : {url_source}")
-            image = extraire_img_url(url_source)
+        if url_valide(url_finale):
+            url_source = url_finale
+        else:
+            url_source = url_originale
+
+        if (
+            url_gms(url_source)
+            and not url_valide(url_finale)
+        ):
+
+            print(
+                "Extraction image suspendue : "
+                "URL GMS non résolue."
+            )
+
+            resultat["erreur"] = True
+
+        elif url_valide(url_source):
+
+            image = extraire_image(url_source)
 
             if image:
-                article["img_url"] = image
-                image_ajoutee = True
-                print(f"IMAGE AJOUTÉE : {image}")
-            else:
-                print("Image introuvable.")
-                erreur = True
-        else:
-            print("Aucune URL exploitable.")
-            erreur = True
 
-    return {
-        "url_ajoutee": url_ajoutee,
-        "image_ajoutee": image_ajoutee,
-        "erreur": erreur,
-    }
+                ecrire_champ(
+                    article,
+                    "img_url",
+                    image
+                )
+
+                resultat["image_ajoutee"] = True
+
+                print("IMAGE AJOUTÉE :", image)
+
+            else:
+
+                print("Extraction image échouée.")
+
+                resultat["erreur"] = True
+
+        else:
+
+            print("Aucune URL exploitable.")
+
+            resultat["erreur"] = True
+
+    else:
+
+        print("Image existante conservée.")
+
+    return resultat
 
 
 # ============================================================
@@ -687,21 +720,19 @@ def charger_json(fichier):
         if not isinstance(articles, list):
 
             raise ValueError(
-                "La clé 'articles' est absente "
+                "La clé articles est absente "
                 "ou ne contient pas une liste."
             )
 
     else:
 
-        raise ValueError(
-            "Structure JSON incorrecte."
-        )
+        raise ValueError("Structure JSON incorrecte.")
 
     return donnees, articles
 
 
 # ============================================================
-# ENREGISTREMENT ATOMIQUE
+# SAUVEGARDE JSON
 # ============================================================
 
 def sauvegarder_json(fichier, donnees):
@@ -724,7 +755,6 @@ def sauvegarder_json(fichier, donnees):
             )
 
             f.write("\n")
-
             f.flush()
             os.fsync(f.fileno())
 
@@ -738,29 +768,25 @@ def sauvegarder_json(fichier, donnees):
     except Exception:
 
         if os.path.exists(fichier_temp):
-
-            try:
-                os.remove(fichier_temp)
-
-            except OSError:
-                pass
+            os.remove(fichier_temp)
 
         raise
 
 
 # ============================================================
-# ENRICHISSEMENT FICHIER
+# TRAITEMENT COMPLET D'UN FICHIER
 # ============================================================
 
 def enrichir_fichier(fichier, mode_rejetes=False):
 
-    print("\n===================================")
-    print(f"FICHIER : {fichier}")
-    print("===================================")
+    print("\n")
+    print("=" * 65)
+    print("FICHIER :", fichier)
+    print("=" * 65)
 
-    if not os.path.exists(fichier):
+    if not os.path.isfile(fichier):
 
-        print(f"Fichier introuvable : {fichier}")
+        print("FICHIER INTROUVABLE :", fichier)
         return False
 
     try:
@@ -769,43 +795,63 @@ def enrichir_fichier(fichier, mode_rejetes=False):
 
     except Exception as erreur:
 
-        print(f"ERREUR LECTURE JSON : {erreur}")
+        print("ERREUR LECTURE JSON :", erreur)
         return False
 
-    # FILTRAGE EN MÉMOIRE : seules les lignes candidates seront traitées
-    # et seules elles déclencheront des requêtes HTTP.
+    total = len(articles)
+
     candidats = [
         article
         for article in articles
-        if article_a_traiter(article, mode_rejetes=mode_rejetes)
+        if article_a_traiter(
+            article,
+            mode_rejetes=mode_rejetes
+        )
     ]
 
-    ignores = len(articles) - len(candidats)
+    print("\nDIAGNOSTIC")
+    print("-" * 45)
+    print("Total articles       :", total)
+    print("Articles candidats   :", len(candidats))
+    print("Articles ignorés     :", total - len(candidats))
 
-    print("\n--- FILTRAGE INTELLIGENT ---")
-    print(f"Total dans le JSON   : {len(articles)}")
-    print(f"Articles candidats   : {len(candidats)}")
-    print(f"Articles ignorés     : {ignores}")
-    print("INFO : seuls les candidats déclenchent des requêtes HTTP.")
+    avec_image = sum(
+        1 for a in articles
+        if isinstance(a, dict)
+        and not champ_absent(a, "img_url")
+    )
+
+    sans_image = sum(
+        1 for a in articles
+        if isinstance(a, dict)
+        and champ_absent(a, "img_url")
+    )
+
+    print("Articles avec image  :", avec_image)
+    print("Articles sans image  :", sans_image)
+
     if mode_rejetes:
-        deja_marques = sum(
+
+        sans_url_finale = sum(
             1 for a in articles
             if isinstance(a, dict)
-            and str(a.get("traite", "")).strip().lower() == "oui"
+            and url_gms(lire_champ(a, "url"))
+            and champ_absent(a, "url_final")
         )
-        avec_image = sum(
-            1 for a in articles
-            if isinstance(a, dict) and not champ_absent(a, "img_url")
+
+        print(
+            "GMS sans URL finale :",
+            sans_url_finale
         )
-        print(f"Déjà marqués traite  : {deja_marques}")
-        print(f"Avec image existante : {avec_image}")
-    print("----------------------------\n")
+
+    print("-" * 45)
 
     if not candidats:
 
-        print("Aucun enrichissement nécessaire.")
+        print("\nAUCUN ARTICLE A ENRICHIR.")
         return True
 
+    # Sauvegarde avant toute modification.
     sauvegarde = fichier + ".bak"
 
     try:
@@ -815,51 +861,130 @@ def enrichir_fichier(fichier, mode_rejetes=False):
             sauvegarde
         )
 
-        print(f"Sauvegarde créée : {sauvegarde}")
+        print("Sauvegarde créée :", sauvegarde)
 
-    except OSError as erreur:
+    except Exception as erreur:
 
-        print(f"ERREUR SAUVEGARDE : {erreur}")
+        print("ERREUR SAUVEGARDE :", erreur)
         return False
 
-    urls_finales_ajoutees = 0
+    urls_ajoutees = 0
     images_ajoutees = 0
-    echecs_extraction = 0
-    erreurs_articles = 0
+    echecs = 0
+    erreurs_403 = 0
+    modifications = 0
+
+    # --------------------------------------------------------
+    # TRAITEMENT REEL DES ARTICLES
+    # --------------------------------------------------------
 
     for index, article in enumerate(candidats, start=1):
-        identifiant = article.get("id", "sans_id") if isinstance(article, dict) else "invalide"
-        print(f"\nTRAITEMENT {index}/{len(candidats)} | ID : {identifiant}", flush=True)
+
+        identifiant = (
+            lire_champ(article, "id", "sans_id")
+            if isinstance(article, dict)
+            else "invalide"
+        )
+
+        print("\n" + "=" * 55)
+        print(
+            f"TRAITEMENT {index}/{len(candidats)} "
+            f"| ID : {identifiant}"
+        )
+        print("=" * 55)
+
+        if not isinstance(article, dict):
+            continue
+
+        url_avant = lire_champ(article, "url_final")
+        image_avant = lire_champ(article, "img_url")
 
         try:
-            resultat = traiter_article(article, mode_rejetes=mode_rejetes)
+
+            resultat = traiter_article(
+                article,
+                mode_rejetes=mode_rejetes
+            )
 
             if resultat["url_ajoutee"]:
-                urls_finales_ajoutees += 1
+                urls_ajoutees += 1
+
             if resultat["image_ajoutee"]:
                 images_ajoutees += 1
+
             if resultat["erreur"]:
-                echecs_extraction += 1
+                echecs += 1
+
+            if resultat["403"]:
+                erreurs_403 += 1
 
         except Exception as erreur:
-            erreurs_articles += 1
-            print(f"ERREUR ARTICLE : {erreur}")
 
-        finally:
-            # Ne jamais écraser l'état définitif error (HTTP 403 GMS).
-            # Une URL GMS non résolue pour une raison temporaire reste
-            # candidate au prochain lancement : ne pas la marquer "oui".
-            if mode_rejetes and isinstance(article, dict):
-                statut = str(article.get("traite", "")).strip().lower()
-                url_originale = article.get("url")
-                url_finale = article.get("url_final")
-                gms_non_resolu = (
-                    est_url_suivi(url_originale)
-                    and not est_url_valide(url_finale)
+            print("ERREUR ARTICLE :", erreur)
+
+            echecs += 1
+
+        # ----------------------------------------------------
+        # STATUT DE TRAITEMENT
+        # ----------------------------------------------------
+
+        if mode_rejetes:
+
+            statut_403 = (
+                str(
+                    lire_champ(article, "traite", "")
+                ).lower() == "error"
+            )
+
+            if not statut_403:
+
+                url_f = lire_champ(article, "url_final")
+                url_o = lire_champ(article, "url")
+
+                gms_en_attente = (
+                    url_gms(url_o)
+                    and not url_valide(url_f)
                 )
 
-                if statut != "error" and not gms_non_resolu:
-                    article["traite"] = "oui"
+                image_en_attente = (
+                    champ_absent(article, "img_url")
+                    and (
+                        url_valide(url_f)
+                        or (
+                            url_valide(url_o)
+                            and not url_gms(url_o)
+                        )
+                    )
+                )
+
+                if not gms_en_attente and not image_en_attente:
+
+                    ecrire_champ(
+                        article,
+                        "traite",
+                        "oui"
+                    )
+
+                else:
+
+                    ecrire_champ(
+                        article,
+                        "traite",
+                        "non"
+                    )
+
+        url_apres = lire_champ(article, "url_final")
+        image_apres = lire_champ(article, "img_url")
+
+        if (
+            url_avant != url_apres
+            or image_avant != image_apres
+        ):
+            modifications += 1
+
+    # --------------------------------------------------------
+    # ENREGISTREMENT
+    # --------------------------------------------------------
 
     try:
 
@@ -870,31 +995,33 @@ def enrichir_fichier(fichier, mode_rejetes=False):
 
     except Exception as erreur:
 
-        print(f"ERREUR ENREGISTREMENT : {erreur}")
-        print(f"Sauvegarde disponible : {sauvegarde}")
+        print("\nERREUR ENREGISTREMENT :", erreur)
+        print("Sauvegarde disponible :", sauvegarde)
 
         return False
 
-    print("\n===================================")
-    print("RÉSUMÉ FINAL")
-    print("===================================")
+    # --------------------------------------------------------
+    # BILAN
+    # --------------------------------------------------------
 
-    print(f"Total articles       : {len(articles)}")
-    print(f"Articles traités     : {len(candidats)}")
-    print(f"Articles ignorés     : {ignores}")
-    print("INFO : seuls les candidats déclenchent des requêtes HTTP.")
+    print("\n")
+    print("=" * 65)
+    print("BILAN FINAL")
+    print("=" * 65)
 
-    print(
-        f"URL finales ajoutées : "
-        f"{urls_finales_ajoutees}"
-    )
+    print("Total articles        :", total)
+    print("Articles candidats    :", len(candidats))
+    print("Articles modifiés     :", modifications)
+    print("URL finales ajoutées  :", urls_ajoutees)
+    print("Images ajoutées       :", images_ajoutees)
+    print("Échecs                 :", echecs)
+    print("Erreurs HTTP 403       :", erreurs_403)
 
-    print(f"Images ajoutées      : {images_ajoutees}")
-    print(f"Échecs extraction    : {echecs_extraction}")
-    print(f"Erreurs articles     : {erreurs_articles}")
-
-    print(f"Sauvegarde           : {sauvegarde}")
-    print("STATUT : SUCCÈS")
+    print("-" * 65)
+    print("JSON ENREGISTRÉ :", fichier)
+    print("SAUVEGARDE      :", sauvegarde)
+    print("STATUT          : TERMINÉ")
+    print("=" * 65)
 
     return True
 
@@ -905,15 +1032,8 @@ def enrichir_fichier(fichier, mode_rejetes=False):
 
 def main():
 
-    print("[DÉMARRAGE] Script enrichir_json.py chargé.", flush=True)
-    print(f"[DOSSIER] {BASE_DIR}", flush=True)
-    print(f"[PYTHON] {sys.version.split()[0]}", flush=True)
-
     parser = argparse.ArgumentParser(
-        description=(
-            "SMART PRESS MEDIA - "
-            "Enrichissement des fichiers JSON"
-        )
+        description="SMART PRESS MEDIA - Enrichissement JSON"
     )
 
     parser.add_argument(
@@ -923,90 +1043,73 @@ def main():
             "fusionnee",
             "rejetes"
         ],
-        default="tous",
-        help="Fichier à traiter (défaut : tous)"
+        default="tous"
     )
 
     args = parser.parse_args()
 
+    print("\n")
+    print("=" * 65)
+    print("SMART PRESS MEDIA")
+    print("ENRICHISSEMENT REEL DES DONNEES JSON")
+    print("=" * 65)
+
+    print("Dossier :", BASE_DIR)
+    print("Python  :", sys.version.split()[0])
+
     if args.option == "tous":
 
-        fichiers = list(FICHIERS_JSON.items())
+        fichiers = list(FICHIERS.items())
 
     else:
 
         fichiers = [
             (
                 args.option,
-                FICHIERS_JSON[args.option]
+                FICHIERS[args.option]
             )
         ]
 
     succes = 0
     echecs = []
 
-    print("\n===================================")
-    print("SMART PRESS MEDIA")
-    print("ENRICHISSEMENT DES FICHIERS JSON")
-    print("===================================")
-
     for nom, fichier in fichiers:
 
-        print(f"\n>>> FICHIER : {nom}")
-        print(f">>> CHEMIN : {fichier}")
+        print("\n")
+        print("#" * 65)
+        print("TRAITEMENT DU FICHIER :", nom)
+        print("#" * 65)
 
-        try:
+        resultat = enrichir_fichier(
+            fichier,
+            mode_rejetes=(nom == "rejetes")
+        )
 
-            resultat = enrichir_fichier(
-                fichier,
-                mode_rejetes=(nom == "rejetes")
-            )
-
-            if resultat:
-
-                succes += 1
-
-                print(
-                    f"STATUT FICHIER : SUCCÈS ({nom})"
-                )
-
-            else:
-
-                echecs.append(nom)
-
-                print(
-                    f"STATUT FICHIER : ÉCHEC ({nom})"
-                )
-
-        except Exception as erreur:
-
+        if resultat:
+            succes += 1
+        else:
             echecs.append(nom)
 
-            print(
-                f"ERREUR INATTENDUE ({nom}) : {erreur}"
-            )
-
-    print("\n===================================")
+    print("\n")
+    print("=" * 65)
     print("BILAN GLOBAL")
-    print("===================================")
+    print("=" * 65)
 
-    print(f"Fichiers traités : {len(fichiers)}")
-    print(f"Succès           : {succes}")
-    print(f"Échecs           : {len(echecs)}")
+    print("Fichiers sélectionnés :", len(fichiers))
+    print("Succès                :", succes)
+    print("Échecs                :", len(echecs))
 
     if echecs:
 
-        print("\nFICHIERS EN ÉCHEC :")
+        print("Fichiers en échec :")
 
         for nom in echecs:
-            print(f"- {nom}")
+            print("-", nom)
 
-        print("\nSTATUT GLOBAL : ÉCHEC")
-
+        print("STATUT GLOBAL : ECHEC")
         raise SystemExit(1)
 
-    print("\nSTATUT GLOBAL : SUCCÈS")
-
+    print("STATUT GLOBAL : SUCCES")
     raise SystemExit(0)
 
 
