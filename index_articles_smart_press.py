@@ -1285,9 +1285,23 @@ class ArticleIndexApp:
 # =====================================================
 
 if __name__ == "__main__":
+    import sys
 
-    root = tk.Tk()
+    # MODE AUTOMATIQUE : GITHUB ACTIONS
+    if "--build-index" in sys.argv:
+        print("====================================")
+        print("SMART PRESS MEDIA")
+        print("MODE AUTOMATIQUE : CONSTRUCTION INDEX")
+        print("====================================")
 
-    app = ArticleIndexApp(root)
+        construire_index()
 
-    root.mainloop()
+        print("INDEX CONSTRUIT AVEC SUCCES.")
+
+    # MODE GRAPHIQUE : WINDOWS
+    else:
+        root = tk.Tk()
+        root.title("Smart Press Media - Index des articles")
+
+        # Conserver ici votre code graphique existant.
+        root.mainloop()
