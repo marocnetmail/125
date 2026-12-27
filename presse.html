@@ -494,6 +494,30 @@ body {
 @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 #radar-title { font-size: 0.92rem; font-weight: 900; color: #4ade80; }
 #radar-sub { font-size: 0.78rem; font-weight: 700; color: #bbf7d0; }
+
+/* ===== MODALE CONFIRMATION DE SORTIE ===== */
+#exit-confirm-modal {
+  display: none; position: fixed; inset: 0; z-index: 12000;
+  background: rgba(17, 24, 39, 0.72); backdrop-filter: blur(3px);
+  align-items: center; justify-content: center; padding: 16px;
+}
+#exit-confirm-modal.open { display: flex; }
+.exit-modal-box {
+  width: min(360px, 100%); background: #FFFFFF; color: #111827;
+  border-radius: 16px; padding: 22px 18px 18px; text-align: center;
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.35);
+  border-top: 4px solid var(--accent); direction: rtl;
+}
+.exit-modal-icon { font-size: 2rem; margin-bottom: 8px; }
+.exit-modal-title { font-size: 1.15rem; font-weight: 900; color: var(--primary); margin-bottom: 6px; }
+.exit-modal-text { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px; }
+.exit-modal-actions { display: flex; gap: 10px; }
+.exit-modal-btn {
+  flex: 1; min-height: 44px; border-radius: 10px; border: 0;
+  font-family: inherit; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+}
+.exit-modal-btn.cancel { background: #E5E7EB; color: #111827; }
+.exit-modal-btn.confirm { background: #EF4444; color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -559,7 +583,7 @@ body {
   <div class="menu-switcher-wrap">
     <div class="menu-pill" id="menu-pill" role="tablist">
       <button class="menu-tab active" id="menu-sector" role="tab" aria-selected="true" data-source="fusionnee">
-        <span>وزارة  الإسكان و التعمير </span>
+        <span>وزارة التعمير والإسكان</span>
         <span class="tab-new-dot" id="dot-fusionnee" aria-hidden="true"></span>
       </button>
       <button class="menu-tab" id="menu-divers" role="tab" aria-selected="false" data-source="rejetes">
@@ -681,6 +705,19 @@ body {
         <button class="pdf-btn" id="pdf-retry">إعادة المحاولة</button>
         <button class="pdf-btn" id="pdf-close-error">إغلاق</button>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="exit-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title" aria-hidden="true">
+  <div class="exit-modal-box">
+    <div class="exit-modal-icon">🚪</div>
+    <h2 class="exit-modal-title" id="exit-modal-title">تأكيد الخروج</h2>
+    <p class="exit-modal-text">هل تريد فعلاً الخروج من التطبيق؟</p>
+    <div class="exit-modal-actions">
+      <button type="button" class="exit-modal-btn cancel" id="exit-cancel-btn">لا، البقاء</button>
+      <button type="button" class="exit-modal-btn confirm" id="exit-confirm-btn">نعم، خروج</button>
     </div>
   </div>
 </div>
@@ -1529,6 +1566,7 @@ function debounce(fn, wait) { let t; return (...a) => { clearTimeout(t); t = set
 
 async function initApp() {
   setupEvents();
+  setupExitConfirmation();
   setupAutoSync();
   showRadar('Actualisation des données en cours...', 'مراقبة الملفين');
   try {
@@ -1550,6 +1588,79 @@ async function initApp() {
     if (el.loadingIndicator) el.loadingIndicator.style.display = 'none';
     hideRadar();
   }
+}
+
+
+let allowExitApp = false;
+
+function openExitConfirmModal() {
+  const modal = document.getElementById('exit-confirm-modal');
+  if (!modal) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeExitConfirmModal() {
+  const modal = document.getElementById('exit-confirm-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function setupExitConfirmation() {
+  const modal = document.getElementById('exit-confirm-modal');
+  const cancelBtn = document.getElementById('exit-cancel-btn');
+  const confirmBtn = document.getElementById('exit-confirm-btn');
+
+  // Ajouter un état dans l'historique pour intercepter le bouton "Retour"
+  try {
+    window.history.pushState({ appExitGuard: true }, '', window.location.href);
+  } catch (_) {}
+
+  window.addEventListener('popstate', () => {
+    if (allowExitApp) return;
+
+    // Si une fenêtre (PDF, article, menu) est ouverte, la fermer d'abord sans quitter l'app
+    if (el.pdfViewer?.classList.contains('active')) {
+      closePdfViewer();
+      try { window.history.pushState({ appExitGuard: true }, '', window.location.href); } catch (_) {}
+      return;
+    }
+    if (el.articleOverlay?.style.display === 'block') {
+      closeArticleOverlay();
+      try { window.history.pushState({ appExitGuard: true }, '', window.location.href); } catch (_) {}
+      return;
+    }
+    if (el.leftSidebar?.classList.contains('open')) {
+      setSidebarOpen(false);
+      try { window.history.pushState({ appExitGuard: true }, '', window.location.href); } catch (_) {}
+      return;
+    }
+
+    // Sinon, demander confirmation avant de sortir
+    openExitConfirmModal();
+    try { window.history.pushState({ appExitGuard: true }, '', window.location.href); } catch (_) {}
+  });
+
+  cancelBtn?.addEventListener('click', closeExitConfirmModal);
+
+  confirmBtn?.addEventListener('click', () => {
+    allowExitApp = true;
+    closeExitConfirmModal();
+    window.history.go(-2);
+    setTimeout(() => { window.close(); }, 150);
+  });
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeExitConfirmModal();
+  });
+
+  // Alerte native lors de la fermeture de l'onglet ou du rechargement
+  window.addEventListener('beforeunload', (e) => {
+    if (allowExitApp) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
