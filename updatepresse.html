@@ -434,7 +434,7 @@ tbody tr:hover td { cursor: pointer; }
                 (ex. <code>data/backup/data_fusionnee_2025-01-15_14-30-22.json</code>).
                 Ensuite les deux fichiers
                 <code>data/data_fusionnee.json</code> et
-                <code>data/data_rejettes.json</code> sont mis à jour.
+                <code>data/data_rejetes.json</code> sont mis à jour.
             </div>
 
             <p class="gh-hint">
@@ -476,11 +476,14 @@ const GITHUB_BRANCH_DEFAULT = "main";
 const DATA_DIR = "data";
 const BACKUP_DIR = "data/backup";
 
+// Les deux fichiers gérés :
+//  1er : data_fusionnee.json
+//  2e  : data_rejetes.json   (corrigé : rejetes, sans "t")
 const MANAGED_FILES = [
     { key: "data_fusionnee", file: "data_fusionnee.json", path: "data/data_fusionnee.json",
       storageKey: "smart_press_fusionnee_modifications_v1", exportName: "data_fusionnee_modifie.json" },
-    { key: "data_rejettes",  file: "data_rejettes.json",  path: "data/data_rejettes.json",
-      storageKey: "smart_press_rejettes_modifications_v1",  exportName: "data_rejettes_modifie.json" }
+    { key: "data_rejetes",   file: "data_rejetes.json",   path: "data/data_rejetes.json",
+      storageKey: "smart_press_rejetes_modifications_v1",   exportName: "data_rejetes_modifie.json" }
 ];
 
 let currentSourceKey = "data_fusionnee";
@@ -578,6 +581,7 @@ function populateFileSelector(files) {
         sel.appendChild(opt);
     }
 
+    // Sélection par défaut : data_fusionnee.json si présent, sinon le 1er
     const preferred = files.find(f => f.name === "data_fusionnee.json") || files[0];
     sel.value = preferred.name;
 
