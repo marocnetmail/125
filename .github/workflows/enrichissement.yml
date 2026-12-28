@@ -103,6 +103,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # Ajouter les fichiers suivis + les images non suivies
           git add -- \
             data/data_fusionnee.json \
             data/data_rejetes.json \
@@ -116,13 +117,42 @@ jobs:
           git commit -m "Enrichissement URL finales et images Smart Press Media"
 
           for tentative in 1 2 3; do
-            git fetch origin main
+            echo "--- Tentative ${tentative}/3 ---"
+
+            # Stash des modifications non commitées (y compris non suivies)
+            # pour permettre un rebase propre.
+            git stash --include-untracked || true
+
+            # Récupérer l'état distant
+            git fetch origin main || true
+
+            # Rebaser notre commit au-dessus de origin/main
+            if git pull --rebase origin main; then
+              echo "Rebase réussi."
+            else
+              echo "Rebase échoué, tentative de restauration du stash."
+              git rebase --abort || true
+              git stash pop || true
+              sleep 3
+              continue
+            fi
+
+            # Restaurer les fichiers non suivis (images, etc.)
+            git stash pop || true
+
+            # Réintégrer les fichiers modifiés par le rebase dans l'index
+            git add -- \
+              data/data_fusionnee.json \
+              data/data_rejetes.json \
+              data/images_pdf/
+
+            # Pousser (fast-forward attendu après rebase)
             if git push origin HEAD:main; then
               echo "Modifications envoyées sur GitHub."
               exit 0
             fi
-            echo "Push refusé, tentative de re-synchronisation ${tentative}/3."
-            git pull --rebase origin main
+
+            echo "Push refusé, nouvelle tentative après re-synchronisation."
             sleep 3
           done
 
