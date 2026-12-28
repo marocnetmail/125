@@ -83,6 +83,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .btn-light { background: white; color: var(--blue); border-color: #b9c9da; }
 .btn-secondary { background: #64748b; border-color: #64748b; }
 .btn-orange { background: #b45309; border-color: #b45309; }
+.btn-purple { background: #6d28d9; border-color: #6d28d9; }
 
 .status {
     font-size: 14px;
@@ -322,6 +323,8 @@ tbody tr:hover td { cursor: pointer; }
 
         <button id="reload">Actualiser</button>
 
+        <button id="clearCache" class="btn-purple">Vider le cache</button>
+
         <button id="export" class="btn-green">Exporter JSON modifié</button>
 
         <button id="exportGithub" class="btn-orange">Exporter vers GitHub (backup + 2 fichiers)</button>
@@ -478,7 +481,7 @@ const BACKUP_DIR = "data/backup";
 
 // Les deux fichiers gérés :
 //  1er : data_fusionnee.json
-//  2e  : data_rejetes.json   (corrigé : rejetes, sans "t")
+//  2e  : data_rejetes.json
 const MANAGED_FILES = [
     { key: "data_fusionnee", file: "data_fusionnee.json", path: "data/data_fusionnee.json",
       storageKey: "smart_press_fusionnee_modifications_v1", exportName: "data_fusionnee_modifie.json" },
@@ -496,6 +499,9 @@ let currentArticleId = null;
 let titleChanges = {};
 let deletedIds = [];
 
+// Compteur de rafraîchissement pour forcer le rechargement
+let refreshCounter = 0;
+
 
 // ================================================
 // TOKEN
@@ -504,13 +510,13 @@ let deletedIds = [];
 function submitToken() {
     githubToken = document.getElementById("tokenInput").value.trim();
     closeTokenModal();
-    bootstrapData();
+    bootstrapData(true);
 }
 
 function skipToken() {
     githubToken = "";
     closeTokenModal();
-    bootstrapData();
+    bootstrapData(true);
 }
 
 function closeTokenModal() {
@@ -524,18 +530,27 @@ function closeTokenModal() {
 // ================================================
 
 async function listDataFiles() {
+    // Cache-buster + no-store pour forcer une réponse fraîche
     const apiUrl =
         "https://api.github.com/repos/" +
         encodeURIComponent(GITHUB_OWNER) + "/" +
         encodeURIComponent(GITHUB_REPO) + "/contents/" +
         encodeURIComponent(DATA_DIR) +
         "?ref=" + encodeURIComponent(GITHUB_BRANCH_DEFAULT) +
-        "&t=" + Date.now();
+        "&t=" + Date.now() + "_" + (++refreshCounter);
 
-    const headers = { "Accept": "application/vnd.github+json" };
+    const headers = {
+        "Accept": "application/vnd.github+json",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache"
+    };
     if (githubToken) headers["Authorization"] = "Bearer " + githubToken;
 
-    const res = await fetch(apiUrl, { headers, cache: "no-store" });
+    const res = await fetch(apiUrl, {
+        headers,
+        cache: "no-store",
+        redirect: "follow"
+    });
 
     if (!res.ok) {
         throw new Error("Listage data/ : HTTP " + res.status);
@@ -564,6 +579,7 @@ async function listDataFiles() {
 
 function populateFileSelector(files) {
     const sel = document.getElementById("fileSelector");
+    const previous = sel.value;
     sel.innerHTML = "";
 
     if (!files.length) {
@@ -581,11 +597,15 @@ function populateFileSelector(files) {
         sel.appendChild(opt);
     }
 
-    // Sélection par défaut : data_fusionnee.json si présent, sinon le 1er
-    const preferred = files.find(f => f.name === "data_fusionnee.json") || files[0];
-    sel.value = preferred.name;
+    // Conserver la sélection précédente si possible
+    if (previous && files.some(f => f.name === previous)) {
+        sel.value = previous;
+    } else {
+        const preferred = files.find(f => f.name === "data_fusionnee.json") || files[0];
+        sel.value = preferred.name;
+    }
 
-    currentSourceKey = preferred.name.replace(/\.json$/i, "");
+    currentSourceKey = sel.value.replace(/\.json$/i, "");
 }
 
 
@@ -619,6 +639,48 @@ function loadLocalChanges() {
 function saveLocalChanges() {
     const cfg = getCurrentFileConfig();
     localStorage.setItem(cfg.storageKey, JSON.stringify({ titleChanges, deletedIds }));
+}
+
+// Vide les modifications locales du fichier courant
+function clearCurrentLocalChanges() {
+    const cfg = getCurrentFileConfig();
+    titleChanges = {};
+    deletedIds = [];
+    try {
+        localStorage.removeItem(cfg.storageKey);
+    } catch (e) { /* ignore */ }
+}
+
+
+// ================================================
+// VIDER TOUT LE CACHE LOCAL
+// ================================================
+
+function clearAllLocalCache() {
+    // Supprimer toutes les clés liées à Smart Press
+    const prefixes = [
+        "smart_press_",
+        "SPM_",
+        "spm_"
+    ];
+
+    let removed = 0;
+
+    try {
+        const keys = Object.keys(localStorage);
+        for (const k of keys) {
+            if (prefixes.some(p => k.startsWith(p))) {
+                localStorage.removeItem(k);
+                removed++;
+            }
+        }
+    } catch (e) { /* ignore */ }
+
+    // Réinitialiser les variables en mémoire
+    titleChanges = {};
+    deletedIds = [];
+
+    return removed;
 }
 
 
@@ -771,34 +833,54 @@ function getImageUrl(item) {
 
 // ================================================
 // LECTURE D'UN FICHIER JSON DEPUIS GITHUB
+// (avec cache-buster systématique)
 // ================================================
 
-async function fetchJsonFile(fileEntry) {
+async function fetchJsonFile(fileEntry, forceFresh) {
+    const stamp = Date.now() + "_" + (++refreshCounter) + (forceFresh ? "_fresh" : "");
+
+    // 1) Tentative via raw.githubusercontent.com
     try {
         const rawUrl = fileEntry.download_url ||
             ("https://raw.githubusercontent.com/" + GITHUB_OWNER + "/" +
              GITHUB_REPO + "/" + GITHUB_BRANCH_DEFAULT + "/" +
              fileEntry.path.split("/").map(encodeURIComponent).join("/"));
 
-        const res = await fetch(rawUrl + "?t=" + Date.now(), { cache: "no-store" });
+        const res = await fetch(rawUrl + "?t=" + stamp, {
+            cache: "no-store",
+            headers: {
+                "Cache-Control": "no-cache",
+                "Pragma": "no-cache"
+            }
+        });
+
         if (res.ok) return await res.json();
         if (res.status !== 404) throw new Error("HTTP " + res.status);
     } catch (rawErr) {
         console.warn("Raw échoué :", rawErr);
     }
 
+    // 2) Fallback API Contents
     const apiUrl =
         "https://api.github.com/repos/" +
         encodeURIComponent(GITHUB_OWNER) + "/" +
         encodeURIComponent(GITHUB_REPO) + "/contents/" +
         fileEntry.path.split("/").map(encodeURIComponent).join("/") +
         "?ref=" + encodeURIComponent(GITHUB_BRANCH_DEFAULT) +
-        "&t=" + Date.now();
+        "&t=" + stamp;
 
-    const headers = { "Accept": "application/vnd.github+json" };
+    const headers = {
+        "Accept": "application/vnd.github+json",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache"
+    };
     if (githubToken) headers["Authorization"] = "Bearer " + githubToken;
 
-    const apiRes = await fetch(apiUrl, { headers, cache: "no-store" });
+    const apiRes = await fetch(apiUrl, {
+        headers,
+        cache: "no-store",
+        redirect: "follow"
+    });
     if (!apiRes.ok) throw new Error("API GitHub HTTP " + apiRes.status);
 
     const meta = await apiRes.json();
@@ -815,7 +897,7 @@ async function fetchJsonFile(fileEntry) {
 // CHARGEMENT DU FICHIER COURANT
 // ================================================
 
-async function loadCurrentFile() {
+async function loadCurrentFile(forceFresh) {
     const status = document.getElementById("status");
     const body = document.getElementById("rows");
     const button = document.getElementById("reload");
@@ -829,10 +911,11 @@ async function loadCurrentFile() {
     }
 
     button.disabled = true;
-    status.textContent = "Chargement de " + fileEntry.path + " depuis GitHub...";
+    status.textContent = "Chargement de " + fileEntry.path +
+        " depuis GitHub" + (forceFresh ? " (sans cache)" : "") + "...";
 
     try {
-        const data = await fetchJsonFile(fileEntry);
+        const data = await fetchJsonFile(fileEntry, !!forceFresh);
 
         if (!Array.isArray(data)) {
             throw new Error("Le JSON ne contient pas une liste.");
@@ -851,10 +934,12 @@ async function loadCurrentFile() {
         articles = [...byId.values()];
         render();
 
+        const now = new Date().toLocaleTimeString("fr-FR");
         status.textContent =
             articles.length.toLocaleString("fr-FR") +
             " articles chargés depuis " + fileEntry.path +
-            " (GitHub" + (githubToken ? " — authentifié" : " — lecture publique") + ").";
+            " (GitHub" + (githubToken ? " — authentifié" : " — lecture publique") +
+            ") — maj " + now;
 
     } catch (err) {
         body.innerHTML = `<tr><td colspan="3" class="empty">Erreur : ${escapeHtml(err.message)}</td></tr>`;
@@ -869,7 +954,7 @@ async function loadCurrentFile() {
 // DEMARRAGE
 // ================================================
 
-async function bootstrapData() {
+async function bootstrapData(forceFresh) {
     const status = document.getElementById("status");
     status.textContent = "Découverte des fichiers dans data/...";
 
@@ -890,7 +975,29 @@ async function bootstrapData() {
     populateFileSelector(discoveredFiles);
 
     loadLocalChanges();
-    await loadCurrentFile();
+    await loadCurrentFile(forceFresh);
+}
+
+
+// ================================================
+// ACTIONS BARRE D'OUTILS
+// ================================================
+
+// Bouton "Actualiser" : force le rechargement sans cache
+// ET réinitialise les modifications locales du fichier courant
+function handleReloadClick() {
+    clearCurrentLocalChanges();
+    loadCurrentFile(true);
+}
+
+// Bouton "Vider le cache" : supprime tout le localStorage applicatif
+// et recharge depuis GitHub
+async function handleClearCacheClick() {
+    const removed = clearAllLocalCache();
+    const status = document.getElementById("status");
+    status.textContent =
+        "Cache local vidé (" + removed + " clé(s)). Rechargement depuis GitHub...";
+    await bootstrapData(true);
 }
 
 
@@ -907,7 +1014,7 @@ function handleFileChange() {
     closeModal();
     closeGithubModal();
     loadLocalChanges();
-    loadCurrentFile();
+    loadCurrentFile(true);
 }
 
 
@@ -1004,7 +1111,6 @@ function openDetail(id) {
             value = JSON.stringify(value, null, 2);
         }
         let displayValue = String(value);
-        // Afficher le titre effectif pour les champs titre/title
         const lk = key.toLowerCase();
         if (lk === "titre" || lk === "title") {
             displayValue = effectiveTitle(item);
@@ -1086,7 +1192,6 @@ function applyLocalChangesToArray(srcArticles, tChanges, dIds) {
             const copy = { ...item };
             const id = getField(item, ["id", "ID"]);
             if (tChanges[id]) {
-                // Écriture dans le champ "Titre" (majuscule) en priorité
                 const titleKey = getTitleKey(copy);
                 copy[titleKey] = tChanges[id];
             }
@@ -1193,12 +1298,17 @@ async function ghGetFile(path, branch) {
         encodeURIComponent(GITHUB_OWNER) + "/" +
         encodeURIComponent(GITHUB_REPO) + "/contents/" +
         path.split("/").map(encodeURIComponent).join("/") +
-        "?ref=" + encodeURIComponent(branch) + "&t=" + Date.now();
+        "?ref=" + encodeURIComponent(branch) +
+        "&t=" + Date.now() + "_" + (++refreshCounter);
 
-    const headers = { "Accept": "application/vnd.github+json" };
+    const headers = {
+        "Accept": "application/vnd.github+json",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache"
+    };
     if (githubToken) headers["Authorization"] = "Bearer " + githubToken;
 
-    const res = await fetch(url, { headers, cache: "no-store" });
+    const res = await fetch(url, { headers, cache: "no-store", redirect: "follow" });
 
     if (res.status === 404) return null;
     if (!res.ok) {
@@ -1231,7 +1341,8 @@ async function ghPutFile(path, contentText, message, branch, sha) {
     const res = await fetch(url, {
         method: "PUT",
         headers,
-        body: JSON.stringify(body)
+        body: JSON.stringify(body),
+        cache: "no-store"
     });
 
     if (!res.ok) {
@@ -1301,10 +1412,8 @@ async function publishToGithub() {
             let result;
 
             if (m.key === currentSourceKey) {
-                // Fichier courant : modifs en mémoire
                 result = buildModifiedArticlesFor(currentSourceKey);
             } else {
-                // Autre fichier : lire depuis GitHub + modifs locales
                 if (!meta) {
                     ghLog("  " + m.path + " inexistant → ignoré.", "warn");
                     continue;
@@ -1343,6 +1452,9 @@ async function publishToGithub() {
 
         alert("Backup créé et les 2 fichiers ont été publiés sur GitHub avec succès.");
 
+        // Recharger les données fraîches après export
+        await loadCurrentFile(true);
+
     } catch (err) {
         ghLog("✖ Erreur : " + err.message, "err");
         alert("Échec de l'export GitHub :\n" + err.message);
@@ -1358,7 +1470,8 @@ async function publishToGithub() {
 
 document.getElementById("fileSelector").addEventListener("change", handleFileChange);
 document.getElementById("filter").addEventListener("input", render);
-document.getElementById("reload").addEventListener("click", loadCurrentFile);
+document.getElementById("reload").addEventListener("click", handleReloadClick);
+document.getElementById("clearCache").addEventListener("click", handleClearCacheClick);
 document.getElementById("export").addEventListener("click", exportJSON);
 document.getElementById("exportGithub").addEventListener("click", openGithubModal);
 
