@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index des articles — Smart Press Media</title>
+
+<style>
+:root {
+    --blue: #123b67;
+    --blue-light: #d9edff;
+    --blue-hover: #c5e4ff;
+    --line: #dce4ed;
+    --bg: #f4f7fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: Arial, sans-serif;
+    color: #182433;
+}
+
+body.modal-open { overflow: hidden; }
+
+header {
+    background: var(--blue);
+    color: white;
+    padding: 22px max(18px, calc((100% - 1200px)/2));
+}
+
+header h1 { font-size: 25px; margin: 0 0 7px; }
+header p { margin: 0; color: #d9e7f5; font-size: 14px; }
+
+main {
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+}
+
+input, select, button {
+    font: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 14px;
+}
+
+input, select { background: white; color: #182433; }
+
+#fileSelector {
+    font-weight: bold;
+    border-color: var(--blue);
+    color: var(--blue);
+    cursor: pointer;
+    min-width: 240px;
+}
+
+#filter { flex: 1; min-width: 200px; }
+
+button {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+    cursor: pointer;
+}
+
+button:hover { opacity: .88; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-green { background: #167044; border-color: #167044; }
+.btn-red   { background: #b42318; border-color: #b42318; }
+.btn-light { background: white; color: var(--blue); border-color: #b9c9da; }
+.btn-secondary { background: #64748b; border-color: #64748b; }
+.btn-orange { background: #b45309; border-color: #b45309; }
+
+.status {
+    font-size: 14px;
+    color: #526273;
+    margin: 8px 0 12px;
+    line-height: 1.6;
+}
+
+.counter { font-weight: bold; color: var(--blue); }
+
+.table-wrap {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 650px;
+}
+
+th {
+    background: #eaf0f7;
+    color: #233b55;
+    text-align: left;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 13px 14px;
+    border-bottom: 2px solid #d9e8f7;
+    vertical-align: middle;
+}
+
+th:first-child, td:first-child { width: 175px; }
+th:last-child, td:last-child { width: 110px; text-align: center; }
+
+td { font-size: 14px; line-height: 1.5; }
+td.title { font-size: 15px; font-weight: bold; color: #172f49; }
+
+tbody tr:nth-child(even) { background: #f7f9fc; }
+tbody tr.same-date td { background: var(--blue-light) !important; }
+tbody tr.same-date:hover td { background: var(--blue-hover) !important; }
+tbody tr.today-row td { background: #fff2a8 !important; color: #c00000; }
+tbody tr:hover td { cursor: pointer; }
+
+.id { font-family: Consolas, monospace; color: #31577e; font-size: 13px; }
+
+.date-info { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+.date-line { font-size: 13px; font-weight: bold; }
+.time-line { font-size: 12px; color: #64748b; }
+.today-row .time-line { color: #c00000; }
+
+.empty { text-align: center; color: #64748b; padding: 30px; }
+
+.action-btn { padding: 7px 10px; font-size: 12px; }
+
+/* ===== MODALES ===== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,45,.65);
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: white;
+    max-width: 850px;
+    margin: 25px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    max-height: calc(100vh - 90px);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    background: var(--blue);
+    color: white;
+    padding: 17px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.modal-header h2 { margin: 0; font-size: 20px; }
+
+.close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    padding: 0 8px;
+}
+
+.modal-body {
+    padding: 22px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.detail-image {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    background: #edf2f7;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.detail-field {
+    border: 1px solid #e0e7ef;
+    border-radius: 7px;
+    padding: 11px;
+    overflow-wrap: anywhere;
+}
+
+.detail-field.full { grid-column: 1 / -1; }
+
+.detail-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.detail-value { font-size: 14px; white-space: pre-wrap; }
+
+.edit-area {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f1f6fb;
+    border-radius: 8px;
+}
+
+.edit-area label { display: block; font-weight: bold; margin-bottom: 8px; }
+.edit-area input { width: 100%; margin-bottom: 12px; }
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+#tokenModal .modal-content,
+#githubModal .modal-content { max-width: 620px; }
+
+.gh-field { margin-bottom: 14px; }
+
+.gh-field label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #233b55;
+}
+
+.gh-field input { width: 100%; }
+
+.gh-hint {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+    line-height: 1.45;
+}
+
+.gh-log {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    margin-top: 14px;
+}
+
+.gh-log .ok { color: #86efac; }
+.gh-log .err { color: #fca5a5; }
+.gh-log .warn { color: #fcd34d; }
+
+.backup-info {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    line-height: 1.45;
+}
+
+@media(max-width:650px) {
+    .detail-grid { grid-template-columns: 1fr; }
+    .detail-field.full { grid-column: auto; }
+    .modal { padding: 8px; }
+    .modal-body { padding: 14px; }
+    .modal-content { max-height: calc(100vh - 30px); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Index des articles</h1>
+    <p>Smart Press Media — consultation et gestion des articles</p>
+</header>
+
+<main>
+
+    <div class="toolbar">
+
+        <select id="fileSelector" title="Choisir le fichier JSON à afficher (dossier data/)">
+            <option value="">— Chargement du dossier data/ —</option>
+        </select>
+
+        <input id="filter" type="search" placeholder="Rechercher par ID ou titre...">
+
+        <button id="reload">Actualiser</button>
+
+        <button id="export" class="btn-green">Exporter JSON modifié</button>
+
+        <button id="exportGithub" class="btn-orange">Exporter vers GitHub (backup + 2 fichiers)</button>
+
+    </div>
+
+    <div class="status">
+        <span id="status">En attente du token GitHub...</span>
+        <br><br>
+        <span class="counter" id="counter"></span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID / Date / Heure</th>
+                    <th>Titre</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="rows">
+                <tr><td colspan="3" class="empty">Chargement...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+
+<!-- ===== MODALE TOKEN ===== -->
+<div id="tokenModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Accès GitHub</h2>
+            <button class="close" onclick="skipToken()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="gh-hint">
+                Cette application lit les fichiers JSON du dossier
+                <strong>data/</strong> du dépôt
+                <strong>marocnetmail/125</strong> (branche <strong>main</strong>)
+                et peut y réécrire les fichiers modifiés avec un backup
+                automatique.<br><br>
+                Entrez un <strong>token personnel GitHub</strong> avec le droit
+                <code>repo</code> / <code>contents:write</code>. Le token reste
+                uniquement en mémoire (jamais sauvegardé).
+            </p>
+
+            <div class="gh-field">
+                <label for="tokenInput">Token GitHub</label>
+                <input type="password" id="tokenInput" placeholder="ghp_... ou github_pat_...">
+                <div class="gh-hint">
+                    Laissez vide pour une lecture publique (sans export possible).
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-green" onclick="submitToken()">
+                    Valider et charger le dossier data/
+                </button>
+                <button class="btn-light" onclick="skipToken()">
+                    Continuer sans token
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ===== MODALE DETAIL ===== -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Détail de l'article</h2>
+            <button class="close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="imageContainer"></div>
+            <div id="detailContent" class="detail-grid"></div>
+
+            <div class="edit-area">
+                <label for="editTitle">Modifier le titre de l'article</label>
+                <input type="text" id="editTitle" placeholder="Nouveau titre...">
+
+                <div class="modal-actions">
+                    <button class="btn-green" onclick="saveTitle()">Enregistrer le titre</button>
+                    <button class="btn-red" onclick="deleteCurrentArticle()">Supprimer cette ligne</button>
+                    <button class="btn-light" onclick="closeModal()">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ===== MODALE EXPORT GITHUB ===== -->
+<div id="githubModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Exporter vers GitHub (avec backup)</h2>
+            <button class="close" onclick="closeGithubModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+
+            <div class="backup-info">
+                <strong>Backup automatique :</strong> avant chaque écriture,
+                les fichiers actuels sont copiés dans
+                <code>data/backup/</code> avec un horodatage
+                (ex. <code>data/backup/data_fusionnee_2025-01-15_14-30-22.json</code>).
+                Ensuite les deux fichiers
+                <code>data/data_fusionnee.json</code> et
+                <code>data/data_rejettes.json</code> sont mis à jour.
+            </div>
+
+            <p class="gh-hint">
+                Cible : <strong id="ghTargetLabel">marocnetmail/125</strong>
+            </p>
+
+            <div class="gh-field">
+                <label for="ghBranch">Branche</label>
+                <input type="text" id="ghBranch" value="main">
+            </div>
+
+            <div class="gh-field">
+                <label for="ghMessage">Message du commit</label>
+                <input type="text" id="ghMessage" value="Mise à jour des articles + backup (Smart Press Media)">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-green" id="ghPublish" onclick="publishToGithub()">
+                    Backup + publier les 2 fichiers
+                </button>
+                <button class="btn-light" onclick="closeGithubModal()">Fermer</button>
+            </div>
+
+            <div id="ghLog" class="gh-log" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+// ================================================
+// CONFIGURATION GITHUB
+// ================================================
+
+const GITHUB_OWNER = "marocnetmail";
+const GITHUB_REPO  = "125";
+const GITHUB_BRANCH_DEFAULT = "main";
+const DATA_DIR = "data";
+const BACKUP_DIR = "data/backup";
+
+const MANAGED_FILES = [
+    { key: "data_fusionnee", file: "data_fusionnee.json", path: "data/data_fusionnee.json",
+      storageKey: "smart_press_fusionnee_modifications_v1", exportName: "data_fusionnee_modifie.json" },
+    { key: "data_rejettes",  file: "data_rejettes.json",  path: "data/data_rejettes.json",
+      storageKey: "smart_press_rejettes_modifications_v1",  exportName: "data_rejettes_modifie.json" }
+];
+
+let currentSourceKey = "data_fusionnee";
+let githubToken = "";
+
+let discoveredFiles = [];
+let articles = [];
+let currentArticleId = null;
+
+let titleChanges = {};
+let deletedIds = [];
+
+
+// ================================================
+// TOKEN
+// ================================================
+
+function submitToken() {
+    githubToken = document.getElementById("tokenInput").value.trim();
+    closeTokenModal();
+    bootstrapData();
+}
+
+function skipToken() {
+    githubToken = "";
+    closeTokenModal();
+    bootstrapData();
+}
+
+function closeTokenModal() {
+    document.getElementById("tokenModal").style.display = "none";
+    document.body.classList.remove("modal-open");
+}
+
+
+// ================================================
+// DECOUVERTE DES FICHIERS DANS data/
+// ================================================
+
+async function listDataFiles() {
+    const apiUrl =
+        "https://api.github.com/repos/" +
+        encodeURIComponent(GITHUB_OWNER) + "/" +
+        encodeURIComponent(GITHUB_REPO) + "/contents/" +
+        encodeURIComponent(DATA_DIR) +
+        "?ref=" + encodeURIComponent(GITHUB_BRANCH_DEFAULT) +
+        "&t=" + Date.now();
+
+    const headers = { "Accept": "application/vnd.github+json" };
+    if (githubToken) headers["Authorization"] = "Bearer " + githubToken;
+
+    const res = await fetch(apiUrl, { headers, cache: "no-store" });
+
+    if (!res.ok) {
+        throw new Error("Listage data/ : HTTP " + res.status);
+    }
+
+    const items = await res.json();
+
+    if (!Array.isArray(items)) {
+        throw new Error("Réponse inattendue du listage data/.");
+    }
+
+    return items
+        .filter(it => it.type === "file" && /\.json$/i.test(it.name))
+        .map(it => ({
+            name: it.name,
+            path: it.path,
+            download_url: it.download_url,
+            sha: it.sha
+        }));
+}
+
+
+// ================================================
+// REMPLISSAGE DU SELECTEUR
+// ================================================
+
+function populateFileSelector(files) {
+    const sel = document.getElementById("fileSelector");
+    sel.innerHTML = "";
+
+    if (!files.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Aucun fichier JSON dans data/";
+        sel.appendChild(opt);
+        return;
+    }
+
+    for (const f of files) {
+        const opt = document.createElement("option");
+        opt.value = f.name;
+        opt.textContent = f.name;
+        sel.appendChild(opt);
+    }
+
+    const preferred = files.find(f => f.name === "data_fusionnee.json") || files[0];
+    sel.value = preferred.name;
+
+    currentSourceKey = preferred.name.replace(/\.json$/i, "");
+}
+
+
+// ================================================
+// MODIFICATIONS LOCALES (PAR FICHIER)
+// ================================================
+
+function getCurrentFileConfig() {
+    const name = currentSourceKey + ".json";
+    return MANAGED_FILES.find(m => m.file.toLowerCase() === name.toLowerCase()) || {
+        key: currentSourceKey,
+        file: name,
+        path: DATA_DIR + "/" + name,
+        storageKey: "smart_press_" + currentSourceKey + "_modifications_v1",
+        exportName: currentSourceKey + "_modifie.json"
+    };
+}
+
+function loadLocalChanges() {
+    const cfg = getCurrentFileConfig();
+    try {
+        const saved = JSON.parse(localStorage.getItem(cfg.storageKey) || "{}");
+        titleChanges = saved.titleChanges || {};
+        deletedIds = saved.deletedIds || [];
+    } catch (e) {
+        titleChanges = {};
+        deletedIds = [];
+    }
+}
+
+function saveLocalChanges() {
+    const cfg = getCurrentFileConfig();
+    localStorage.setItem(cfg.storageKey, JSON.stringify({ titleChanges, deletedIds }));
+}
+
+
+// ================================================
+// EXTRACTION DES CHAMPS
+// ================================================
+
+function getField(obj, names) {
+    for (const name of names) {
+        if (obj && obj[name] !== undefined && obj[name] !== null &&
+            String(obj[name]).trim() !== "") {
+            return String(obj[name]).trim();
+        }
+    }
+    return "";
+}
+
+
+// ================================================
+// TITRE : priorité au champ "Titre" (majuscule)
+// ================================================
+
+function getOriginalTitle(item) {
+    return item["Titre"] || item.titre || item.title || item.TITLE || "";
+}
+
+function effectiveTitle(item) {
+    if (titleChanges[item.id]) return titleChanges[item.id];
+    return getOriginalTitle(item);
+}
+
+// Clé de titre à utiliser pour l'écriture (export)
+function getTitleKey(item) {
+    if ("Titre" in item) return "Titre";
+    if ("titre" in item) return "titre";
+    if ("title" in item) return "title";
+    if ("TITLE" in item) return "TITLE";
+    return "Titre";
+}
+
+
+// ================================================
+// DATE ET HEURE
+// ================================================
+
+function parseArticleDate(item) {
+    const value = item.date_sort ?? item.timestamp ?? item.date ??
+                  item["Date/Heure"] ?? item["Date"] ?? "";
+
+    if (typeof value === "number" && Number.isFinite(value)) {
+        return value < 100000000000 ? value * 1000 : value;
+    }
+
+    const raw = String(value).trim();
+
+    if (raw) {
+        const numeric = Number(raw);
+        if (Number.isFinite(numeric) && numeric > 0) {
+            return numeric < 100000000000 ? numeric * 1000 : numeric;
+        }
+
+        const match = raw.match(
+            /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/
+        );
+        if (match) {
+            return new Date(
+                Number(match[3]), Number(match[2]) - 1, Number(match[1]),
+                Number(match[4] || 0), Number(match[5] || 0), Number(match[6] || 0)
+            ).getTime();
+        }
+
+        const parsed = Date.parse(raw);
+        if (!Number.isNaN(parsed)) return parsed;
+    }
+
+    const id = getField(item, ["id", "ID"]);
+    const digits = id.replace(/\D/g, "");
+
+    if (digits.length >= 8) {
+        const y = digits.slice(0, 4), m = digits.slice(4, 6), d = digits.slice(6, 8);
+        const hh = digits.length >= 10 ? digits.slice(8, 10) : "00";
+        const mm = digits.length >= 12 ? digits.slice(10, 12) : "00";
+        const ss = digits.length >= 14 ? digits.slice(12, 14) : "00";
+        return new Date(Number(y), Number(m) - 1, Number(d),
+                        Number(hh), Number(mm), Number(ss)).getTime();
+    }
+
+    return 0;
+}
+
+function formatDateTime(item) {
+    const ts = parseArticleDate(item);
+    if (!ts) return { date: "Date inconnue", time: "--:--:--" };
+    const d = new Date(ts);
+    return {
+        date: d.toLocaleDateString("fr-FR"),
+        time: d.toLocaleTimeString("fr-FR", {
+            hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        })
+    };
+}
+
+function dateKey(item) {
+    const ts = parseArticleDate(item);
+    if (!ts) return "date-inconnue-" + item.id;
+    const d = new Date(ts);
+    return [d.getFullYear(),
+            String(d.getMonth() + 1).padStart(2, "0"),
+            String(d.getDate()).padStart(2, "0")].join("-");
+}
+
+function isToday(item) {
+    const ts = parseArticleDate(item);
+    if (!ts) return false;
+    const d = new Date(ts), t = new Date();
+    return d.getFullYear() === t.getFullYear() &&
+           d.getMonth() === t.getMonth() &&
+           d.getDate() === t.getDate();
+}
+
+function compareIdAscending(a, b) {
+    const idA = String(a.id).trim(), idB = String(b.id).trim();
+    if (/^\d+$/.test(idA) && /^\d+$/.test(idB)) {
+        const nA = BigInt(idA), nB = BigInt(idB);
+        if (nA < nB) return -1;
+        if (nA > nB) return 1;
+        return 0;
+    }
+    return idA.localeCompare(idB, "fr", { numeric: true, sensitivity: "base" });
+}
+
+function escapeHtml(v) {
+    return String(v).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+}
+
+function getImageUrl(item) {
+    const candidates = ["img_url","image","image_url","image_brute",
+                        "thumbnail","photo","picture","url_image"];
+    for (const k of candidates) {
+        const v = item[k];
+        if (typeof v === "string" && v.trim() && /^https?:\/\//i.test(v.trim())) {
+            return v.trim();
+        }
+    }
+    return "";
+}
+
+
+// ================================================
+// LECTURE D'UN FICHIER JSON DEPUIS GITHUB
+// ================================================
+
+async function fetchJsonFile(fileEntry) {
+    try {
+        const rawUrl = fileEntry.download_url ||
+            ("https://raw.githubusercontent.com/" + GITHUB_OWNER + "/" +
+             GITHUB_REPO + "/" + GITHUB_BRANCH_DEFAULT + "/" +
+             fileEntry.path.split("/").map(encodeURIComponent).join("/"));
+
+        const res = await fetch(rawUrl + "?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) return await res.json();
+        if (res.status !== 404) throw new Error("HTTP " + res.status);
+    } catch (rawErr) {
+        console.warn("Raw échoué :", rawErr);
+    }
+
+    const apiUrl =
+        "https://api.github.com/repos/" +
+        encodeURIComponent(GITHUB_OWNER) + "/" +
+        encodeURIComponent(GITHUB_REPO) + "/contents/" +
+        fileEntry.path.split("/").map(encodeURIComponent).join("/") +
+        "?ref=" + encodeURIComponent(GITHUB_BRANCH_DEFAULT) +
+        "&t=" + Date.now();
+
+    const headers = { "Accept": "application/vnd.github+json" };
+    if (githubToken) headers["Authorization"] = "Bearer " + githubToken;
+
+    const apiRes = await fetch(apiUrl, { headers, cache: "no-store" });
+    if (!apiRes.ok) throw new Error("API GitHub HTTP " + apiRes.status);
+
+    const meta = await apiRes.json();
+    const base64 = (meta.content || "").replace(/\n/g, "");
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const text = new TextDecoder("utf-8").decode(bytes);
+    return JSON.parse(text);
+}
+
+
+// ================================================
+// CHARGEMENT DU FICHIER COURANT
+// ================================================
+
+async function loadCurrentFile() {
+    const status = document.getElementById("status");
+    const body = document.getElementById("rows");
+    const button = document.getElementById("reload");
+
+    const fileEntry = discoveredFiles.find(f => f.name === currentSourceKey + ".json");
+
+    if (!fileEntry) {
+        body.innerHTML = `<tr><td colspan="3" class="empty">Fichier introuvable dans data/.</td></tr>`;
+        status.textContent = "Fichier " + currentSourceKey + ".json introuvable.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Chargement de " + fileEntry.path + " depuis GitHub...";
+
+    try {
+        const data = await fetchJsonFile(fileEntry);
+
+        if (!Array.isArray(data)) {
+            throw new Error("Le JSON ne contient pas une liste.");
+        }
+
+        const byId = new Map();
+        for (const item of data) {
+            if (!item || typeof item !== "object") continue;
+            const id = getField(item, ["id", "ID"]);
+            // PRIORITÉ au champ "Titre" (majuscule)
+            const titre = getField(item, ["Titre", "titre", "title", "TITLE"]);
+            if (!id || !titre) continue;
+            if (!byId.has(id)) byId.set(id, { ...item, id, titre });
+        }
+
+        articles = [...byId.values()];
+        render();
+
+        status.textContent =
+            articles.length.toLocaleString("fr-FR") +
+            " articles chargés depuis " + fileEntry.path +
+            " (GitHub" + (githubToken ? " — authentifié" : " — lecture publique") + ").";
+
+    } catch (err) {
+        body.innerHTML = `<tr><td colspan="3" class="empty">Erreur : ${escapeHtml(err.message)}</td></tr>`;
+        status.textContent = "Impossible de charger " + fileEntry.path + ".";
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+// ================================================
+// DEMARRAGE
+// ================================================
+
+async function bootstrapData() {
+    const status = document.getElementById("status");
+    status.textContent = "Découverte des fichiers dans data/...";
+
+    try {
+        discoveredFiles = await listDataFiles();
+    } catch (err) {
+        discoveredFiles = MANAGED_FILES.map(m => ({
+            name: m.file,
+            path: m.path,
+            download_url: "https://raw.githubusercontent.com/" +
+                GITHUB_OWNER + "/" + GITHUB_REPO + "/" +
+                GITHUB_BRANCH_DEFAULT + "/" + m.path,
+            sha: null
+        }));
+        status.textContent = "Listage data/ échoué (" + err.message + "), utilisation des fichiers connus.";
+    }
+
+    populateFileSelector(discoveredFiles);
+
+    loadLocalChanges();
+    await loadCurrentFile();
+}
+
+
+// ================================================
+// CHANGEMENT DE FICHIER
+// ================================================
+
+function handleFileChange() {
+    const name = document.getElementById("fileSelector").value;
+    if (!name) return;
+
+    currentSourceKey = name.replace(/\.json$/i, "");
+
+    closeModal();
+    closeGithubModal();
+    loadLocalChanges();
+    loadCurrentFile();
+}
+
+
+// ================================================
+// AFFICHAGE TABLEAU
+// ================================================
+
+function render() {
+    const term = document.getElementById("filter").value.trim().toLocaleLowerCase("fr");
+
+    const active = articles.filter(item => !deletedIds.includes(item.id));
+
+    const sorted = [...active].sort((a, b) => {
+        const da = parseArticleDate(a), db = parseArticleDate(b);
+        if (da !== db) return db - da;
+        return compareIdAscending(a, b);
+    });
+
+    const dateCounts = {};
+    for (const item of sorted) {
+        const k = dateKey(item);
+        dateCounts[k] = (dateCounts[k] || 0) + 1;
+    }
+
+    const filtered = sorted.filter(item =>
+        item.id.toLowerCase().includes(term) ||
+        effectiveTitle(item).toLowerCase().includes(term)
+    );
+
+    document.getElementById("counter").textContent =
+        filtered.length + " article(s) affiché(s) / " + active.length + " article(s) actifs";
+
+    const body = document.getElementById("rows");
+
+    if (!filtered.length) {
+        body.innerHTML = `<tr><td colspan="3" class="empty">Aucun article trouvé.</td></tr>`;
+        return;
+    }
+
+    body.innerHTML = filtered.map(item => {
+        const today = isToday(item);
+        const sameDate = dateCounts[dateKey(item)] > 1;
+        let cssClass = "";
+        if (sameDate) cssClass += " same-date";
+        if (today) cssClass += " today-row";
+        const dt = formatDateTime(item);
+
+        return `
+            <tr class="${cssClass}" onclick="openDetail('${escapeHtml(item.id)}')">
+                <td>
+                    <div class="date-info">
+                        <span class="id">${escapeHtml(item.id)}</span>
+                        <span class="date-line">${escapeHtml(dt.date)}</span>
+                        <span class="time-line">${escapeHtml(dt.time)}</span>
+                    </div>
+                </td>
+                <td class="title">${escapeHtml(effectiveTitle(item))}</td>
+                <td>
+                    <button class="action-btn"
+                        onclick="event.stopPropagation();openDetail('${escapeHtml(item.id)}')">
+                        Détail
+                    </button>
+                </td>
+            </tr>`;
+    }).join("");
+}
+
+
+// ================================================
+// DETAIL
+// ================================================
+
+function openDetail(id) {
+    const item = articles.find(a => a.id === id);
+    if (!item || deletedIds.includes(id)) return;
+
+    currentArticleId = id;
+
+    const imageUrl = getImageUrl(item);
+    const imageContainer = document.getElementById("imageContainer");
+
+    if (imageUrl) {
+        imageContainer.innerHTML = `
+            <img src="${escapeHtml(imageUrl)}" class="detail-image"
+                 alt="Image de l'article"
+                 onerror="this.outerHTML='<p>Image indisponible</p>'">`;
+    } else {
+        imageContainer.innerHTML = `<div class="empty">Aucune image disponible dans le JSON.</div>`;
+    }
+
+    const detailContent = document.getElementById("detailContent");
+    detailContent.innerHTML = Object.entries(item).map(([key, value]) => {
+        if (value === null || value === undefined || typeof value === "object") {
+            value = JSON.stringify(value, null, 2);
+        }
+        let displayValue = String(value);
+        // Afficher le titre effectif pour les champs titre/title
+        const lk = key.toLowerCase();
+        if (lk === "titre" || lk === "title") {
+            displayValue = effectiveTitle(item);
+        }
+        const full = displayValue.length > 120;
+        return `
+            <div class="detail-field ${full ? "full" : ""}">
+                <div class="detail-label">${escapeHtml(key)}</div>
+                <div class="detail-value">${escapeHtml(displayValue)}</div>
+            </div>`;
+    }).join("");
+
+    document.getElementById("editTitle").value = effectiveTitle(item);
+    document.getElementById("detailModal").style.display = "block";
+    document.body.classList.add("modal-open");
+    document.querySelector("#detailModal .modal-body").scrollTop = 0;
+}
+
+function closeModal() {
+    document.getElementById("detailModal").style.display = "none";
+    currentArticleId = null;
+    if (document.getElementById("githubModal").style.display !== "block" &&
+        document.getElementById("tokenModal").style.display !== "block") {
+        document.body.classList.remove("modal-open");
+    }
+}
+
+document.getElementById("detailModal").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+});
+
+
+// ================================================
+// MODIFIER / SUPPRIMER
+// ================================================
+
+function saveTitle() {
+    if (!currentArticleId) return;
+    const newTitle = document.getElementById("editTitle").value.trim();
+    if (!newTitle) { alert("Le titre ne peut pas être vide."); return; }
+
+    const item = articles.find(a => a.id === currentArticleId);
+    if (!item) return;
+
+    const original = getOriginalTitle(item);
+
+    if (newTitle === original) delete titleChanges[currentArticleId];
+    else titleChanges[currentArticleId] = newTitle;
+
+    saveLocalChanges();
+    render();
+    openDetail(currentArticleId);
+    alert("Titre modifié avec succès.");
+}
+
+function deleteCurrentArticle() {
+    if (!currentArticleId) return;
+    const id = currentArticleId;
+    if (!confirm("Confirmer la suppression de l'article ID : " + id + " ?")) return;
+
+    if (!deletedIds.includes(id)) deletedIds.push(id);
+    delete titleChanges[id];
+
+    saveLocalChanges();
+    closeModal();
+    render();
+    alert("Article supprimé de la liste locale.");
+}
+
+
+// ================================================
+// CONSTRUCTION DU JSON MODIFIE
+// ================================================
+
+function applyLocalChangesToArray(srcArticles, tChanges, dIds) {
+    return srcArticles
+        .filter(item => !dIds.includes(getField(item, ["id", "ID"])))
+        .map(item => {
+            const copy = { ...item };
+            const id = getField(item, ["id", "ID"]);
+            if (tChanges[id]) {
+                // Écriture dans le champ "Titre" (majuscule) en priorité
+                const titleKey = getTitleKey(copy);
+                copy[titleKey] = tChanges[id];
+            }
+            return copy;
+        });
+}
+
+function buildModifiedArticlesFor(fileKey) {
+    if (fileKey === currentSourceKey) {
+        return applyLocalChangesToArray(articles, titleChanges, deletedIds);
+    }
+    return null;
+}
+
+
+// ================================================
+// EXPORT LOCAL
+// ================================================
+
+function exportJSON() {
+    const cfg = getCurrentFileConfig();
+    const result = buildModifiedArticlesFor(currentSourceKey);
+    if (!result) { alert("Aucune donnée à exporter."); return; }
+
+    const blob = new Blob([JSON.stringify(result, null, 2)],
+                          { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = cfg.exportName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+
+
+// ================================================
+// EXPORT VERS GITHUB : BACKUP + 2 FICHIERS
+// ================================================
+
+function openGithubModal() {
+    if (!githubToken) {
+        alert("Aucun token GitHub fourni. Rechargez la page et saisissez un token pour exporter vers GitHub.");
+        return;
+    }
+
+    document.getElementById("ghTargetLabel").textContent =
+        GITHUB_OWNER + "/" + GITHUB_REPO + " (branche " + GITHUB_BRANCH_DEFAULT + ")";
+
+    const log = document.getElementById("ghLog");
+    log.style.display = "none";
+    log.textContent = "";
+
+    document.getElementById("githubModal").style.display = "block";
+    document.body.classList.add("modal-open");
+    document.querySelector("#githubModal .modal-body").scrollTop = 0;
+}
+
+function closeGithubModal() {
+    document.getElementById("githubModal").style.display = "none";
+    if (document.getElementById("detailModal").style.display !== "block" &&
+        document.getElementById("tokenModal").style.display !== "block") {
+        document.body.classList.remove("modal-open");
+    }
+}
+
+function ghLog(message, cls) {
+    const log = document.getElementById("ghLog");
+    log.style.display = "block";
+    const span = document.createElement("span");
+    if (cls) span.className = cls;
+    span.textContent = message + "\n";
+    log.appendChild(span);
+    log.scrollTop = log.scrollHeight;
+}
+
+function timestampForBackup() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+           "_" + pad(d.getHours()) + "-" + pad(d.getMinutes()) + "-" + pad(d.getSeconds());
+}
+
+function toBase64Utf8(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+}
+
+function fromBase64Utf8(base64) {
+    const binary = atob((base64 || "").replace(/\n/g, ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+}
+
+async function ghGetFile(path, branch) {
+    const url = "https://api.github.com/repos/" +
+        encodeURIComponent(GITHUB_OWNER) + "/" +
+        encodeURIComponent(GITHUB_REPO) + "/contents/" +
+        path.split("/").map(encodeURIComponent).join("/") +
+        "?ref=" + encodeURIComponent(branch) + "&t=" + Date.now();
+
+    const headers = { "Accept": "application/vnd.github+json" };
+    if (githubToken) headers["Authorization"] = "Bearer " + githubToken;
+
+    const res = await fetch(url, { headers, cache: "no-store" });
+
+    if (res.status === 404) return null;
+    if (!res.ok) {
+        const txt = await res.text();
+        throw new Error("GET " + path + " : HTTP " + res.status + " — " + txt);
+    }
+
+    return await res.json();
+}
+
+async function ghPutFile(path, contentText, message, branch, sha) {
+    const url = "https://api.github.com/repos/" +
+        encodeURIComponent(GITHUB_OWNER) + "/" +
+        encodeURIComponent(GITHUB_REPO) + "/contents/" +
+        path.split("/").map(encodeURIComponent).join("/");
+
+    const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + githubToken,
+        "Content-Type": "application/json"
+    };
+
+    const body = {
+        message,
+        content: toBase64Utf8(contentText),
+        branch
+    };
+    if (sha) body.sha = sha;
+
+    const res = await fetch(url, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+        const txt = await res.text();
+        throw new Error("PUT " + path + " : HTTP " + res.status + " — " + txt);
+    }
+
+    return await res.json();
+}
+
+async function publishToGithub() {
+    if (!githubToken) { alert("Token GitHub manquant."); return; }
+
+    const branch = document.getElementById("ghBranch").value.trim() || "main";
+    const message = document.getElementById("ghMessage").value.trim() ||
+                    "Mise à jour des articles + backup (Smart Press Media)";
+
+    const btn = document.getElementById("ghPublish");
+    btn.disabled = true;
+
+    const log = document.getElementById("ghLog");
+    log.style.display = "block";
+    log.textContent = "";
+
+    const backupStamp = timestampForBackup();
+
+    try {
+        // ETAPE 1 : BACKUP DES DEUX FICHIERS
+        ghLog("=== ÉTAPE 1 : BACKUP ===", "warn");
+
+        for (const m of MANAGED_FILES) {
+            ghLog("→ Lecture de " + m.path + " pour backup...");
+
+            const meta = await ghGetFile(m.path, branch);
+
+            if (!meta) {
+                ghLog("  " + m.path + " inexistant → pas de backup.", "warn");
+                continue;
+            }
+
+            const currentText = fromBase64Utf8(meta.content);
+            const baseName = m.file.replace(/\.json$/i, "");
+            const backupPath = BACKUP_DIR + "/" + baseName + "_" + backupStamp + ".json";
+
+            ghLog("→ Création du backup : " + backupPath);
+
+            await ghPutFile(
+                backupPath,
+                currentText,
+                "Backup automatique de " + m.file + " (" + backupStamp + ")",
+                branch,
+                null
+            );
+
+            ghLog("  ✔ Backup créé : " + backupPath, "ok");
+        }
+
+        // ETAPE 2 : MISE A JOUR DES DEUX FICHIERS
+        ghLog("=== ÉTAPE 2 : MISE À JOUR DES 2 FICHIERS ===", "warn");
+
+        for (const m of MANAGED_FILES) {
+            ghLog("→ Traitement de " + m.path + "...");
+
+            const meta = await ghGetFile(m.path, branch);
+            const sha = meta ? meta.sha : null;
+
+            let result;
+
+            if (m.key === currentSourceKey) {
+                // Fichier courant : modifs en mémoire
+                result = buildModifiedArticlesFor(currentSourceKey);
+            } else {
+                // Autre fichier : lire depuis GitHub + modifs locales
+                if (!meta) {
+                    ghLog("  " + m.path + " inexistant → ignoré.", "warn");
+                    continue;
+                }
+
+                const otherText = fromBase64Utf8(meta.content);
+                const otherData = JSON.parse(otherText);
+
+                let tChanges = {}, dIds = [];
+                try {
+                    const saved = JSON.parse(localStorage.getItem(m.storageKey) || "{}");
+                    tChanges = saved.titleChanges || {};
+                    dIds = saved.deletedIds || [];
+                } catch (e) { /* ignore */ }
+
+                result = applyLocalChangesToArray(otherData, tChanges, dIds);
+            }
+
+            if (!result) {
+                ghLog("  Aucune donnée pour " + m.path + " → ignoré.", "warn");
+                continue;
+            }
+
+            const jsonText = JSON.stringify(result, null, 2);
+
+            ghLog("  → Écriture de " + result.length + " articles (" +
+                  jsonText.length + " octets)...");
+
+            await ghPutFile(m.path, jsonText, message, branch, sha);
+
+            ghLog("  ✔ " + m.path + " mis à jour.", "ok");
+        }
+
+        ghLog("=== TERMINÉ ===", "ok");
+        ghLog("Backup : " + BACKUP_DIR + "/*_" + backupStamp + ".json", "ok");
+
+        alert("Backup créé et les 2 fichiers ont été publiés sur GitHub avec succès.");
+
+    } catch (err) {
+        ghLog("✖ Erreur : " + err.message, "err");
+        alert("Échec de l'export GitHub :\n" + err.message);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+
+// ================================================
+// EVENEMENTS
+// ================================================
+
+document.getElementById("fileSelector").addEventListener("change", handleFileChange);
+document.getElementById("filter").addEventListener("input", render);
+document.getElementById("reload").addEventListener("click", loadCurrentFile);
+document.getElementById("export").addEventListener("click", exportJSON);
+document.getElementById("exportGithub").addEventListener("click", openGithubModal);
+
+
+// ================================================
+// DEMARRAGE
+// ================================================
+
+document.getElementById("tokenModal").style.display = "block";
+document.body.classList.add("modal-open");
+
+</script>
+
+</body>
+</html>
