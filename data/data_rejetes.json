@@ -13,7 +13,8 @@
     "id": "20261224115352000",
     "url_final": "https://gmsveille.com/storage/files/2026/12/Fx9f6b6QLJo9iVYoTgYcoaGJW3Ey3j010WZUunz2.pdf",
     "img_url": "data/images_pdf/1dba4b60190626bf7125.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Carburants, prix alimentaires, agriculture, emploi : Le point d’El Mansouri sur le pouvoir d’achat"
   },
   {
     "ID": "20261224115352002",
@@ -29,7 +30,8 @@
     "id": "20261224115352002",
     "url_final": "https://gmsveille.com/storage/files/2026/12/OHi43VfiaPjeArFVL3wgIj5BMNCeGZHlVeG92P0m.pdf",
     "img_url": "data/images_pdf/2dc45ef7a4a9fdc7d01d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "YMAA 2026 : Le palmarès de la 3e édition dévoilé à Casablanca"
   },
   {
     "ID": "20261224084610003",
@@ -45,7 +47,8 @@
     "id": "20261224084610003",
     "url_final": "https://gmsveille.com/storage/files/2026/12/ZuokA9mn94iewDNsQ0hZXSFT72dymVCKI2amdkEk.pdf",
     "img_url": "data/images_pdf/bc849715d49f4a433c78.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Sous la loupe"
   },
   {
     "ID": "20261223234140004",
@@ -61,7 +64,8 @@
     "id": "20261223234140004",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/2qYtVhW0LSa3iyUedhWOiQbS9uY2j007N2CDnwUn.pdf",
     "img_url": "data/images_pdf/a214061e7e7e60b7f926.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "El Mansouri lance les dialogues sectoriels"
   },
   {
     "ID": "20261223163506006",
@@ -77,7 +81,8 @@
     "id": "20261223163506006",
     "url_final": "https://fr.le360.ma/politique/le-conseil-du-gouvernement-de-cette-semaine-reporte_HS7HMHFWXVD3VOOD355XR6UQAU/",
     "img_url": "https://fr.le360.ma/resizer/v2/XC3AHHRO3ZHH3I2X3EU2HP5QXI.jpeg?auth=659de45999fa3daddd1c9a8370699c6ae2909ca76ea2eb881745e7e0ff16f6ba&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le Conseil du gouvernement de cette semaine reporté"
   },
   {
     "ID": "20261223163506010",
@@ -92,7 +97,8 @@
     "Actif": true,
     "id": "20261223163506010",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Tétouan : des maisons menaçant ruine mettent en danger la sécurité des habitants des quartiers historiques"
   },
   {
     "ID": "20261223163506011",
@@ -107,7 +113,8 @@
     "Actif": true,
     "id": "20261223163506011",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Immobilier haut standing : Anfa Realties commercialise la 2e tranche des Villas d’Anfa 5 à Dar Bouazza"
   },
   {
     "ID": "20261223163506028",
@@ -123,7 +130,8 @@
     "id": "20261223163506028",
     "url_final": "https://al3omk.com/1221626.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2b901992e97.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة تكشف معالجة 11 ألف بناية آيلة للسقوط وتدرس صيغة “الكراء المفضي للتملك”"
   },
   {
     "ID": "20261223163506030",
@@ -139,7 +147,8 @@
     "id": "20261223163506030",
     "url_final": "https://fr.le360.ma/societe/derb-ghallef-ou-en-est-le-projet-de-transformation-de-la-joutia_HC3EEIC3DBHIPPVLGUYDY7GU3I/",
     "img_url": "https://fr.le360.ma/resizer/v2/WWINSD2BZ5AU5C3HOL7VHN6IDM.jpeg?auth=ef86e48b60f2aa0ad9e2884ad0ee32962e37d3da81ab8efe5b8acc4093d1b53c&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Derb Ghallef: où en est le projet de transformation de la joutia?"
   },
   {
     "ID": "20261223163506031",
@@ -155,7 +164,8 @@
     "id": "20261223163506031",
     "url_final": "https://ledesk.ma/encontinu/rabat-riviera-golf-living-prestigia-mise-sur-le-front-de-mer-avec-la-lagune/",
     "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2026/12/pers-la-lagune-4.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Rabat Riviera Golf Living poursuit son expansion"
   },
   {
     "ID": "20261223163506032",
@@ -171,7 +181,8 @@
     "id": "20261223163506032",
     "url_final": "https://fr.le360.ma/politique/yair-lapid-israel-ouvrira-son-ambassade-a-rabat-et-son-consulat-a-dakhla-en-aout_EBLDNSFXXFBG3EV7BUUZGKYHHM/",
     "img_url": "https://fr.le360.ma/resizer/v2/FRCAVPYMOJCCTK5IWNCJ3RVP4Q.jpg?auth=859f3f178e9019499c94a66f0003aa825f61cf8ff4064cec052dc754c6ac83bc&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Yaïr Lapid: Israël ouvrira son ambassade à Rabat et son consulat à Dakhla en août"
   },
   {
     "ID": "20261223075255033",
@@ -187,7 +198,8 @@
     "id": "20261223075255033",
     "url_final": "https://gmsveille.com/storage/files/2026/12/MEOUkagpRAerOWAu3BPUahMNtAWeNkxhKxYj3LP7.pdf",
     "img_url": "data/images_pdf/e13fddac2832b5b1d207.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Editorial. Tabou"
   },
   {
     "ID": "20261223075255034",
@@ -203,7 +215,8 @@
     "id": "20261223075255034",
     "url_final": "https://gmsveille.com/storage/files/2026/12/VbrV5Hzceg9LUTpNU0IiWL9HyXB5FU4qOG3JTRKN.pdf",
     "img_url": "data/images_pdf/52177007a859d309f9ee.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement face à trois options pour faire face aux répercussions des hydrocarbures et garantir l’équilibre entre exportations et importations"
   },
   {
     "ID": "20261223075255038",
@@ -219,7 +232,8 @@
     "id": "20261223075255038",
     "url_final": "https://gmsveille.com/storage/files/2026/12/AluxYPrPgQvUFoK2aMWUYxu9DyElUhuOow088BYr.pdf",
     "img_url": "data/images_pdf/af538f2463616901ba66.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Pouvoir d’achat – Au Parlement, clash autour du panier de la ménagère !"
   },
   {
     "ID": "20261222193458039",
@@ -235,7 +249,8 @@
     "id": "20261222193458039",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/mfUm8kcxCnek1UQnPqx55vF4LT1nvH1X7U3tGEiP.pdf",
     "img_url": "data/images_pdf/31c1f39373e506722578.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Des effondrements dans la médina mobilisent les autorités de Tétouan"
   },
   {
     "ID": "20261222165509040",
@@ -251,7 +266,8 @@
     "id": "20261222165509040",
     "url_final": "https://www.challenge.ma/quelles-mesures-pour-preserver-le-pouvoir-dachat-des-marocains-328404/",
     "img_url": "https://www.challenge.ma/wp-content/uploads/2026/12/Mansouri-Parlement.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Quelles mesures pour préserver le pouvoir d’achat des Marocains ? | Challenge.ma"
   },
   {
     "ID": "20261222165509041",
@@ -267,7 +283,8 @@
     "id": "20261222165509041",
     "url_final": "https://www.lavieeco.com/pouvoirs/maitrise-des-prix-el-mansouri-fait-etat-des-premiers-resultats-des-mesures-urgentes/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/10/El-Mansouri-1000x600.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Maîtrise des prix : El Mansouri fait état des premiers résultats des mesures urgentes"
   },
   {
     "ID": "20261222165509042",
@@ -283,7 +300,8 @@
     "id": "20261222165509042",
     "url_final": "https://www.lavieeco.com/pouvoirs/pouvoir-dachat-les-mesures-du-gouvernement-pour-alleger-les-depenses-des-menages/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/6afa102b8130a_69367ed487401_Le-Ratio-de-Losada-5.jpg-e1797882375757-1000x600.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Pouvoir d’achat : Les mesures du gouvernement pour alléger les dépenses des ménages"
   },
   {
     "ID": "20261222165509043",
@@ -298,7 +316,8 @@
     "Actif": true,
     "id": "20261222165509043",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le Maroc veut tourner la page du tout-export agricole (FZ Mansouri)"
   },
   {
     "ID": "20261222165509048",
@@ -314,7 +333,8 @@
     "id": "20261222165509048",
     "url_final": "https://al3omk.com/1221424.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2a8e3b084b8.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "المحافظة العقارية تحقق رقم معاملات قياسي بـ12.2 مليار درهم وتضخ 8.2 مليارات في المالية العمومية"
   },
   {
     "ID": "20261222165509049",
@@ -330,7 +350,8 @@
     "id": "20261222165509049",
     "url_final": "https://www.hespress.com/%D8%A7%D9%81%D8%AA%D8%AD%D8%A7%D8%B5%D8%A7%D8%AA-%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%AA%D8%B1%D8%B5%D8%AF-%D9%86%D9%81%D9%82%D8%A7%D8%AA-%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D9%87%D9%86%D8%AF%D8%B3-1859392.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/chantier.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "افتحاصات مالية ترصد نفقات دراسات هندسية لمشاريع عمومية غير منجزة"
   },
   {
     "ID": "20261222165509051",
@@ -345,7 +366,8 @@
     "Actif": true,
     "id": "20261222165509051",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Une parlementaire alerte sur le risque d’effondrement des maisons de l’ancienne médina de Tétouan"
   },
   {
     "ID": "20261222082616052",
@@ -361,7 +383,8 @@
     "id": "20261222082616052",
     "url_final": "https://gmsveille.com/storage/files/2026/12/Paocx7o2aoDIResjiesmdZdxbD8PMy6wXJOUYdc8.pdf",
     "img_url": "data/images_pdf/b3a8eda3f9599d73fcad.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Pouvoir d’achat : Fatima Ezzahra El Mansouri déroule son plan pour le pouvoir d’achat"
   },
   {
     "ID": "20261222082616053",
@@ -377,7 +400,8 @@
     "id": "20261222082616053",
     "url_final": "https://gmsveille.com/storage/files/2026/12/zPydv4YCR8caJpVch0U806fpMNbW13PnWgZerKh5.pdf",
     "img_url": "data/images_pdf/ab9c662794ee57b56d86.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fédération immobilier/SRM: Un dispositif de simplification des procédures"
   },
   {
     "ID": "20261222082616054",
@@ -393,7 +417,8 @@
     "id": "20261222082616054",
     "url_final": "https://gmsveille.com/storage/files/2026/12/xrIiwJQspfjNR602O2r9XWcKQGWuinBVPMylomkk.pdf",
     "img_url": "data/images_pdf/129d3a1196839b966937.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La guerre de « l’or foncier » éclate"
   },
   {
     "ID": "20261221193350055",
@@ -409,7 +434,8 @@
     "id": "20261221193350055",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/vAJHNRThSoBy40euPYwWgDvepw3ovkG5kzk00988.pdf",
     "img_url": "data/images_pdf/1856580bdaab187f968f.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "2,2 milliards de dirhams pour transformer le visage de la capitale économique"
   },
   {
     "ID": "20261221193350056",
@@ -425,7 +451,8 @@
     "id": "20261221193350056",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/OOu5gFkpauaH3jFcnbgjcGMJEjb2XiGmJqV8oTlq.pdf",
     "img_url": "data/images_pdf/dfb7ea0212422e9cbd88.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Flash info"
   },
   {
     "ID": "20261221193350057",
@@ -441,7 +468,8 @@
     "id": "20261221193350057",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/0KJUkx5f4fcnpmP5yOytsJUjm2NGn5B0YICdwJyx.pdf",
     "img_url": "data/images_pdf/8883c4813a6085ac2b8e.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Saisie d’un terrain collectif d’une valeur de 80 milliards de centimes"
   },
   {
     "ID": "20261221193350058",
@@ -457,7 +485,8 @@
     "id": "20261221193350058",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/vLBoTQAqGG5d77DEDo654daVs2eBgLYxAXsBm6h2.pdf",
     "img_url": "data/images_pdf/704cb3f5488517be228b.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le spectre de l’expulsion hante les habitants de Sidi Moussa à Salé"
   },
   {
     "ID": "20261221193350059",
@@ -473,7 +502,8 @@
     "id": "20261221193350059",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/8fVMKkmULWrAHxHfvDgzCCeT42bQk8J6aNGWOEGt.pdf",
     "img_url": "data/images_pdf/10c2679bd7e131579f16.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Des hommes d’affaires et des promoteurs immobiliers sous enquête"
   },
   {
     "ID": "20261221162741060",
@@ -489,7 +519,8 @@
     "id": "20261221162741060",
     "url_final": "https://www.ahdath.info/%D8%AA%D8%AD%D8%B1%D9%83%D8%A7%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D8%A7%D9%84%D9%8A%D8%B3-%D9%84%D8%AA%D8%B9%D9%8A%D9%8A%D9%86-%D9%83%D8%AA%D8%A7%D8%A8-%D8%B9%D8%A7%D9%85%D9%8A%D9%86/",
     "img_url": "https://m.ahdath.info/wp-content/uploads/2026/12/IMG_1709.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "تحركات في الكواليس لتعيين كتاب عامين جدد – أحداث.أنفو"
   },
   {
     "ID": "20261221162741061",
@@ -505,7 +536,8 @@
     "id": "20261221162741061",
     "url_final": "https://alyaoum24.com/2066038.html",
     "img_url": "https://alyaoum24.com/content/uploads/2026/10/المنصوري-1-574x450.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Mansouri devant la Chambre des représentants pour sa première séance mensuelle consacrée au pouvoir d’achat"
   },
   {
     "ID": "20261221162741062",
@@ -521,7 +553,8 @@
     "id": "20261221162741062",
     "url_final": "https://fr.hespress.com/501312-aid-al-adha-israel-sante-le-pjd-interpelle-le-gouvernement-sur-plusieurs-dossiers.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/SG-PJD.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Aïd Al Adha, Israël, santé...le PJD interpelle le gouvernement sur plusieurs dossiers"
   },
   {
     "ID": "20261221162741067",
@@ -537,7 +570,8 @@
     "id": "20261221162741067",
     "url_final": "https://lakome2.com/societe/441709/",
     "img_url": "https://lakome2.com/content/uploads/2026/01/622789325_122165929964806901_4554617683762292834_n.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "بعد أكثر من ثلاث سنوات.. ضحايا زلزال الحوز يحتجون أمام البرلمان ويطالبون بإنصاف الأسر المقصية من الدعم"
   },
   {
     "ID": "20261221162741068",
@@ -553,7 +587,8 @@
     "id": "20261221162741068",
     "url_final": "https://www.lavieeco.com/affaires/tgcc-un-marche-de-4-mmdh-se-profile-en-arabie-saoudite/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2023/05/TGCC-1000x600.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "TGCC : Un marché de 4 MMDH se profile en Arabie saoudite"
   },
   {
     "ID": "20261221162741070",
@@ -569,7 +604,8 @@
     "id": "20261221162741070",
     "url_final": "https://ledesk.ma/grandangle/comment-les-commandes-de-la-sgtm-profitent-a-la-holding-privee-des-kabbaj/",
     "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2026/12/SGTM-cover-VFF.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Comment les commandes de la SGTM profitent à la holding privée des Kabbaj"
   },
   {
     "ID": "20261221162741072",
@@ -585,7 +621,8 @@
     "id": "20261221162741072",
     "url_final": "https://al3omk.com/1220883.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/02/699c7a9297027-e1771862700804.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "مستجدات قانون المالية لسنة 2027 ذات الصلة بالضريبة على الأرباح العقارية وواجب التسجيل"
   },
   {
     "ID": "20261221162741074",
@@ -601,7 +638,8 @@
     "id": "20261221162741074",
     "url_final": "https://fr.le360.ma/societe/medina-de-fes-les-fissures-ravivent-le-spectre-de-leffondrement-avec-les-pluies_HOUOOUXPKFHZVAHU72J5ZP5W6Q/",
     "img_url": "https://fr.le360.ma/resizer/v2/VSUBUDLGB5EOBBC2YYW2LB4S3U.jpeg?auth=5f069056f91ad32f17f35b68e95734d4eba653a5e7d857d2b913d83437736dfd&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Médina de Fès: les fissures ravivent le spectre de l’effondrement en temps de pluie"
   },
   {
     "ID": "20261221162741075",
@@ -617,7 +655,8 @@
     "id": "20261221162741075",
     "url_final": "https://lakome2.com/flash-infos/441662/",
     "img_url": "https://lakome2.com/content/uploads/2026/12/محكمة-العرائش.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "العرائش تفقد معلمة تاريخية أخرى بعد الشروع في هدم المحكمة الابتدائية القديمة"
   },
   {
     "ID": "20261221082951077",
@@ -633,7 +672,8 @@
     "id": "20261221082951077",
     "url_final": "https://gmsveille.com/storage/files/2026/12/ifJxl6ajrYL7zd8f5x22VhQtSZRf0hveG1aG4qRF.pdf",
     "img_url": "data/images_pdf/1937749b488f7e649c0c.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Pouvoir d’achat, santé et retraites au cœur des premières séances de questions à la cheffe du gouvernement"
   },
   {
     "ID": "20261221082951078",
@@ -649,7 +689,8 @@
     "id": "20261221082951078",
     "url_final": "https://gmsveille.com/storage/files/2026/12/BMECc5ovXNV6gNAEzIgqpE1L0Fan2ybDykPB9cP1.pdf",
     "img_url": "data/images_pdf/3cde0cb65b9d685b396b.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Ciment: L’APC alerte sur une fiscalité portée à 45%"
   },
   {
     "ID": "20261220183425079",
@@ -665,7 +706,8 @@
     "id": "20261220183425079",
     "url_final": "https://gmsveille.com/storage/files/2026/12/s6Q62AvxwEDAuFoV82nFCGB5oQgAO2kHfxjAr9Md.pdf",
     "img_url": "data/images_pdf/d0f084da08c135da32ce.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Des ministres ouvrent le dossier des révocations"
   },
   {
     "ID": "20261220183425080",
@@ -681,7 +723,8 @@
     "id": "20261220183425080",
     "url_final": "https://gmsveille.com/storage/files/2026/12/3Js19aIzJLLfbz1UwCUoHXGZFNYSt7AvWVZwb4au.pdf",
     "img_url": "data/images_pdf/8975771b7894270426a4.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Tirs amis au sein de la coalition gouvernementale"
   },
   {
     "ID": "20261220183425082",
@@ -697,7 +740,8 @@
     "id": "20261220183425082",
     "url_final": "https://gmsveille.com/storage/files/2026/12/qodyZwkpr0XSJzcmxiNLJilUlSUX5YApnUE8F66U.pdf",
     "img_url": "data/images_pdf/6696990c3fbba1b8e60a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le nouveau plan d’aménagement de l’ancienne médina de Tétouan approuvé"
   },
   {
     "ID": "20261220170350083",
@@ -713,7 +757,8 @@
     "id": "20261220170350083",
     "url_final": "https://www.assahifa.com/%d9%82%d8%a8%d9%8a%d9%84-%d9%85%d8%b3%d8%a7%d8%a1%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%b5%d9%88%d8%b1%d9%8a-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%82%d8%af%d8%b1%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d8%a7/",
     "img_url": "https://www.assahifa.com/wp-content/uploads/2026/10/MANSOURI1-1.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "قبيل مساءلة المنصوري حول القدرة الشرائية.. هذه تفاصيل التدابير الحكومية المرتقب تفعيلها ابتداء من يناير"
   },
   {
     "ID": "20261220170350084",
@@ -729,7 +774,8 @@
     "id": "20261220170350084",
     "url_final": "https://www.hespress.com/%d8%aa%d8%b1%d8%a7%d8%b4%d9%82-%d9%82%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ad%d8%b2%d8%a8%d9%8a%d8%a9-%d9%8a%d8%b6%d8%b9-%d8%aa%d9%85%d8%a7%d8%b3%d9%83-%d8%a7%d9%84%d8%a3%d8%ba%d9%84%d8%a8%d9%8a%d8%a9-1858785.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/majorite.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "تراشق قيادات حزبية يضع تماسك الأغلبية الحكومية أمام اختبار مبكر"
   },
   {
     "ID": "20261220170350089",
@@ -745,7 +791,8 @@
     "id": "20261220170350089",
     "url_final": "https://www.hespress.com/%d8%a7%d9%84%d8%b9%d9%85%d8%b1%d8%a7%d9%86-%d8%a5%d9%83%d8%b3%d8%a8%d9%88-%d8%aa%d8%ae%d8%aa%d8%aa%d9%85-%d8%ac%d9%88%d9%84%d8%a9-%d9%85%d8%ba%d8%a7%d8%b1%d8%a8%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7-1858627.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/Al-omrane-Expo-marocains-du-monde-MRE-Paris.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "\"العمران إكسبو\" تختتم جولة بالخارج"
   },
   {
     "ID": "20261220170350091",
@@ -760,7 +807,8 @@
     "Actif": true,
     "id": "20261220170350091",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Immobilier Cap 2035 : cinq réformes pour débloquer l'investissement et bâtir autrement"
   },
   {
     "ID": "20261218180209093",
@@ -776,7 +824,8 @@
     "id": "20261218180209093",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/owWwV02z0hppNc7Qpdbdj9uIKRz6Dt8jIaQ0YXjy.pdf",
     "img_url": "data/images_pdf/433b7ca3736a656fe2d6.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Salé : des protestations à l’approche de l’expulsion des ayants droit des terres collectives"
   },
   {
     "ID": "20261218172006094",
@@ -792,7 +841,8 @@
     "id": "20261218172006094",
     "url_final": "https://thevoice.ma/%d9%85%d8%b3%d8%a7%d8%a1%d9%84%d8%a9-%d8%b1%d8%a6%d9%8a%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d8%b1%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d8%a7%d8%a6%d9%8a%d8%a9/",
     "img_url": "https://thevoice.ma/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-19-at-16.23.47-scaled.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "القدرة الشرائية تتصدر أول جلسة لمساءلة رئيسة الحكومة"
   },
   {
     "ID": "20261218172006095",
@@ -808,7 +858,8 @@
     "id": "20261218172006095",
     "url_final": "https://laquotidienne.ma/article/info-quotidienne/notaires-le-gouvernement-approuve-un-projet-de-reforme-de-la-profession",
     "img_url": "https://laquotidienne.ma/uploads/actualites/6b240ddd18662_notaires.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Notaires : le gouvernement approuve un projet de réforme de la profession"
   },
   {
     "ID": "20261218172006096",
@@ -824,7 +875,8 @@
     "id": "20261218172006096",
     "url_final": "https://24saa.com/%d9%85%d8%ac%d9%84%d8%b3-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d9%8a%d8%b5%d8%a7%d8%af%d9%82-%d8%b9%d9%84%d9%89-%d8%aa%d8%b9%d8%af%d9%8a%d9%84-%d9%85%d8%b1%d8%b3%d9%88%d9%85-%d8%aa%d8%b7%d8%a8/",
     "img_url": "https://24saa.com/wp-content/uploads/2026/12/وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكومة،-سمير-بلفقيه-المصدر-MAP11.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le Conseil de gouvernement approuve la modification du décret d'application de la taxe sur la valeur ajoutée"
   },
   {
     "ID": "20261218172006097",
@@ -840,7 +892,8 @@
     "id": "20261218172006097",
     "url_final": "https://24saa.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b9%d9%84%d9%86-%d8%aa%d8%b9%d8%a8%d8%a6%d8%a9-%d8%ac%d9%87%d9%88%d8%af%d9%87%d8%a7-%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a9-%d8%a7%d8%ae%d8%aa/",
     "img_url": "https://24saa.com/wp-content/uploads/2026/12/وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكومة،-سمير-بلفقيه-المصدر-MAP11.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement annonce la mobilisation de ses efforts pour remédier aux dysfonctionnements du secteur de la santé et répondre à la mise en garde royale"
   },
   {
     "ID": "20261218172006099",
@@ -856,7 +909,8 @@
     "id": "20261218172006099",
     "url_final": "https://fr.hespress.com/500856-enrichissement-illicite-lexecutif-promet-de-legiferer.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Belfkih2.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Enrichissement illicite : l’Exécutif promet de légiférer"
   },
   {
     "ID": "20261218172006102",
@@ -871,7 +925,8 @@
     "Actif": true,
     "id": "20261218172006102",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Santé : le gouvernement mise sur une réforme globale pour remédier aux dysfonctionnements structurels"
   },
   {
     "ID": "20261218172006106",
@@ -887,7 +942,8 @@
     "id": "20261218172006106",
     "url_final": "https://www.yabiladi.com/articles/details/210966/conseil-communal-valide-projets-d-amenagement.html",
     "img_url": "https://static.yabiladi.com/files/articles/7641a6082831a6202934343eef518d9f20261218132834.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fès : le conseil communal valide des projets d’aménagement et de services"
   },
   {
     "ID": "20261218172006107",
@@ -903,7 +959,8 @@
     "id": "20261218172006107",
     "url_final": "https://alaoual.com/politique/505608.html",
     "img_url": "https://alaoual.com/wp-content/uploads/2026/12/casa_ferm___contre_corona_1_551830471.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "تعثر أشغال تهيئة حي دار لمان بالدار البيضاء يثير مخاوف صحية واجتماعية لدى الساكنة - الأول"
   },
   {
     "ID": "20261218121209109",
@@ -919,7 +976,8 @@
     "id": "20261218121209109",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/ujfmPJcb17idcJah1SS4vtGfTPrxYHcZJUo457vY.pdf",
     "img_url": "data/images_pdf/cc98f76cfea3dc9f9767.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Ouahbi appelle à mettre fin à l’ère de la direction collégiale au sein du PAM"
   },
   {
     "ID": "20261218121209110",
@@ -935,7 +993,8 @@
     "id": "20261218121209110",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/QOIWtHXxRROWtJZFCFOckPY4iPxBkJcOSb9oQPLB.pdf",
     "img_url": "data/images_pdf/28ca67f0d41a8007c3f3.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "24è édition du Grand prix national de la presse: Hommage au quatrième pouvoir"
   },
   {
     "ID": "20261218121209111",
@@ -951,7 +1010,8 @@
     "id": "20261218121209111",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/WIseoofzRvat9srR3RBGXJS6GNDRixLGJJnHP3CJ.pdf",
     "img_url": "data/images_pdf/98ca4ddfb06ba7f0e7fd.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Les promoteurs dessinent les contours d'une relance a l'horizon"
   },
   {
     "ID": "20261218121209112",
@@ -967,7 +1027,8 @@
     "id": "20261218121209112",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/NfcaCk69pHUtJqye9lMvCoLvxlqXPYDDy1Tn8IqB.pdf",
     "img_url": "data/images_pdf/09d565fc6984db68f218.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Coulisses"
   },
   {
     "ID": "20261218121209113",
@@ -983,7 +1044,8 @@
     "id": "20261218121209113",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/PVIe3Jd1lr9XmJKgZFYMuN058pR9la3DtLRM0Y03.pdf",
     "img_url": "data/images_pdf/fcf10038272950af32f7.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La justice donne gain de cause aux victimes d’un projet immobilier à Saïdia"
   },
   {
     "ID": "20261218121209114",
@@ -999,7 +1061,8 @@
     "id": "20261218121209114",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/2AxBasQZqy1RpblQKNfgp74JJO61LAdzVK2353Zn.pdf",
     "img_url": "data/images_pdf/1736515fb7b3eca92ada.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Skhirat : des appels à régulariser la situation des amicales d’habitation et à trouver des solutions pour les familles lésées"
   },
   {
     "ID": "20261218121209115",
@@ -1015,7 +1078,8 @@
     "id": "20261218121209115",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/xY0Lz5VEwdUMkHxLiX7MsY52PiCfMWk61HWCYFib.pdf",
     "img_url": "data/images_pdf/8303bb4c12be20225f68.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "À Berkane, la menace d’expulsion plane sur les familles de « La Qachla », qui craignent pour leur stabilité familiale"
   },
   {
     "ID": "20261218093401116",
@@ -1031,7 +1095,8 @@
     "id": "20261218093401116",
     "url_final": "https://gmsveille.com/storage/files/2026/12/g8Pu94uX3L13yo1Y7lYYR0qzlfHEA5ha4KV4EMIY.pdf",
     "img_url": "data/images_pdf/676ef36b500bef037d9f.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Centre-ville de Casablanca: Les immeubles Art déco reprennent des couleurs"
   },
   {
     "ID": "20261218093401117",
@@ -1047,7 +1112,8 @@
     "id": "20261218093401117",
     "url_final": "https://gmsveille.com/storage/files/2026/12/AaBV1gdAQXa1UNJLp6BEln8Jf1NLtdDxB4EriEda.pdf",
     "img_url": "data/images_pdf/642bca1e0899c7be0b6a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Aradei Capital s’apprête à intégrer AnfaPlace Mall à son portefeuille"
   },
   {
     "ID": "20261218093401119",
@@ -1063,7 +1129,8 @@
     "id": "20261218093401119",
     "url_final": "https://gmsveille.com/storage/files/2026/12/H0RfMkB8SELIqFtoq19U8T2tBrjXIKbvqjwFjrdM.pdf",
     "img_url": "data/images_pdf/c7c2de0de4fecfa6f450.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Evasion fiscale transfrontalière: Le Maroc muscle son arsenal"
   },
   {
     "ID": "20261217180604120",
@@ -1079,7 +1146,8 @@
     "id": "20261217180604120",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/bZ343I9SCdjVt2sqHZea4bv4HKEhDGYMTAwAmNmL.pdf",
     "img_url": "data/images_pdf/c6933fd2efadd26c1c7d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "En plein jour"
   },
   {
     "ID": "20261217180604121",
@@ -1095,7 +1163,8 @@
     "id": "20261217180604121",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/nNfpnNBCoFHNvjj56IiAbKzbOgXrpDCP0MiazA8Z.pdf",
     "img_url": "data/images_pdf/a1bfacbe572277f78802.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "L'heure de la grande réforme de la santé aura-t-elle sonné ?"
   },
   {
     "ID": "20261217180604122",
@@ -1111,7 +1180,8 @@
     "id": "20261217180604122",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/Nnup4ROv1xR1HTTqbksnK0e9Gu9ty8kgZ8MpXg05.pdf",
     "img_url": "data/images_pdf/e167b4d89494e4ab557b.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier La SRM Casa-Settat simplifie les démarches des promoteurs"
   },
   {
     "ID": "20261217180604123",
@@ -1127,7 +1197,8 @@
     "id": "20261217180604123",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/hcXQ40N0hiKXvjmYfTWlfc0dmJS5zIWok4GOFsGY.pdf",
     "img_url": "data/images_pdf/e61a678b37537b2afd7c.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La hausse des taxes sur le ciment à 40 % suscite la colère des industriels et fait flamber les prix de l’immobilier"
   },
   {
     "ID": "20261217180604124",
@@ -1143,7 +1214,8 @@
     "id": "20261217180604124",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/tGZc6WDrPxM8JFM86lat8lthneVM7XASijdMbeZb.pdf",
     "img_url": "data/images_pdf/a2c0a1d0d0f56e3fa5ec.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le Koweit réaffirme son soutien constant et inébranlable à la marocanité du Sahara"
   },
   {
     "ID": "20261217180604125",
@@ -1159,7 +1231,8 @@
     "id": "20261217180604125",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/NbxrVhC2rnZy0gElgS1K2zzxg4oY9s2Ywj7SRJb3.pdf",
     "img_url": "data/images_pdf/36c6405de1708f8edc70.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "El Mansouri reçoit le ministre des Affaires étrangères de l'Etat du Koweït"
   },
   {
     "ID": "20261217172312126",
@@ -1174,7 +1247,8 @@
     "Actif": true,
     "id": "20261217172312126",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Mansouri doit réunir plusieurs ministères pour accélérer les chantiers de la santé"
   },
   {
     "ID": "20261217172312128",
@@ -1190,7 +1264,8 @@
     "id": "20261217172312128",
     "url_final": "https://24saa.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b5%d8%a7%d8%af%d9%82-%d8%b9%d9%84%d9%89-%d8%a5%d8%b9%d9%81%d8%a7%d8%a1-%d9%88%d8%a7%d8%b1%d8%af%d8%a7%d8%aa-%d9%85%d9%88%d9%86%d8%af%d9%8a%d8%a7/",
     "img_url": "https://24saa.com/wp-content/uploads/2026/12/مجلس-الحكومة66.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement approuve l'exonération des importations liées au Mondial 2030 du paiement des redevances des services informatiques douaniers"
   },
   {
     "ID": "20261217172312130",
@@ -1206,7 +1281,8 @@
     "id": "20261217172312130",
     "url_final": "https://www.assahifa.com/%d8%a8%d8%b9%d8%af-%d8%aa%d8%ad%d8%b0%d9%8a%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d9%84%d9%83-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b9%d8%aa%d8%a8%d8%b1-%d8%a3%d9%86-%d8%b5%d8%ad%d8%a9/",
     "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/CG-10-12-2026-1-1.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "بعد تحذيرات الملك.. الحكومة تعتبر أن صحة المغاربة لا يمكن أن تكون مجالا للتجارة"
   },
   {
     "ID": "20261217172312133",
@@ -1222,7 +1298,8 @@
     "id": "20261217172312133",
     "url_final": "https://alyaoum24.com/2065268.html",
     "img_url": "https://alyaoum24.com/content/uploads/2026/12/Capture-decran-2026-12-17-131412-750x430-1.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement tranche sa position sur le programme législatif : pas de document unique sur cinq ans"
   },
   {
     "ID": "20261217172312135",
@@ -1238,7 +1315,8 @@
     "id": "20261217172312135",
     "url_final": "https://www.goud.ma/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a7%d8%b1-%d8%a7%d9%84%d9%86%d9%87%d8%a7%d8%a6%d9%8a-%d8%a8%d8%ae%d8%b5%d9%88%d8%b5-%d8%a5%d9%84%d8%ba%d8%a7%d8%a1-%d8%b9%d9%8a-1061302/",
     "img_url": "https://sf.goud.ma/wp-content/uploads/2024/06/عيد-الأضحى.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement : la décision finale concernant l'annulation de l'Aïd al-Adha apartient au Commandeur des croyants... et les Marocains ont besoin de 9 millions de têtes, mais moins de 6 millions sont disponibles (vidéo)"
   },
   {
     "ID": "20261217172312136",
@@ -1254,7 +1332,8 @@
     "id": "20261217172312136",
     "url_final": "https://www.lavieeco.com/influences/culture/cinema-le-gouvernement-porte-a-40-laide-aux-productions-etrangeres-tournees-au-maroc/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/03/TOURNAGE-1000x600.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Cinéma : Le gouvernement porte à 40 % l&rsquo;aide aux productions étrangères tournées au Maroc"
   },
   {
     "ID": "20261217172312140",
@@ -1270,7 +1349,8 @@
     "id": "20261217172312140",
     "url_final": "https://thevoice.ma/%d9%82%d8%b7%d8%a7%d8%b9-%d8%a7%d9%84%d8%b5%d8%ad%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%a7%d9%84%d8%aa%d9%86%d8%a8%d9%8a%d9%87-%d8%a7%d9%84%d9%85%d9%84%d9%83%d9%8a/",
     "img_url": "https://www.thevoice.ma/wp-content/uploads/2026/12/Portrait-dhomme-et-chambre-dhopital-vieillissante.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "قطاع الصحة بالمغرب.. الحكومة تعلن حالة استنفار قصوى بعد التنبيه الملكي"
   },
   {
     "ID": "20261217172312142",
@@ -1286,7 +1366,8 @@
     "id": "20261217172312142",
     "url_final": "https://al3omk.com/1219834.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/03/69bc3ef866a67.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة تعول على الاستيراد المفتوح لتعويض خصاص القطيع.. وتؤكد: إقامة عيد الأضحى بيد أمير المؤمنين"
   },
   {
     "ID": "20261217172312145",
@@ -1302,7 +1383,8 @@
     "id": "20261217172312145",
     "url_final": "https://lakome2.com/societe/441321/",
     "img_url": "https://lakome2.com/content/uploads/2023/06/عيد-الأضحى.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة تقر بوجود خصاص في الأضاحي وتؤكد أن قرار إلغاء العيد بيد الملك"
   },
   {
     "ID": "20261217172312147",
@@ -1318,7 +1400,8 @@
     "id": "20261217172312147",
     "url_final": "https://telquel.ma/instant-t/2026/12/17/enrichissement-illicite-et-conflits-dinterets-le-gouvernement-reaffirme-ses-engagements-legislatifs_2023468/",
     "img_url": "https://cdn.telquel.ma/content/uploads/2026/12/6dac59e52420784fb2ed2ed463800e6f.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Enrichissement illicite et conflits d’intérêts : le gouvernement réaffirme ses engagements législatifs"
   },
   {
     "ID": "20261217172312148",
@@ -1333,7 +1416,8 @@
     "Actif": true,
     "id": "20261217172312148",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le gouvernement : la décision de célébrer ou non l’Aïd al-Adha relève du Roi"
   },
   {
     "ID": "20261217172312155",
@@ -1349,7 +1433,8 @@
     "id": "20261217172312155",
     "url_final": "https://fr.hespress.com/500705-is-a-40-les-cimentiers-reclament-une-nouvelle-reforme.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/ciment.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "IS à 40% : les cimentiers réclament une nouvelle réforme"
   },
   {
     "ID": "20261217172312156",
@@ -1365,7 +1450,8 @@
     "id": "20261217172312156",
     "url_final": "https://alaoual.com/%d8%b1%d8%a6%d9%8a%d8%b3%d9%8a%d8%a9/505516.html",
     "img_url": "https://alaoual.com/wp-content/uploads/2026/12/images-23.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "إقصاء دوار لعمور الصفحي بفضالات من إحصاء السكان يثير مطالب بإدماج أسر في عملية إعادة الإيواء - الأول"
   },
   {
     "ID": "20261217075416157",
@@ -1381,7 +1467,8 @@
     "id": "20261217075416157",
     "url_final": "https://gmsveille.com/storage/files/2026/12/xscQTKNgNZgYzqtqSa9ldvA6oXCsilzTsYaaQilL.pdf",
     "img_url": "data/images_pdf/bed722a0d61c4a431851.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Taxe sur les terrains non bâtis: Gare aux hausses disproportionnées!"
   },
   {
     "ID": "20261217075416158",
@@ -1397,7 +1484,8 @@
     "id": "20261217075416158",
     "url_final": "https://gmsveille.com/storage/files/2026/12/PrB3b0r47mIUt6kCOIFh4cY1rnlCl79jv4zrpuPM.pdf",
     "img_url": "data/images_pdf/541ffae74b9b7fe81bba.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Terrains non bâtis: Le niveau d’équipement dicte désormais l’impôt"
   },
   {
     "ID": "20261217075416159",
@@ -1413,7 +1501,8 @@
     "id": "20261217075416159",
     "url_final": "https://gmsveille.com/storage/files/2026/12/C7uBnPsJD4mgLNTKooX8Hgh4XpRU0w1cQ0NlEKQQ.pdf",
     "img_url": "data/images_pdf/1335417718a5985052a7.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Face aux incertitudes: Jouahri temporise sur les réformes monétaires"
   },
   {
     "ID": "20261216195556160",
@@ -1429,7 +1518,8 @@
     "id": "20261216195556160",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/f3J3dftBSDadl113laGpFRyBWVF8gBY7W9QuT8xX.pdf",
     "img_url": "data/images_pdf/12cbdbac0aa1d28dd0c1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Santé : le gouvernement se mobilise"
   },
   {
     "ID": "20261216195556161",
@@ -1445,7 +1535,8 @@
     "id": "20261216195556161",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/yHEadMGivYeAwUUwma9AdfM3ybDJ5KyGk5BVPh3X.pdf",
     "img_url": "data/images_pdf/c2d8432118a6eb636bc6.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Conseil des ministres: L’efficacité au cœur de l’exigence royale"
   },
   {
     "ID": "20261216195556162",
@@ -1461,7 +1552,8 @@
     "id": "20261216195556162",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/hWk1ggRIO9ErM8w84i8FjXwZjtV8uASaXEt6ovBh.pdf",
     "img_url": "data/images_pdf/a6ec04821fc2fb750a4a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Flash info"
   },
   {
     "ID": "20261216195556163",
@@ -1477,7 +1569,8 @@
     "id": "20261216195556163",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/W3Syj5XTFRnQKt26nvdTZGxXVejpRj5rVgj9xbq4.pdf",
     "img_url": "data/images_pdf/5fe94fdf5d088494eb50.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Tétouan : les infractions des poids lourds interpellent les commissions de contrôle"
   },
   {
     "ID": "20261216195556165",
@@ -1493,7 +1586,8 @@
     "id": "20261216195556165",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/UkRHx00Zzbu8jQ3IEQjWpCwEODolxhZiVfN5MRdQ.pdf",
     "img_url": "data/images_pdf/ad8178ae9c6e49bfd9cf.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La mise en garde royale mobilise le secteur de la santé"
   },
   {
     "ID": "20261216172244166",
@@ -1508,7 +1602,8 @@
     "Actif": true,
     "id": "20261216172244166",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Réforme de la santé : Mansouri mobilise ses ministres et met en place une commission interministérielle pour accélérer la mise en œuvre des orientations royales"
   },
   {
     "ID": "20261216172244169",
@@ -1524,7 +1619,8 @@
     "id": "20261216172244169",
     "url_final": "https://al3omk.com/1219353.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2192952d2be.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "تامنصورت.. مطالب بتدخل والي مراكش آسفي لتسوية الوضعية العقارية لبقع التعويض العالقة"
   },
   {
     "ID": "20261216172244170",
@@ -1540,7 +1636,8 @@
     "id": "20261216172244170",
     "url_final": "https://www.hespress.com/%d8%b6%d8%b1%d8%a7%d8%a6%d8%a8-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%aa%d8%ba%d8%b6%d8%a8-%d9%85%d8%b5%d9%86%d8%b9%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d9%85%d9%86%d8%aa-1856608.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/ciment.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "ضرائب جديدة تغضب مصنعي الإسمنت"
   },
   {
     "ID": "20261216172244172",
@@ -1556,7 +1653,8 @@
     "id": "20261216172244172",
     "url_final": "https://alaoual.com/politique/505320.html",
     "img_url": "https://alaoual.com/wp-content/uploads/2026/12/images-21.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "فيدرالية اليسار بطنجة بني مكادة تحذر من اتساع التهميش وتطالب بالتدخل لمعالجة اختلالات البنية التحتية - الأول"
   },
   {
     "ID": "20261216075816173",
@@ -1572,7 +1670,8 @@
     "id": "20261216075816173",
     "url_final": "https://gmsveille.com/storage/files/2026/12/BxpPjDNtJyUsZTd9QJmNG77J1qE3PTTb255cdTFH.pdf",
     "img_url": "data/images_pdf/1cca11e27b10c88dad53.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca – Réhabilitation des façades autour de la place 16 Novembre"
   },
   {
     "ID": "20261216075816174",
@@ -1588,7 +1687,8 @@
     "id": "20261216075816174",
     "url_final": "https://gmsveille.com/storage/files/2026/12/YgzvNKMY5TKyb0M67d6MvPZzfY5kkvS0fEjTyfo5.pdf",
     "img_url": "data/images_pdf/4f7961b08b9602d85774.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Conseil des ministres : Constance et persévérance"
   },
   {
     "ID": "20261216075816175",
@@ -1604,7 +1704,8 @@
     "id": "20261216075816175",
     "url_final": "https://gmsveille.com/storage/files/2026/12/wDlKaBNCoiN6wEGZXU5JqAOluYoV2JrNy0j4LgCm.pdf",
     "img_url": "data/images_pdf/84ce0c6165c5c69ef6db.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Loi de Finances 2027 – Les principales mesures fiscales et douanières"
   },
   {
     "ID": "20261215165110180",
@@ -1620,7 +1721,8 @@
     "id": "20261215165110180",
     "url_final": "https://al3omk.com/1219020.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2006cfa3369.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "لضبط فوضى العقار وجذب الاستثمار.. سلطات البيضاء تفرض دورات استثنائية لتسريع تصاميم التهيئة"
   },
   {
     "ID": "20261215165110181",
@@ -1636,7 +1738,8 @@
     "id": "20261215165110181",
     "url_final": "https://alaoual.com/%d8%b1%d8%a6%d9%8a%d8%b3%d9%8a%d8%a9/505216.html",
     "img_url": "https://alaoual.com/wp-content/uploads/2026/12/batiment-medina-casa.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "منيب تسائل وزير الداخلية بشأن هدم أحياء كاملة بالدار البيضاء والرباط وتداعياته على السكان - الأول"
   },
   {
     "ID": "20261215165110182",
@@ -1652,7 +1755,8 @@
     "id": "20261215165110182",
     "url_final": "https://www.goud.ma/%d8%b3%d9%8a%d8%af%d9%86%d8%a7-%d9%85%d8%b9-%d8%a7%d9%84%d8%b4%d8%b9%d8%a8-%d8%ba%d8%a7%d8%b6%d8%a8-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d9%88%d8%b6%d8%b9%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b2%d8%b1%d9%8a-1060665/",
     "img_url": "https://sf.goud.ma/wp-content/uploads/2026/12/ROI-2-1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SM soutient le peuple : en colère face à la situation déplorable de la santé, un rappel à l'ordre adressé au gouvernement, au nouveau ministre du secteur ainsi qu'au privé qui a transformé la santé en commerce"
   },
   {
     "ID": "20261215083704183",
@@ -1668,7 +1772,8 @@
     "id": "20261215083704183",
     "url_final": "https://gmsveille.com/storage/files/2026/12/rHXhAIXKBWsazde4vHafGI0gZQJXDRp9lbkx1f3o.pdf",
     "img_url": "data/images_pdf/d3e782acb98936661708.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Sa Majesté le Roi Mohammed VI préside à Rabat un Conseil des ministres"
   },
   {
     "ID": "20261215083704184",
@@ -1684,7 +1789,8 @@
     "id": "20261215083704184",
     "url_final": "https://gmsveille.com/storage/files/2026/12/MASobXzNlZ97KE9swGHh5ph8uADddYsoaJ5nhoXt.pdf",
     "img_url": "data/images_pdf/58b1767b336958d854ab.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Jeu de chaises musicales au sein des ministères"
   },
   {
     "ID": "20261215083704185",
@@ -1700,7 +1806,8 @@
     "id": "20261215083704185",
     "url_final": "https://gmsveille.com/storage/files/2026/12/o9drIAObvX6RxwMX7gEvcR1JSJxecEcAvK173dwp.pdf",
     "img_url": "data/images_pdf/dc25222a1ea1de783e32.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Maârif: Un vaste chantier urbain pour redessiner le cœur de Casablanca"
   },
   {
     "ID": "20261215083704186",
@@ -1716,7 +1823,8 @@
     "id": "20261215083704186",
     "url_final": "https://gmsveille.com/storage/files/2026/12/An1nloxXYp3Y5cUVEym1i8Wk9BfmLWnCXJ6ltGDB.pdf",
     "img_url": "data/images_pdf/816755c48324b38d72e4.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le blocage menace l'Association des promoteurs immobiliers de Meknès"
   },
   {
     "ID": "20261214180414188",
@@ -1731,7 +1839,8 @@
     "Actif": true,
     "id": "20261214180414188",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Des ministres s’apprêtent à écarter des secrétaires généraux et des responsables en poste depuis de longues années dans le cadre d’un vaste remaniement administratif"
   },
   {
     "ID": "20261214180414189",
@@ -1746,7 +1855,8 @@
     "Actif": true,
     "id": "20261214180414189",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Un Conseil de gouvernement exceptionnel précède un Conseil des ministres présidé par le Roi : des lois électorales et des nominations à de hautes fonctions attendues"
   },
   {
     "ID": "20261214180414190",
@@ -1762,7 +1872,8 @@
     "id": "20261214180414190",
     "url_final": "https://ledesk.ma/datadesk/el-mansouria-le-futur-plan-redessine-la-cote-et-les-abords-du-grand-stade-hassan-ii/",
     "img_url": "https://ledesk.ma/wp-content/uploads/2026/12/Datadesk-Plan-Mansouria-913x1024.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "El Mansouria : le futur plan redessine la côte et les abords du Grand Stade Hassan II"
   },
   {
     "ID": "20261214180414192",
@@ -1778,7 +1889,8 @@
     "id": "20261214180414192",
     "url_final": "https://al3omk.com/1218722.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/04/69f1e424b6dcd.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الداخلية تتحرك لكبح زيادات الرسوم العقارية وتُلزم الجماعات بمراجعة أسعارها قبل 2027"
   },
   {
     "ID": "20261214180414193",
@@ -1794,7 +1906,8 @@
     "id": "20261214180414193",
     "url_final": "https://al3omk.com/1218860.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b1f02e7e6735.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "ارتفاع مرتقب في أسعار الإسمنت بـ60 درهما للطن ابتداء من الأربعاء"
   },
   {
     "ID": "20261214174912197",
@@ -1810,7 +1923,8 @@
     "id": "20261214174912197",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/zEC8L8F3fIrPZu4pp328KytpBJjn5mES1QIwjs8d.pdf",
     "img_url": "data/images_pdf/858675598e638ab581ec.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "IMMOBILIER De nouveaux standards pour les promoteurs"
   },
   {
     "ID": "20261214174912198",
@@ -1826,7 +1940,8 @@
     "id": "20261214174912198",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/f0hLBnUfTSIY244N5gjSowIjs1Yw95tMP752TRKH.pdf",
     "img_url": "data/images_pdf/02b18d4cd158d4eec59f.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Une « boussole » pour déterminer les prix de l’immobilier"
   },
   {
     "ID": "20261214144758199",
@@ -1842,7 +1957,8 @@
     "id": "20261214144758199",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/87VQWS1cuwThvCYJBu6cNlvIkf202OaybNIXfMuS.pdf",
     "img_url": "data/images_pdf/c81c0d6e5f5785a69e4a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Bilan des statistiques"
   },
   {
     "ID": 20261214144758200,
@@ -1858,7 +1974,8 @@
     "id": "20261214144758200",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/DmMG1QxVwVa1fnfCPXstDpDJiRndly1pM2kQa4BH.pdf",
     "img_url": "data/images_pdf/53d62b13057d48e9d249.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Bilan des articles"
   },
   {
     "ID": "20261214082339203",
@@ -1874,7 +1991,8 @@
     "id": "20261214082339203",
     "url_final": "https://gmsveille.com/storage/files/2026/12/D1dH4KPU1v8ljkIhoiDkOK5UGl21LSK4N4F24sUW.pdf",
     "img_url": "data/images_pdf/77c1b4d52d43874dd63d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier/Vente sur plan: Vers une hypothèque avant l’achèvement"
   },
   {
     "ID": "20261214082339204",
@@ -1890,7 +2008,8 @@
     "id": "20261214082339204",
     "url_final": "https://gmsveille.com/storage/files/2026/12/AgLcM7e4b7ybiyEsS9k5cUQwCutUXIOqpx42svju.pdf",
     "img_url": "data/images_pdf/4b782fb726ed47092863.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier: Les promoteurs s’attaquent au millefeuille fiscal"
   },
   {
     "ID": "20261214082339205",
@@ -1906,7 +2025,8 @@
     "id": "20261214082339205",
     "url_final": "https://gmsveille.com/storage/files/2026/12/H4DhkJyonYn7DuVqlCfmSYOoMpcF9fwKaWM6k7iZ.pdf",
     "img_url": "data/images_pdf/886aa1d3429e735100d6.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La FNPI veut tripler l’investissement immobilier d’ici 2035"
   },
   {
     "ID": "20261213173023207",
@@ -1922,7 +2042,8 @@
     "id": "20261213173023207",
     "url_final": "https://www.fr.heuredujournal.com/report-seance-reddition-comptes-el-mansouri/",
     "img_url": "https://www.fr.heuredujournal.com/wp-content/uploads/2026/12/roi_seance_de_travail-900x600-1.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Passage parlementaire de Fatima Ezzahra El Mansouri reporté"
   },
   {
     "ID": "20261213173023208",
@@ -1938,7 +2059,8 @@
     "id": "20261213173023208",
     "url_final": "https://nichan.ma/380071/",
     "img_url": "https://nichan.ma/wp-content/uploads/2026/10/المنصوري-حكومة.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "المنصوري تقيد صلاحيات بن يوسف وتطلق يد الكاتب العام لتدبير إدارة ومالية رئاسة الحكومة"
   },
   {
     "ID": "20261213173023210",
@@ -1954,7 +2076,8 @@
     "id": "20261213173023210",
     "url_final": "https://fr.le360.ma/politique/conflit-taxis-applications-le-gouvernement-sort-de-sa-reserve_CJ4H2R74OFEQZHBWRMRAFG45VA/",
     "img_url": "https://fr.le360.ma/resizer/v2/BCHVAQLKIVFN7BSPRNK2UL4HSE.jpg?auth=25f90f833c6da90f7672f2c4bd3dcf5c799be9c341ea750a2320446dab2d8e3d&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Conflit taxis-applications: le gouvernement sort de sa réserve"
   },
   {
     "ID": "20261213173023211",
@@ -1970,7 +2093,8 @@
     "id": "20261213173023211",
     "url_final": "https://24saa.com/%D8%A7%D9%84%D8%A8%D9%8A%D8%AC%D9%8A%D8%AF%D9%8A-%D9%8A%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%B9%D9%82%D8%AF-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%B9%D8%A7%D8%AC%D9%84-%D8%A8%D9%85%D8%AC%D9%84%D8%B3/",
     "img_url": "https://24saa.com/wp-content/uploads/2026/12/إشكالية-المباني-الآيلة-للسقوط1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le PJD réclame une réunion d’urgence à la Chambre des représentants pour examiner la problématique des bâtiments menaçant ruine"
   },
   {
     "ID": "20261213173023212",
@@ -1986,7 +2110,8 @@
     "id": "20261213173023212",
     "url_final": "https://www.lodj.info/%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-100-%D8%A3%D9%84%D9%81-%D9%85%D8%B3%D9%83%D9%86-%D9%82%D8%B1%D9%88%D9%8A-%D9%88%D9%84%D9%83%D9%86-%D9%84%D8%A3%D9%8A-%D9%85%D9%86%D8%A7%D8%AE%D8%9F_a56294.html",
     "img_url": "https://www.lodj.info/photo/art/grande/98981456-69165558.jpg?v=1797110073",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "المغرب: 100 ألف مسكن قروي... ولكن لأي مناخ؟"
   },
   {
     "ID": "20261213173023215",
@@ -2002,7 +2127,8 @@
     "id": "20261213173023215",
     "url_final": "https://laquotidienne.ma/article/economie/habitat-et-climat",
     "img_url": "https://laquotidienne.ma/uploads/actualites/6b1d1ba30a002_9a1a471e-41b7-451a-96c3-6eb18967b8ef.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Habitat et climat : une commission de plus de 70 membres, mais une gouvernance insuffisante"
   },
   {
     "ID": "20261213173023217",
@@ -2018,7 +2144,8 @@
     "id": "20261213173023217",
     "url_final": "https://www.lavieeco.com/pouvoirs/sm-le-roi-mohamed-vi-felicite-gadi-eisenkot-pour-son-investiture-a-la-tete-du-gouvernement-israelien/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/MVI.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SM le Roi Mohammed VI félicite Gadi Eisenkot pour son investiture à la tête du gouvernement israélien"
   },
   {
     "ID": "20261211173848218",
@@ -2034,7 +2161,8 @@
     "id": "20261211173848218",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/mYv7gqzJ7fVBCGs71ie3UrJ0KjJZBqUJ9Qx42z8r.pdf",
     "img_url": "data/images_pdf/8b01a8c380d46e5faf62.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Du vote à la mise en œuvre et à la reddition des comptes"
   },
   {
     "ID": "20261211164433220",
@@ -2050,7 +2178,8 @@
     "id": "20261211164433220",
     "url_final": "https://www.lavieeco.com/au-royaume/daam-sakane-plus-de-135-000-beneficiaires-et-555-mmdh-de-transactions-immobilieres/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/aide-au-logement.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Daam Sakane : Plus de 135.000 bénéficiaires et 55,5 MMDH de transactions immobilières"
   },
   {
     "ID": "20261211164433227",
@@ -2066,7 +2195,8 @@
     "id": "20261211164433227",
     "url_final": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%b1%d8%b5%d8%af-%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d8%b1%d8%a7%d9%87%d9%85-%d9%84%d8%aa%d9%86%d9%85%d9%8a%d8%a9-%d8%a7%d9%84-1853032.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/rural.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "المغرب يرصد مليارات الدراهم لتنمية القرى.. والحكامة تعرقل تحقيق النتائج"
   },
   {
     "ID": "20261211164433233",
@@ -2082,7 +2212,8 @@
     "id": "20261211164433233",
     "url_final": "https://snrtnews.com/fr/article/le-conseil-de-gouvernement-approuve-un-projet-de-loi-relatif-au-code-de-commerce-163904",
     "img_url": "https://cdn.snrtnews.com/sites/default/files/2026/11/05/Conseil%20du%20gouvernement.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le Conseil de gouvernement approuve un projet de loi relatif au Code de commerce"
   },
   {
     "ID": "20261211164433235",
@@ -2098,7 +2229,8 @@
     "id": "20261211164433235",
     "url_final": "https://fr.le360.ma/culture/zellige-pour-connaitre-cet-art-il-faut-venir-au-maroc-linvitation-du-gouvernement-au-reste-du-monde_I757H4EXIJBEFCX5TMU64CJGPY/",
     "img_url": "https://fr.le360.ma/resizer/v2/RDEPKZR2IRBSRHNCGZVRTTFQCU.jpeg?auth=762a0a209812e5b1eb6bcc2e08df6eac1fc8634f325926a6d40a95b8767128d2&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Zellige: «Pour connaître cet art, il faut venir au Maroc», l’invitation du gouvernement au reste du monde"
   },
   {
     "ID": "20261211164433240",
@@ -2114,7 +2246,8 @@
     "id": "20261211164433240",
     "url_final": "https://www.lavieeco.com/affaires/immobilier-six-chantiers-pour-transformer-le-secteur-a-lhorizon-2035/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-22.30.08-1000x600.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier : Six chantiers pour transformer le secteur à l’horizon 2035"
   },
   {
     "ID": "20261211164433241",
@@ -2130,7 +2263,8 @@
     "id": "20261211164433241",
     "url_final": "https://www.hespress.com/%d8%aa%d9%81%d8%a7%d9%88%d8%aa%d8%a7%d8%aa-%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%ad%d8%b6%d8%b1%d9%8a-1853946.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2022/07/alsa_transport.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "تفاوتات اجتماعية في النقل الحضري"
   },
   {
     "ID": "20261211164433242",
@@ -2145,7 +2279,8 @@
     "Actif": true,
     "id": "20261211164433242",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Rabat : célébration de la 1ère édition de la Journée nationale de l'immobilier \"Investissement immobilier - Cap sur 2035\""
   },
   {
     "ID": "20261211164433244",
@@ -2161,7 +2296,8 @@
     "id": "20261211164433244",
     "url_final": "https://telquel.ma/instant-t/2026/12/11/immobilier-les-six-chantiers-proposes-par-les-promoteurs-pour-2035_2022378/",
     "img_url": "https://cdn.telquel.ma/content/uploads/2015/07/immobilier.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier : les six chantiers proposés par les promoteurs pour 2035"
   },
   {
     "ID": "20261211113636247",
@@ -2177,7 +2313,8 @@
     "id": "20261211113636247",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/EAhHIRw3wthNjA8MkaUpVNBExmc61ZGiRBdvVdcW.pdf",
     "img_url": "data/images_pdf/f284ec3641b9a62b0441.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "À Midelt, les habitants de plusieurs communes réclament du bois pour construire leurs maisons"
   },
   {
     "ID": "20261211080253248",
@@ -2193,7 +2330,8 @@
     "id": "20261211080253248",
     "url_final": "https://gmsveille.com/storage/files/2026/12/3nJeH1E6BTc632XW2Sh1myPEnT02RRhjlhT1yI4D.pdf",
     "img_url": "data/images_pdf/d6ba0da90450f833be73.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Conseil de gouvernement – Les principaux textes adoptés le 10 décembre"
   },
   {
     "ID": "20261211080253249",
@@ -2209,7 +2347,8 @@
     "id": "20261211080253249",
     "url_final": "https://gmsveille.com/storage/files/2026/12/mSY2qj7xUGfY3lxeoj0eKiD6K9i9tAzvr9jNnuQk.pdf",
     "img_url": "data/images_pdf/bb0c37ddf4aab298916c.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dépenses publiques: Les ministres sommés de serrer la vis"
   },
   {
     "ID": "20261210172009252",
@@ -2225,7 +2364,8 @@
     "id": "20261210172009252",
     "url_final": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b1%d9%81%d8%b6-%d8%a7%d8%b9%d8%aa%d8%af%d8%a7%d8%a1%d8%a7%d8%aa-%d8%a7%d9%84%d8%b7%d8%a7%d9%83%d8%b3%d9%8a%d8%a7%d8%aa-%d9%88%d8%aa%d9%82%d8%aa-1853638.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/samir-belfkih-1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة ترفض اعتداءات الطاكسيات وتقترب من تقنين النقل بالتطبيقات"
   },
   {
     "ID": "20261210172009258",
@@ -2241,7 +2381,8 @@
     "id": "20261210172009258",
     "url_final": "https://al3omk.com/1218181.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6aec9576de31b.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة تعلّق على جدل “جلد البطانة” وتكشف مستجدات “لاسامير” وسيناريوهات تأخر الأمطار"
   },
   {
     "ID": "20261210172009260",
@@ -2257,7 +2398,8 @@
     "id": "20261210172009260",
     "url_final": "https://lakome2.com/politique/440555/",
     "img_url": "https://lakome2.com/content/uploads/2026/12/images-5.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة ترفض تدخل “الطاكسيات” ضد “نقل التطبيقات” وتعتبر المديونية حاجزا أمام إحياء “سامير”"
   },
   {
     "ID": "20261210172009261",
@@ -2273,7 +2415,8 @@
     "id": "20261210172009261",
     "url_final": "https://lakome2.com/politique/440565/",
     "img_url": "https://lakome2.com/content/uploads/2026/12/RC.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة تلزم التجار والشركات بالتصريح بعناوينهم الإلكترونية في السجل التجاري"
   },
   {
     "ID": "20261210172009264",
@@ -2289,7 +2432,8 @@
     "id": "20261210172009264",
     "url_final": "https://24saa.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%a4%d9%83%d8%af-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%b9%d9%84%d8%a7%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%85%d8%b9-%d8%a5/",
     "img_url": "https://24saa.com/wp-content/uploads/2026/12/بلفقه1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le Maroc réaffirme l'excellence de ses relations avec l'Espagne en dépit des évolutions politiques à Madrid"
   },
   {
     "ID": "20261210172009266",
@@ -2305,7 +2449,8 @@
     "id": "20261210172009266",
     "url_final": "https://alyaoum24.com/2063833.html",
     "img_url": "https://alyaoum24.com/content/uploads/2026/12/بلفقيه-وجمالي-800x450.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement face à la polémique sur le prêt « soutien social » : tout responsable de la gestion des deniers publics est soumis à la reddition des comptes"
   },
   {
     "ID": "20261210172009267",
@@ -2320,7 +2465,8 @@
     "Actif": true,
     "id": "20261210172009267",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Conseil de gouvernement : Approbation d'un projet de décret relatif aux Comités interministériel, permanent et régionaux de la sécurité routière"
   },
   {
     "ID": "20261210172009276",
@@ -2336,7 +2482,8 @@
     "id": "20261210172009276",
     "url_final": "https://www.goud.ma/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%86%d8%aa%d8%b5%d8%b1%d8%aa-%d9%84%d8%b5%d8%ad%d8%a7%d8%a8-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d8%a7%d8%aa-%d8%b6%d8%af-%d8%a7%d8%b9%d8%aa-1059822/",
     "img_url": "https://sf.goud.ma/wp-content/uploads/2026/12/conseil-de-gouvernement-1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement a pris fait et cause pour les utilisateurs des applications face aux agressions des chauffeurs de taxi : ces actes sont illégaux, seul l’État est habilité à exercer le contrôle"
   },
   {
     "ID": "20261210172009277",
@@ -2352,7 +2499,8 @@
     "id": "20261210172009277",
     "url_final": "https://www.lavieeco.com/au-royaume/beni-mellal-100-mdh-pour-une-nouvelle-cite-universitaire/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/a5de7069-f0b8-4e42-8971-b84a6bf4293d-1000x600.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Béni Mellal : 100 MDH pour une nouvelle cité universitaire"
   },
   {
     "ID": "20261210172009278",
@@ -2368,7 +2516,8 @@
     "id": "20261210172009278",
     "url_final": "https://www.lavieeco.com/au-royaume/grands-defis-urbains-casablanca-et-paris-entendent-renforcer-leur-cooperation/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2021/06/Commune-Casablanca.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Grands défis urbains : Casablanca et Paris entendent renforcer leur coopération"
   },
   {
     "ID": "20261210112517280",
@@ -2384,7 +2533,8 @@
     "id": "20261210112517280",
     "url_final": "https://gmsveille.com/storage/files/2026/12/FRdp0exkUwIzn6yolJbchMclANaahS92gKEoDni9.pdf",
     "img_url": "data/images_pdf/bbec8e74dc6622b66232.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Voyages, hôtels, cadeaux. El Mansouri serre les dépenses des ministères"
   },
   {
     "ID": "20261210112517281",
@@ -2400,7 +2550,8 @@
     "id": "20261210112517281",
     "url_final": "https://gmsveille.com/storage/files/2026/12/bBlk9EYbmnqeNonTxpM04txvjNpQcQab8tId3LxE.pdf",
     "img_url": "data/images_pdf/dad6f649a88188683604.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La loi oubliée sur le littoral coûte 4 milliards de dollars par an au Royaume"
   },
   {
     "ID": "20261210112517282",
@@ -2416,7 +2567,8 @@
     "id": "20261210112517282",
     "url_final": "https://gmsveille.com/storage/files/2026/12/20bNU6SF2hDsO0M48gFjZfjfXRl5np2uKKG4I6Nm.pdf",
     "img_url": "data/images_pdf/045199b5d3032eb49d2a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Voici ce que nous avons abordé lors de la première séance du dialogue social avec El Mansouri"
   },
   {
     "ID": "20261210082224283",
@@ -2432,7 +2584,8 @@
     "id": "20261210082224283",
     "url_final": "https://gmsveille.com/storage/files/2026/12/ULPwZ4LTHTRAFO2BBSAXLtUClR2WibDfflJoD47R.pdf",
     "img_url": "data/images_pdf/b743bffee3776916dc45.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Des attributions exceptionnelles accordées au secrétaire général de la Primature"
   },
   {
     "ID": "20261209170031288",
@@ -2448,7 +2601,8 @@
     "id": "20261209170031288",
     "url_final": "https://alaoual.com/%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/504534.html",
     "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "المنصوري توجه منشورا للوزراء يدعوهم للحدّ من الإسراف في النفقات - الأول"
   },
   {
     "ID": "20261209170031289",
@@ -2463,7 +2617,8 @@
     "Actif": true,
     "id": "20261209170031289",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Permis d’habiter partiels en milieu rural : une réforme prévue en 2027"
   },
   {
     "ID": "20261209170031302",
@@ -2479,7 +2634,8 @@
     "id": "20261209170031302",
     "url_final": "https://fr.hespress.com/499612-batiments-menacant-ruine-des-deputes-reclament-des-mesures-urgentes-a-fes-et-casablanca.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Bâtiments menaçant ruine: des députés réclament des mesures urgentes à Fès et Casablanca"
   },
   {
     "ID": "20261209170031304",
@@ -2495,7 +2651,8 @@
     "id": "20261209170031304",
     "url_final": "https://al3omk.com/1217887.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "القضاء يلزم جماعة الدار البيضاء بأداء 413 مليون سنتيم تعويضا عن الفقد الجبري لعقار"
   },
   {
     "ID": "20261209170031305",
@@ -2511,7 +2668,8 @@
     "id": "20261209170031305",
     "url_final": "https://www.hespress.com/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%ac%d9%85%d8%a7%d8%b9%d8%a9-%d9%8a%d8%b3%d9%8a%d8%b1-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%b9%d9%82%d8%a7%d8%b1%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d9%81%d9%8a%d8%af-%d9%85%d9%86-1852759.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "رئيس جماعة يسير شركات عقارية تستفيد من إعفاءات ضريبية غير مبررة"
   },
   {
     "ID": "20261209170031306",
@@ -2526,7 +2684,8 @@
     "Actif": true,
     "id": "20261209170031306",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le RNI critique le bilan gouvernemental et s’interroge sur la valeur ajoutée de ses choix, alors que les chantiers de la précédente mandature se poursuivent"
   },
   {
     "ID": "20261209170033307",
@@ -2542,7 +2701,8 @@
     "id": "20261209170033307",
     "url_final": "https://alaoual.com/%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/504534.html",
     "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "المنصوري توجه منشورا للوزراء يدعوهم للحدّ من الإسراف في النفقات - الأول"
   },
   {
     "ID": "20261209170033308",
@@ -2557,7 +2717,8 @@
     "Actif": true,
     "id": "20261209170033308",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Permis d’habiter partiels en milieu rural : une réforme prévue en 2027"
   },
   {
     "ID": "20261209170033321",
@@ -2573,7 +2734,8 @@
     "id": "20261209170033321",
     "url_final": "https://fr.hespress.com/499612-batiments-menacant-ruine-des-deputes-reclament-des-mesures-urgentes-a-fes-et-casablanca.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Bâtiments menaçant ruine: des députés réclament des mesures urgentes à Fès et Casablanca"
   },
   {
     "ID": "20261209170033323",
@@ -2589,7 +2751,8 @@
     "id": "20261209170033323",
     "url_final": "https://al3omk.com/1217887.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "القضاء يلزم جماعة الدار البيضاء بأداء 413 مليون سنتيم تعويضا عن الفقد الجبري لعقار"
   },
   {
     "ID": "20261209170033324",
@@ -2605,7 +2768,8 @@
     "id": "20261209170033324",
     "url_final": "https://www.hespress.com/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%ac%d9%85%d8%a7%d8%b9%d8%a9-%d9%8a%d8%b3%d9%8a%d8%b1-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%b9%d9%82%d8%a7%d8%b1%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d9%81%d9%8a%d8%af-%d9%85%d9%86-1852759.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "رئيس جماعة يسير شركات عقارية تستفيد من إعفاءات ضريبية غير مبررة"
   },
   {
     "ID": "20261209170033325",
@@ -2620,7 +2784,8 @@
     "Actif": true,
     "id": "20261209170033325",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le RNI critique le bilan gouvernemental et s’interroge sur la valeur ajoutée de ses choix, alors que les chantiers de la précédente mandature se poursuivent"
   },
   {
     "ID": "20261209113649327",
@@ -2636,7 +2801,8 @@
     "id": "20261209113649327",
     "url_final": "https://gmsveille.com/storage/files/2026/12/2xKszZ6Ujj7ipJ5XtqT3aHbwf5F8ZVMkGrEcJcl3.pdf",
     "img_url": "data/images_pdf/f68401fb2bc92fa5d8a9.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Maroc-Israël – Comment la coopération militaire a changé de dimension"
   },
   {
     "ID": "20261209113649328",
@@ -2652,7 +2818,8 @@
     "id": "20261209113649328",
     "url_final": "https://gmsveille.com/storage/files/2026/12/Ua8SXbnkpWeV9p8g7RPQehmjJHJLlWggOFRRm6Fr.pdf",
     "img_url": "data/images_pdf/684e83bf141b0639b813.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Ouverture de la Conférence des Nations unies sur l’eau 2026 à Abou Dhabi"
   },
   {
     "ID": "20261208195512329",
@@ -2668,7 +2835,8 @@
     "id": "20261208195512329",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/gyyC6qpxIlWdH60Ex8rOgxWbuDo3U4C187m5pQlE.pdf",
     "img_url": "data/images_pdf/4286e088756e457198c0.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Mansouri appelle ses ministres à réduire les dépenses liées aux déplacements, aux cadeaux et aux hôtels de luxe"
   },
   {
     "ID": "20261208195512332",
@@ -2684,7 +2852,8 @@
     "id": "20261208195512332",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/4G1r0tOR10QKLq7bp7vyKZtHTToREjebWpFAGVkc.pdf",
     "img_url": "data/images_pdf/31feb9766dab17709121.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Flash Info"
   },
   {
     "ID": "20261208195512336",
@@ -2700,7 +2869,8 @@
     "id": "20261208195512336",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/ImZVjzcGDnr6TOH4Ulv3sKJNn2Aiyya5aqzn5Jo2.pdf",
     "img_url": "data/images_pdf/d19db82e4095404d14ec.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "CRÉDIT IMMOBILIER : Le taux n’est plus le principal verrou"
   },
   {
     "ID": "20261208195512337",
@@ -2716,7 +2886,8 @@
     "id": "20261208195512337",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/2iupFO906cigE3DkKOyLVGdOlpMYQN7Z4kdL67rI.pdf",
     "img_url": "data/images_pdf/253f4d5a6760001808d1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Edito. Le prix de l’avenir"
   },
   {
     "ID": "20261208195512338",
@@ -2732,7 +2903,8 @@
     "id": "20261208195512338",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/d5MEQ9vm8lspQne6t4NuaeogKODfRU3vGkkc8UUY.pdf",
     "img_url": "data/images_pdf/b64fb76cfc1657f62a13.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Financement participatif destiné à l'habitat: Un encours de 33,3 MMDH à fin octobre"
   },
   {
     "ID": "20261208173854342",
@@ -2748,7 +2920,8 @@
     "id": "20261208173854342",
     "url_final": "https://h24info.ma/maroc/construire-en-milieu-rural-le-gouvernement-veut-simplifier-les-regles/",
     "img_url": "https://h24info.ma/wp-content/uploads/2026/11/Samir-Belfkih-Habitat-logement-Maroc.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Construire en milieu rural: le gouvernement veut simplifier les règles , H24info"
   },
   {
     "ID": "20261208173854375",
@@ -2763,7 +2936,8 @@
     "Actif": true,
     "id": "20261208173854375",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Immobilier : Holo se lance au Maroc"
   },
   {
     "ID": "20261208173854376",
@@ -2778,7 +2952,8 @@
     "Actif": true,
     "id": "20261208173854376",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le financement participatif dédié à l’habitat maintient sa dynamique"
   },
   {
     "ID": "20261208173854378",
@@ -2794,7 +2969,8 @@
     "id": "20261208173854378",
     "url_final": "https://www.assahifa.com/%d8%a3%d8%b2%d9%85%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a8%d8%b7%d9%86%d8%ac%d8%a9-%d8%a8%d8%b3%d8%a8%d8%a8-%d8%af%d8%b9%d9%88%d9%89-%d9%82%d8%b6%d8%a7%d8%a6%d9%8a%d8%a9-%d9%84%d8%a5%d9%81/",
     "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/1000206019.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "أزمة جديدة بطنجة بسبب دعوى قضائية لإفراغ حي من سكانه لصالح شركة عقارية"
   },
   {
     "ID": "20261208173854382",
@@ -2810,7 +2986,8 @@
     "id": "20261208173854382",
     "url_final": "https://fr.le360.ma/economie/affaire-du-polyester-au-parlement-le-pjd-et-le-pam-saffrontent-sur-fond-daccusations-de-conflit_S2U3LJF4TFHFFN6I5DJX6ZTFNY/",
     "img_url": "https://fr.le360.ma/resizer/v2/O5O7H5XIJBH6LC5BB4ZMOXNSAA.jpg?auth=d3d2debc2adaf1229dfe7ee2e385c88fb8074d08d29397456613ff9ee018b7e6&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Affaire du polyester: au Parlement, le PJD et le PAM s’affrontent sur fond d’accusations de conflit d’intérêts"
   },
   {
     "ID": "20261208081419383",
@@ -2826,7 +3003,8 @@
     "id": "20261208081419383",
     "url_final": "https://gmsveille.com/storage/files/2026/12/2J5XxO1k7v4uMkERiECcAaDZNqwnLFZsdZ6d7nHw.pdf",
     "img_url": "data/images_pdf/29fe179e9c1491ec41d7.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Journée nationale de l’industrie: Fès accueille la cheffe du gouvernement et le gotha industriel"
   },
   {
     "ID": "20261208081419386",
@@ -2842,7 +3020,8 @@
     "id": "20261208081419386",
     "url_final": "https://gmsveille.com/storage/files/2026/12/t6tNBv5IrjpPFksoqDm9bc7vo88M5nNF0Vo6rFJU.pdf",
     "img_url": "data/images_pdf/bde52d09c31a06d820a5.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "TGCC renforce sa présence en Arabie saoudite"
   },
   {
     "ID": "20261208081419387",
@@ -2858,7 +3037,8 @@
     "id": "20261208081419387",
     "url_final": "https://gmsveille.com/storage/files/2026/12/vnLaHFbxWidlp8ZeoCc5qxHDJVwCjVYS2vPmng7G.pdf",
     "img_url": "data/images_pdf/93f89619d791d4509740.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Zaïo – Une ville intermédiaire au cœur de l’aménagement territorial"
   },
   {
     "ID": "20261208081419389",
@@ -2874,7 +3054,8 @@
     "id": "20261208081419389",
     "url_final": "https://gmsveille.com/storage/files/2026/12/uQLRHt0Cb1RkxWxXb4goevEoOoO2c7YEGUAoY0wX.pdf",
     "img_url": "data/images_pdf/b6ec74ace4eea2787622.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le PLF 2027 quitte le Parlement"
   },
   {
     "ID": "20261207200026390",
@@ -2890,7 +3071,8 @@
     "id": "20261207200026390",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/zE2TyD8j7mkiHJ72PZaPODaMajsk9dyDSmOc1GUX.pdf",
     "img_url": "data/images_pdf/2415cc0db0efbdd4221b.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le chevauchement des attributions menace la cohésion gouvernementale au sein du gouvernement El Mansouri"
   },
   {
     "ID": "20261207170000392",
@@ -2905,7 +3087,8 @@
     "Actif": true,
     "id": "20261207170000392",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Chouki : Le gouvernement actuel reprend d’anciennes mesures en matière de soutien et d’électricité, sans apporter de véritable nouveauté"
   },
   {
     "ID": "20261207170000401",
@@ -2920,7 +3103,8 @@
     "Actif": true,
     "id": "20261207170000401",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Dans une zone menacée par des effondrements… L’autorisation d’un immeuble résidentiel à proximité d’un lac écologique saturé d’eau suscite des interrogations à Tanger"
   },
   {
     "ID": "20261207170000402",
@@ -2936,7 +3120,8 @@
     "id": "20261207170000402",
     "url_final": "https://fr.hespress.com/499370-fatima-zahra-el-mansouri-represente-le-roi-mohammed-vi-a-la-conference-des-nations-unies-sur-leau-a-abou-dhabi.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Fatima-Zahra-El-Mansouri-abu-dhabi.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fatima Zahra El Mansouri représente le roi Mohammed VI à la Conférence des Nations unies sur l’eau à Abou Dhabi"
   },
   {
     "ID": "20261207082453403",
@@ -2952,7 +3137,8 @@
     "id": "20261207082453403",
     "url_final": "https://gmsveille.com/storage/files/2026/12/wCN0A91j9pYnzj5RFLbFbNtcjR5BPsx7A2HVNgQs.pdf",
     "img_url": "data/images_pdf/0a3e04c69835faf22d9d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Editorial. Équilibre"
   },
   {
     "ID": "20261207082453405",
@@ -2968,7 +3154,8 @@
     "id": "20261207082453405",
     "url_final": "https://gmsveille.com/storage/files/2026/12/BHeGym9Kjm5gmloMHILf9q7aP9wES9V55LRpyCVi.pdf",
     "img_url": "data/images_pdf/fee5a73d70a6a3affd64.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "El Jadida/SIB 2026 – Le bâtiment marocain enregistre un record de fréquentation"
   },
   {
     "ID": "20261207082453407",
@@ -2984,7 +3171,8 @@
     "id": "20261207082453407",
     "url_final": "https://gmsveille.com/storage/files/2026/12/6NFEMb5IblA8zRMoeoAmII6qbgAiiCaYyMIwChzl.pdf",
     "img_url": "data/images_pdf/7f72efef9cb6f10b5095.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fès-Médina: Des vies suspendues à des poutres vermoulues"
   },
   {
     "ID": "20261207082453408",
@@ -3000,7 +3188,8 @@
     "id": "20261207082453408",
     "url_final": "https://gmsveille.com/storage/files/2026/12/jRqjFWGIrLHlvbZ3xGPtl9TA4WhQEQpOyXKIiI7h.pdf",
     "img_url": "data/images_pdf/735484bedb98db1ecfd8.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Berrechid – L’effondrement d’un immeuble ravive la question du vieux bâti"
   },
   {
     "ID": "20261207082453409",
@@ -3016,7 +3205,8 @@
     "id": "20261207082453409",
     "url_final": "https://gmsveille.com/storage/files/2026/12/K5YDDqr8ZI0mTTdGzJO4krQYhbdNu7LcKh34YFn9.pdf",
     "img_url": "data/images_pdf/e8f3fc5efd18b0244596.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Allégations infondées pour entraver les opérations de démolition à Nouaceur"
   },
   {
     "ID": "20261207082453410",
@@ -3032,7 +3222,8 @@
     "id": "20261207082453410",
     "url_final": "https://gmsveille.com/storage/files/2026/12/JjM0iFrfbsUuewgxl0eTIIrrZGqX4vch9EScmIrI.pdf",
     "img_url": "data/images_pdf/0dc99fc4f8817b6d3e25.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le PLF en deuxième lecture"
   },
   {
     "ID": "20261206181547411",
@@ -3048,7 +3239,8 @@
     "id": "20261206181547411",
     "url_final": "https://www.hespress.com/%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1-%D8%AA%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AC%D8%AF-1851086.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/casablanca-finance.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "البيضاء تراهن على استثمارات عقارية جديدة لتعزيز جاذبية القطب المالي"
   },
   {
     "ID": "20261206181547412",
@@ -3064,7 +3256,8 @@
     "id": "20261206181547412",
     "url_final": "https://al3omk.com/1216892.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b12dd42a2dbb.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "شركات عقارية وعائلات منتخبين في دائرة الشبهات.. تدقيق موسّع في تفويت مداخيل ضريبية بجهة البيضاء"
   },
   {
     "ID": "20261204165322414",
@@ -3079,7 +3272,8 @@
     "Actif": true,
     "id": "20261204165322414",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le gouvernement prépare un plan de lutte contre les violences faites aux femmes"
   },
   {
     "ID": "20261204165322415",
@@ -3094,7 +3288,8 @@
     "Actif": true,
     "id": "20261204165322415",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Maroc : retour sur les travaux du Conseil de gouvernement de ce jeudi 3 décembre (vidéo)"
   },
   {
     "ID": "20261204165322420",
@@ -3110,7 +3305,8 @@
     "id": "20261204165322420",
     "url_final": "https://alyaoum24.com/2061751.html",
     "img_url": "https://alyaoum24.com/content/uploads/2026/12/6aea5a1946515-600x450.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Des plaintes révèlent la persistance des souffrances des sinistrés du séisme d'Al Haouz, accompagnées d'appels réclamant l'ouverture d'enquêtes et la reddition des comptes"
   },
   {
     "ID": "20261204165322421",
@@ -3126,7 +3322,8 @@
     "id": "20261204165322421",
     "url_final": "https://fr.le360.ma/economie/lancement-du-programme-de-mise-a-niveau-territoriale-de-la-zone-dinfluence-de-nador-west-med-pour-un_GPXG54YRRFH7HP54CCT43MFKQA/",
     "img_url": "https://fr.le360.ma/resizer/v2/B3VTMNLVANFHVIMTLVPP63JY7Q.jpeg?auth=73374eeae6078ffd9b78b7f0b458b2d9767d01a0cbe2fdbf750f4b62b9a6e30e&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Lancement du programme de mise à niveau territoriale de la zone d’influence de Nador West Med pour un budget de plus de 700 MDH"
   },
   {
     "ID": "20261204165322422",
@@ -3141,7 +3338,8 @@
     "Actif": true,
     "id": "20261204165322422",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Nador West Med, 705 MDH pour la mise à niveau territoriale de la zone d'influence"
   },
   {
     "ID": "20261204165322423",
@@ -3157,7 +3355,8 @@
     "id": "20261204165322423",
     "url_final": "https://www.lavieeco.com/pouvoirs/la-chambre-des-conseillers-adopte-le-plf-2027-a-la-majorite/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/IMG_0515.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La Chambre des conseillers adopte le PLF 2027 à la majorité"
   },
   {
     "ID": "20261204120925424",
@@ -3173,7 +3372,8 @@
     "id": "20261204120925424",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/D5TFGL2UMUnkFvcr22aTC1txQFGOQjL5KKZz9MZh.pdf",
     "img_url": "data/images_pdf/127d244c17e02835153c.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Enfin… le gouvernement sort les ministres délégués de l’inactivité"
   },
   {
     "ID": "20261204120925425",
@@ -3189,7 +3389,8 @@
     "id": "20261204120925425",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/2r9aTAjN6TsNSzfsXT955cDkXB5YXgUoH0J25Y8G.pdf",
     "img_url": "data/images_pdf/26fc159882b111689079.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Rivalités entre les courants de Ouahbi et d’El Mansouri pour le choix du secrétaire général de la Chambre des représentants"
   },
   {
     "ID": "20261204120925426",
@@ -3205,7 +3406,8 @@
     "id": "20261204120925426",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/G7HOzNa875lIC44EpxCYgspXR58jD3P8PnIXqDK8.pdf",
     "img_url": "data/images_pdf/4cbd30e4669cd07a05d5.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier commercial: Criblé de dettes, Grit met AnfaPlace en vente"
   },
   {
     "ID": "20261204120925427",
@@ -3221,7 +3423,8 @@
     "id": "20261204120925427",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/AAycYHbVekmzp2RsQtlJMS5PZPFW5IYimOgSpks1.pdf",
     "img_url": "data/images_pdf/dfecf10b622b773a0c71.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Edito. Renforcer la pertinence des politiques publiques"
   },
   {
     "ID": "20261204120925428",
@@ -3237,7 +3440,8 @@
     "id": "20261204120925428",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/ZvdjhNRCGwjdNAGQ1ytIjk1uRZt5uvJitx2EDv5p.pdf",
     "img_url": "data/images_pdf/8caeacdd700b7bb0ad69.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "H&S Group : les Belkhayat accélèrent dans l’immobilier"
   },
   {
     "ID": "20261204120925430",
@@ -3253,7 +3457,8 @@
     "id": "20261204120925430",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/iOt0IBiYpWe3xHCeMsHO8DamRabxlQGKZAaTFkev.pdf",
     "img_url": "data/images_pdf/7560eada73bea68ca256.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Chronique. Palais El Badîa : « Pitié, restaurez-moi ! »"
   },
   {
     "ID": "20261204120925431",
@@ -3269,7 +3474,8 @@
     "id": "20261204120925431",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/RsMaTI7WGTWyjeJA40dnTpqZB6yfryobj3W4lTVV.pdf",
     "img_url": "data/images_pdf/6c3aa009276569c3c210.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Souveraineté économique : Comment l’acier, le ciment et l’électricité construisent l’émergence du Maroc"
   },
   {
     "ID": "20261204120925432",
@@ -3285,7 +3491,8 @@
     "id": "20261204120925432",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/VexDAxQtTDyyG6rCO7gVSdiq5pO6AROEqYkt7vV6.pdf",
     "img_url": "data/images_pdf/ea784e90f6aa2c77cb14.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "À Sidi Bennour, l’absence de terrain menace un projet d’établissement scolaire"
   },
   {
     "ID": "20261204082138433",
@@ -3301,7 +3508,8 @@
     "id": "20261204082138433",
     "url_final": "https://gmsveille.com/storage/files/2026/12/Awwj7fWS5FomIUMkPz1SssIIzWEOqn3VUCHK2g25.pdf",
     "img_url": "data/images_pdf/5d009f5fd8736dbf4774.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Adoption du projet de loi relatif au régime de sécurité sociale"
   },
   {
     "ID": "20261204082138434",
@@ -3317,7 +3525,8 @@
     "id": "20261204082138434",
     "url_final": "https://gmsveille.com/storage/files/2026/12/0j6FALF61c8t8xb59TFilWzrzqLOzbaTmZ6cKNH7.pdf",
     "img_url": "data/images_pdf/cf7f06f1ede63783b1c7.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Réforme des retraites : les pensions de réversion doublées dès janvier 2027 et le minimum porté à 3.000 DH à l’horizon 2030"
   },
   {
     "ID": "20261204082138436",
@@ -3333,7 +3542,8 @@
     "id": "20261204082138436",
     "url_final": "https://gmsveille.com/storage/files/2026/12/jgEib1XRiWJlR6KpUGz9SuA8oGoxVFeopVAvco9K.pdf",
     "img_url": "data/images_pdf/e5b6adcab8f4756bada0.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier: La FNPI prépare sa feuille de route Cap 2035"
   },
   {
     "ID": "20261204082138438",
@@ -3349,7 +3559,8 @@
     "id": "20261204082138438",
     "url_final": "https://gmsveille.com/storage/files/2026/12/aDXzObB0XfQj06pB8Xw1m1yV4WDMtCWzKhCMoT7R.pdf",
     "img_url": "data/images_pdf/6ea475b811894754d8b6.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "PLF 2027. Chambre des Conseillers : 201 amendements présentés, 81 adoptés"
   },
   {
     "ID": "20261203222955439",
@@ -3365,7 +3576,8 @@
     "id": "20261203222955439",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/9vTjxvD3s4QPohZQgUREpjA784y19UA7UCpyatIV.pdf",
     "img_url": "data/images_pdf/db692dda698606e98cb8.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La FNPI dévoile sa feuille de route le 10 décembre"
   },
   {
     "ID": "20261203222955440",
@@ -3381,7 +3593,8 @@
     "id": "20261203222955440",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/S442AZVmOl5OCKE6nfX3cTT8S7lpMdct702dIz7r.pdf",
     "img_url": "data/images_pdf/1e5c69d7937a76bea0d9.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "14 millions de tonnes"
   },
   {
     "ID": "20261203222955442",
@@ -3397,7 +3610,8 @@
     "id": "20261203222955442",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/lWl8FpWZQznfiPtS5X8tTeeHL11PzdCFVtk93l9F.pdf",
     "img_url": "data/images_pdf/575702cb4410b9f9c063.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "BTP: Rouandi lance Folim Carrières"
   },
   {
     "ID": "20261203172003443",
@@ -3413,7 +3627,8 @@
     "id": "20261203172003443",
     "url_final": "https://www.lavieeco.com/influences/societe/retraite-le-conseil-de-gouvernement-adopte-une-serie-de-textes-de-lois/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/CG-26-11-2026-2.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Retraite : Le Conseil de gouvernement adopte une série de textes de lois"
   },
   {
     "ID": "20261203172003444",
@@ -3429,7 +3644,8 @@
     "id": "20261203172003444",
     "url_final": "https://fr.le360.ma/politique/retraites-pensions-minimales-droits-des-veuves-des-veufs-et-des-orphelins-le-gouvernement-devoile_LZR2MN73QZGGRA7MFBMB2QP24Q/",
     "img_url": "https://fr.le360.ma/resizer/v2/75ZYFXSPFZH47G24WMFCDVZLFU.png?auth=fe97d710ff753bb18753414ee3c411de975271a98ba145efc9142abcf10974b0&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Retraites: pensions minimales, droits des veuves, des veufs et des orphelins, le gouvernement dévoile ses mesures pour 2027"
   },
   {
     "ID": "20261203172003445",
@@ -3444,7 +3660,8 @@
     "Actif": true,
     "id": "20261203172003445",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le gouvernement acte la revalorisation des pensions de retraite dès janvier 2027"
   },
   {
     "ID": "20261203172003459",
@@ -3459,7 +3676,8 @@
     "Actif": true,
     "id": "20261203172003459",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "La ministre de l’Habitat examine avec son homologue marocain le renforcement de la coopération et l’échange d’expertises."
   },
   {
     "ID": "20261203172003462",
@@ -3474,7 +3692,8 @@
     "Actif": true,
     "id": "20261203172003462",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Ciment : Près de 14 MT de livraisons à fin novembre"
   },
   {
     "ID": "20261203172003467",
@@ -3490,7 +3709,8 @@
     "id": "20261203172003467",
     "url_final": "https://www.infomediaire.net/maroc-ventes-ciment-novembre-2026/",
     "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Ciment.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Ciment : les ventes progressent de 4,24% en novembre et frôlent les 14 millions de tonnes depuis janvier - Infomédiaire"
   },
   {
     "ID": "20261203172003468",
@@ -3506,7 +3726,8 @@
     "id": "20261203172003468",
     "url_final": "https://www.lavieeco.com/affaires/ciment-les-livraisons-en-hausse-de-seulement-18-a-fin-novembre/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/05/ciments-1000x600.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Ciment : Les livraisons en hausse de seulement 1,8% à fin novembre"
   },
   {
     "ID": "20261203172003470",
@@ -3522,7 +3743,8 @@
     "id": "20261203172003470",
     "url_final": "https://www.lavieeco.com/affaires/immobilier-les-promoteurs-preparent-leur-feuille-de-route-a-lhorizon-2035/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-03-at-13.58.52-1000x600.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier : Les promoteurs préparent leur feuille de route à l’horizon 2035"
   },
   {
     "ID": "20261203110800473",
@@ -3538,7 +3760,8 @@
     "id": "20261203110800473",
     "url_final": "https://gmsveille.com/storage/files/2026/12/75wZjAq1QnStbrsmD8z24EuM9J33uE74PgmvIfQ0.pdf",
     "img_url": "data/images_pdf/3b63648f3c1d7cbe6e66.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SIB 2026. Une fréquentation record pour la 20e édition"
   },
   {
     "ID": "20261203082312474",
@@ -3554,7 +3777,8 @@
     "id": "20261203082312474",
     "url_final": "https://gmsveille.com/storage/files/2026/12/DYFQkeUpy69gK7BNYRkms8b8RuMlS6o7fG04Ifiy.pdf",
     "img_url": "data/images_pdf/3e247c394ff2b0b25a1f.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Education nationale: Le dialogue social reprend"
   },
   {
     "ID": "20261203082312475",
@@ -3570,7 +3794,8 @@
     "id": "20261203082312475",
     "url_final": "https://gmsveille.com/storage/files/2026/12/Sjsb1La3JsY0SUK2MBVGu6MebcQXQPGPN7tlwjSn.pdf",
     "img_url": "data/images_pdf/4c887bc9c3943b228e32.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le spectre d'un remaniement précoce plane sur le gouvernement Mansouri"
   },
   {
     "ID": "20261203082312476",
@@ -3586,7 +3811,8 @@
     "id": "20261203082312476",
     "url_final": "https://gmsveille.com/storage/files/2026/12/DRsha5wgzYOG4CMwvkjvu72FOkJiM9YUYauO1kud.pdf",
     "img_url": "data/images_pdf/77c8b23d45c0e78c6a4a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le chiffre du jour"
   },
   {
     "ID": "20261202194046477",
@@ -3602,7 +3828,8 @@
     "id": "20261202194046477",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/owFRO5CnegPeRx4Yt1roa5bQ4JXn0v6hkPk2jkBK.pdf",
     "img_url": "data/images_pdf/79375f3d632685237e32.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Flash info"
   },
   {
     "ID": "20261202194046478",
@@ -3618,7 +3845,8 @@
     "id": "20261202194046478",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/39ifUn0WJyeCiGkmOoOKwFKei20ufhZ1whqzxj1p.pdf",
     "img_url": "data/images_pdf/893c13ad5dfde6103e14.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Un ministère sans secrétaire général"
   },
   {
     "ID": "20261202165755482",
@@ -3634,7 +3862,8 @@
     "id": "20261202165755482",
     "url_final": "https://www.goud.ma/%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%b5%d9%88%d8%b1%d9%8a-%d9%88%d8%a7%d8%b4-%d8%af%d8%a7%d8%b1%d9%88%d9%83%d9%85-%d9%88%d8%b2%d8%b1%d8%a7-1057976/",
     "img_url": "https://sf.goud.ma/wp-content/uploads/2026/11/BEN-ABDALLAH-tinghire.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Les ministres du gouvernement El Mansouri… Avez-vous été nommés ministres ou avez-vous réussi un casting en communication ?"
   },
   {
     "ID": "20261202165755491",
@@ -3650,7 +3879,8 @@
     "id": "20261202165755491",
     "url_final": "https://www.lesiteinfo.com/economie/688116-sib-2026-plus-de-250-000-visiteurs-un-record-historique.html",
     "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/12/sib.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SIB 2026: plus de 250 000 visiteurs, un record historique"
   },
   {
     "ID": "20261202165755492",
@@ -3666,7 +3896,8 @@
     "id": "20261202165755492",
     "url_final": "https://www.infomediaire.net/sib-2026-record-frequentation-250000-visiteurs/",
     "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/SIB5369.JPG-scaled.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SIB 2026 : le Salon international du bâtiment franchit le cap historique des 250.000 visiteurs - Infomédiaire"
   },
   {
     "ID": "20261202165755494",
@@ -3682,7 +3913,8 @@
     "id": "20261202165755494",
     "url_final": "https://panorapost.ma/post.php?id=58400",
     "img_url": "https://buckets3.com/panorapost/upload/2026/12/1796211541.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SIB 2026 : 550 exposants et 250.000 visiteurs pour les 40 ans du salon"
   },
   {
     "ID": "20261202165755498",
@@ -3697,7 +3929,8 @@
     "Actif": true,
     "id": "20261202165755498",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Les livraisons de ciment en hausse de 4,29% sur un an en novembre 2026"
   },
   {
     "ID": "20261202165755499",
@@ -3713,7 +3946,8 @@
     "id": "20261202165755499",
     "url_final": "https://fr.le360.ma/politique/adib-benbrahim-la-hausse-de-30-des-salaires-revendiquee-par-des-syndicats-est-excessive-et-risquee_U6RNN5B7UNDWVNI4LGXJS72FAU/",
     "img_url": "https://fr.le360.ma/resizer/v2/JXSW5CARNZA7ZEP735DKJYJBJU.jpg?auth=7234eef9deb27e7e0feaa9983cfcfcc7838571335d310d51109da05ff1defd5e&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Adib Benbrahim: la hausse de 30% des salaires revendiquée par des syndicats est «excessive et risquée»"
   },
   {
     "ID": 20261202165755500,
@@ -3729,7 +3963,8 @@
     "id": "20261202165755500",
     "url_final": "https://www.infomediaire.net/addoha-preventes-resultats-septembre-2026/",
     "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Addoha.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier : Addoha accélère sa croissance avec 9.551 unités prévendues à fin septembre - Infomédiaire"
   },
   {
     "ID": "20261202165755501",
@@ -3745,7 +3980,8 @@
     "id": "20261202165755501",
     "url_final": "https://alyaoum24.com/2061684.html",
     "img_url": "https://alyaoum24.com/content/uploads/2025/08/الاسمنت-741x450.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement relève à 40 % l'impôt sur les sociétés cimentières"
   },
   {
     "ID": "20261202165755503",
@@ -3761,7 +3997,8 @@
     "id": "20261202165755503",
     "url_final": "https://www.hespress.com/%d9%85%d8%a8%d9%8a%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%b3%d9%85%d9%86%d8%aa-%d8%aa%d8%aa%d8%ac%d8%a7%d9%88%d8%b2-13-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d8%b7%d9%86-1849355.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/07/ciment-4.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "مبيعات الإسمنت تتجاوز 13 مليون طن"
   },
   {
     "ID": "20261202165755506",
@@ -3776,7 +4013,8 @@
     "Actif": true,
     "id": "20261202165755506",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Al Hoceima : Effondrement partiel d’une maison près du marché modèle faisant une blessée"
   },
   {
     "ID": "20261202165755507",
@@ -3792,7 +4030,8 @@
     "id": "20261202165755507",
     "url_final": "https://laquotidienne.ma/article/economie/plf-2027-les-conseillers-revoient-la-fiscalite-du-personnel-non-permanent-et-de-la-retraite-complementaire",
     "img_url": "https://laquotidienne.ma/uploads/actualites/6b0f3c90a8add_WhatsApp-Image-2026-11-17-at-17.37.05.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "PLF 2027 : les conseillers revoient la fiscalité du personnel non permanent et de la retraite complémentaire"
   },
   {
     "ID": "20261202165755508",
@@ -3807,7 +4046,8 @@
     "Actif": true,
     "id": "20261202165755508",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "PLF 2027. Les principaux amendements votés par les conseillers en commission"
   },
   {
     "ID": "20261202081408509",
@@ -3823,7 +4063,8 @@
     "id": "20261202081408509",
     "url_final": "https://gmsveille.com/storage/files/2026/12/UwDGxiMQI70caXgfa4REhf33gXCkw0BCnDbO58PK.pdf",
     "img_url": "data/images_pdf/1a9808e3ca41cfd93e7b.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dialogue social – Le gouvernement face aux attentes pressantes des syndicats"
   },
   {
     "ID": "20261202081408510",
@@ -3839,7 +4080,8 @@
     "id": "20261202081408510",
     "url_final": "https://gmsveille.com/storage/files/2026/12/Glz7OdWCwEJSedFe93d2l66zxx8XAg8IAv2m6T12.pdf",
     "img_url": "data/images_pdf/a2224a9d10adfbdaaba6.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Addoha: Le CA trimestriel en hausse de 64%"
   },
   {
     "ID": "20261202081408511",
@@ -3855,7 +4097,8 @@
     "id": "20261202081408511",
     "url_final": "https://gmsveille.com/storage/files/2026/12/eGgBjvMLOnXOfDVwayhSd0DckVNQ3WNo92Pz17LC.pdf",
     "img_url": "data/images_pdf/91a9e1e4d65966250b4b.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Blue Africa Summit/Economie bleue: L’Afrique se dote d’une feuille de route"
   },
   {
     "ID": "20261202081408512",
@@ -3871,7 +4114,8 @@
     "id": "20261202081408512",
     "url_final": "https://gmsveille.com/storage/files/2026/12/ttBLaStlWrqfwIMSUvevACB4cuU0zmZ8qRBlEtR9.pdf",
     "img_url": "data/images_pdf/5f05d08032349d79c244.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "PLF 2027: Les mesures qui pourront changer"
   },
   {
     "ID": "20261202081408513",
@@ -3887,7 +4131,8 @@
     "id": "20261202081408513",
     "url_final": "https://gmsveille.com/storage/files/2026/12/NgSjVBo1OmIaCQv9crfCs5PgqofjMctkbi0MTzUY.pdf",
     "img_url": "data/images_pdf/29e9777ce0d025d6f01a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Uranium – Le Maroc peut-il déclencher une réaction en chaîne ?"
   },
   {
     "ID": "20261201220703514",
@@ -3903,7 +4148,8 @@
     "id": "20261201220703514",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/FFdjHttHZJnVqhF1c3oghYpqLnPgVHtybhzZn3rW.pdf",
     "img_url": "data/images_pdf/145a748261d343616d42.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement déterminé à ériger le dialogue social en « une institution pérenne et génératrice de solutions »"
   },
   {
     "ID": "20261201220703515",
@@ -3919,7 +4165,8 @@
     "id": "20261201220703515",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/hviUz0MkjZ6lnsskpw1HwlFBp1WfrI8woqrFASpS.pdf",
     "img_url": "data/images_pdf/2d45e0e8a56d976fbcb1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Récupération de 1 290 biens immobiliers occupés sans titre légal"
   },
   {
     "ID": "20261201172019516",
@@ -3934,7 +4181,8 @@
     "Actif": true,
     "id": "20261201172019516",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Dialogue social : Mansouri vise des “résultats concrets”"
   },
   {
     "ID": "20261201172019517",
@@ -3950,7 +4198,8 @@
     "id": "20261201172019517",
     "url_final": "https://www.lavieeco.com/influences/societe/dialogue-social-el-mansouri-veut-inscrire-la-concertation-syndicale-dans-la-duree/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/Fatima-Ezzahra-El-Mansouri-a-recu-lUNTM-la-FDT-et-lODT-©-DR-1100x733-1-1000x600.avif",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dialogue social : El Mansouri veut inscrire la concertation syndicale dans la durée"
   },
   {
     "ID": "20261201172019518",
@@ -3965,7 +4214,8 @@
     "Actif": true,
     "id": "20261201172019518",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le gouvernement enclenche la revalorisation des pensions de retraite"
   },
   {
     "ID": "20261201172019526",
@@ -3980,7 +4230,8 @@
     "Actif": true,
     "id": "20261201172019526",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Nador West Med : les élus donnent leur feu vert au plan d’aménagement, avec 180 oppositions sur la table"
   },
   {
     "ID": "20261201172019527",
@@ -3995,7 +4246,8 @@
     "Actif": true,
     "id": "20261201172019527",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Addoha confirme sa dynamique de croissance"
   },
   {
     "ID": "20261201172019528",
@@ -4011,7 +4263,8 @@
     "id": "20261201172019528",
     "url_final": "https://laquotidienne.ma/article/alaune/fnpi-reunit-filiere-immobiliere-priorites-2035",
     "img_url": "https://laquotidienne.ma/uploads/actualites/6b0e8f3c1b588_images (39).jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Pour ses vingt ans, la FNPI réunit la filière immobilière autour de ses priorités pour 2035"
   },
   {
     "ID": "20261201172019529",
@@ -4027,7 +4280,8 @@
     "id": "20261201172019529",
     "url_final": "https://www.challenge.ma/casablanca-une-crise-silencieuse-de-limmobilier-327383/",
     "img_url": "https://www.challenge.ma/wp-content/uploads/2026/01/CFC-Casablanca-scaled-copie.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca: une crise silencieuse de l’immobilier | Challenge.ma"
   },
   {
     "ID": "20261201172019531",
@@ -4043,7 +4297,8 @@
     "id": "20261201172019531",
     "url_final": "https://www.alakhbar.press.ma/%D8%AA%D9%82%D9%84%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D9%82%D8%B3-%D8%AA%D8%B9%D9%85%D9%82-%D8%A3%D8%AE%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A2%D9%8A-305782.html",
     "img_url": "https://www.alakhbar.press.ma/wp-content/uploads/2026/12/images-2026-12-01T111057.108.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "تقلبات الطقس تعمق أخطار البنايات الآيلة للسقوط بتطوان - الأخبار جريدة إلكترونية مغربية مستقلة"
   },
   {
     "ID": "20261201172019532",
@@ -4059,7 +4314,8 @@
     "id": "20261201172019532",
     "url_final": "https://www.lavieeco.com/au-royaume/plf-2027-la-chambre-des-conseillers-entame-lexamen-et-le-vote-jeudi/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/vdsbqrae-1024x576.jpg-1000x576.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "PLF-2027 : La Chambre des conseillers entame l’examen et le vote jeudi"
   },
   {
     "ID": "20261201172019533",
@@ -4075,7 +4331,8 @@
     "id": "20261201172019533",
     "url_final": "https://industries.ma/budget-2027-la-chambre-des-conseillers-sapprete-a-voter-le-projet-de-loi-de-finances/",
     "img_url": "https://industries.ma/wp-content/uploads/2026/12/CHAMBRE-DES-CONSEILLERS.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Budget 2027 — La Chambre des conseillers s’apprête à voter le projet de loi de finances - Industrie du Maroc"
   },
   {
     "ID": "20261201101747534",
@@ -4091,7 +4348,8 @@
     "id": "20261201101747534",
     "url_final": "https://gmsveille.com/storage/files/2026/12/vzqxSPF3FiaMcLx9jnTOmvUfV29lxt2hzfwqHdfu.pdf",
     "img_url": "data/images_pdf/d24b57fa153b54016cd6.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca / Carrières Rhamna – Le bloc 10 tourne une page de son Histoire"
   },
   {
     "ID": "20261201101747535",
@@ -4107,7 +4365,8 @@
     "id": "20261201101747535",
     "url_final": "https://gmsveille.com/storage/files/2026/12/NINmJGoFl8EOZgTwJpqbOUIkCmmN1SzzTq8ax9pB.pdf",
     "img_url": "data/images_pdf/8876a95b3237ed5c858d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca / Sbata – Les avenues Dakhla et Oued Eddahab en plein réaménagement"
   },
   {
     "ID": "20261201101747537",
@@ -4123,7 +4382,8 @@
     "id": "20261201101747537",
     "url_final": "https://gmsveille.com/storage/files/2026/12/mDnLr58E2P2BnudeJ9UJJPDd0IdOj6B0ZvZQ83iO.pdf",
     "img_url": "data/images_pdf/411b62664cdb7d4feb25.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le directeur général de la Sûreté nationale et de la Surveillance du territoire participe à la 94e session de l’Assemblée générale d’Interpol"
   },
   {
     "ID": "20261201101747538",
@@ -4139,7 +4399,8 @@
     "id": "20261201101747538",
     "url_final": "https://gmsveille.com/storage/files/2026/12/piDvylkOn5PiaBfMRhkbGqmmKLhWjt5yKmkeoaam.pdf",
     "img_url": "data/images_pdf/3a4ba70e43b4982a1573.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Maroc-Espagne : Le come-back des héritiers d’Aznar brouille le jeu"
   },
   {
     "ID": "20261130201054540",
@@ -4155,7 +4416,8 @@
     "id": "20261130201054540",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/oi8S5WrGpyw8pwBnWTtbnagQdv8Mea38JyzSlnVS.pdf",
     "img_url": "data/images_pdf/d294c5e853e3222c1307.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Tétouan : les intempéries aggravent les risques d’effondrement des bâtiments menaçant ruine"
   },
   {
     "ID": "20261130201054543",
@@ -4171,7 +4433,8 @@
     "id": "20261130201054543",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/flDa88dvq7ivL7ZqNYpycCCVaqt4KrjFbUILYt0R.pdf",
     "img_url": "data/images_pdf/2238a6325672f92d1d7e.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La fin de l’ère des usines et le début de celle des gratte-ciel !"
   },
   {
     "ID": "20261130201054544",
@@ -4187,7 +4450,8 @@
     "id": "20261130201054544",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/zOXi7eOXmvRYt4bAg88W2YB5CRH7dIaFwWy4vZlu.pdf",
     "img_url": "data/images_pdf/6faf6a0b613ed5fe98fa.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Tanger : une société immobilière traîne 60 familles en justice"
   },
   {
     "ID": "20261130173335547",
@@ -4203,7 +4467,8 @@
     "id": "20261130173335547",
     "url_final": "https://www.hespress.com/%d8%a7%d9%84%d8%a3%d8%ad%d8%b1%d8%a7%d8%b1-%d9%8a%d9%86%d8%aa%d9%82%d8%af%d9%88%d9%86-%d8%aa%d8%b9%d8%ab%d8%b1-%d8%a5%d8%b9%d9%85%d8%a7%d8%b1-%d9%85%d9%86%d8%a7%d8%b7%d9%82-%d8%b2%d9%84%d8%b2-1848344.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/samir-belfkih-deux-eme-chambre2.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "\"الأحرار\" ينتقدون تعثر إعمار مناطق زلزال الحوز وينادون بإنصاف العالم القروي"
   },
   {
     "ID": "20261130173335549",
@@ -4219,7 +4484,8 @@
     "id": "20261130173335549",
     "url_final": "https://www.challenge.ma/fibre-optique-la-caravane-inwi-reunit-les-professionnels-de-limmobilier-a-casablanca-327356/",
     "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/inwi-2CFO-157-scaled.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fibre optique: la Caravane inwi réunit les professionnels de l’immobilier à Casablanca | Challenge.ma"
   },
   {
     "ID": "20261130173335550",
@@ -4235,7 +4501,8 @@
     "id": "20261130173335550",
     "url_final": "https://fr.le360.ma/economie/sib-2026-super-cerame-celebre-lheritage-de-miloud-chaabi-et-mise-sur-linnovation_6XVFC7MLK5DSLLJSI7VXXJX6ZQ/",
     "img_url": "https://fr.le360.ma/resizer/v2/C3TMYZI4BRE73ARWOKQOXOWAOU.jpg?auth=29f2f18af2d1ac04c0d082a0b9e64efbb27f3485013440e1400a5065abcc1fe1&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SIB 2026 : Super Cérame célèbre l’héritage de Miloud Chaâbi et mise sur l’innovation"
   },
   {
     "ID": "20261130173335551",
@@ -4250,7 +4517,8 @@
     "Actif": true,
     "id": "20261130173335551",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Résidences Dar Saada : Un chiffre d’affaires sécurisé de 7,5 milliards de DH"
   },
   {
     "ID": "20261130173335552",
@@ -4265,7 +4533,8 @@
     "Actif": true,
     "id": "20261130173335552",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Fès: 38 millions de DH pour redonner du cachet au centre-ville"
   },
   {
     "ID": "20261130173335554",
@@ -4281,7 +4550,8 @@
     "id": "20261130173335554",
     "url_final": "https://fr.hespress.com/498587-hammouchi-prend-part-aux-travaux-de-la-94e-session-de-lassemblee-generale-dinterpol.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/interpol-hammouchi-3.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Hammouchi prend part aux travaux de la 94e session de l’Assemblée générale d'Interpol"
   },
   {
     "ID": "20261130173335555",
@@ -4297,7 +4567,8 @@
     "id": "20261130173335555",
     "url_final": "https://fr.le360.ma/politique/le-maroc-premiere-etape-internationale-de-feijoo-le-sahara-sa-premiere-epreuve_4HKK7CMC3NFSVMTXS3FWTIGTY4/",
     "img_url": "https://fr.le360.ma/resizer/v2/P4U4JN3MV5FNFD4XTSCRCN3X74.jpg?auth=e470138e56f6f85c30b6716c9f7a7534333bf0b70ace9ea6fea44d9f649a8f14&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le Maroc, première étape internationale de Feijóo, le Sahara, sa première épreuve"
   },
   {
     "ID": "20261130080928556",
@@ -4313,7 +4584,8 @@
     "id": "20261130080928556",
     "url_final": "https://gmsveille.com/storage/files/2026/11/hy0DWABjAkobVZZ3OhtfeVP3dSdFD0KvnkEK3dSO.pdf",
     "img_url": "data/images_pdf/789cd6cce017c826fdc8.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Marrakech: Arset El Bilk retrouve une nouvelle vie"
   },
   {
     "ID": "20261130080928557",
@@ -4329,7 +4601,8 @@
     "id": "20261130080928557",
     "url_final": "https://gmsveille.com/storage/files/2026/11/SANPJhuRe9CeroAhcQEDFfd3WQMnSq2ykN6ws43C.pdf",
     "img_url": "data/images_pdf/6b033bee2a5f20325d1d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le nouveau plan d’aménagement d’Aïn Sebaâ ouvre des perspectives prometteuses pour l’investissement immobilier"
   },
   {
     "ID": "20261129174501559",
@@ -4344,7 +4617,8 @@
     "Actif": true,
     "id": "20261129174501559",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Dialogue social : le gouvernement réaffirme ses engagements envers les partenaires sociaux"
   },
   {
     "ID": "20261129174501564",
@@ -4360,7 +4634,8 @@
     "id": "20261129174501564",
     "url_final": "https://anbaetv.ma/1196638",
     "img_url": "https://anbaetv.ma/content/uploads/2026/11/ARTICLE-copie-53.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Anbaetv – ملتقى \"العمران\" للعقار يسدل الستار عن الدورة 11 باستقطاب أزيد من 17 ألف زائر – مال و أعمال"
   },
   {
     "ID": "20261129174501575",
@@ -4376,7 +4651,8 @@
     "id": "20261129174501575",
     "url_final": "https://www.hespress.com/%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D9%86-%D8%AA%D8%AF%D9%81%D8%B9-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AF%D9%88%D9%84%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D8%A8%D9%8A-1847728.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/anfaplace.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الديون تدفع مجموعة عقارية دولية إلى بيع \"أنفابلاص\" بالدار البيضاء"
   },
   {
     "ID": "20261129174501577",
@@ -4392,7 +4668,8 @@
     "id": "20261129174501577",
     "url_final": "https://fr.le360.ma/societe/hay-hassani-lavenue-charaf-depasse-les-90-davancement-le-quartier-george-bientot-relie-a-rahma_TDPL2KAISRCCPP24LKVS2P3XQI/",
     "img_url": "https://fr.le360.ma/resizer/v2/LMW7SD2BSVDIBEK7OMJR7CD2P4.jpg?auth=a3dedeb02fdabef05794ac59da8323089524cf3d1f8fc65f7e500f418570a575&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Hay Hassani: l’avenue Charaf dépasse les 90% d’avancement, le quartier George bientôt relié à Rahma"
   },
   {
     "ID": "20261129174501578",
@@ -4408,7 +4685,8 @@
     "id": "20261129174501578",
     "url_final": "https://al3omk.com/1214866.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2024/02/65cf56a47ffa7.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "شبهة وجود شبكة للتلاعب بالعقارات بأزيلال تصل إلى النيابة العامة.. ومطالب بالتحقيق في “التزوير”"
   },
   {
     "ID": "20261127192910579",
@@ -4424,7 +4702,8 @@
     "id": "20261127192910579",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/ut8KABoLkzMGIa3Vhjc1GeADSFcpafKXWXiww968.pdf",
     "img_url": "data/images_pdf/8346e137e8e7d0c6a195.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "El Mansouri délègue à Lekjaa la gestion des emprunts intérieurs et des financements extérieurs"
   },
   {
     "ID": "20261127192910580",
@@ -4440,7 +4719,8 @@
     "id": "20261127192910580",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/FWNOeRIxmKBXPRNYgffqycuUneNldmlEUWRsOSka.pdf",
     "img_url": "data/images_pdf/91c6a874e4a791976333.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement tranche le débat sur l’annulation du rituel du sacrifice de l’Aïd al-Adha 2027."
   },
   {
     "ID": "20261127192910581",
@@ -4456,7 +4736,8 @@
     "id": "20261127192910581",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/yGMfN9zDKg9S8nU9R2n0CWAzhgtFqdGi3aP6Cz2u.pdf",
     "img_url": "data/images_pdf/d054c60d5ae4ea4282f1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement brise le silence sur la décision du Tribunal arbitral du sport (TAS)"
   },
   {
     "ID": "20261127171730584",
@@ -4472,7 +4753,8 @@
     "id": "20261127171730584",
     "url_final": "https://www.lavieeco.com/au-royaume/securite-des-barrages-un-nouveau-cadre-reglementaire-pour-renforcer-le-controle/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-18.07.55-1000x600.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Sécurité des barrages : Un nouveau cadre réglementaire pour renforcer le contrôle"
   },
   {
     "ID": "20261127171730585",
@@ -4488,7 +4770,8 @@
     "id": "20261127171730585",
     "url_final": "https://www.lavieeco.com/pouvoirs/conseil-de-gouvernement-trois-projets-de-decrets-pour-encadrer-le-financement-du-tresor/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-17.11.27-1000x600.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Conseil de gouvernement : Trois projets de décrets pour encadrer le financement du Trésor"
   },
   {
     "ID": "20261127171730586",
@@ -4504,7 +4787,8 @@
     "id": "20261127171730586",
     "url_final": "https://www.lavieeco.com/pouvoirs/dialogue-social-50-milliards-de-dirhams-pour-honorer-les-engagements-de-2022-et-2024/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-16.10.43.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dialogue social : 50 milliards de dirhams pour honorer les engagements de 2022 et 2024"
   },
   {
     "ID": "20261127171730587",
@@ -4520,7 +4804,8 @@
     "id": "20261127171730587",
     "url_final": "https://fr.le360.ma/societe/securite-des-barrages-ce-que-prevoit-le-nouveau-dispositif-de-classement-et-de-controle_N3DGXM2VEZGDZJH6IBYDDFIX3E/",
     "img_url": "https://fr.le360.ma/resizer/v2/PXDMBCW3ANGLPJ57KMOBTGBV2Q.jpg?auth=15e78ee5d68139d9a0bab241c81150435e2a02874e810fdf7532a3ee03663558&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Sécurité des barrages: ce que prévoit le nouveau dispositif de classement et de contrôle"
   },
   {
     "ID": "20261127171730588",
@@ -4535,7 +4820,8 @@
     "Actif": true,
     "id": "20261127171730588",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le gouvernement fait le point sur les prochaines étapes de la stratégie d’intégration économique des jeunes"
   },
   {
     "ID": "20261127171730589",
@@ -4550,7 +4836,8 @@
     "Actif": true,
     "id": "20261127171730589",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le syndicat du PJD reçoit une invitation à rencontrer la cheffe du gouvernement"
   },
   {
     "ID": "20261127171730590",
@@ -4566,7 +4853,8 @@
     "id": "20261127171730590",
     "url_final": "https://www.hespress.com/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%b9%d9%84%d9%86-%d8%b9%d9%86-%d8%a5%d8%ac%d8%b1%d8%a7%d8%a1%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%aa%d8%b5%d9%86%d9%8a%d9%81-1846330.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/samir-belfkih-cp-gouv.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "الحكومة تعلن عن إجراءات جديدة في تصنيف السدود واستيراد اللحوم"
   },
   {
     "ID": "20261127171730592",
@@ -4582,7 +4870,8 @@
     "id": "20261127171730592",
     "url_final": "https://al3omk.com/1214519.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6ada3dceec429.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "446 مقترح قانون قيد الانتظار.. مستشارون ينتقدون بطء التفاعل الحكومي ويطالبون بربط الاستقلالية بالمحاسبة"
   },
   {
     "ID": "20261127171730593",
@@ -4598,7 +4887,8 @@
     "id": "20261127171730593",
     "url_final": "https://al3omk.com/1214158.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6b0769ec66ef1.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "بما فيها درعة تافيلالت.. برلمانيون يطالبون بإنصاف المراكز القروية ويحذرون من تكريس “مغرب السرعتين”"
   },
   {
     "ID": "20261127171730597",
@@ -4614,7 +4904,8 @@
     "id": "20261127171730597",
     "url_final": "https://laquotidienne.ma/article/info-quotidienne/conference-villes-unesco-signature-protocole",
     "img_url": "https://laquotidienne.ma/uploads/actualites/6b0996651d18b_essaouira-2.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Conférence annuelle du Réseau des villes créatives de l'UNESCO : Signature d'un protocole d'accord entre Essaouira et Rome"
   },
   {
     "ID": "20261127171730598",
@@ -4629,7 +4920,8 @@
     "Actif": true,
     "id": "20261127171730598",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Marché du ciment : une hausse de 1,6% des ventes à fin octobre"
   },
   {
     "ID": "20261127171730599",
@@ -4643,7 +4935,8 @@
     "URL": "http://email.mg.gmsveille.com/c/eJwczs1q6zAQQOGnkXcytixb0kKLYGIuXAoJJaXtpozlUTIgRYnln9cv6e7A2XyTbaSBAm2tTKuM0W1d3Cz6VqEGJbwenZpEDRIVaPRy1MbJqiDrDbiq08aP3rRQmUY1oKHupKxxAoVMVvu-l9eYN6QQsHQpFsHeluWRWXNgYmBi8HMZsOmqMgITA7p0T5GQiYFiTCMFwplPmHmk8OrMJ-Qb3hfMfAzpuSJm7mFd8DWeKy1r5p6yg8C3RI74I63zc0308_419B_H8_9_38fu1Pefl0t_eju36iCZGIrZwkQhzjDiopisrhEo_Ik3K34DAAD__24mXkA",
     "Actif": true,
     "id": "20261127171730599",
-    "traite": "non"
+    "traite": "non",
+    "titre": "Immobilier: des milliers de ventes bloquées faute de quitus fiscal, voici pourquoi"
   },
   {
     "ID": 20261127171730600,
@@ -4659,7 +4952,8 @@
     "id": "20261127171730600",
     "url_final": "https://www.challenge.ma/marches-publics-entre-200-et-280-mmdh-a-prendre-dans-le-btp-en-2027-327182/",
     "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/1777294493072-cropped-1777294488810-c2poz7gk-copie.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Marchés publics: entre 200 et 280 MMDH à prendre dans le BTP en 2027"
   },
   {
     "ID": "20261127171730601",
@@ -4674,7 +4968,8 @@
     "Actif": true,
     "id": "20261127171730601",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Dialogue social : les concertations avec les syndicats et le patronat se poursuivront dans les prochains jours"
   },
   {
     "ID": "20261127171730602",
@@ -4690,7 +4985,8 @@
     "id": "20261127171730602",
     "url_final": "https://fr.le360.ma/politique/le-prince-heritier-moulay-el-hassan-accomplit-la-priere-rogatoire-a-lesplanade-de-la-tour-hassan-a_2TWIR4TJKVAKXDLZTJUNBWXEHI/",
     "img_url": "https://fr.le360.ma/resizer/v2/KDD4OST47ZDKRPKXMAN2XLP63A.jpg?auth=dea55c6bf538ec7e136054d3c0813e4089476f8468540770c223b72a519d1f3f&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le prince héritier Moulay El Hassan accomplit la prière rogatoire à l’esplanade de la Tour Hassan à Rabat"
   },
   {
     "ID": "20261127171730603",
@@ -4705,7 +5001,8 @@
     "Actif": true,
     "id": "20261127171730603",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le pétrole et le gasoil reculent fortement, les prix à la pompe doivent suivre au Maroc"
   },
   {
     "ID": "20261127114056604",
@@ -4721,7 +5018,8 @@
     "id": "20261127114056604",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/hrPXYzOtYn15imunQV18S0bacUrCd93BcC6fdoE1.pdf",
     "img_url": "data/images_pdf/23ed9efdb3e3421881d9.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La reprise du dialogue social entre le gouvernement et les syndicats ravive les revendications de hausse des salaires"
   },
   {
     "ID": "20261127114056605",
@@ -4737,7 +5035,8 @@
     "id": "20261127114056605",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/YIDBFRXiIFEFUO3TkRAhqQSciGLBvAatkvY9xrVB.pdf",
     "img_url": "data/images_pdf/930bf75996bf57018321.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier professionnel : les transactions décrochent, les bureaux sous pression"
   },
   {
     "ID": "20261127114056607",
@@ -4753,7 +5052,8 @@
     "id": "20261127114056607",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/fmA5E7hwp9TfXPNgZcDtDXqHM3gTyG7GI9RXOoip.pdf",
     "img_url": "data/images_pdf/6ab75254a86e85be51b8.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Info"
   },
   {
     "ID": "20261127114056608",
@@ -4769,7 +5069,8 @@
     "id": "20261127114056608",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/k2j64H0bT9Vx37j9yjp7rYpHxOEhZNXmgf8XmDOC.pdf",
     "img_url": "data/images_pdf/dfdb5200fff4b7052884.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier: Casablanca, une ville Réservée aux riches"
   },
   {
     "ID": "20261127080640609",
@@ -4785,7 +5086,8 @@
     "id": "20261127080640609",
     "url_final": "https://gmsveille.com/storage/files/2026/11/8skSSGUknwR31TJU2711DOdVUss9kVZRCKHTDknf.pdf",
     "img_url": "data/images_pdf/48db47bf2f120c696dab.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Mondial 2030 – 840 000 emplois attendus grâce aux investissements"
   },
   {
     "ID": "20261127080640610",
@@ -4801,7 +5103,8 @@
     "id": "20261127080640610",
     "url_final": "https://gmsveille.com/storage/files/2026/11/PHAC2R37DZ9DCb5qcFDhB5sjk1tGsaibhQ1ICZVW.pdf",
     "img_url": "data/images_pdf/e1c94e27e5d714c8464d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fatima Ezzahra El Mansouri : le gouvernement prévoit 50 milliards de DH pour honorer les accords sociaux de 2022 et 2024"
   },
   {
     "ID": "20261127080640611",
@@ -4817,7 +5120,8 @@
     "id": "20261127080640611",
     "url_final": "https://gmsveille.com/storage/files/2026/11/1aQidYM0Byf2GVcRCuefvNKZjQY1OLSMR6Oz0IRg.pdf",
     "img_url": "data/images_pdf/79899ac7a428120c7cf4.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "BTP: Les marchés à prendre d’ici le Mondial 2030"
   },
   {
     "ID": "20261127080640612",
@@ -4833,7 +5137,8 @@
     "id": "20261127080640612",
     "url_final": "https://gmsveille.com/storage/files/2026/11/cFnbXBFxe2dclMIt4nVezertGLGyuU8B46OL9RXu.pdf",
     "img_url": "data/images_pdf/71d92c481395342b953d.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "BTP: Le poids d’une filière en pleine croissance"
   },
   {
     "ID": "20261126193734613",
@@ -4849,7 +5154,8 @@
     "id": "20261126193734613",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/qWBNKpCYtOF9qFv3P0y2yU9SARxdwow5TCJrx6Qi.pdf",
     "img_url": "data/images_pdf/da1e0c2dd6115ff02581.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Un nouveau gouvernement face aux mêmes vieilles questions… Pourquoi le climat politique ne s’est-il pas renouvelé au Maroc ?"
   },
   {
     "ID": "20261126193734616",
@@ -4865,7 +5171,8 @@
     "id": "20261126193734616",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/KZb0MIva1ABDK6W3PrKXq9lQKi84NRBLG2qs1Gue.pdf",
     "img_url": "data/images_pdf/b8dcecbf1d3332b02965.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "El Jadida : l’effondrement d’un bâtiment à Derb El Hilali mobilise l’opposition au conseil communal"
   },
   {
     "ID": "20261126193734617",
@@ -4881,7 +5188,8 @@
     "id": "20261126193734617",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/E6JGSME82MnGXjxcqH1zwK1RwdNuFCqx9cJU8muE.pdf",
     "img_url": "data/images_pdf/3441f545790afe0df5e5.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "PACTE DE LA MAJORITÉ : Tout se jouera sur la cohésion"
   },
   {
     "ID": "20261126170605618",
@@ -4896,7 +5204,8 @@
     "Actif": true,
     "id": "20261126170605618",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le Conseil de gouvernement s'informe d'une convention internationale sur le transfèrement des personnes condamnées entre le Maroc et le Bénin"
   },
   {
     "ID": "20261126170605619",
@@ -4912,7 +5221,8 @@
     "id": "20261126170605619",
     "url_final": "https://thevoice.ma/%d8%a7%d9%84%d9%85%d9%86%d8%b5%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%ae%d8%b5%d8%b5-%d9%86%d8%ad%d9%88-50-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d8%af%d8%b1%d9%87%d9%85/",
     "img_url": "http://www.thevoice.ma/wp-content/uploads/2026/10/حكومة-المنصوري.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Mansouri : le gouvernement consacre près de 50 milliards de dirhams à la mise en œuvre des engagements sociaux"
   },
   {
     "ID": "20261126170605622",
@@ -4928,7 +5238,8 @@
     "id": "20261126170605622",
     "url_final": "https://aabbir.com/%D9%81%D8%A7%D8%B7%D9%85%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D8%AF%D9%8A-%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D9%84%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D9%8A%D8%B3%D8%AA/",
     "img_url": "https://staticed.aabbir.com/u/h/2026/11/maarid-da.jpg.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fatima Saadi : le Salon international du bâtiment attire 550 exposants issus de 20 pays et célèbre quatre décennies d’existence"
   },
   {
     "ID": "20261126170605627",
@@ -4943,7 +5254,8 @@
     "Actif": true,
     "id": "20261126170605627",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le gouvernement réaffirme son engagement en faveur de l’institutionnalisation du dialogue social et de l’implication des partenaires sociaux dans le traitement des questions sociales"
   },
   {
     "ID": "20261126170605628",
@@ -4958,7 +5270,8 @@
     "Actif": true,
     "id": "20261126170605628",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le gouvernement rassure les Marocains sur la sécurité des barrages après les inondations de Ksar El Kébir"
   },
   {
     "ID": "20261126170605632",
@@ -4974,7 +5287,8 @@
     "id": "20261126170605632",
     "url_final": "https://telquel.ma/instant-t/2026/11/26/le-conseil-de-gouvernement-adopte-un-projet-de-decret-relatif-a-la-classification-et-levaluation-de-la-securite-des-barrages_2020094/",
     "img_url": "https://cdn.telquel.ma/content/uploads/2026/02/02027cf2a5e0c0ce3d2444a91ececcd8.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le Conseil de gouvernement adopte un projet de décret relatif à la classification et l’évaluation de la sécurité des barrages"
   },
   {
     "ID": "20261126170605634",
@@ -4990,7 +5304,8 @@
     "id": "20261126170605634",
     "url_final": "https://fr.hespress.com/497985-emprunts-interieurs-et-exterieurs-le-gouvernement-precise-la-portee-des-nouveaux-pouvoirs-accordes-au-ministre-des-finances.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/Samir-Belfkih-1.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Emprunts intérieurs et extérieurs : Le gouvernement précise la portée des nouveaux pouvoirs accordés au ministre des Finances"
   },
   {
     "ID": "20261126170605636",
@@ -5006,7 +5321,8 @@
     "id": "20261126170605636",
     "url_final": "https://al3omk.com/1214158.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6b0769ec66ef1.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Drâa-Tafilalet et autres régions : des parlementaires réclament un traitement équitable des centres ruraux et mettent en garde contre la consécration d’un « Maroc à deux vitesses »"
   },
   {
     "ID": "20261126170605641",
@@ -5022,7 +5338,8 @@
     "id": "20261126170605641",
     "url_final": "https://al3omk.com/1214317.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6aec95787e081.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement marocain réagit à la décision du TAS : « Nous respectons le sacre du Sénégal et l’avenir de notre football est prometteur »"
   },
   {
     "ID": "20261126170605643",
@@ -5038,7 +5355,8 @@
     "id": "20261126170605643",
     "url_final": "https://lakome2.com/politique/439143/",
     "img_url": "https://lakome2.com/content/uploads/2026/11/بلفقيه.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le gouvernement refuse de commenter la mort de citoyens sous les tirs de l’armée algérienne et annonce que les décrets fixant les attributions des ministres délégués sont prêts"
   },
   {
     "ID": "20261126170605658",
@@ -5054,7 +5372,8 @@
     "id": "20261126170605658",
     "url_final": "https://24saa.com/%d8%a8%d9%84%d9%81%d9%82%d9%8a%d9%87-%d9%88%d8%b6%d8%b9%d9%8a%d8%a9-%d8%b3%d8%af%d9%88%d8%af-%d8%a7%d9%84%d9%85%d9%85%d9%84%d9%83%d8%a9-%d9%84%d8%a7-%d8%aa%d8%b7%d8%b1%d8%ad-%d9%85%d8%ae%d8%a7%d8%b7/",
     "img_url": "https://24saa.com/wp-content/uploads/2026/11/سمير-بلفقيه،-وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكوم.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Belfakih : la situation des barrages du Royaume ne présente aucun risque et leur taux de remplissage a atteint 66 %"
   },
   {
     "ID": "20261126170605659",
@@ -5070,7 +5389,8 @@
     "id": "20261126170605659",
     "url_final": "https://www.assahifa.com/%d8%a8%d9%84%d9%81%d9%82%d9%8a%d9%87-%d8%a5%d8%b9%d9%81%d8%a7%d8%a1-%d9%85%d8%b3%d8%aa%d9%88%d8%b1%d8%af%d9%8a-%d8%a7%d9%84%d9%84%d8%ad%d9%88%d9%85-%d9%85%d9%86-%d8%a7%d9%84%d8%b1%d8%b3%d9%88%d9%85/",
     "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/bellafkih-gov.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Belfakih: l'exonération des droits de douane pour les importateurs de viande est soumise à un cahier des charges à compter du 1er janvier, et évoquer l'annulation du sacrifice de l'Aïd al-Adha est prématuré"
   },
   {
     "ID": "20261126170605660",
@@ -5086,7 +5406,8 @@
     "id": "20261126170605660",
     "url_final": "https://alyaoum24.com/2060193.html",
     "img_url": "https://alyaoum24.com/content/uploads/2026/11/Capture-decran-2026-11-26-132337-750x430-1.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Belfakih: aucun risque ne pèse sur les barrages du Royaume et un nouveau projet de décret encadre leur surveillance et leur évaluation"
   },
   {
     "ID": "20261126170605662",
@@ -5101,7 +5422,8 @@
     "Actif": true,
     "id": "20261126170605662",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "BTP : 1,3 million de travailleurs en 2025"
   },
   {
     "ID": "20261126170605663",
@@ -5117,7 +5439,8 @@
     "id": "20261126170605663",
     "url_final": "https://thevoice.ma/%d9%82%d8%b7%d8%a7%d8%b9-%d8%a7%d9%84%d8%a8%d9%86%d8%a7%d8%a1-%d9%8a%d9%88%d9%81%d8%b1-1-3-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d9%85%d9%86%d8%b5%d8%a8-%d8%b4%d8%ba%d9%84-%d8%a8%d8%a7%d9%84%d9%85%d8%ba/",
     "img_url": "https://www.thevoice.ma/wp-content/uploads/2025/03/1590430026أشغال_البناء_PCNIzvl.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Le secteur du bâtiment génère 1,3 million d’emplois au Maroc"
   },
   {
     "ID": "20261126170605664",
@@ -5133,7 +5456,8 @@
     "id": "20261126170605664",
     "url_final": "https://www.infomediaire.net/sib-2026-italie-double-presence-maroc/",
     "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/1000168947.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "SIB 2026 : l’Italie double sa présence pour renforcer ses partenariats avec le Maroc"
   },
   {
     "ID": "20261126170605665",
@@ -5149,7 +5473,8 @@
     "id": "20261126170605665",
     "url_final": "https://www.lavieeco.com/au-royaume/conseil-de-gouvernement-deux-nominations-a-de-hautes-fonctions/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-15.43.35-1000x600.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Conseil de gouvernement : Deux nominations à de hautes fonctions"
   },
   {
     "ID": "20261126170605666",
@@ -5165,7 +5490,8 @@
     "id": "20261126170605666",
     "url_final": "https://fr.le360.ma/societe/carrieres-centrales-dix-ans-apres-la-demolition-du-bidonville-quel-avenir-pour-les-30-hectares-du_XW7NXC45CJD5JGCJFA6XPIUVJE/",
     "img_url": "https://fr.le360.ma/resizer/v2/V4U6KPCVQ5A5DGOSQNVIPKWUFQ.jpg?auth=a5443098ea38fb61677408fecdd0d17475040a8b480161065727f38758d9e80a&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Carrières centrales: dix ans après la démolition du bidonville, quel avenir pour les 30 hectares du site?"
   },
   {
     "ID": "20261126170605667",
@@ -5180,7 +5506,8 @@
     "Actif": true,
     "id": "20261126170605667",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le Conseil de gouvernement approuve deux propositions de nomination à de hautes fonctions"
   },
   {
     "ID": "20261126170605668",
@@ -5196,7 +5523,8 @@
     "id": "20261126170605668",
     "url_final": "https://www.lavieeco.com/au-royaume/defense-et-securite-sm-le-roi-preside-la-signature-de-deux-conventions-cadres/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/FB_IMG_1795626588947-1000x600.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Défense et sécurité : SM Le Roi préside la signature de deux conventions-cadres"
   },
   {
     "ID": "20261126170605669",
@@ -5212,7 +5540,8 @@
     "id": "20261126170605669",
     "url_final": "https://laquotidienne.ma/article/economie/dialogue-social-50-millions-dirhams-pour-accords",
     "img_url": "https://laquotidienne.ma/uploads/actualites/6b0843f48a712_new.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dialogue social : 50 milliards de dirhams prévus pour les accords de 2022 et 2024"
   },
   {
     "ID": "20261126170605670",
@@ -5228,7 +5557,8 @@
     "id": "20261126170605670",
     "url_final": "https://www.infomediaire.net/maroc-investissement-hotelier-immobilier-apres-2030/",
     "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/11/Photo-1-Press-Release-201126.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Investissement hôtelier et immobilier : le Maroc prépare déjà l’après-2030"
   },
   {
     "ID": "20261126113522671",
@@ -5244,7 +5574,8 @@
     "id": "20261126113522671",
     "url_final": "https://gmsveille.com/storage/files/2026/11/67MGzyelSSA2ARQnKwEVYlKp62SOkQBlu0JEXdBy.pdf",
     "img_url": "data/images_pdf/4c7b42907340f6edf1a5.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La feuille de route des 100 premiers jours du nouveau gouvernement"
   },
   {
     "ID": "20261126113522672",
@@ -5260,7 +5591,8 @@
     "id": "20261126113522672",
     "url_final": "https://gmsveille.com/storage/files/2026/11/TAMFEAADFaPOVKxv3mnCu0gBIzAnS3loBgehUmUu.pdf",
     "img_url": "data/images_pdf/6b7661ac8fe48de52856.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "La fin du monde rural"
   },
   {
     "ID": "20261126080148673",
@@ -5276,7 +5608,8 @@
     "id": "20261126080148673",
     "url_final": "https://gmsveille.com/storage/files/2026/11/l90ctmn4BSnWR2pAc2ET00VrYexvhHstagMg9WpT.pdf",
     "img_url": "data/images_pdf/a6e3b9258ad570211d8e.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Pouvoir d’achat: Vers un nouveau contrat social"
   },
   {
     "ID": "20261126080148674",
@@ -5292,7 +5625,8 @@
     "id": "20261126080148674",
     "url_final": "https://gmsveille.com/storage/files/2026/11/P4uLu5gxQG9sAkJqX78cSDZVeUnwx5PZI95yqNNA.pdf",
     "img_url": "data/images_pdf/395bef908f58fb9a8238.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Gouvernement – Soudée, la majorité balise son action !"
   },
   {
     "ID": "20261126080148675",
@@ -5308,7 +5642,8 @@
     "id": "20261126080148675",
     "url_final": "https://gmsveille.com/storage/files/2026/11/ROU3DS69rlYO7RGi6dOTSlsSpOeC215LqilKlJR5.pdf",
     "img_url": "data/images_pdf/6d631bd1882ed29a015f.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fatima Zahra El Mansouri affirme que la majorité mise sur la cohésion politique pour dépasser les seuls calculs numériques"
   },
   {
     "ID": "20261126080148676",
@@ -5324,7 +5659,8 @@
     "id": "20261126080148676",
     "url_final": "https://gmsveille.com/storage/files/2026/11/ckrWytP2AKfFHQ2VfuFzyec55u6CqAR7zALeYNyW.pdf",
     "img_url": "data/images_pdf/5de3757eaf9fa8db47f7.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Salaires, retraites et pouvoir d’achat dominent les premières rencontres du dialogue social"
   },
   {
     "ID": "20261125233721678",
@@ -5340,7 +5676,8 @@
     "id": "20261125233721678",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/xoVJVqQt32EibbVlq9Pd6cMpsL6Dg3nYFGL0qCpq.pdf",
     "img_url": "data/images_pdf/43251da3d77ab8a373c5.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Installation de la majorité gouvernementale"
   },
   {
     "ID": "20261125233721679",
@@ -5356,7 +5693,8 @@
     "id": "20261125233721679",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/e83rnbglvp5dXlPdNEt20l8L8Rmh5wtwgdONqLlW.pdf",
     "img_url": "data/images_pdf/dd287c6e6921605e83e3.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Edito. Une charte entre les composantes de la majorité et une charte de la majorité avec le people"
   },
   {
     "ID": "20261125233721681",
@@ -5372,7 +5710,8 @@
     "id": "20261125233721681",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/bCsImaiBOdah7jUMw8vr95uKXCKyRKwzz1sXPoPu.pdf",
     "img_url": "data/images_pdf/498896753cfabbe377d1.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Aménagement urbain : Essaouira prépare son Plan Vert"
   },
   {
     "ID": "20261125165006683",
@@ -5387,7 +5726,8 @@
     "Actif": true,
     "id": "20261125165006683",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "L’Exécutif relance le chantier du dialogue social"
   },
   {
     "ID": "20261125165006684",
@@ -5402,7 +5742,8 @@
     "Actif": true,
     "id": "20261125165006684",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Charte de la majorité. Comment le gouvernement Mansouri veut conjurer les divisions"
   },
   {
     "ID": "20261125165006689",
@@ -5418,7 +5759,8 @@
     "id": "20261125165006689",
     "url_final": "https://ledesk.ma/datadesk/casablanca-16-hectares-dhabitat-ancien-a-derb-ghallef-voues-a-la-renovation/",
     "img_url": "https://ledesk.ma/wp-content/uploads/2026/11/Datadesk-Derb-Ghallef.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca : 16 hectares d'habitat ancien à Derb Ghallef voués à la rénovation"
   },
   {
     "ID": "20261125165006690",
@@ -5434,7 +5776,8 @@
     "id": "20261125165006690",
     "url_final": "https://ledesk.ma/datadesk/ain-sebaa-ouvre-la-voie-a-des-tours-de-200-metres-et-a-la-reconversion-doukacha/",
     "img_url": "https://ledesk.ma/wp-content/uploads/2026/11/Ain-Sebaa-Datadesk.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "À Casablanca, Aïn Sebaâ ouvre la voie à des tours de 200 mètres et à la reconversion de Oukacha"
   },
   {
     "ID": "20261125165006691",
@@ -5449,7 +5792,8 @@
     "Actif": true,
     "id": "20261125165006691",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Prison de Oukacha, parc urbain… Comment Aïn Sebaâ prépare sa métamorphose"
   },
   {
     "ID": "20261125165006693",
@@ -5465,7 +5809,8 @@
     "id": "20261125165006693",
     "url_final": "https://laquotidienne.ma/article/alaune/maroc-activite-royale-industrie-defense-ali-seddiki",
     "img_url": "https://laquotidienne.ma/uploads/actualites/6b06d5985d841_images-8.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Industrie de défense : Ali Seddiki chargé de veiller à la mise en œuvre de la feuille de route royale"
   },
   {
     "ID": "20261125165006694",
@@ -5481,7 +5826,8 @@
     "id": "20261125165006694",
     "url_final": "https://www.hespress.com/%d9%85%d9%8a%d8%ab%d8%a7%d9%82-%d8%b3%d9%8a%d8%a7%d8%b3%d9%8a-%d9%8a%d8%b1%d8%b3%d9%85-%d9%85%d8%b9%d8%a7%d9%84%d9%85-%d9%88%d9%82%d9%88%d8%a7%d8%b9%d8%af-%d8%a7%d9%84%d8%a7%d8%b4%d8%aa%d8%ba-1845270.html",
     "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/La-majorite-gouvernementale-adopte-une-charte-pour-encadrer-son-action.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Une charte politique définit le cadre et les règles de collaboration entre les partis de la majorité gouvernementale"
   },
   {
     "ID": "20261125165006695",
@@ -5497,7 +5843,8 @@
     "id": "20261125165006695",
     "url_final": "https://www.lavieeco.com/au-royaume/dialogue-social-les-syndicats-appellent-a-une-hausse-des-salaires-et-des-pensions-de-retraite/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/gouvernement-1.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dialogue social : Les syndicats appellent à une hausse des salaires et des pensions de retraite"
   },
   {
     "ID": "20261125165006696",
@@ -5513,7 +5860,8 @@
     "id": "20261125165006696",
     "url_final": "https://www.lavieeco.com/pouvoirs/charte-de-la-majorite-les-six-partis-sengagent-sur-une-feuille-de-route-commune/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-21.37.50-1000x600.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Charte de la majorité : Les six partis s’engagent sur une feuille de route commune"
   },
   {
     "ID": "20261125165006697",
@@ -5528,7 +5876,8 @@
     "Actif": true,
     "id": "20261125165006697",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Pour la présidence de la Chambre des conseillers, la majorité opte pour l'Istiqlal"
   },
   {
     "ID": "20261125081841698",
@@ -5544,7 +5893,8 @@
     "id": "20261125081841698",
     "url_final": "https://gmsveille.com/storage/files/2026/11/Pb6yHHddjeKbc60Jz9bpfJxz4gb60q48H4Dr1Iwj.pdf",
     "img_url": "data/images_pdf/246862dd868edfce043a.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Un ministre délégué : « Je travaille sans prérogatives »"
   },
   {
     "ID": "20261125081841699",
@@ -5560,7 +5910,8 @@
     "id": "20261125081841699",
     "url_final": "https://gmsveille.com/storage/files/2026/11/vHzBfM7ArWt8Prk2IwCgA1xC9T4cBhnP8vOrqMA2.pdf",
     "img_url": "data/images_pdf/66a2ea51005185b52bbf.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fatima Saadi : conclusion de 259 conventions pour l'aménagement de plus de 811 communes rurales à l'échelle nationale"
   },
   {
     "ID": "20261125081841701",
@@ -5576,7 +5927,8 @@
     "id": "20261125081841701",
     "url_final": "https://gmsveille.com/storage/files/2026/11/IYjvYySwuORAYangp0aEhlHhHVALDMeR53h0aEgU.pdf",
     "img_url": "data/images_pdf/2477271fd4a722e502f2.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca – Le bidonville Rhamna bientôt démoli"
   },
   {
     "ID": "20261125081841702",
@@ -5592,7 +5944,8 @@
     "id": "20261125081841702",
     "url_final": "https://gmsveille.com/storage/files/2026/11/ldZamOtpgQ4RGOIcXmXHKy7C4cG7seziYnAJWTRG.pdf",
     "img_url": "data/images_pdf/a1525378641b6067519f.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Toilettes publiques – Le pressant besoin des villes marocaines"
   },
   {
     "ID": "20261124232606704",
@@ -5608,7 +5961,8 @@
     "id": "20261124232606704",
     "url_final": "https://www.gmsveille.com/storage/files/2026/11/I2Gpmn77AKLoND9tsJMNEDonDfZvSKKtWHdBs3m8.pdf",
     "img_url": "data/images_pdf/5f6c849cb3b39df13af7.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Des bombes à retardement dans la région Tanger-Tétouan-Al Hoceïma"
   },
   {
     "ID": "20261124171438705",
@@ -5624,7 +5978,8 @@
     "id": "20261124171438705",
     "url_final": "https://www.lavieeco.com/au-royaume/transport-routier-poursuite-de-loctroi-du-soutien-direct-aux-professionnels/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/transport-routier.jpeg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Transport routier : Poursuite de l’octroi du soutien direct aux professionnels"
   },
   {
     "ID": "20261124171438706",
@@ -5640,7 +5995,8 @@
     "id": "20261124171438706",
     "url_final": "https://fr.le360.ma/politique/devant-le-parlement-fouzi-lekjaa-confirme-la-revision-prochaine-de-lindicateur-social_JOF7WT2FUJHRFI7TM7TBPTG2JA/",
     "img_url": "https://fr.le360.ma/resizer/v2/M74J3AAPJ5A3HL4E3UBQ5YGUW4.jpg?auth=bb340792c5c121d98b7731276bfac95d9c02af8f5244c8c9fde01317d25b567d&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Devant le Parlement, Fouzi Lekjaa confirme la révision prochaine de l’indicateur social"
   },
   {
     "ID": "20261124171438707",
@@ -5655,7 +6011,8 @@
     "Actif": true,
     "id": "20261124171438707",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le PAM réaffirme son soutien au gouvernement dans la protection du pouvoir d’achat et salue les positions du Maroc sur la question du Sahara"
   },
   {
     "ID": "20261124171438708",
@@ -5671,7 +6028,8 @@
     "id": "20261124171438708",
     "url_final": "https://fr.hespress.com/497464-dialogue-social-lodt-reclame-un-smig-a-6-000-dirhams-et-une-hausse-des-pensions.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/mansouri.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dialogue social : l’ODT réclame un SMIG à 6.000 dirhams et une hausse des pensions"
   },
   {
     "ID": "20261124171438709",
@@ -5687,7 +6045,8 @@
     "id": "20261124171438709",
     "url_final": "https://fr.hespress.com/497657-premiere-reunion-de-la-majorite-del-mansouri-pouvoir-dachat-et-tensions-internes-au-menu.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/10/majorite_gouv.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Première réunion de la majorité d'El Mansouri : Pouvoir d’achat et tensions internes au menu"
   },
   {
     "ID": "20261124171438710",
@@ -5703,7 +6062,8 @@
     "id": "20261124171438710",
     "url_final": "https://al3omk.com/1213508.html",
     "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6adc89056e184.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "El Mansouri délègue à Lekjaa les pouvoirs en matière d’emprunts intérieurs et extérieurs et de gestion de la dette de l’État"
   },
   {
     "ID": "20261124171438715",
@@ -5718,7 +6078,8 @@
     "Actif": true,
     "id": "20261124171438715",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Collectivités territoriales : Bon cru des recettes fiscales à fin octobre"
   },
   {
     "ID": "20261124171438717",
@@ -5734,7 +6095,8 @@
     "id": "20261124171438717",
     "url_final": "https://24saa.com/%d8%a7%d9%84%d8%b3%d9%84%d8%b7%d8%a7%d8%aa-%d8%aa%d8%b4%d8%b1%d8%b9-%d9%81%d9%8a-%d9%87%d8%af%d9%85-%d9%83%d8%b1%d9%8a%d8%a7%d9%86-%d8%a7%d9%84%d8%b1%d8%ad%d8%a7%d9%85%d9%86%d8%a9-%d8%a3%d9%83/",
     "img_url": "https://24saa.com/wp-content/uploads/2026/11/هدم-كريان-الرحامنة.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Les autorités entament la démolition de « Carrière Rhamna », le plus grand bidonville de Casablanca"
   },
   {
     "ID": "20261124171438718",
@@ -5750,7 +6112,8 @@
     "id": "20261124171438718",
     "url_final": "https://fr.le360.ma/societe/casablanca-en-images-la-demolition-du-plus-grand-bidonville-de-la-metropole-kariane-rhamna-a-sidi_OHVMORX235B57OGXMS3BOMKYNY/",
     "img_url": "https://fr.le360.ma/resizer/v2/QR7HDFCO4NG3JIZ2ATIBLVH6VQ.JPG?auth=17084f3500260eb979b0ae57cb50e41ed1353d0fcf63a8b6235d1609e452d1cd&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca: en images, la démolition du plus grand bidonville de la métropole, Kariane Rhamna à Sidi Moumen"
   },
   {
     "ID": "20261124171438719",
@@ -5765,7 +6128,8 @@
     "Actif": true,
     "id": "20261124171438719",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Démolition de Kariane Rhamna : les habitants font part de leurs inquiétudes"
   },
   {
     "ID": "20261124171438721",
@@ -5780,7 +6144,8 @@
     "Actif": true,
     "id": "20261124171438721",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "CAN 2025 : la FRMF conteste la décision du TAS et annonce de nouveaux recours juridiques"
   },
   {
     "ID": "20261124171438722",
@@ -5795,7 +6160,8 @@
     "Actif": true,
     "id": "20261124171438722",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le PAM annonce son adhésion à la charte de la majorité et se prépare aux échéances électorales de 2027"
   },
   {
     "ID": "20261124081355723",
@@ -5811,7 +6177,8 @@
     "id": "20261124081355723",
     "url_final": "https://gmsveille.com/storage/files/2026/11/RLBLKpXBWShKE5Eip6NMoAhQM0HmDkCPe0TnSPJF.pdf",
     "img_url": "data/images_pdf/2b9234ea5dbe8fdd94e6.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Enseignement supérieur – Trois décrets pour solder les carrières en suspens"
   },
   {
     "ID": "20261124081355724",
@@ -5827,7 +6194,8 @@
     "id": "20261124081355724",
     "url_final": "https://gmsveille.com/storage/files/2026/11/8iKrLzUiMn15cG0lfy1duJo0QuiTMwFfIlsP8s1a.pdf",
     "img_url": "data/images_pdf/640fbe157af0d0f19524.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Les « baraques » continuent de gêner les gouvernements"
   },
   {
     "ID": "20261124081355725",
@@ -5843,7 +6211,8 @@
     "id": "20261124081355725",
     "url_final": "https://gmsveille.com/storage/files/2026/11/SL0K0rLuWyswYRCUBfgEP4ghiqTVuZuNUfugn9ax.pdf",
     "img_url": "data/images_pdf/b2a0a012be9832736234.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier: Les prix résistent au recul des ventes"
   },
   {
     "ID": 20261225080914000,
@@ -5859,7 +6228,8 @@
     "id": "20261225080914000",
     "url_final": "https://gmsveille.com/storage/files/2026/12/I9Ege3emzdMlQbZ3oKpBJHuYY6UzkcbvBdc5l611.pdf",
     "img_url": "data/images_pdf/8dd003f548470cb7fe30.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Dialogue social sectoriel : El Mansouri prône la reddition des comptes et davantage de rigueur dans le suivi des engagements"
   },
   {
     "ID": "20261224212056006",
@@ -5875,7 +6245,8 @@
     "id": "20261224212056006",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/ZmY23Edxpkcsg94bQzrBt7wYjbUsKOOQR8Veh1uX.pdf",
     "img_url": "data/images_pdf/79d443dcf4ca520721b4.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Flash info"
   },
   {
     "ID": "20261224170820009",
@@ -5891,7 +6262,8 @@
     "id": "20261224170820009",
     "url_final": "https://www.assahifa.com/%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D9%8A-%D8%AA%D9%88%D8%AC%D9%87-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A5%D9%84%D9%89-%D8%AA%D9%81%D8%B9%D9%8A%D9%84-%D8%A7%D9%84%D8%AD%D9%88%D8%A7/",
     "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/mansouri.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "المنصوري توجه الوزراء إلى تفعيل الحوار الاجتماعي القطاعي مع توثيق مخرجاته.. وتُحدث آليات حكومية لتتبع تنفيذ الالتزامات"
   },
   {
     "ID": "20261224170820010",
@@ -5907,7 +6279,8 @@
     "id": "20261224170820010",
     "url_final": "https://www.assahifa.com/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%A5%D9%84%D9%89-%D8%B1%D8%A6%D9%8A%D8%B3%D8%A9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D9%88%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84/",
     "img_url": "https://www.assahifa.com/wp-content/themes/assahifa/assets/images/logo.png",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "رسالة  إلى رئيسة الحكومة ووزير الداخلية.. من يحاسب من يهدم المنازل ويحاصر المواطنين؟"
   },
   {
     "ID": "20261224170820012",
@@ -5922,7 +6295,8 @@
     "Actif": true,
     "id": "20261224170820012",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Habitat menaçant ruine: Fès, l’urgence d’une intervention de l’État"
   },
   {
     "ID": "20261224170820013",
@@ -5938,7 +6312,8 @@
     "id": "20261224170820013",
     "url_final": "https://fr.hespress.com/501693-fes-une-reunion-durgence-consacree-aux-batiments-menacant-ruine.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/batiments_menacant_ruine.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fès : Une réunion d’urgence consacrée aux bâtiments menaçant ruine"
   },
   {
     "ID": "20261224170820014",
@@ -5954,7 +6329,8 @@
     "id": "20261224170820014",
     "url_final": "https://fr.hespress.com/501631-fonctionnaires-de-lhabitat-le-dialogue-social-souvre-sur-les-salaires-et-les-conditions-de-travail.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2026/04/PHOTO_10122023_171017022282577513.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fonctionnaires de l’Habitat : Le dialogue social s’ouvre sur les salaires et les conditions de travail"
   },
   {
     "ID": "20261224170820017",
@@ -5970,7 +6346,8 @@
     "id": "20261224170820017",
     "url_final": "https://drh.ma/dialogue-social-habitat-statut-indemnites-logement/",
     "img_url": "https://drh.ma/wp-content/uploads/2026/12/img_5332-1280x628-2.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Habitat : ouverture d’un dialogue social sectoriel"
   },
   {
     "ID": "20261224170820019",
@@ -5986,7 +6363,8 @@
     "id": "20261224170820019",
     "url_final": "https://madar21.com/472720.html",
     "img_url": "https://madar21.com/wp-content/uploads/2021/09/615305f852c3c.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "بيع وشراء العقار.. مُستجدات قانونية تدخل حيز التنفيذ في 2027"
   },
   {
     "ID": "20261224170820021",
@@ -6002,7 +6380,8 @@
     "id": "20261224170820021",
     "url_final": "https://fr.hespress.com/501711-casablanca-prevoit-500-millions-de-dirhams-par-an-pour-renover-ses-routes.html",
     "img_url": "https://f2.hespress.com/wp-content/overlay/2023/11/nabila_rmili.jpg?v2",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca prévoit 500 millions de dirhams par an pour rénover ses routes"
   },
   {
     "ID": "20261224170820026",
@@ -6018,7 +6397,8 @@
     "id": "20261224170820026",
     "url_final": "https://ledesk.ma/datadesk/corniche-marina-parc-naturel-le-plan-de-kenitra-pour-les-berges-du-sebou/",
     "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2026/12/Sebou-Kenitra-infographie-VF.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Corniche, marina, parc naturel : le plan de Kénitra pour les berges du Sebou"
   },
   {
     "ID": 20261225171139000,
@@ -6034,7 +6414,8 @@
     "id": "20261225171139000",
     "url_final": "https://fr.le360.ma/economie/sardine-le-gouvernement-annonce-un-prix-plafonne-a-5-dh-au-port-et-7-dh-au-marche-de-gros_H4C2KTSB5VHJTEOO6MJOL46JVU/",
     "img_url": "https://fr.le360.ma/resizer/v2/OKIOEBJGWNHRTBNTWBCRO2UL3I.jpg?auth=22a25d374634c1de20fa276068f3e18262255ae0fedba384ec3df8f09b5b5d95&smart=true&width=1200&height=630",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Sardine: le gouvernement annonce un prix plafonné à 5 DH au port et 7 DH au marché de gros"
   },
   {
     "ID": "20261225171139002",
@@ -6050,7 +6431,8 @@
     "id": "20261225171139002",
     "url_final": "https://www.lavieeco.com/au-royaume/fes-un-programme-damenagement-urbain-de-5325-mdh/",
     "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/09/vue-aerienne-que-faire-fes-1000x600.webp",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Fès : Un programme d’aménagement urbain de 532,5 MDH"
   },
   {
     "ID": "20261225171139003",
@@ -6066,7 +6448,8 @@
     "id": "20261225171139003",
     "url_final": "https://www.assahifa.com/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-532-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D8%B1%D9%87%D9%85-%D9%84%D8%AA%D8%A3%D9%87%D9%8A%D9%84-%D8%A7%D9%84%D8%A8%D9%86%D9%8A/",
     "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/fes.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "برنامج بقيمة 532 مليون درهم لتأهيل البنيات التحتية لِفاس قبل المونديال"
   },
   {
     "ID": "20261225171139005",
@@ -6082,7 +6465,8 @@
     "id": "20261225171139005",
     "url_final": "https://kafapress.ma/230414.html",
     "img_url": "https://kafapress.ma/photo/261225095638.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "������� ������ �������� �������� ������� ������.. ����� ������ �� ����� ��������"
   },
   {
     "ID": "20261225171139006",
@@ -6097,7 +6481,8 @@
     "Actif": true,
     "id": "20261225171139006",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Immobilier ancien. Quel intérêt pour les marchands de biens d’opter pour la TVA ?"
   },
   {
     "ID": "20261225171139007",
@@ -6112,7 +6497,8 @@
     "Actif": true,
     "id": "20261225171139007",
     "traite": "error",
-    "erreur": "HTTP 403 - GMS"
+    "erreur": "HTTP 403 - GMS",
+    "titre": "Le prolongement d’une route menace plus de 200 bâtiments et provoque des tensions au sein du conseil communal de Témara"
   },
   {
     "ID": "20261225114354008",
@@ -6128,7 +6514,8 @@
     "id": "20261225114354008",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/IDOSpJgijkCDJXj17GIdd9XYCn5mIBxZ7yGNChob.pdf",
     "img_url": "data/images_pdf/552642a3ad2021c78b2b.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Immobilier La feuille de route des promoteurs suffira-t-elle à relancer le secteur ?"
   },
   {
     "ID": "20261225114354009",
@@ -6144,39 +6531,8 @@
     "id": "20261225114354009",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/bqMysEHjQjAboIGHljMIeXkAffoiHqFoAD5y1Pnd.pdf",
     "img_url": "data/images_pdf/2b16a7fb64b78d22d92e.jpg",
-    "traite": "oui"
-  },
-  {
-    "ID": 20261228083445000,
-    "Date/Heure": "2026-12-28T08:34:00.000Z",
-    "Source": "GMS Veille",
-    "Titre": "Lekjaa dévoile les modalités de gestion du marché des changes et de protection du pouvoir d’achat",
-    "Thème": "Habitat",
-    "Mots-clés": "Lekjaa, dévoile, modalités",
-    "Langue": "FR",
-    "Sentiment": "Positif",
-    "URL": "http://email.mg.gmsveille.com/c/eJxUzrtOLCEYAOCngXIDP_eC4uQYNGrWxEZbrgOGccdh3HHe3mQ766_5kmXceJwtVUZzLrUWuNrIuUnAjNIJqAmci1Jo1ozSRGhUATebZIwsMCiZhCAk14ElkkEmz0RkAhAn0zyuufWeT_Ey427rti0DsX8IHAL3RxG4sV1WP2UErrSeBwIHBCQCRwGBq_ftTnz__zrXsTzsr88fYsDjoV6m_e1JnN3x89mO9z3U05IKXq1Prc-rD3lTt4hv_Za4WvgNAAD__1j2SpQ",
-    "Actif": true,
-    "id": "20261228083445000",
-    "url_final": "https://gmsveille.com/storage/files/2026/12/hGiD5uCqNhspHwRLj5s2Jy7OgwWK5NFyxniyXwbh.pdf",
-    "img_url": "data/images_pdf/7eeace19f84de78d4988.jpg",
-    "traite": "oui"
-  },
-  {
-    "ID": "20261228083445003",
-    "Date/Heure": "2026-12-28T08:34:00.000Z",
-    "Source": "GMS Veille",
-    "Titre": "Fiscalité locale: Le foncier dope les recettes",
-    "Thème": "Général",
-    "Mots-clés": "Fiscalité, locale:, foncier",
-    "Langue": "FR",
-    "Sentiment": "Neutre",
-    "URL": "http://email.mg.gmsveille.com/c/eJxUzsFK9DAQAOCnSY9LMpOk7SGHH36DB10FEcFbpplsU9NtabNFfHphb56_yxcd6j407FTbd1rbrjPN6FIyytCg-yR7ojaRQlIQe5laFQPbJrtohwEJIbEkMlZ3hFEy2BjQDGhAaHmZ94NzKXwalrkpbqx13QX-E-AF-D8qwO912cKFBfiUC-8CPEiwArwCAf5xuZ73id9-bs-vI061zGP4fJ_-P30_HB_564yrDni7vpzWmJrNhZjLvAXi2t4jIZd74nDwGwAA__80uEvA",
-    "Actif": true,
-    "id": "20261228083445003",
-    "url_final": "https://gmsveille.com/storage/files/2026/12/HonNsjeSzuMPh3jtlmhaZUjDLxEvWikN3p4a3unO.pdf",
-    "img_url": "data/images_pdf/6e9dc75e4f27bcfe6de3.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Séisme d’Al Haouz : les sinistrés s’interrogent sur le sort des promesses électorales"
   },
   {
     "ID": "20261227183821001",
@@ -6192,7 +6548,8 @@
     "id": "20261227183821001",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/Xi53zqOW8aONBEa7aWJIrvAScPRTky0D1fO6pX2N.pdf",
     "img_url": "data/images_pdf/67b7ca46c7bf5801436e.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Casablanca : de grands chantiers au cœur de débats houleux"
   },
   {
     "ID": "20261227183821002",
@@ -6208,7 +6565,8 @@
     "id": "20261227183821002",
     "url_final": "https://www.gmsveille.com/storage/files/2026/12/dV7lzcjpenpJjFA4SToEwUWDeHLpCxOKJP2oUI7b.pdf",
     "img_url": "data/images_pdf/fa72e9cc03c57f18b912.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Rmili : 20 % des rues de Casablanca nécessitent une réhabilitation"
   },
   {
     "ID": "20261227165519003",
@@ -6224,7 +6582,8 @@
     "id": "20261227165519003",
     "url_final": "https://lakome2.com/societe/442358/",
     "img_url": "https://lakome2.com/content/uploads/2026/12/العرائش.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "هدم بناية المحكمة القديمة بالعرائش يثير مطالب بفتح تحقيق في ملابساته والكشف عن مصير مشروع المتحف الأركيولوجي"
   },
   {
     "ID": "20261227165519004",
@@ -6240,7 +6599,8 @@
     "id": "20261227165519004",
     "url_final": "https://ledesk.ma/datadesk/parc-industriel-de-laghdira-casablanca-settat-exige-300-mdh-du-futur-amenageur/",
     "img_url": "https://ledesk.ma/wp-content/uploads/2026/12/Datadesk-Laghdira-VF.jpg",
-    "traite": "oui"
+    "traite": "oui",
+    "titre": "Parc industriel de Laghdira : Casablanca-Settat exige 300 MDH du futur aménageur"
   },
   {
     "ID": "20261227165519005",
@@ -6256,19 +6616,7 @@
     "id": "20261227165519005",
     "url_final": "https://fr.le360.ma/politique/aid-al-adha-javais-pense-aux-petits-eleveurs-le-peu-convaincant-retropedalage-dabdelilah-benkirane_QJCCI64H4NE6HLOBVBVITBITFU/",
     "img_url": "https://fr.le360.ma/resizer/v2/T6TX3ZLBUFEMLMXIOU4GJVGZNI.jpg?auth=9b173dc6a6cd1ad670acffd92ff79c427d725866e2e370a0c1b6329beba892bb&smart=true&width=1200&height=630",
-    "traite": "oui"
-  },
-  {
-    "ID": "20261228083445001",
-    "Date/Heure": "2026-12-28T08:34:00.000Z",
-    "Source": "GMS Veille",
-    "Titre": "Fiscalité locale: Le foncier dope les recettes",
-    "Thème": "Général",
-    "Mots-clés": "Fiscalité, locale:, foncier",
-    "Langue": "FR",
-    "Sentiment": "Neutre",
-    "URL": "http://email.mg.gmsveille.com/c/eJxUzsFK9DAQAOCnSY9LMpOk7SGHH36DB10FEcFbpplsU9NtabNFfHphb56_yxcd6j407FTbd1rbrjPN6FIyytCg-yR7ojaRQlIQe5laFQPbJrtohwEJIbEkMlZ3hFEy2BjQDGhAaHmZ94NzKXwalrkpbqx13QX-E-AF-D8qwO912cKFBfiUC-8CPEiwArwCAf5xuZ73id9-bs-vI061zGP4fJ_-P30_HB_564yrDni7vpzWmJrNhZjLvAXi2t4jIZd74nDwGwAA__80uEvA",
-    "Actif": true,
-    "id": "20261228083445001"
+    "traite": "oui",
+    "titre": "Aïd Al-Adha. «J’ai pensé aux petits éleveurs»: le peu convaincant rétropédalage d’Abdelilah Benkirane"
   }
 ]
