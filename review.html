@@ -9,13 +9,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="مراجعة الصحافة الأسبوعية - Smart Press Media">
-<title>مراجعة الصحافة الأسبوعية</title>
+<title>Smart Press Media | منصة الرصد والتحليل الإعلامي</title>
 <link rel="icon" type="image/png" href="images1/00011.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800;900&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -518,6 +519,33 @@ body {
 }
 .exit-modal-btn.cancel { background: #E5E7EB; color: #111827; }
 .exit-modal-btn.confirm { background: #EF4444; color: #FFFFFF; }
+
+/* ===== SMART PRESS MEDIA - ANALYTICS UPGRADE ===== */
+:root{--spm-navy:#102a43;--spm-blue:#1769aa;--spm-cyan:#38a3d1;--spm-green:#159a78;--spm-soft:#eef5fb}
+body{background:#f3f7fb}
+.left-sidebar{background:linear-gradient(165deg,#102a43,#173f62 70%,#0d263d)}
+.sidebar-nav-item{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.07)}
+.sidebar-nav-item.active,.sidebar-nav-item:hover{background:#1769aa;border-color:rgba(255,255,255,.5)}
+.menu-pill{background:#fff;border:1px solid #dce7f1}.menu-tab.active{background:#1769aa}
+.analytics-shell{max-width:1440px;margin:0 auto;padding:22px;direction:rtl}
+.analytics-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.analytics-head h2{font-size:1.55rem;color:#102a43;font-weight:900}.analytics-head p{color:#64748b;margin-top:4px}
+.analytics-actions{display:flex;gap:8px;flex-wrap:wrap}.spm-btn{border:0;border-radius:10px;padding:10px 15px;background:#1769aa;color:#fff;font:700 .9rem Tajawal;cursor:pointer}.spm-btn.secondary{background:#e6eff7;color:#17466a}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}
+.kpi-card{background:#fff;border:1px solid #e1eaf2;border-radius:16px;padding:17px;box-shadow:0 5px 18px rgba(16,42,67,.05);min-width:0}
+.kpi-card .kpi-label{color:#64748b;font-weight:700;font-size:.9rem}.kpi-card strong{display:block;font-size:1.9rem;color:#102a43;margin:5px 0}.kpi-card small{color:#8293a5}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0}
+.analytics-card{background:#fff;border:1px solid #e1eaf2;border-radius:16px;padding:17px;box-shadow:0 5px 18px rgba(16,42,67,.045);min-width:0}
+.analytics-card h3{font-size:1.05rem;color:#163b59;margin-bottom:13px}.chart-wrap{height:290px;position:relative}.chart-wrap canvas{max-width:100%}
+.media-directory-wrapper{max-width:1440px;margin:auto;padding:22px}.media-directory-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.media-directory-title-group h2{color:#102a43;font-size:1.5rem;font-weight:900}.media-directory-title-group p{color:#64748b}.media-search-box input{border:1px solid #d6e2ed;border-radius:10px;padding:11px 14px;min-width:min(300px,80vw);font:inherit;background:white}
+.media-section-title{font-weight:900;color:#214967;margin:22px 0 12px}.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}.media-card{background:#fff;border:1px solid #e0e9f1;border-radius:15px;padding:15px;box-shadow:0 4px 14px rgba(16,42,67,.045);cursor:pointer;transition:transform .18s,border-color .18s}.media-card:hover{transform:translateY(-3px);border-color:#78afd5}.media-logo-box{width:62px;height:62px;margin:0 auto 10px;border:1px solid #e5edf4;border-radius:14px;background:#f8fbfd;display:flex;align-items:center;justify-content:center;overflow:hidden}.media-logo-img{width:48px;height:48px;object-fit:contain}.media-logo-fallback{font-weight:900;color:#1769aa;font-size:1.5rem}.media-name{text-align:center;font-weight:900;color:#173f5f}.media-domain{text-align:center;color:#8494a4;font-size:.72rem;direction:ltr;overflow-wrap:anywhere;margin-top:2px}.media-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:13px 0}.media-stats-grid>div{background:#f2f7fb;border-radius:9px;padding:7px 3px;text-align:center}.media-stat-value{display:block;font-weight:900;color:#1769aa}.media-stat-label{display:block;font-size:.68rem;color:#718096}.media-card-action{width:100%;border:0;background:#e8f2fa;color:#1769aa;border-radius:9px;padding:9px;font:800 .85rem Tajawal;cursor:pointer}
+.wordcloud-panel{max-width:1440px;margin:22px auto;padding:22px;background:#fff;border:1px solid #e1eaf2;border-radius:18px;box-shadow:0 5px 20px rgba(16,42,67,.05);direction:rtl}.wordcloud-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.wordcloud-heading h2{color:#102a43}.wordcloud-tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.wordcloud-tools select,.wordcloud-tools input{border:1px solid #d8e4ee;border-radius:9px;padding:9px 12px;font:inherit}.wordcloud-cloud{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:24px 8px;min-height:170px}.wordcloud-word{border:0;background:#edf5fb;color:#1769aa;border-radius:9px;padding:6px 10px;font-family:Tajawal;font-weight:800;cursor:pointer}.wordcloud-word:hover{background:#1769aa;color:#fff}.wordcloud-word small{font-size:.65em;opacity:.7}
+.rank-table{width:100%;border-collapse:collapse}.rank-table th,.rank-table td{padding:10px;border-bottom:1px solid #edf1f5;text-align:right}.rank-table th{color:#64748b;font-size:.82rem}.rank-table td:first-child{font-weight:800}.rank-bar{height:8px;border-radius:9px;background:#e7eff6;overflow:hidden;min-width:70px}.rank-bar span{display:block;height:100%;background:linear-gradient(90deg,#1769aa,#38a3d1);border-radius:9px}
+.analytics-empty{padding:35px;text-align:center;color:#718096;background:#f7fafc;border:1px dashed #cbd8e4;border-radius:13px}.analytics-note{font-size:.8rem;color:#75879a;margin-top:10px}.report-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.report-option{padding:17px;border:1px solid #dce7f0;border-radius:13px;background:#f9fbfd}.report-option h3{color:#173f5f;margin-bottom:5px}.report-option p{color:#718096;font-size:.85rem;margin-bottom:12px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.analytics-shell,.media-directory-wrapper{padding:13px}.kpi-card{padding:12px}.kpi-card strong{font-size:1.5rem}.chart-wrap{height:240px}.analytics-head h2{font-size:1.25rem}.menu-tab{padding:8px 10px;font-size:.82rem}}
+
+@media print{.app-header,.left-sidebar,.left-sidebar-backdrop,.sync-status-strip,.analytics-actions,.spm-btn,.pagination-container{display:none!important}.analytics-shell{max-width:none;padding:0}.analytics-card,.kpi-card{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -566,6 +594,9 @@ body {
         <span>سحابة الكلمات</span>
       </span>
     </button>
+    <button type="button" class="sidebar-nav-item" data-view="dashboard" id="menu-dashboard"><span class="sidebar-nav-item-main"><span class="sidebar-nav-icon">▦</span><span>لوحة القيادة الإحصائية</span></span></button>
+    <button type="button" class="sidebar-nav-item" data-view="analysis" id="menu-analysis"><span class="sidebar-nav-item-main"><span class="sidebar-nav-icon">◈</span><span>التحليل الإعلامي</span></span></button>
+    <button type="button" class="sidebar-nav-item" data-view="reports" id="menu-reports"><span class="sidebar-nav-item-main"><span class="sidebar-nav-icon">▤</span><span>التقارير والتصدير</span></span></button>
   </nav>
 </aside>
 
@@ -1094,6 +1125,7 @@ function updateMenuButtons() {
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
   });
   el.sidebarWordcloudBtn?.classList.toggle('active', appState.activeView === 'wordcloud');
+  document.querySelectorAll('.sidebar-nav-item[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === appState.activeView));
 }
 
 function compareArticleIdsDesc(a, b) {
@@ -1338,91 +1370,59 @@ function displayArticles() {
   el.articlesContainer.appendChild(frag);
 }
 
+const POPULAR_MEDIA = [
+  {name:'هسبريس',domain:'hespress.com'},{name:'اليوم 24',domain:'alyaoum24.com'},{name:'العمق المغربي',domain:'al3omk.com'},
+  {name:'كود',domain:' goud.ma'.trim()},{name:'زنقة 20',domain:'zenata20.com'},{name:'فبراير',domain:'febrayer.com'},
+  {name:'مدار 21',domain:'madar21.com'},{name:'الأول',domain:'alawal.ma'},{name:'تيل كيل عربي',domain:'telquel.ma'},
+  {name:'الصحيفة',domain:'assahifa.com'},{name:'الأخبار',domain:'alakhbar.press.ma'},{name:'الصباح',domain:'assabah.ma'},
+  {name:'المساء',domain:'almasaepress.ma'},{name:'الأحداث المغربية',domain:'ahdath.info'},{name:'العلم',domain:'alalam.ma'},
+  {name:'الاتحاد الاشتراكي',domain:' ittihad.info'.trim()},{name:'رسالة الأمة',domain:'rissalatalomma.ma'},
+  {name:'بيان اليوم',domain:'bayanealyaoume.ma'},{name:'لوماتان',domain:'lematin.ma'},{name:'ليكونوميست',domain:'leconomiste.com'},
+  {name:'SNRT News',domain:'snrtnews.com'},{name:'Medi1TV',domain:'medi1tv.com'},{name:'2M',domain:'2m.ma'},
+  {name:'القناة الأولى',domain:'aloula.ma'},{name:'وكالة المغرب العربي للأنباء',domain:'mapnews.ma'}
+];
 function renderMediaDirectory() {
-  el.articlesContainer.classList.remove('wordcloud-mode', 'state-message-mode');
-  el.paginationContainer.style.display = 'none';
-  const all = mediaStatsCache || computeMediaStatistics(datasetCache.fusionnee || [], datasetCache.rejetes || []);
-  const q = (appState.mediaSearchQuery || '').trim().toLowerCase();
-  const list = q ? all.filter(m => m.name.toLowerCase().includes(q) || m.domain.toLowerCase().includes(q)) : all;
-  el.articlesContainer.innerHTML = `<div class="media-directory-wrapper">
-    <div class="media-directory-header">
-      <div class="media-directory-title-group">
-        <h2>دليل الميديا والمصادر (${list.length})</h2>
-        <p>إحصائيات مباشرة من الملفين</p>
-      </div>
-      <div class="media-search-box"><input type="search" id="media-search-inp" placeholder="ابحث باسم المصدر..." value="${esc(appState.mediaSearchQuery)}"></div>
-    </div>
-    <div class="media-grid">${list.map(m => {
-      const logo = m.logo || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(m.domain)}&sz=128`;
-      return `<div class="media-card" data-domain="${esc(m.domain)}" data-name="${esc(m.name)}">
-        <div class="media-card-top">
-          <div class="media-logo-box"><img src="${esc(logo)}" class="media-logo-img" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="media-logo-fallback" style="display:none;">${esc(m.name.charAt(0).toUpperCase())}</div></div>
-          <div class="media-name">${esc(m.name)}</div>
-          <div class="media-domain">${esc(m.domain)}</div>
-        </div>
-        <div class="media-stats-grid">
-          <div><span class="media-stat-value">${m.fusionneeCount}</span><span class="media-stat-label">أهم الأخبار</span></div>
-          <div><span class="media-stat-value">${m.rejetesCount}</span><span class="media-stat-label">الصحافة الوطنية</span></div>
-          <div><span class="media-stat-value">${m.totalCount}</span><span class="media-stat-label">المجموع</span></div>
-        </div>
-        <button type="button" class="media-card-action">تصفح (${m.totalCount})</button>
-      </div>`;
-    }).join('')}</div></div>`;
-  const searchInp = document.getElementById('media-search-inp');
-  searchInp?.addEventListener('input', debounce(function() { appState.mediaSearchQuery = this.value; renderMediaDirectory(); }, 180));
-  el.articlesContainer.querySelectorAll('.media-card').forEach(c => c.addEventListener('click', () => {
-    const domain = c.dataset.domain, name = c.dataset.name;
-    const merged = [...(datasetCache.fusionnee || []), ...(datasetCache.rejetes || [])].filter(r => doesArticleMatchMediaDomain(r, domain));
-    appState.activeView = 'articles';
-    appState.selectedMediaDomain = domain;
-    appState.selectedMediaName = name;
-    appState.articles = processArticleData(merged, { isRejected: true });
-    el.sidebarMediaBtn?.classList.remove('active');
-    filterArticlesInternal(1);
-  }));
+  el.articlesContainer.classList.remove('wordcloud-mode','state-message-mode');
+  el.paginationContainer.style.display='none';
+  const actual=mediaStatsCache || computeMediaStatistics(datasetCache.fusionnee||[],datasetCache.rejetes||[]);
+  const byDomain=new Map(actual.map(m=>[normalizeDomain(m.domain),m]));
+  const combined=[...POPULAR_MEDIA.map(p=>byDomain.get(p.domain)||{...p,name:p.name,logo:'',fusionneeCount:0,rejetesCount:0,totalCount:0,domain:p.domain,listed:true}),...actual.filter(m=>!POPULAR_MEDIA.some(p=>p.domain===normalizeDomain(m.domain)))];
+  const q=(appState.mediaSearchQuery||'').trim().toLowerCase();
+  const list=q?combined.filter(m=>m.name.toLowerCase().includes(q)||m.domain.toLowerCase().includes(q)):combined;
+  const active=list.filter(m=>m.totalCount>0), zero=list.filter(m=>m.totalCount===0);
+  const card=m=>{const logo=m.logo||`https://www.google.com/s2/favicons?domain=${encodeURIComponent(m.domain)}&sz=128`;return `<div class="media-card" data-domain="${esc(m.domain)}" data-name="${esc(m.name)}"><div class="media-logo-box"><img src="${esc(logo)}" class="media-logo-img" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="media-logo-fallback" style="display:none">${esc(m.name.slice(0,1))}</div></div><div class="media-name">${esc(m.name)}</div><div class="media-domain">${esc(m.domain)}</div><div class="media-stats-grid"><div><span class="media-stat-value">${m.fusionneeCount}</span><span class="media-stat-label">القطاع</span></div><div><span class="media-stat-value">${m.rejetesCount}</span><span class="media-stat-label">الوطنية</span></div><div><span class="media-stat-value">${m.totalCount}</span><span class="media-stat-label">المجموع</span></div></div><button type="button" class="media-card-action">${m.totalCount?'تصفح المقالات':'لا توجد بيانات حالياً'}</button></div>`};
+  el.articlesContainer.innerHTML=`<div class="media-directory-wrapper"><div class="media-directory-header"><div class="media-directory-title-group"><h2>دليل وسائل الإعلام المغربية</h2><p>ترتيب حسب عدد المقالات المسجلة في قاعدة البيانات • ${actual.length} مصدراً مرصوداً</p></div><div class="media-search-box"><input type="search" id="media-search-inp" placeholder="ابحث عن وسيلة إعلام..." value="${esc(appState.mediaSearchQuery)}"></div></div><h3 class="media-section-title">الأكثر حضوراً في قاعدة البيانات (${active.length})</h3><div class="media-grid">${active.sort((a,b)=>b.totalCount-a.totalCount).map(card).join('')||'<div class="analytics-empty">لا توجد مقالات مطابقة.</div>'}</div><h3 class="media-section-title">وسائل إعلام مغربية أخرى (${zero.length})</h3><div class="media-grid">${zero.map(card).join('')}</div><p class="analytics-note">تُعرض وسائل الإعلام الإضافية كدليل قابل للبحث؛ لا يعني ظهورها توفر مقالات عنها. الشعارات تُحمّل من نطاق الموقع عبر خدمة الأيقونات.</p></div>`;
+  document.getElementById('media-search-inp')?.addEventListener('input',debounce(function(){appState.mediaSearchQuery=this.value;renderMediaDirectory()},180));
+  el.articlesContainer.querySelectorAll('.media-card').forEach(c=>c.addEventListener('click',()=>{const domain=c.dataset.domain,name=c.dataset.name;const merged=[...(datasetCache.fusionnee||[]),...(datasetCache.rejetes||[])].filter(r=>doesArticleMatchMediaDomain(r,domain));if(!merged.length)return;appState.activeView='articles';appState.selectedMediaDomain=domain;appState.selectedMediaName=name;appState.articles=processArticleData(merged,{isRejected:true});updateMenuButtons();filterArticlesInternal(1)}));
 }
 
 let ignoredWords = (() => {
   try { const p = JSON.parse(localStorage.getItem('spm_wordcloud_ignored_words') || '[]'); return Array.isArray(p) && p.length ? p : ['Général']; }
   catch (_) { return ['Général']; }
 })();
-function renderWordCloudView() {
-  el.articlesContainer.classList.add('wordcloud-mode');
-  el.paginationContainer.style.display = 'none';
-  const rows = [...(datasetCache.fusionnee || []), ...(datasetCache.rejetes || [])];
-  const ign = new Set(ignoredWords.map(w => w.toLowerCase().trim()));
-  const counts = new Map();
-  rows.forEach(r => {
-    (`${r.titre || ''} ${r.theme || ''} ${r['mots-clés'] || ''}`.match(/[\u0600-\u06FF]{3,}|[a-zA-ZÀ-ÖØ-öø-ÿ]{4,}/g) || []).forEach(w => {
-      const k = w.toLowerCase();
-      if (!ign.has(k)) counts.set(k, (counts.get(k) || 0) + 1);
-    });
-  });
-  const words = [...counts.entries()].map(([word, count]) => ({ word, count })).sort((a, b) => b.count - a.count).slice(0, 60);
-  const max = words[0]?.count || 1;
-  el.articlesContainer.innerHTML = `<section class="wordcloud-panel" dir="ltr">
-    <div class="wordcloud-heading"><h2>☁ Nuage des mots</h2><div><strong>${rows.length}</strong> articles</div></div>
-    <div class="wordcloud-ignore-section">
-      <div class="wordcloud-ignore-form">
-        <input id="wc-inp" class="wordcloud-ignore-input" placeholder="Ajouter un mot à ignorer...">
-        <button id="wc-add" class="wordcloud-ignore-add-btn" type="button">Ajouter</button>
-      </div>
-      <div class="wordcloud-ignore-list">${ignoredWords.map((w, i) => `<span class="ignore-word-chip">${esc(w)} <button type="button" data-del="${i}">×</button></span>`).join('')}</div>
-    </div>
-    <div class="wordcloud-cloud">${words.map(x => `<button type="button" class="wordcloud-word" data-word="${esc(x.word)}" style="font-size:${13 + Math.round(18 * Math.sqrt(x.count / max))}px">${esc(x.word)} <small>${x.count}</small></button>`).join('')}</div>
-  </section>`;
-  document.getElementById('wc-add')?.addEventListener('click', () => {
-    const v = document.getElementById('wc-inp')?.value.trim();
-    if (v && !ignoredWords.includes(v)) { ignoredWords.push(v); localStorage.setItem('spm_wordcloud_ignored_words', JSON.stringify(ignoredWords)); renderWordCloudView(); }
-  });
-  el.articlesContainer.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
-    ignoredWords.splice(+b.dataset.del, 1); localStorage.setItem('spm_wordcloud_ignored_words', JSON.stringify(ignoredWords)); renderWordCloudView();
-  }));
-  el.articlesContainer.querySelectorAll('.wordcloud-word').forEach(b => b.addEventListener('click', () => {
-    appState.activeView = 'articles'; appState.searchQuery = b.dataset.word || ''; el.searchInput.value = appState.searchQuery;
-    updateMenuButtons(); filterArticlesInternal(1);
-  }));
+const STOP_WORDS=new Set(('من في على عن إلى مع هذا هذه ذلك التي الذي كما حيث وقد كان تكون يتم بين بعد قبل لدى ضمن عبر كل بعض أكثر أقل حول أمام خلال ضد أو أم إن أن لا ما هو هي هم نحن لها له بها فيه منها عليها وذلك هناك هنا جدا أيضا فقط مثل حتى اذا إذا كما حيث غير دون لدى منذ لأن لان لكن ولكن إنه أنها والتي والذين جميع عدد اليوم أمس العام عاما سنة سنوات أخبار خبر المغربية المغربي المغرب المملكة وزارة مجلس جهة مدينة مدن').toLowerCase().split(/\s+/));
+function getAllRows(){return [...(datasetCache.fusionnee||[]),...(datasetCache.rejetes||[])];}
+function getWordCounts(rows){const counts=new Map();rows.forEach(r=>{const text=[r.titre,r.Titre,r.theme,r['thème'],r['ملاحظات'],r['mots-clés'],r.mots_cles].filter(Boolean).join(' ');const tokens=text.match(/[\u0600-\u06FF]{3,}|[a-zA-ZÀ-ÖØ-öø-ÿ]{4,}/g)||[];const unique=new Set(tokens.map(x=>x.toLowerCase()));unique.forEach(w=>{if(!STOP_WORDS.has(w)&&!ignoredWords.some(i=>i.toLowerCase()===w))counts.set(w,(counts.get(w)||0)+1)});});return [...counts].map(([word,count])=>({word,count})).sort((a,b)=>b.count-a.count);}
+function renderWordCloudView(){
+  el.articlesContainer.classList.add('wordcloud-mode');el.paginationContainer.style.display='none';const rows=getAllRows();const words=getWordCounts(rows).slice(0,100);const max=words[0]?.count||1;
+  el.articlesContainer.innerHTML=`<section class="wordcloud-panel"><div class="wordcloud-heading"><div><h2>سحابة الكلمات والإحصائيات</h2><p class="analytics-note">تحليل تكرار الكلمات في العناوين والمواضيع والكلمات المفتاحية.</p></div><strong>${rows.length.toLocaleString('ar')} مقالاً</strong></div><div class="wordcloud-tools"><label>عدد الكلمات <select id="wc-limit"><option>20</option><option selected>50</option><option>100</option></select></label><label>بحث عن كلمة <input id="wc-search" placeholder="اكتب كلمة..."></label></div><div class="wordcloud-cloud">${words.slice(0,50).map(x=>`<button class="wordcloud-word" data-word="${esc(x.word)}" style="font-size:${13+Math.round(22*Math.sqrt(x.count/max))}px">${esc(x.word)} <small>${x.count}</small></button>`).join('')||'<div class="analytics-empty">لا توجد كلمات كافية للتحليل.</div>'}</div><div class="analytics-grid"><div class="analytics-card"><h3>أكثر 20 كلمة تكراراً</h3><div class="chart-wrap"><canvas id="wc-chart"></canvas></div></div><div class="analytics-card"><h3>ترتيب الكلمات بالتفصيل</h3><div style="overflow:auto;max-height:320px"><table class="rank-table"><thead><tr><th>#</th><th>الكلمة</th><th>التكرار</th><th>النسبة</th></tr></thead><tbody id="wc-table"></tbody></table></div></div></div><div class="wordcloud-ignore-section"><h3>قائمة الكلمات المستثناة</h3><div class="wordcloud-tools"><input id="wc-inp" placeholder="أضف كلمة لاستثنائها"><button class="spm-btn" id="wc-add">إضافة</button></div><div class="wordcloud-ignore-list">${ignoredWords.map((w,i)=>`<span class="ignore-word-chip">${esc(w)} <button data-del="${i}">×</button></span>`).join('')}</div></div></section>`;
+  const draw=()=>{const limit=Number(document.getElementById('wc-limit')?.value||50),q=(document.getElementById('wc-search')?.value||'').toLowerCase();const filtered=words.filter(x=>x.word.includes(q)).slice(0,limit);const total=words.reduce((n,x)=>n+x.count,0)||1;const tbody=document.getElementById('wc-table');if(tbody)tbody.innerHTML=filtered.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.word)}</td><td>${x.count}</td><td>${(100*x.count/total).toFixed(1)}%</td></tr>`).join('');const canvas=document.getElementById('wc-chart');if(canvas&&window.Chart){if(window._spmWordChart)window._spmWordChart.destroy();window._spmWordChart=new Chart(canvas,{type:'bar',data:{labels:filtered.slice(0,20).map(x=>x.word),datasets:[{label:'التكرار',data:filtered.slice(0,20).map(x=>x.count),backgroundColor:'#277eae',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}})}};
+  draw();document.getElementById('wc-limit')?.addEventListener('change',draw);document.getElementById('wc-search')?.addEventListener('input',draw);
+  document.getElementById('wc-add')?.addEventListener('click',()=>{const v=document.getElementById('wc-inp').value.trim();if(v&&!ignoredWords.includes(v)){ignoredWords.push(v);localStorage.setItem('spm_wordcloud_ignored_words',JSON.stringify(ignoredWords));renderWordCloudView()}});
+  el.articlesContainer.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{ignoredWords.splice(+b.dataset.del,1);localStorage.setItem('spm_wordcloud_ignored_words',JSON.stringify(ignoredWords));renderWordCloudView()}));
+  el.articlesContainer.querySelectorAll('.wordcloud-word').forEach(b=>b.addEventListener('click',()=>{appState.activeView='articles';appState.searchQuery=b.dataset.word;el.searchInput.value=appState.searchQuery;updateMenuButtons();filterArticlesInternal(1)}));
 }
+function renderDashboardView(){const rows=getAllRows(),themes=countBy(rows,r=>r['thème']||r.theme||'غير مصنف'),media=mediaStatsCache||computeMediaStatistics(datasetCache.fusionnee||[],datasetCache.rejetes||[]),langs=countBy(rows,r=>r.langue||r.language||'غير محدد'),dates=countBy(rows,r=>{const d=parseArticleDate(r['date/heure']||r['Date/Heure']||r.date_heure);return d&&!isNaN(d)?d.toISOString().slice(0,10):'غير محدد'});const recent=rows.filter(r=>{const d=parseArticleDate(r['date/heure']||r['Date/Heure']||r.date_heure);return d&&!isNaN(d)&&Date.now()-d.getTime()>=0&&Date.now()-d.getTime()<7*864e5}).length;
+  el.paginationContainer.style.display='none';el.articlesContainer.classList.remove('wordcloud-mode');el.articlesContainer.innerHTML=`<div class="analytics-shell"><div class="analytics-head"><div><h2>لوحة القيادة الإحصائية</h2><p>مؤشرات محسوبة مباشرة من ملفات البيانات المحمّلة.</p></div><button class="spm-btn secondary" id="dash-refresh">↻ تحديث المؤشرات</button></div><div class="kpi-grid"><div class="kpi-card"><span class="kpi-label">إجمالي المقالات</span><strong>${rows.length.toLocaleString('ar')}</strong><small>الملفان معاً</small></div><div class="kpi-card"><span class="kpi-label">وسائل الإعلام المرصودة</span><strong>${media.filter(m=>m.totalCount>0).length.toLocaleString('ar')}</strong><small>مصادر لها مقالات</small></div><div class="kpi-card"><span class="kpi-label">مقالات آخر 7 أيام</span><strong>${recent.toLocaleString('ar')}</strong><small>حسب التاريخ المتوفر</small></div><div class="kpi-card"><span class="kpi-label">عدد المواضيع</span><strong>${themes.length.toLocaleString('ar')}</strong><small>قيم مميزة في حقل الموضوع</small></div></div><div class="analytics-grid"><div class="analytics-card"><h3>توزيع المقالات حسب وسائل الإعلام</h3><div class="chart-wrap"><canvas id="dash-media"></canvas></div></div><div class="analytics-card"><h3>المواضيع الأكثر تداولاً</h3><div class="chart-wrap"><canvas id="dash-themes"></canvas></div></div><div class="analytics-card"><h3>توزيع اللغات</h3><div class="chart-wrap"><canvas id="dash-langs"></canvas></div></div><div class="analytics-card"><h3>النشر اليومي</h3><div class="chart-wrap"><canvas id="dash-dates"></canvas></div></div></div><p class="analytics-note">ملاحظة: لا يتم استنتاج المشاعر أو تصنيفها ما لم تتوفر قيمة فعلية في البيانات المصدرية.</p></div>`;
+  document.getElementById('dash-refresh')?.addEventListener('click',renderDashboardView);if(window.Chart){drawChart('dash-media','bar',media.filter(m=>m.totalCount).slice(0,12).map(m=>m.name),media.filter(m=>m.totalCount).slice(0,12).map(m=>m.totalCount),'عدد المقالات',true);drawChart('dash-themes','bar',themes.slice(0,12).map(x=>x.name),themes.slice(0,12).map(x=>x.count),'عدد المقالات',true);drawChart('dash-langs','doughnut',langs.map(x=>x.name),langs.map(x=>x.count),'اللغات');drawChart('dash-dates','line',dates.slice(-20).map(x=>x.name),dates.slice(-20).map(x=>x.count),'المقالات');}}
+function countBy(rows,fn){const m=new Map();rows.forEach(r=>{const k=String(fn(r)||'غير محدد').trim()||'غير محدد';m.set(k,(m.get(k)||0)+1)});return [...m].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count)}
+function drawChart(id,type,labels,data,label,horizontal=false){const c=document.getElementById(id);if(!c)return;if(window._spmCharts?.[id])window._spmCharts[id].destroy();window._spmCharts=window._spmCharts||{};window._spmCharts[id]=new Chart(c,{type,data:{labels,datasets:[{label,data,backgroundColor:type==='line'?'rgba(23,105,170,.16)':'#277eae',borderColor:'#1769aa',borderWidth:2,fill:type==='line',tension:.3,borderRadius:type==='bar'?5:0}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?'y':'x',plugins:{legend:{display:type!=='bar'}},scales:type==='doughnut'?{}:{y:{beginAtZero:true}}}})}
+function renderAnalysisView(){const rows=getAllRows(),themes=countBy(rows,r=>r['thème']||r.theme||'غير مصنف'),media=(mediaStatsCache||[]).filter(m=>m.totalCount>0).slice(0,15),words=getWordCounts(rows).slice(0,15);el.paginationContainer.style.display='none';el.articlesContainer.innerHTML=`<div class="analytics-shell"><div class="analytics-head"><div><h2>التحليل الإعلامي</h2><p>قراءة وصفية للمواضيع والمصادر والكلمات المتكررة دون استنتاجات غير مدعومة.</p></div></div><div class="analytics-grid"><div class="analytics-card"><h3>ترتيب المواضيع</h3><div style="overflow:auto"><table class="rank-table"><thead><tr><th>الموضوع</th><th>عدد المقالات</th><th>الحصة النسبية</th></tr></thead><tbody>${themes.slice(0,20).map(t=>`<tr><td>${esc(t.name)}</td><td>${t.count}</td><td><div class="rank-bar"><span style="width:${Math.min(100,100*t.count/(themes[0]?.count||1))}%"></span></div></td></tr>`).join('')}</tbody></table></div></div><div class="analytics-card"><h3>أكثر الكلمات تكراراً</h3><div style="overflow:auto"><table class="rank-table"><thead><tr><th>الكلمة</th><th>التكرار</th></tr></thead><tbody>${words.map(w=>`<tr><td>${esc(w.word)}</td><td>${w.count}</td></tr>`).join('')}</tbody></table></div></div><div class="analytics-card"><h3>المصادر الأكثر نشاطاً</h3><div style="overflow:auto"><table class="rank-table"><thead><tr><th>المصدر</th><th>عدد المقالات</th></tr></thead><tbody>${media.map(m=>`<tr><td>${esc(m.name)}</td><td>${m.totalCount}</td></tr>`).join('')}</tbody></table></div></div><div class="analytics-card"><h3>تنبيهات منهجية</h3><p>تُحسب التكرارات اعتماداً على العناوين والمواضيع والكلمات المفتاحية المتاحة. لا يتم وصف موضوع بأنه ناشئ أو سلبي أو إيجابي دون تحليل زمني أو بيانات مشاعر موثوقة.</p><p class="analytics-note">عدد السجلات التي جرى تحليلها: ${rows.length}</p></div></div></div>`}
+function renderReportsView(){const rows=getAllRows();el.paginationContainer.style.display='none';el.articlesContainer.innerHTML=`<div class="analytics-shell"><div class="analytics-head"><div><h2>التقارير والتصدير</h2><p>إنشاء ملفات انطلاقاً من السجلات المحمّلة حالياً.</p></div></div><div class="report-list"><div class="report-option"><h3>تصدير البيانات CSV</h3><p>تصدير جميع المقالات المتاحة في الملفين.</p><button class="spm-btn" id="export-csv">تنزيل CSV</button></div><div class="report-option"><h3>تقرير إحصائي PDF</h3><p>طباعة لوحة مختصرة بالمؤشرات والمواضيع والمصادر.</p><button class="spm-btn" id="export-print">فتح نسخة الطباعة</button></div><div class="report-option"><h3>تصدير JSON</h3><p>تنزيل نسخة من السجلات المحمّلة كما هي.</p><button class="spm-btn" id="export-json">تنزيل JSON</button></div></div><p class="analytics-note">عدد السجلات الجاهزة للتصدير: ${rows.length}. تصدير Excel المباشر يحتاج مكتبة XLSX إضافية؛ يمكن فتح CSV بواسطة Excel.</p></div>`;
+ document.getElementById('export-json')?.addEventListener('click',()=>downloadBlob(JSON.stringify(rows,null,2),'smart-press-media.json','application/json;charset=utf-8'));document.getElementById('export-csv')?.addEventListener('click',()=>{const keys=[...new Set(rows.flatMap(r=>Object.keys(r||{})))];const csv='\ufeff'+[keys.map(csvCell).join(';'),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(';'))].join('\r\n');downloadBlob(csv,'smart-press-media.csv','text/csv;charset=utf-8')});document.getElementById('export-print')?.addEventListener('click',()=>window.print());}
+function csvCell(v){if(v&&typeof v==='object')v=JSON.stringify(v);return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function downloadBlob(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function showView(view){appState.activeView=view;setSidebarOpen(false);updateMenuButtons();el.activeFilterBanner.style.display='none';if(view==='media')renderMediaDirectory();else if(view==='wordcloud')renderWordCloudView();else if(view==='dashboard')renderDashboardView();else if(view==='analysis')renderAnalysisView();else if(view==='reports')renderReportsView();else filterArticlesInternal(1)}
 
 function openArticleOverlay(a) {
   if (!a?.url || a.url === '#') return;
@@ -1511,8 +1511,9 @@ function setupEvents() {
   el.menuToggle?.addEventListener('click', () => setSidebarOpen(!el.leftSidebar?.classList.contains('open')));
   el.closeLeftSidebar?.addEventListener('click', () => setSidebarOpen(false));
   el.leftSidebarBackdrop?.addEventListener('click', () => setSidebarOpen(false));
-  el.sidebarMediaBtn?.addEventListener('click', () => { setSidebarOpen(false); appState.activeView = 'media'; updateMenuButtons(); updateActiveFilterBanner(); renderMediaDirectory(); });
-  el.sidebarWordcloudBtn?.addEventListener('click', () => { setSidebarOpen(false); appState.activeView = 'wordcloud'; updateActiveFilterBanner(); updateMenuButtons(); renderWordCloudView(); });
+  el.sidebarMediaBtn?.addEventListener('click', () => showView('media'));
+  el.sidebarWordcloudBtn?.addEventListener('click', () => showView('wordcloud'));
+  document.querySelectorAll('.sidebar-nav-item[data-view]').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
   el.discreteToastClose?.addEventListener('click', () => el.discreteToast.classList.remove('visible'));
   el.activeFilterClear?.addEventListener('click', () => { appState.activeView = 'articles'; appState.selectedMediaDomain = null; appState.selectedMediaName = null; updateMenuButtons(); filterArticlesInternal(1); });
   el.headerSearchToggle?.addEventListener('click', e => { e.stopPropagation(); el.filtersContainer.classList.toggle('open'); });
@@ -1536,7 +1537,7 @@ function setupEvents() {
     const src = btn.dataset.source;
     if (!src) return;
     watchState.hasUnseenNew[src] = false; updateSourceDots();
-    appState.activeSource = src; appState.activeView = 'articles'; appState.selectedMediaDomain = null;
+    appState.activeSource = src; appState.activeView = 'articles'; appState.selectedMediaDomain = null; appState.selectedMediaName = null;
     updateMenuButtons();
     appState.articles = processArticleData(datasetCache[src] || [], getActiveSource());
     if (getActiveSource().isRejected) { appState.startDate = ''; appState.endDate = ''; el.startDate.value = ''; el.endDate.value = ''; }
