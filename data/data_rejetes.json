@@ -12975,7 +12975,9 @@
         "URL": "http://email.mg.gmsveille.com/c/eJxUzrtqwzAUANCvkcage_WyBg0loCZ0KIFS2lGPK1tBblzbpL9fyJb5LKd4qVzk5MG6wYIRg-KTt6KUkmXS1g0CJCrI1uhESTqyqAVvXklCrDmDJaexxphJGTBQTdIABEyJcd7u1HqnQ77NvPtp35eNyReGgWF4UoZh229rHIlhqK3TxjCgQMMwADIMn-_H158mv8wpncT1o1q4pMv57bv-tryMZ1rwD6brsRyWUvnqY2l9XmOi3T4isfVH4u7xPwAA___4rElO",
         "Actif": true,
         "id": "20261231112124000",
-        "traite": "non"
+        "traite": "oui",
+        "url_final": "https://gmsveille.com/storage/files/2026/12/VOCGni3X6HbH0jTf71QbQIKYfqicpgIep2w1hjCd.pdf",
+        "img_url": "data/images_pdf/ec7d929b7a32ec6cea11.jpg"
     },
     {
         "ID": "20261231112124002",
