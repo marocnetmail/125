@@ -1,9 +1,21 @@
 [
   {
+    "id": "20261231084242000",
+    "titre": "SRM Casa-Settat: 9 guichets pour les projets immobiliers",
+    "date_sort": 1798706520.0,
+    "img_url": ""
+  },
+  {
+    "id": "20261231084242001",
+    "titre": "Industrie de défense: Deux projets de loi adoptés",
+    "date_sort": 1798706520.0,
+    "img_url": ""
+  },
+  {
     "id": "2,02612E+16",
     "titre": "Fait inédit : Mansouri suspend les réunions du Conseil de gouvernement pour la deuxième semaine consécutive en cette fin d’année",
     "date_sort": 1798647360.0,
-    "img_url": ""
+    "img_url": "https://www.mamlakapress.com/wp-content/uploads/2026/12/pexels-msaidi-38786756-1024x683-1.jpg"
   },
   {
     "id": "20261230161623000",
@@ -75,19 +87,19 @@
     "id": "20261230080659008",
     "titre": "Santé: Les chantiers de Bjijou",
     "date_sort": 1798617960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/d656b12829f44afe2023.jpg"
   },
   {
     "id": "20261230080659009",
     "titre": "Oriental: 3 milliards de DH pour accélérer le développement territorial",
     "date_sort": 1798617960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/cf14ac9abfa85509e218.jpg"
   },
   {
     "id": "20261230080659010",
     "titre": "Réforme électorale – Après les bras de fer, enfin le bout du tunnel",
     "date_sort": 1798617960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/3605bbf91e4cd5d20139.jpg"
   },
   {
     "id": "20261229202949000",
@@ -117,25 +129,25 @@
     "id": "20261229202949011",
     "titre": "Des mesures pour mettre fin à l’anarchie du marché locatif.",
     "date_sort": 1798576140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/83f7f29498092e5db5e9.jpg"
   },
   {
     "id": "20261229202949012",
     "titre": "Ventes de ciment",
     "date_sort": 1798576140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/ca55ac45385cabb70280.jpg"
   },
   {
     "id": "20261229202949013",
     "titre": "Tensions à El Mkanssa après des notifications de démolition de dizaines de bâtiments.",
     "date_sort": 1798576140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6d4a06495b23eeb237da.jpg"
   },
   {
     "id": "20261229202949014",
     "titre": "Tanger Med : les habitants des villages voisins du port souffrent de marginalisation",
     "date_sort": 1798576140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/78ee5ee264b37b254783.jpg"
   },
   {
     "id": "20261229164906000",
@@ -201,19 +213,19 @@
     "id": "20261229164906015",
     "titre": "الحكومة تشدد الخناق على مقاولات البناء والأشغال العمومية.. شروط صارمة لولوج الصفقات",
     "date_sort": 1798562940.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2024/02/65d4a6fbdf5eb.webp"
   },
   {
     "id": "20261229164906016",
     "titre": "Et la majorité, où est-elle ? Va-t-elle se réunir pour examiner le cas du parti de Benabdallah, membre de la majorité gouvernementale, qui a exprimé sa solidarité avec Cuba, qui reconnaît le Polisario, contre les États-Unis, alliés du Maroc ? (Vidéo)",
     "date_sort": 1798562940.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2026/11/2a6cef18-4975-458e-b497-0f792f541d5d.jpeg"
   },
   {
     "id": "20261229164906017",
     "titre": "La hausse annoncée des prix du ciment place Mezzour face à une interpellation parlementaire",
     "date_sort": 1798562940.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/ارتفاع-أسعار-الإسمنت1.jpg"
   },
   {
     "id": "20261229164906018",
@@ -225,19 +237,19 @@
     "id": "20261229164906019",
     "titre": "BTP: les ventes de ciment et le crédit immobilier progressent de 1,8%",
     "date_sort": 1798562940.0,
-    "img_url": ""
+    "img_url": "https://h24info.ma/wp-content/uploads/2022/12/BTP-baisse-des-ventes-du-ciment-de-pres-de-10-pour-cent-a-fin-novembre.jpg"
   },
   {
     "id": "20261229164906020",
     "titre": "Le financement immobilier accélère tandis que le BTP poursuit sa reprise - InfoMaroc",
     "date_sort": 1798562940.0,
-    "img_url": ""
+    "img_url": "https://www.infomaroc.net/wp-content/uploads/2022/05/Le-BTP-marocain..-29.000-emplois-créés-au-T1-2022-HCP.jpg"
   },
   {
     "id": "20261229164906021",
     "titre": "الدار البيضاء تعبئ 20 ألف شقة لمحاربة السكن غير اللائق في 36 شهرا",
     "date_sort": 1798562940.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2025/10/immobilier-1-copie.jpg"
   },
   {
     "id": "20261229164906022",
@@ -255,7 +267,7 @@
     "id": "20261229164906024",
     "titre": "السيارات تستحوذ على 35% من صادرات المغرب وتدر أكثر من 150 مليار درهم في عشرة أشهر - الأول",
     "date_sort": 1798562940.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/Auto.png.webp"
   },
   {
     "id": "20261229080838000",
@@ -273,13 +285,13 @@
     "id": "20261229080838025",
     "titre": "Habitat insalubre: Casablanca à la recherche de 20.000 appartements",
     "date_sort": 1798531680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/fc2c04d0c0a47cd39249.jpg"
   },
   {
     "id": "20261229080838026",
     "titre": "Rehamna… l’ultime épreuve",
     "date_sort": 1798531680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/dc387493e589874cb4f3.jpg"
   },
   {
     "id": "20261228222220000",
@@ -303,19 +315,19 @@
     "id": "20261228222220027",
     "titre": "Edito. Le plafonnement du prix de la sardine met le gouvernement face à ses contradictions",
     "date_sort": 1798496520.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/bafd1c8cd7d42ec5771f.jpg"
   },
   {
     "id": "20261228222220028",
     "titre": "Béni Mellal : difficultés urbaines et projets reportés",
     "date_sort": 1798496520.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a9c2640e94125bdbee7c.jpg"
   },
   {
     "id": "20261228222220029",
     "titre": "Tanger : un délai avant la décision sur l’expulsion de 60 familles d’un bien immobilier",
     "date_sort": 1798496520.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6387ed71f7d59988ac11.jpg"
   },
   {
     "id": "20261228164754000",
@@ -357,13 +369,13 @@
     "id": "20261228164754031",
     "titre": "مكافحة المضاربة والاحتكار.. الحكومة تخصص ميزانية إضافية لمراقبي الأسواق",
     "date_sort": 1798476420.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2023/04/6430399cd6569.webp"
   },
   {
     "id": "20261228164754032",
     "titre": "Casablanca: ces espaces verts qui offrent une bouffée d’oxygène au cœur de l’agitation urbaine",
     "date_sort": 1798476420.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/U4B6TDG7BJHPDJ7VHWSCZRV3LQ.jpeg?auth=121b24df5a1aa24c15d49210748b2c8bed3eaa639f488e2a9cd70dbd398847d8&smart=true&width=1200&height=630"
   },
   {
     "id": "20261228164754033",
@@ -375,7 +387,7 @@
     "id": "20261228164754034",
     "titre": "À l’approche du Ramadan, la viande rouge reste chère au Maroc",
     "date_sort": 1798476420.0,
-    "img_url": ""
+    "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/12/viandes.jpg"
   },
   {
     "id": "20261228083445000",
@@ -399,25 +411,25 @@
     "id": "20261228083445035",
     "titre": "Lekjaa dévoile les modalités de gestion du marché des changes et de protection du pouvoir d’achat",
     "date_sort": 1798446840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/7eeace19f84de78d4988.jpg"
   },
   {
     "id": "20261228083445036",
     "titre": "Casablanca / Sidi Moumen – 685 bénéficiaires des appartements de relogement de Cariane Rhamna",
     "date_sort": 1798446840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1ba23fbf987f892f1a99.jpg"
   },
   {
     "id": "20261228083445037",
     "titre": "Fitch Solutions – Construction : le Maroc s’impose parmi les marchés les plus dynamiques de la région MENA",
     "date_sort": 1798446840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5d2fc7b3f380663e58d7.jpg"
   },
   {
     "id": "20261228083445038",
     "titre": "Fiscalité locale: Le foncier dope les recettes",
     "date_sort": 1798446840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6e9dc75e4f27bcfe6de3.jpg"
   },
   {
     "id": "20261227183821000",
@@ -441,19 +453,19 @@
     "id": "20261227183821039",
     "titre": "UNE CARAVANE DE COMMUNICATION POUR LA PROMOTION DE L'URBANISME DE PROXIMITÉ",
     "date_sort": 1798396680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/51d25fb88710a869e7c3.jpg"
   },
   {
     "id": "20261227183821040",
     "titre": "Casablanca : de grands chantiers au cœur de débats houleux",
     "date_sort": 1798396680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/67b7ca46c7bf5801436e.jpg"
   },
   {
     "id": "20261227183821041",
     "titre": "Rmili : 20 % des rues de Casablanca nécessitent une réhabilitation",
     "date_sort": 1798396680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/fa72e9cc03c57f18b912.jpg"
   },
   {
     "id": "20261227165519003",
@@ -477,19 +489,19 @@
     "id": "20261227165519042",
     "titre": "هدم بناية المحكمة القديمة بالعرائش يثير مطالب بفتح تحقيق في ملابساته والكشف عن مصير مشروع المتحف الأركيولوجي",
     "date_sort": 1798390500.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/12/العرائش.jpg"
   },
   {
     "id": "20261227165519043",
     "titre": "Parc industriel de Laghdira : Casablanca-Settat exige 300 MDH du futur aménageur",
     "date_sort": 1798390500.0,
-    "img_url": ""
+    "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2026/12/Laghdira-Datadesk-V2-scaled.jpg"
   },
   {
     "id": "20261227165519044",
     "titre": "Aïd Al-Adha. «J’ai pensé aux petits éleveurs»: le peu convaincant rétropédalage d’Abdelilah Benkirane",
     "date_sort": 1798390500.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/T6TX3ZLBUFEMLMXIOU4GJVGZNI.jpg?auth=9b173dc6a6cd1ad670acffd92ff79c427d725866e2e370a0c1b6329beba892bb&smart=true&width=1200&height=630"
   },
   {
     "id": "20261225171139000",
@@ -543,25 +555,25 @@
     "id": "20261225171139045",
     "titre": "Sardine: le gouvernement annonce un prix plafonné à 5 DH au port et 7 DH au marché de gros",
     "date_sort": 1798218660.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/OKIOEBJGWNHRTBNTWBCRO2UL3I.jpg?auth=22a25d374634c1de20fa276068f3e18262255ae0fedba384ec3df8f09b5b5d95&smart=true&width=1200&height=630"
   },
   {
     "id": "20261225171139046",
     "titre": "فاس.. إحداث لجنة تقنية لتسريع معالجة الدور الآيلة للسقوط - فاس نيوز",
     "date_sort": 1798218660.0,
-    "img_url": ""
+    "img_url": "https://fesnews.net/wp-content/uploads/2026/01/half-time-3-1.jpg"
   },
   {
     "id": "20261225171139047",
     "titre": "Fès : Un programme d’aménagement urbain de 532,5 MDH",
     "date_sort": 1798218660.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/09/vue-aerienne-que-faire-fes-1000x600.webp"
   },
   {
     "id": "20261225171139048",
     "titre": "برنامج بقيمة 532 مليون درهم لتأهيل البنيات التحتية لِفاس قبل المونديال",
     "date_sort": 1798218660.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/fes.jpg"
   },
   {
     "id": "20261225171139049",
@@ -573,7 +585,7 @@
     "id": "20261225171139050",
     "titre": "������� ������ �������� �������� ������� ������.. ����� ������ �� ����� ��������",
     "date_sort": 1798218660.0,
-    "img_url": ""
+    "img_url": "https://kafapress.ma/photo/261225095638.jpg"
   },
   {
     "id": "20261225171139051",
@@ -603,13 +615,13 @@
     "id": "20261225114354053",
     "titre": "Immobilier La feuille de route des promoteurs suffira-t-elle à relancer le secteur ?",
     "date_sort": 1798198980.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/552642a3ad2021c78b2b.jpg"
   },
   {
     "id": "20261225114354054",
     "titre": "Séisme d’Al Haouz : les sinistrés s’interrogent sur le sort des promesses électorales",
     "date_sort": 1798198980.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/2b16a7fb64b78d22d92e.jpg"
   },
   {
     "id": "20261225080914000",
@@ -651,37 +663,37 @@
     "id": "20261225080914055",
     "titre": "Dialogue social sectoriel : El Mansouri prône la reddition des comptes et davantage de rigueur dans le suivi des engagements",
     "date_sort": 1798186140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/8dd003f548470cb7fe30.jpg"
   },
   {
     "id": "20261225080914056",
     "titre": "Belfkih presse l’élaboration d’un plan d’action pour traiter les bâtiments menaçant ruine à Fès et la création d’une commission technique pour accélérer les interventions",
     "date_sort": 1798186140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/aef1c69ada391b4135f7.jpg"
   },
   {
     "id": "20261225080914057",
     "titre": "Programme d’aide directe au logement : l’État injecte 11,3 milliards de dirhams au profit de 137 000 bénéficiaires",
     "date_sort": 1798186140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/24526ec47cffb0b26725.jpg"
   },
   {
     "id": "20261225080914058",
     "titre": "Premier round du dialogue social dans le secteur de l’aménagement du territoire national : consensus sur l’institutionnalisation du dialogue et la création de commissions mixtes",
     "date_sort": 1798186140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/223bcaa5e24e60fd9929.jpg"
   },
   {
     "id": "20261225080914059",
     "titre": "Aide directe au logement: Où en est-on?",
     "date_sort": 1798186140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/daaaedac0fcecc1192a4.jpg"
   },
   {
     "id": "20261225080914060",
     "titre": "Le gouvernement dévoile ses mesures anticipatives pour l’adaptation climatique du secteur du logement et la Cour des comptes appelle à accélérer le financement vert",
     "date_sort": 1798186140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/34052895ee0ba20d0a62.jpg"
   },
   {
     "id": "20261224212056006",
@@ -705,19 +717,19 @@
     "id": "20261224212056061",
     "titre": "Flash info",
     "date_sort": 1798147200.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/79d443dcf4ca520721b4.jpg"
   },
   {
     "id": "20261224212056062",
     "titre": "Samir Belfkih, ministre de l’Aménagement du territoire national, de l’Urbanisme et de la Politique de la ville",
     "date_sort": 1798147200.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/2aefb7f91059af1be5dc.jpg"
   },
   {
     "id": "20261224212056063",
     "titre": "Le Syndicat national de l’aménagement du territoire, de l’urbanisme et de l’habitat salue le dialogue social sectoriel",
     "date_sort": 1798147200.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/fb34223800d464fad917.jpg"
   },
   {
     "id": "20261224170820009",
@@ -831,19 +843,19 @@
     "id": "20261224170820064",
     "titre": "المنصوري توجه الوزراء إلى تفعيل الحوار الاجتماعي القطاعي مع توثيق مخرجاته.. وتُحدث آليات حكومية لتتبع تنفيذ الالتزامات",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/mansouri.jpg"
   },
   {
     "id": "20261224170820065",
     "titre": "رسالة  إلى رئيسة الحكومة ووزير الداخلية.. من يحاسب من يهدم المنازل ويحاصر المواطنين؟",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/themes/assahifa/assets/images/logo.png"
   },
   {
     "id": "20261224170820066",
     "titre": "Habitat menaçant ruine à Fès: Samir Belfkih se rend sur place pour accélérer l’élaboration d’un plan d’intervention",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/SIB25KNJ3NFHPOZGCLAXXLIPHI.jpeg?auth=1d69cce2cefc46bff6b4fb560d0c21065a33b9a84badb2965c460e7c82969845&smart=true&width=1200&height=630"
   },
   {
     "id": "20261224170820067",
@@ -855,85 +867,85 @@
     "id": "20261224170820068",
     "titre": "Fès : Une réunion d’urgence consacrée aux bâtiments menaçant ruine",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/batiments_menacant_ruine.jpg?v2"
   },
   {
     "id": "20261224170820069",
     "titre": "Fonctionnaires de l’Habitat : Le dialogue social s’ouvre sur les salaires et les conditions de travail",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/04/PHOTO_10122023_171017022282577513.jpg?v2"
   },
   {
     "id": "20261224170820070",
     "titre": "بلفقيه يترأس اجتماعا بفاس لتسريع معالجة ملف البنايات الآيلة للسقوط",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2c37b3546e6.webp"
   },
   {
     "id": "20261224170820071",
     "titre": "وزير الإسكان يستمع لمطالب نقابة القطاع.. النظام الأساسي والتعويضات على رأس الأولويات",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2bd23cd8a16.webp"
   },
   {
     "id": "20261224170820072",
     "titre": "Habitat : ouverture d’un dialogue social sectoriel",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://drh.ma/wp-content/uploads/2026/12/img_5332-1280x628-2.webp"
   },
   {
     "id": "20261224170820073",
     "titre": "الدور الآيلة للسقوط بفاس.. بلفقيه يتحرك ميدانيا ويستعجل بلورة خطة تدخل لإنهاء معاناة الساكنة – الرباط اليوم – سياسة",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://rabatoday.ma/wp-content/uploads/2026/12/5a5ff259-e855-4bb0-b324-920312e70df6.jpeg"
   },
   {
     "id": "20261224170820074",
     "titre": "بيع وشراء العقار.. مُستجدات قانونية تدخل حيز التنفيذ في 2027",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2021/09/615305f852c3c.webp"
   },
   {
     "id": "20261224170820075",
     "titre": "La ministre Saadi présente le bilan de la réhabilitation des médinas et de l’aide au logement et annonce l’étude d’une nouvelle formule d’accession à la propriété",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/Screenshot_20261223_094036_Google-750x430-1.jpg"
   },
   {
     "id": "20261224170820076",
     "titre": "Casablanca prévoit 500 millions de dirhams par an pour rénover ses routes",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2023/11/nabila_rmili.jpg?v2"
   },
   {
     "id": "20261224170820077",
     "titre": "السعدي تعلن إطلاق برنامج خاص بالبناء الذاتي بالعالم القروي سنة 2027",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://www.siyassi.com/storage/2026/12/images-2-4.jpg"
   },
   {
     "id": "20261224170820078",
     "titre": "دعم السكن بالمغرب.. 137 ألف مستفيد ومساهمة الدولة تتجاوز 11 مليار درهم",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://zoomnews.ma/wp-content/uploads/2026/12/سكن.png"
   },
   {
     "id": "20261224170820079",
     "titre": "Maroc : L’aide au logement bénéficie à plus de 137 700 personnes",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://api.lessentielinfo.com/media/uploads/da1daade-ca51-40ac-bcd6-6d5af27f12e2/415917d7-6f5c-4990-acb8-fde7cb2d5471.jpg"
   },
   {
     "id": "20261224170820080",
     "titre": "Oriental : 1,12 milliard de dirhams pour résorber le déficit en infrastructures",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/Conseil-region-de-loriental-scaled-scaled-1024x683-1-1000x600.jpg"
   },
   {
     "id": "20261224170820081",
     "titre": "Corniche, marina, parc naturel : le plan de Kénitra pour les berges du Sebou",
     "date_sort": 1798132080.0,
-    "img_url": ""
+    "img_url": "https://ledesk.ma/wp-content/uploads/2026/12/Sebou-Kenitra-infographie-VF.jpg"
   },
   {
     "id": "20261224115352000",
@@ -957,19 +969,19 @@
     "id": "20261224115352082",
     "titre": "Carburants, prix alimentaires, agriculture, emploi : Le point d’El Mansouri sur le pouvoir d’achat",
     "date_sort": 1798113180.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1dba4b60190626bf7125.jpg"
   },
   {
     "id": "20261224115352083",
     "titre": "Samir Belfkih : Un budget de 46,3 milliards de dirhams pour la santé, une première au Maroc",
     "date_sort": 1798113180.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a735daac7a80025316f3.jpg"
   },
   {
     "id": "20261224115352084",
     "titre": "YMAA 2026 : Le palmarès de la 3e édition dévoilé à Casablanca",
     "date_sort": 1798113180.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/2dc45ef7a4a9fdc7d01d.jpg"
   },
   {
     "id": "20261224084610003",
@@ -981,7 +993,7 @@
     "id": "20261224084610085",
     "titre": "Sous la loupe",
     "date_sort": 1798101960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/bc849715d49f4a433c78.jpg"
   },
   {
     "id": "20261223234140004",
@@ -999,13 +1011,13 @@
     "id": "20261223234140086",
     "titre": "El Mansouri lance les dialogues sectoriels",
     "date_sort": 1798069260.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a214061e7e7e60b7f926.jpg"
   },
   {
     "id": "20261223234140087",
     "titre": "Clôturée à Paris, la tournée « Al Omrane Expo Marocains du Monde 2026 » place l’aide au logement au cœur de ses priorités",
     "date_sort": 1798069260.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/f1bcf3618eb835cd3dea.jpg"
   },
   {
     "id": "20261223163506006",
@@ -1173,7 +1185,7 @@
     "id": "20261223163506088",
     "titre": "Le Conseil du gouvernement de cette semaine reporté",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/XC3AHHRO3ZHH3I2X3EU2HP5QXI.jpeg?auth=659de45999fa3daddd1c9a8370699c6ae2909ca76ea2eb881745e7e0ff16f6ba&smart=true&width=1200&height=630"
   },
   {
     "id": "20261223163506089",
@@ -1185,7 +1197,7 @@
     "id": "20261223163506090",
     "titre": "وزير الإسكان يستمع لمطالب نقابة القطاع.. النظام الأساسي والتعويضات على رأس الأولويات",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2bd23cd8a16.webp"
   },
   {
     "id": "20261223163506091",
@@ -1215,79 +1227,79 @@
     "id": "20261223163506095",
     "titre": "Aide directe au logement : plus de 137.700 bénéficiaires depuis le lancement du programme",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b2b979684aeb_logement.avif"
   },
   {
     "id": "20261223163506096",
     "titre": "Aide au logement au Maroc: les jeunes représentent 52% des bénéficiaires",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2023/10/Logement-Economique-1.jpg"
   },
   {
     "id": "20261223163506097",
     "titre": "دعم السكن يتجاوز 137 ألف مستفيد.. والحكومة تستعد لإطلاق برنامج جديد للبناء الذاتي بالعالم القروي سنة 2027 - الأول",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/images-2-4.jpg"
   },
   {
     "id": "20261223163506098",
     "titre": "السعدي.. ارتفاع عدد المستفيدين من الدعم المباشر للسكن إلى 137 ألفا و709 أشخاص – أحداث.أنفو",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://static.ahdath.info/wp-content/uploads/2026/12/images-9.jpeg"
   },
   {
     "id": "20261223163506099",
     "titre": "حصيلة الدعم المباشر للسكن.. أزيد من 137 ألف مستفيد وقيمة المنازل المقتناة تلامس 60 مليار درهم",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2b8e788591d.webp"
   },
   {
     "id": "20261223163506100",
     "titre": "الدعم المباشر للسكن بالمغرب.. عدد المستفيدين يتجاوز 137 ألفاً والحكومة تستعد لإطلاق برنامج خاص بالبناء الذاتي في العالم القروي - مملكة بريس اخبار المغرب",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://www.mamlakapress.com/wp-content/uploads/2026/12/pexels-msaidi-38786756-1024x683-1.jpg"
   },
   {
     "id": "20261223163506101",
     "titre": "Aide directe au logement : 137.709 bénéficiaires et 56,6 milliards de dirhams de biens acquis",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://cdn.snrtnews.com/sites/default/files/2022/03/24/immobilier-logement-economique-02453-1648120590.jpg"
   },
   {
     "id": "20261223163506102",
     "titre": "Aide au logement : plus de 137.700 bénéficiaires et 56 milliards de DH d’acquisitions au Maroc - Infomédiaire",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Aidesocial.jpeg"
   },
   {
     "id": "20261223163506103",
     "titre": "أزيد من 137 ألف مستفيد من الدعم المباشر للسكن - Rissala 24",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://rissala24.info/wp-content/uploads/2025/07/دعم-السكن-960x540-1.jpg"
   },
   {
     "id": "20261223163506104",
     "titre": "الوزيرة السعدي تكشف حصيلة برامج السكن الميسر وتعلن دراسة اعتماد صيغة الكراء المفضي إلى التملك",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://marrakech7.com/wp-content/uploads/2026/12/sedi.jpg"
   },
   {
     "id": "20261223163506105",
     "titre": "Aide au logement : 137.700 bénéficiaires dont 59% issus de la classe moyenne",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-20.41.00-1000x600.jpeg"
   },
   {
     "id": "20261223163506106",
     "titre": "Aide directe au logement : 137 709 bénéficiaires, dont à peine 10 000 dans les campagnes",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://ledesk.ma/wp-content/uploads/2026/12/DSC01297.JPG-22122026_234617979831638771-scaled.jpg"
   },
   {
     "id": "20261223163506107",
     "titre": "Saadi : plus de 137 000 bénéficiaires du programme d’aide directe au logement",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/الوزيرة-المنتدبة-لدى-وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-المكلفة-بالإسكان-وسياسة-المدينة،-فاطمة-السعدي1.jpg"
   },
   {
     "id": "20261223163506108",
@@ -1299,37 +1311,37 @@
     "id": "20261223163506109",
     "titre": "Saadi : les femmes représentent 48 % des bénéficiaires de l’aide au logement",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/Screenshot_20261222_213113_Chrome-800x391.jpg"
   },
   {
     "id": "20261223163506110",
     "titre": "الحكومة تكشف معالجة 11 ألف بناية آيلة للسقوط وتدرس صيغة “الكراء المفضي للتملك”",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2b901992e97.webp"
   },
   {
     "id": "20261223163506111",
     "titre": "مطالب بأزيلال لفتح تحقيق في تسليم رخص بناء مخالفة وإتلاف الملك العمومي",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/04/69ea2551d6962.webp"
   },
   {
     "id": "20261223163506112",
     "titre": "Derb Ghallef: où en est le projet de transformation de la joutia?",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/WWINSD2BZ5AU5C3HOL7VHN6IDM.jpeg?auth=ef86e48b60f2aa0ad9e2884ad0ee32962e37d3da81ab8efe5b8acc4093d1b53c&smart=true&width=1200&height=630"
   },
   {
     "id": "20261223163506113",
     "titre": "Rabat Riviera Golf Living poursuit son expansion",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://ledesk.ma/wp-content/uploads/2026/12/pers-la-lagune-4.webp"
   },
   {
     "id": "20261223163506114",
     "titre": "Yaïr Lapid: Israël ouvrira son ambassade à Rabat et son consulat à Dakhla en août",
     "date_sort": 1798043700.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/FRCAVPYMOJCCTK5IWNCJ3RVP4Q.jpg?auth=859f3f178e9019499c94a66f0003aa825f61cf8ff4064cec052dc754c6ac83bc&smart=true&width=1200&height=630"
   },
   {
     "id": "20261223075255033",
@@ -1371,37 +1383,37 @@
     "id": "20261223075255115",
     "titre": "Editorial. Tabou",
     "date_sort": 1798012320.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/e13fddac2832b5b1d207.jpg"
   },
   {
     "id": "20261223075255116",
     "titre": "Le gouvernement face à trois options pour faire face aux répercussions des hydrocarbures et garantir l’équilibre entre exportations et importations",
     "date_sort": 1798012320.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/52177007a859d309f9ee.jpg"
   },
   {
     "id": "20261223075255117",
     "titre": "Belfkih",
     "date_sort": 1798012320.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/bd666848ce6a2e894265.jpg"
   },
   {
     "id": "20261223075255118",
     "titre": "Des rapports accablants sur l’urbanisme et l’investissement dans les régions : Des limogeages se profilent dans les services déconcentrés des ministères de Mezzour et de Belfkih en raison des retards dans l’accompagnement des programmes de développement",
     "date_sort": 1798012320.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/42997e3cbc641cc50bd4.jpg"
   },
   {
     "id": "20261223075255119",
     "titre": "Fès: Près de 50 millions de DH pour revitaliser les espaces verts",
     "date_sort": 1798012320.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/48517b7a3c82d432dfef.jpg"
   },
   {
     "id": "20261223075255120",
     "titre": "Pouvoir d’achat – Au Parlement, clash autour du panier de la ménagère !",
     "date_sort": 1798012320.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/af538f2463616901ba66.jpg"
   },
   {
     "id": "20261222193458039",
@@ -1413,7 +1425,7 @@
     "id": "20261222193458121",
     "titre": "Des effondrements dans la médina mobilisent les autorités de Tétouan",
     "date_sort": 1797968040.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/31c1f39373e506722578.jpg"
   },
   {
     "id": "20261222165509040",
@@ -1491,19 +1503,19 @@
     "id": "20261222165509122",
     "titre": "Quelles mesures pour préserver le pouvoir d’achat des Marocains ? | Challenge.ma",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://www.challenge.ma/wp-content/uploads/2026/12/Mansouri-Parlement.jpg"
   },
   {
     "id": "20261222165509123",
     "titre": "Maîtrise des prix : El Mansouri fait état des premiers résultats des mesures urgentes",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/10/El-Mansouri-1000x600.jpg"
   },
   {
     "id": "20261222165509124",
     "titre": "Pouvoir d’achat : Les mesures du gouvernement pour alléger les dépenses des ménages",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/6afa102b8130a_69367ed487401_Le-Ratio-de-Losada-5.jpg-e1797882375757-1000x600.webp"
   },
   {
     "id": "20261222165509125",
@@ -1515,13 +1527,13 @@
     "id": "20261222165509126",
     "titre": "بلفقيه: الحكومة السياسية تفرض على الوزراء الترافع عن التزاماتها وضمان تنزيلها",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2a5fa86fa66.webp"
   },
   {
     "id": "20261222165509127",
     "titre": "Belfkih confirme la suspension des exportations de tomates et de sardines | Challenge.ma",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://www.challenge.ma/wp-content/uploads/2026/12/Samir-Belfkih.jpg"
   },
   {
     "id": "20261222165509128",
@@ -1533,25 +1545,25 @@
     "id": "20261222165509129",
     "titre": "Al Omrane clôture à Paris sa tournée dédiée aux Marocains du Monde",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/12/Al-Omrane-Expo.jpg"
   },
   {
     "id": "20261222165509130",
     "titre": "المحافظة العقارية تحقق رقم معاملات قياسي بـ12.2 مليار درهم وتضخ 8.2 مليارات في المالية العمومية",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2a8e3b084b8.webp"
   },
   {
     "id": "20261222165509131",
     "titre": "افتحاصات مالية ترصد نفقات دراسات هندسية لمشاريع عمومية غير منجزة",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/chantier.jpg"
   },
   {
     "id": "20261222165509132",
     "titre": "حرمان من رخص البناء والتوسعة.. برلماني يسائل الحكومة حول “تعقيدات” العقار بإقليم الحوز",
     "date_sort": 1797958500.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b291f2cdbbb3.webp"
   },
   {
     "id": "20261222165509133",
@@ -1581,19 +1593,19 @@
     "id": "20261222082616134",
     "titre": "Pouvoir d’achat : Fatima Ezzahra El Mansouri déroule son plan pour le pouvoir d’achat",
     "date_sort": 1797927960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/b3a8eda3f9599d73fcad.jpg"
   },
   {
     "id": "20261222082616135",
     "titre": "Fédération immobilier/SRM: Un dispositif de simplification des procédures",
     "date_sort": 1797927960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/ab9c662794ee57b56d86.jpg"
   },
   {
     "id": "20261222082616136",
     "titre": "La guerre de « l’or foncier » éclate",
     "date_sort": 1797927960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/129d3a1196839b966937.jpg"
   },
   {
     "id": "20261221193350055",
@@ -1629,31 +1641,31 @@
     "id": "20261221193350137",
     "titre": "2,2 milliards de dirhams pour transformer le visage de la capitale économique",
     "date_sort": 1797881580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1856580bdaab187f968f.jpg"
   },
   {
     "id": "20261221193350138",
     "titre": "Flash info",
     "date_sort": 1797881580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/dfb7ea0212422e9cbd88.jpg"
   },
   {
     "id": "20261221193350139",
     "titre": "Saisie d’un terrain collectif d’une valeur de 80 milliards de centimes",
     "date_sort": 1797881580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/8883c4813a6085ac2b8e.jpg"
   },
   {
     "id": "20261221193350140",
     "titre": "Le spectre de l’expulsion hante les habitants de Sidi Moussa à Salé",
     "date_sort": 1797881580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/704cb3f5488517be228b.jpg"
   },
   {
     "id": "20261221193350141",
     "titre": "Des hommes d’affaires et des promoteurs immobiliers sous enquête",
     "date_sort": 1797881580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/10c2679bd7e131579f16.jpg"
   },
   {
     "id": "20261221162741060",
@@ -1761,25 +1773,25 @@
     "id": "20261221162741142",
     "titre": "تحركات في الكواليس لتعيين كتاب عامين جدد – أحداث.أنفو",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://static.ahdath.info/wp-content/uploads/2026/12/IMG_1709.jpeg"
   },
   {
     "id": "20261221162741143",
     "titre": "Mansouri devant la Chambre des représentants pour sa première séance mensuelle consacrée au pouvoir d’achat",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/10/المنصوري-1-574x450.png"
   },
   {
     "id": "20261221162741144",
     "titre": "Aïd Al Adha, Israël, santé...le PJD interpelle le gouvernement sur plusieurs dossiers",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/SG-PJD.jpg?v2"
   },
   {
     "id": "20261221162741145",
     "titre": "Le gouvernement du « changement de cap » se déchire en interne. Des tensions éclatent entre les ministres au sujet des réponses aux questions. Belfkih à Saadi : « Il ne relève pas de vos prérogatives de répondre aux questions »",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2026/10/77777.jpg"
   },
   {
     "id": "20261221162741146",
@@ -1791,49 +1803,49 @@
     "id": "20261221162741147",
     "titre": "Al Omrane alerte sur des mails frauduleux et une application usurpant son identité",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/YVSRVPLZMFB55EYXRLPNNB7UIY.jpeg?auth=65115df3b619c7c3b33fea4d91ac93fa923c80898b9d294a39c28c48125ba18c&smart=true&width=1200&height=630"
   },
   {
     "id": "20261221162741148",
     "titre": "Le Groupe Al Omrane met en garde contre des e-mails frauduleux usurpant son identité",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2022/12/Al-Omrane.jpg?v2"
   },
   {
     "id": "20261221162741149",
     "titre": "بعد أكثر من ثلاث سنوات.. ضحايا زلزال الحوز يحتجون أمام البرلمان ويطالبون بإنصاف الأسر المقصية من الدعم",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/01/622789325_122165929964806901_4554617683762292834_n.jpg"
   },
   {
     "id": "20261221162741150",
     "titre": "TGCC : Un marché de 4 MMDH se profile en Arabie saoudite",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2023/05/TGCC-1000x600.jpg"
   },
   {
     "id": "20261221162741151",
     "titre": "À Rabat, des espaces verts élargis autour de la Tour Mohammed VI",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/ZJMPLDKEMJBWFHJS2VPKJTQ52M.jpg?auth=883d4367d15250f16a20d6a6e2b89d036ec5943fa92b2a8351e9b57b0e58f331&smart=true&width=1200&height=630"
   },
   {
     "id": "20261221162741152",
     "titre": "Comment les commandes de la SGTM profitent à la holding privée des Kabbaj",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2026/12/SGTM-cover-VFF.jpg"
   },
   {
     "id": "20261221162741153",
     "titre": "التعاونيات السكنية بالمغرب",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/KHALID-SELIKI.jpg"
   },
   {
     "id": "20261221162741154",
     "titre": "مستجدات قانون المالية لسنة 2027 ذات الصلة بالضريبة على الأرباح العقارية وواجب التسجيل",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/02/699c7a9297027-e1771862700804.webp"
   },
   {
     "id": "20261221162741155",
@@ -1845,19 +1857,19 @@
     "id": "20261221162741156",
     "titre": "Médina de Fès: les fissures ravivent le spectre de l’effondrement en temps de pluie",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/VSUBUDLGB5EOBBC2YYW2LB4S3U.jpeg?auth=5f069056f91ad32f17f35b68e95734d4eba653a5e7d857d2b913d83437736dfd&smart=true&width=1200&height=630"
   },
   {
     "id": "20261221162741157",
     "titre": "العرائش تفقد معلمة تاريخية أخرى بعد الشروع في هدم المحكمة الابتدائية القديمة",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/12/محكمة-العرائش.jpg"
   },
   {
     "id": "20261221162741158",
     "titre": "Séisme d’Al Haouz : des sinistrés exclus des aides à la reconstruction annoncent un nouveau sit-in devant le Parlement",
     "date_sort": 1797870420.0,
-    "img_url": ""
+    "img_url": "https://cdn.telquel.ma/content/uploads/2024/09/cbcd2af499d47bfe798bca94dd34d3fc.jpg"
   },
   {
     "id": "20261221082951077",
@@ -1875,13 +1887,13 @@
     "id": "20261221082951159",
     "titre": "Pouvoir d’achat, santé et retraites au cœur des premières séances de questions à la cheffe du gouvernement",
     "date_sort": 1797841740.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1937749b488f7e649c0c.jpg"
   },
   {
     "id": "20261221082951160",
     "titre": "Ciment: L’APC alerte sur une fiscalité portée à 45%",
     "date_sort": 1797841740.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/3cde0cb65b9d685b396b.jpg"
   },
   {
     "id": "20261220183425079",
@@ -1911,25 +1923,25 @@
     "id": "20261220183425161",
     "titre": "Des ministres ouvrent le dossier des révocations",
     "date_sort": 1797791640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/d0f084da08c135da32ce.jpg"
   },
   {
     "id": "20261220183425162",
     "titre": "Tirs amis au sein de la coalition gouvernementale",
     "date_sort": 1797791640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/8975771b7894270426a4.jpg"
   },
   {
     "id": "20261220183425163",
     "titre": "SAMIR BELFKIH, Porte-Parole du gouvernement",
     "date_sort": 1797791640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/c2b8f7f4f613ec1c172a.jpg"
   },
   {
     "id": "20261220183425164",
     "titre": "Le nouveau plan d’aménagement de l’ancienne médina de Tétouan approuvé",
     "date_sort": 1797791640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6696990c3fbba1b8e60a.jpg"
   },
   {
     "id": "20261220170350083",
@@ -1989,31 +2001,31 @@
     "id": "20261220170350165",
     "titre": "قبيل مساءلة المنصوري حول القدرة الشرائية.. هذه تفاصيل التدابير الحكومية المرتقب تفعيلها ابتداء من يناير",
     "date_sort": 1797786180.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/10/MANSOURI1-1.webp"
   },
   {
     "id": "20261220170350166",
     "titre": "تراشق قيادات حزبية يضع تماسك الأغلبية الحكومية أمام اختبار مبكر",
     "date_sort": 1797786180.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/majorite.jpg"
   },
   {
     "id": "20261220170350167",
     "titre": "Al Omrane Expo-Marocains du Monde 2026 achève sa tournée à Paris",
     "date_sort": 1797786180.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/omrane1.jpeg?v2"
   },
   {
     "id": "20261220170350168",
     "titre": "Al Omrane Expo-Marocains du Monde 2026 achève sa tournée à Paris",
     "date_sort": 1797786180.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/العمران-تختتم-جولتها-الدولية-العمران-إكسبو-2026-في-باريس.webp"
   },
   {
     "id": "20261220170350169",
     "titre": "Al Omrane Expo : le Groupe clôture à Paris sa tournée pour les Marocains du Monde",
     "date_sort": 1797786180.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b26ef26b4acd_WhatsApp Image 2026-12-19 at 21.49.42.jpeg"
   },
   {
     "id": "20261220170350170",
@@ -2025,7 +2037,7 @@
     "id": "20261220170350171",
     "titre": "\"العمران إكسبو\" تختتم جولة بالخارج",
     "date_sort": 1797786180.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/Al-omrane-Expo-marocains-du-monde-MRE-Paris.jpeg"
   },
   {
     "id": "20261220170350172",
@@ -2055,13 +2067,13 @@
     "id": "20261218180209174",
     "titre": "Le Conseil de gouvernement approuve la réforme de la loi relative au notariat et la réorganisation des écoles d’architecture",
     "date_sort": 1797616920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6feb32db8561f5b2db19.jpg"
   },
   {
     "id": "20261218180209175",
     "titre": "Salé : des protestations à l’approche de l’expulsion des ayants droit des terres collectives",
     "date_sort": 1797616920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/433b7ca3736a656fe2d6.jpg"
   },
   {
     "id": "20261218172006094",
@@ -2157,37 +2169,37 @@
     "id": "20261218172006176",
     "titre": "القدرة الشرائية تتصدر أول جلسة لمساءلة رئيسة الحكومة",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://thevoice.ma/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-19-at-16.23.47-scaled.jpeg"
   },
   {
     "id": "20261218172006177",
     "titre": "Notaires : le gouvernement approuve un projet de réforme de la profession",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b240ddd18662_notaires.webp"
   },
   {
     "id": "20261218172006178",
     "titre": "Le Conseil de gouvernement approuve la modification du décret d'application de la taxe sur la valeur ajoutée",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكومة،-سمير-بلفقيه-المصدر-MAP11.jpg"
   },
   {
     "id": "20261218172006179",
     "titre": "Le gouvernement annonce la mobilisation de ses efforts pour remédier aux dysfonctionnements du secteur de la santé et répondre à la mise en garde royale",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكومة،-سمير-بلفقيه-المصدر-MAP11.jpg"
   },
   {
     "id": "20261218172006180",
     "titre": "Annulation de l'Aïd al-Adha : Belfkih écarte toute anticipation et détaille les mesures pour reconstituer le cheptel",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Belfkih2.jpg?v2"
   },
   {
     "id": "20261218172006181",
     "titre": "Enrichissement illicite : l’Exécutif promet de légiférer",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Belfkih2.jpg?v2"
   },
   {
     "id": "20261218172006182",
@@ -2211,37 +2223,37 @@
     "id": "20261218172006185",
     "titre": "بلفقيه: \"قرار عيد الأضحى بيد الملك\" - الأول",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/youtube-miniature-n-38.jpg"
   },
   {
     "id": "20261218172006186",
     "titre": "بلفقيه يكشف حقيقة مرة: أكثر من 50 في المائة من الأطباء يتمركزون بين القنيطرة والجديدة - الأول",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/youtube-miniature-n-39.jpg"
   },
   {
     "id": "20261218172006187",
     "titre": "بلفقيه: \"مايمكنش ببقى نوار في الصحة\" - الأول",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/youtube-miniature-n-40.jpg"
   },
   {
     "id": "20261218172006188",
     "titre": "Fès : le conseil communal valide des projets d’aménagement et de services",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://static.yabiladi.com/files/articles/7641a6082831a6202934343eef518d9f20261218132834.webp"
   },
   {
     "id": "20261218172006189",
     "titre": "تعثر أشغال تهيئة حي دار لمان بالدار البيضاء يثير مخاوف صحية واجتماعية لدى الساكنة - الأول",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/casa_ferm___contre_corona_1_551830471.jpg"
   },
   {
     "id": "20261218172006190",
     "titre": "يهم 9 ملايين أسرة .. تأمين السكن لم يتجاوز 4.31 في المائة – أحداث.أنفو",
     "date_sort": 1797614400.0,
-    "img_url": ""
+    "img_url": "https://static.ahdath.info/wp-content/uploads/2026/12/فيضانات.png"
   },
   {
     "id": "20261218121209109",
@@ -2289,43 +2301,43 @@
     "id": "20261218121209191",
     "titre": "Ouahbi appelle à mettre fin à l’ère de la direction collégiale au sein du PAM",
     "date_sort": 1797595920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/cc98f76cfea3dc9f9767.jpg"
   },
   {
     "id": "20261218121209192",
     "titre": "24è édition du Grand prix national de la presse: Hommage au quatrième pouvoir",
     "date_sort": 1797595920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/28ca67f0d41a8007c3f3.jpg"
   },
   {
     "id": "20261218121209193",
     "titre": "Les promoteurs dessinent les contours d'une relance a l'horizon",
     "date_sort": 1797595920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/98ca4ddfb06ba7f0e7fd.jpg"
   },
   {
     "id": "20261218121209194",
     "titre": "Coulisses",
     "date_sort": 1797595920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/09d565fc6984db68f218.jpg"
   },
   {
     "id": "20261218121209195",
     "titre": "La justice donne gain de cause aux victimes d’un projet immobilier à Saïdia",
     "date_sort": 1797595920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/fcf10038272950af32f7.jpg"
   },
   {
     "id": "20261218121209196",
     "titre": "Skhirat : des appels à régulariser la situation des amicales d’habitation et à trouver des solutions pour les familles lésées",
     "date_sort": 1797595920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1736515fb7b3eca92ada.jpg"
   },
   {
     "id": "20261218121209197",
     "titre": "À Berkane, la menace d’expulsion plane sur les familles de « La Qachla », qui craignent pour leur stabilité familiale",
     "date_sort": 1797595920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/8303bb4c12be20225f68.jpg"
   },
   {
     "id": "20261218093401116",
@@ -2355,25 +2367,25 @@
     "id": "20261218093401198",
     "titre": "Centre-ville de Casablanca: Les immeubles Art déco reprennent des couleurs",
     "date_sort": 1797586440.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/676ef36b500bef037d9f.jpg"
   },
   {
     "id": "20261218093401199",
     "titre": "Aradei Capital s’apprête à intégrer AnfaPlace Mall à son portefeuille",
     "date_sort": 1797586440.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/642bca1e0899c7be0b6a.jpg"
   },
   {
     "id": "20261218093401200",
     "titre": "Développement territorial. Grand El Jadida : les nouveaux chantiers côtoient des projets toujours dans les cartons",
     "date_sort": 1797586440.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/2809d167d4421ec0d8a5.jpg"
   },
   {
     "id": "20261218093401201",
     "titre": "Evasion fiscale transfrontalière: Le Maroc muscle son arsenal",
     "date_sort": 1797586440.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/c7c2de0de4fecfa6f450.jpg"
   },
   {
     "id": "20261217180604120",
@@ -2415,37 +2427,37 @@
     "id": "20261217180604202",
     "titre": "En plein jour",
     "date_sort": 1797530760.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/c6933fd2efadd26c1c7d.jpg"
   },
   {
     "id": "20261217180604203",
     "titre": "L'heure de la grande réforme de la santé aura-t-elle sonné ?",
     "date_sort": 1797530760.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a1bfacbe572277f78802.jpg"
   },
   {
     "id": "20261217180604204",
     "titre": "Immobilier La SRM Casa-Settat simplifie les démarches des promoteurs",
     "date_sort": 1797530760.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/e167b4d89494e4ab557b.jpg"
   },
   {
     "id": "20261217180604205",
     "titre": "La hausse des taxes sur le ciment à 40 % suscite la colère des industriels et fait flamber les prix de l’immobilier",
     "date_sort": 1797530760.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/e61a678b37537b2afd7c.jpg"
   },
   {
     "id": "20261217180604206",
     "titre": "Le Koweit réaffirme son soutien constant et inébranlable à la marocanité du Sahara",
     "date_sort": 1797530760.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a2c0a1d0d0f56e3fa5ec.jpg"
   },
   {
     "id": "20261217180604207",
     "titre": "El Mansouri reçoit le ministre des Affaires étrangères de l'Etat du Koweït",
     "date_sort": 1797530760.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/36c6405de1708f8edc70.jpg"
   },
   {
     "id": "20261217172312126",
@@ -2649,121 +2661,121 @@
     "id": "20261217172312210",
     "titre": "Le gouvernement approuve l'exonération des importations liées au Mondial 2030 du paiement des redevances des services informatiques douaniers",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/مجلس-الحكومة66.jpg"
   },
   {
     "id": "20261217172312211",
     "titre": "بلفقيه: الحكومة السابقة استندت لإحصاء قديم يحدد عدد الأسر في 7 ملايين عوض 9,27 مليونا وهو ما يفسر الخصاص في العرض خلال عيد الأضحى.. وإلغاء شعيرة النحر اختصاصٌ حصري للملك",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/bellafkih-1.jpg"
   },
   {
     "id": "20261217172312212",
     "titre": "بعد تحذيرات الملك.. الحكومة تعتبر أن صحة المغاربة لا يمكن أن تكون مجالا للتجارة",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/CG-10-12-2026-1-1.jpeg"
   },
   {
     "id": "20261217172312213",
     "titre": "Belfkih : les amendements au projet de loi organique relatif aux collectivités territoriales ne visent aucun parti politique",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/Capture-decran-2026-12-17-134023-750x430-1.png"
   },
   {
     "id": "20261217172312214",
     "titre": "Belfkih : « Nous n'allons pas nous voiler la face... et nous prenons la mise en garde royale concernant le secteur de la santé très au sérieux. »",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/11/سمير-بلفقيه-675x450.webp"
   },
   {
     "id": "20261217172312215",
     "titre": "Le gouvernement tranche sa position sur le programme législatif : pas de document unique sur cinq ans",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/Capture-decran-2026-12-17-131412-750x430-1.png"
   },
   {
     "id": "20261217172312216",
     "titre": "Le porte-parole du gouvernement : le gouvernement est en état de « mobilisation maximale » pour réformer la santé... et nous ne pouvons plus accepter la persistance du « travail au noir »",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2026/12/samir-belfkih-cp-gouv4.webp"
   },
   {
     "id": "20261217172312217",
     "titre": "Le gouvernement : la décision finale concernant l'annulation de l'Aïd al-Adha apartient au Commandeur des croyants... et les Marocains ont besoin de 9 millions de têtes, mais moins de 6 millions sont disponibles (vidéo)",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2024/06/عيد-الأضحى.jpg"
   },
   {
     "id": "20261217172312218",
     "titre": "Cinéma : Le gouvernement porte à 40 % l&rsquo;aide aux productions étrangères tournées au Maroc",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/03/TOURNAGE-1000x600.jpg"
   },
   {
     "id": "20261217172312219",
     "titre": "الحكومة المغربية: سندافع عن مصالح صناعة السيارات في مواجهة صُنع في أوروبا",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2025/12/auto-maroc.webp"
   },
   {
     "id": "20261217172312220",
     "titre": "بلفقيه: أرقام القطيع تلزم الحكومة .. والقرار بشأن الأضحية بيد الملك",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/05/aid-adha-mouton-2.jpg"
   },
   {
     "id": "20261217172312221",
     "titre": "Rabat-Salé : l’Agence urbaine appelée à voir plus loin",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Samir-Belfkih.jpg?v2"
   },
   {
     "id": "20261217172312222",
     "titre": "قطاع الصحة بالمغرب.. الحكومة تعلن حالة استنفار قصوى بعد التنبيه الملكي",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://thevoice.ma/wp-content/uploads/2026/12/Portrait-dhomme-et-chambre-dhopital-vieillissante.webp"
   },
   {
     "id": "20261217172312223",
     "titre": "عيد الأضحى 2027 بالمغرب.. بلفقيه: القرار بيد أمير المؤمنين والاستيراد مفتوح أمام الجميع",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://thevoice.ma/wp-content/uploads/2026/12/belfaqih-discover.webp"
   },
   {
     "id": "20261217172312224",
     "titre": "الحكومة تعول على الاستيراد المفتوح لتعويض خصاص القطيع.. وتؤكد: إقامة عيد الأضحى بيد أمير المؤمنين",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/03/69bc3ef866a67.webp"
   },
   {
     "id": "20261217172312225",
     "titre": "بلفقيه: الحكومة في حالة استنفار قصوى لإصلاح الصحة.. و”لم يعد لنا أي عذر”",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6afe0ce94925c.webp"
   },
   {
     "id": "20261217172312226",
     "titre": "بلفقيه: الحكومة تتعهد بتقديم مشاريع قوانين بشأن تضارب المصالح والإثراء غير المشروع",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/11/بلفقيه.png"
   },
   {
     "id": "20261217172312227",
     "titre": "الحكومة تقر بوجود خصاص في الأضاحي وتؤكد أن قرار إلغاء العيد بيد الملك",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2023/06/عيد-الأضحى.jpg"
   },
   {
     "id": "20261217172312228",
     "titre": "بلفقيه: 56% من الأطباء يتركزون بين القنيطرة والجديدة.. واختلالات قطاع الصحة بنيوية",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2021/05/hopital-marocmaroc.jpg"
   },
   {
     "id": "20261217172312229",
     "titre": "Enrichissement illicite et conflits d’intérêts : le gouvernement réaffirme ses engagements législatifs",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://cdn.telquel.ma/content/uploads/2026/12/6dac59e52420784fb2ed2ed463800e6f.png"
   },
   {
     "id": "20261217172312230",
@@ -2799,25 +2811,25 @@
     "id": "20261217172312235",
     "titre": "بلفقيه: لا يمكن قبول استمرار \"النوار\" واختلال الولوج إلى العلاج بالمستشفيات",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/samir-belfkih-cp-gouv4.jpeg"
   },
   {
     "id": "20261217172312236",
     "titre": "البناء يراهن على الصينيين في طنجة",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/construction-7.jpg"
   },
   {
     "id": "20261217172312237",
     "titre": "IS à 40% : les cimentiers réclament une nouvelle réforme",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/ciment.jpg?v2"
   },
   {
     "id": "20261217172312238",
     "titre": "إقصاء دوار لعمور الصفحي بفضالات من إحصاء السكان يثير مطالب بإدماج أسر في عملية إعادة الإيواء - الأول",
     "date_sort": 1797528180.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/images-23.jpeg"
   },
   {
     "id": "20261217075416157",
@@ -2841,19 +2853,19 @@
     "id": "20261217075416239",
     "titre": "Taxe sur les terrains non bâtis: Gare aux hausses disproportionnées!",
     "date_sort": 1797494040.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/bed722a0d61c4a431851.jpg"
   },
   {
     "id": "20261217075416240",
     "titre": "Terrains non bâtis: Le niveau d’équipement dicte désormais l’impôt",
     "date_sort": 1797494040.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/541ffae74b9b7fe81bba.jpg"
   },
   {
     "id": "20261217075416241",
     "titre": "Face aux incertitudes: Jouahri temporise sur les réformes monétaires",
     "date_sort": 1797494040.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1335417718a5985052a7.jpg"
   },
   {
     "id": "20261216195556160",
@@ -2895,37 +2907,37 @@
     "id": "20261216195556242",
     "titre": "Santé : le gouvernement se mobilise",
     "date_sort": 1797450900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/12cbdbac0aa1d28dd0c1.jpg"
   },
   {
     "id": "20261216195556243",
     "titre": "Conseil des ministres: L’efficacité au cœur de l’exigence royale",
     "date_sort": 1797450900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/c2d8432118a6eb636bc6.jpg"
   },
   {
     "id": "20261216195556244",
     "titre": "Flash info",
     "date_sort": 1797450900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a6ec04821fc2fb750a4a.jpg"
   },
   {
     "id": "20261216195556245",
     "titre": "Tétouan : les infractions des poids lourds interpellent les commissions de contrôle",
     "date_sort": 1797450900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5fe94fdf5d088494eb50.jpg"
   },
   {
     "id": "20261216195556246",
     "titre": "Les opérations de démolition et de relogement se poursuivent au bidonville de Rhamna",
     "date_sort": 1797450900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/110db00a085ff4f3e235.jpg"
   },
   {
     "id": "20261216195556247",
     "titre": "La mise en garde royale mobilise le secteur de la santé",
     "date_sort": 1797450900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/ad8178ae9c6e49bfd9cf.jpg"
   },
   {
     "id": "20261216172244166",
@@ -2979,25 +2991,25 @@
     "id": "20261216172244249",
     "titre": "بلفقيه يمنح الوكالة الحضرية للرباط وسلا دوراً استراتيجياً في هندسة مستقبل القطب الحضري للعاصمة",
     "date_sort": 1797441720.0,
-    "img_url": ""
+    "img_url": "https://cap24.ma/wp-content/uploads/2026/12/6fb1ba8b-f946-4608-8db5-ce98461e8a73.jpeg"
   },
   {
     "id": "20261216172244250",
     "titre": "بلفقيه يدعو إلى تعزيز التكامل المجالي بين الرباط وسلا ومواكبة التحولات العمرانية",
     "date_sort": 1797441720.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b21d55719c93.webp"
   },
   {
     "id": "20261216172244251",
     "titre": "تامنصورت.. مطالب بتدخل والي مراكش آسفي لتسوية الوضعية العقارية لبقع التعويض العالقة",
     "date_sort": 1797441720.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2192952d2be.webp"
   },
   {
     "id": "20261216172244252",
     "titre": "ضرائب جديدة تغضب مصنعي الإسمنت",
     "date_sort": 1797441720.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/ciment.jpeg"
   },
   {
     "id": "20261216172244253",
@@ -3009,7 +3021,7 @@
     "id": "20261216172244254",
     "titre": "فيدرالية اليسار بطنجة بني مكادة تحذر من اتساع التهميش وتطالب بالتدخل لمعالجة اختلالات البنية التحتية - الأول",
     "date_sort": 1797441720.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/images-21.jpeg"
   },
   {
     "id": "20261216075816173",
@@ -3033,19 +3045,19 @@
     "id": "20261216075816255",
     "titre": "Casablanca – Réhabilitation des façades autour de la place 16 Novembre",
     "date_sort": 1797407880.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1cca11e27b10c88dad53.jpg"
   },
   {
     "id": "20261216075816256",
     "titre": "Conseil des ministres : Constance et persévérance",
     "date_sort": 1797407880.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/4f7961b08b9602d85774.jpg"
   },
   {
     "id": "20261216075816257",
     "titre": "Loi de Finances 2027 – Les principales mesures fiscales et douanières",
     "date_sort": 1797407880.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/84ce0c6165c5c69ef6db.jpg"
   },
   {
     "id": "20261215195816176",
@@ -3063,13 +3075,13 @@
     "id": "20261215195816258",
     "titre": "Retards dans les projets d’adaptation au changement climatique dans le secteur du logement dans la région de Tanger",
     "date_sort": 1797364680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/88e551d36923ffd4e857.jpg"
   },
   {
     "id": "20261215195816259",
     "titre": "Les Turcs investissent le marché marocain de la construction",
     "date_sort": 1797364680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5842b6559bc0b5cbd3d0.jpg"
   },
   {
     "id": "20261215165110178",
@@ -3105,31 +3117,31 @@
     "id": "20261215165110260",
     "titre": "تغييرات مرتقبة في سوق العقار .. مرجع جديد للأسعار وتمويل تسبيقات السكن",
     "date_sort": 1797353460.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/immobiliers.jpg"
   },
   {
     "id": "20261215165110261",
     "titre": "Fès mobilise près de 9,5 MDH pour ses espaces verts - Infomédiaire",
     "date_sort": 1797353460.0,
-    "img_url": ""
+    "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/jnane_sbile.jpg"
   },
   {
     "id": "20261215165110262",
     "titre": "لضبط فوضى العقار وجذب الاستثمار.. سلطات البيضاء تفرض دورات استثنائية لتسريع تصاميم التهيئة",
     "date_sort": 1797353460.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b2006cfa3369.jpeg"
   },
   {
     "id": "20261215165110263",
     "titre": "منيب تسائل وزير الداخلية بشأن هدم أحياء كاملة بالدار البيضاء والرباط وتداعياته على السكان - الأول",
     "date_sort": 1797353460.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/batiment-medina-casa.jpg"
   },
   {
     "id": "20261215165110264",
     "titre": "SM soutient le peuple : en colère face à la situation déplorable de la santé, un rappel à l'ordre adressé au gouvernement, au nouveau ministre du secteur ainsi qu'au privé qui a transformé la santé en commerce",
     "date_sort": 1797353460.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2026/12/ROI-2-1.jpg"
   },
   {
     "id": "20261215083704183",
@@ -3165,31 +3177,31 @@
     "id": "20261215083704265",
     "titre": "Sa Majesté le Roi Mohammed VI préside à Rabat un Conseil des ministres",
     "date_sort": 1797323820.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/d3e782acb98936661708.jpg"
   },
   {
     "id": "20261215083704266",
     "titre": "Jeu de chaises musicales au sein des ministères",
     "date_sort": 1797323820.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/58b1767b336958d854ab.jpg"
   },
   {
     "id": "20261215083704267",
     "titre": "Maârif: Un vaste chantier urbain pour redessiner le cœur de Casablanca",
     "date_sort": 1797323820.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/dc25222a1ea1de783e32.jpg"
   },
   {
     "id": "20261215083704268",
     "titre": "Le blocage menace l'Association des promoteurs immobiliers de Meknès",
     "date_sort": 1797323820.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/816755c48324b38d72e4.jpg"
   },
   {
     "id": "20261215083704269",
     "titre": "La demande en logements se situe autour de 235 000 unités par an",
     "date_sort": 1797323820.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/081fac943a7d894e17a9.jpg"
   },
   {
     "id": "20261214180414188",
@@ -3255,31 +3267,31 @@
     "id": "20261214180414272",
     "titre": "El Mansouria : le futur plan redessine la côte et les abords du Grand Stade Hassan II",
     "date_sort": 1797271440.0,
-    "img_url": ""
+    "img_url": "https://ledesk.ma/wp-content/uploads/2026/12/El-Mansouria-Datadesk-16x9-V2-scaled.jpg"
   },
   {
     "id": "20261214180414273",
     "titre": "Al Omrane Expo: à la rencontre des Marocains du Monde à Paris du 18 au 20 décembre",
     "date_sort": 1797271440.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/PWKFH6HXINGY3JEGOXYS5ALT2I.png?auth=1ce0cefe1ed5f748b2e849fbee85a16edb064372160af6f6804f23e582d675f4&smart=true&width=1200&height=630"
   },
   {
     "id": "20261214180414274",
     "titre": "الداخلية تتحرك لكبح زيادات الرسوم العقارية وتُلزم الجماعات بمراجعة أسعارها قبل 2027",
     "date_sort": 1797271440.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/04/69f1e424b6dcd.webp"
   },
   {
     "id": "20261214180414275",
     "titre": "ارتفاع مرتقب في أسعار الإسمنت بـ60 درهما للطن ابتداء من الأربعاء",
     "date_sort": 1797271440.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b1f02e7e6735.webp"
   },
   {
     "id": "20261214180414276",
     "titre": "Séisme d’Al Haouz : des sinistrés exclus des aides à la reconstruction annoncent un nouveau sit-in devant le Parlement",
     "date_sort": 1797271440.0,
-    "img_url": ""
+    "img_url": "https://cdn.telquel.ma/content/uploads/2026/06/4f7b1aac5c925ef73adafae77e468a2e.jpg"
   },
   {
     "id": "20261214180414277",
@@ -3309,19 +3321,19 @@
     "id": "20261214174912278",
     "titre": "HABITAT Lancement prévu d'une aide à l'autoconstruction en milieu rural",
     "date_sort": 1797270540.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/7669cf14b3dd004fce75.jpg"
   },
   {
     "id": "20261214174912279",
     "titre": "IMMOBILIER De nouveaux standards pour les promoteurs",
     "date_sort": 1797270540.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/858675598e638ab581ec.jpg"
   },
   {
     "id": "20261214174912280",
     "titre": "Une « boussole » pour déterminer les prix de l’immobilier",
     "date_sort": 1797270540.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/02b18d4cd158d4eec59f.jpg"
   },
   {
     "id": "20261214144758199",
@@ -3339,13 +3351,13 @@
     "id": "20261214144758281",
     "titre": "Bilan des statistiques",
     "date_sort": 1797259620.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/c81c0d6e5f5785a69e4a.jpg"
   },
   {
     "id": "20261214144758282",
     "titre": "Bilan des articles",
     "date_sort": 1797259620.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/53d62b13057d48e9d249.jpg"
   },
   {
     "id": "20261214082339201",
@@ -3381,31 +3393,31 @@
     "id": "20261214082339283",
     "titre": "Habitat rural: L’aide à l’auto-construction dès janvier",
     "date_sort": 1797236580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/91f242060209e5e1b286.jpg"
   },
   {
     "id": "20261214082339284",
     "titre": "Soutien au logement: Les promoteurs veulent un nouveau modèle",
     "date_sort": 1797236580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/b227e7b6e276ade7567e.jpg"
   },
   {
     "id": "20261214082339285",
     "titre": "Immobilier/Vente sur plan: Vers une hypothèque avant l’achèvement",
     "date_sort": 1797236580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/77c1b4d52d43874dd63d.jpg"
   },
   {
     "id": "20261214082339286",
     "titre": "Immobilier: Les promoteurs s’attaquent au millefeuille fiscal",
     "date_sort": 1797236580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/4b782fb726ed47092863.jpg"
   },
   {
     "id": "20261214082339287",
     "titre": "La FNPI veut tripler l’investissement immobilier d’ici 2035",
     "date_sort": 1797236580.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/886aa1d3429e735100d6.jpg"
   },
   {
     "id": "20261213195414206",
@@ -3417,7 +3429,7 @@
     "id": "20261213195414288",
     "titre": "Journée Nationale de l'Immobilier 2026 Façonner le logement de demain, brique par brique",
     "date_sort": 1797191640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5ac36920938880b805be.jpg"
   },
   {
     "id": "20261213173023207",
@@ -3489,67 +3501,67 @@
     "id": "20261213173023289",
     "titre": "Passage parlementaire de Fatima Ezzahra El Mansouri reporté",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://www.fr.heuredujournal.com/wp-content/uploads/2026/12/roi_seance_de_travail-900x600-1.webp"
   },
   {
     "id": "20261213173023290",
     "titre": "المنصوري تقيد صلاحيات بن يوسف وتطلق يد الكاتب العام لتدبير إدارة ومالية رئاسة الحكومة",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://nichan.ma/wp-content/uploads/2026/10/المنصوري-حكومة.png"
   },
   {
     "id": "20261213173023291",
     "titre": "دعم السكن القروي بالمغرب 2027.. شروط وكيفية الاستفادة ومبلغ الإعانة",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://www.thevoice.ma/wp-content/uploads/2026/12/da3m-essakan-elqaraoui.webp"
   },
   {
     "id": "20261213173023292",
     "titre": "Conflit taxis-applications: le gouvernement sort de sa réserve",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/BCHVAQLKIVFN7BSPRNK2UL4HSE.jpg?auth=25f90f833c6da90f7672f2c4bd3dcf5c799be9c341ea750a2320446dab2d8e3d&smart=true&width=1200&height=630"
   },
   {
     "id": "20261213173023293",
     "titre": "Le PJD réclame une réunion d’urgence à la Chambre des représentants pour examiner la problématique des bâtiments menaçant ruine",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/إشكالية-المباني-الآيلة-للسقوط1.jpg"
   },
   {
     "id": "20261213173023294",
     "titre": "المغرب: 100 ألف مسكن قروي... ولكن لأي مناخ؟",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://www.lodj.info/photo/art/grande/98981456-69165558.jpg?v=1797110073"
   },
   {
     "id": "20261213173023295",
     "titre": "تطوان: يوم دراسي يسلط الضوء على مستجدات التعمير بالمغرب",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://img.maroc24.com/ar/cdn/image-cqx8x.webp"
   },
   {
     "id": "20261213173023296",
     "titre": "Développement territorial : 210 milliards de DH sur huit ans",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b1d15e1d652d_6adf716fd63a4_images (38).jpeg"
   },
   {
     "id": "20261213173023297",
     "titre": "Habitat et climat : une commission de plus de 70 membres, mais une gouvernance insuffisante",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b1d1ba30a002_9a1a471e-41b7-451a-96c3-6eb18967b8ef.jpg"
   },
   {
     "id": "20261213173023298",
     "titre": "Logement rural : l’État veut rapprocher l’aide publique des familles",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://www.laverite.ma/static/uploads/og/og-121679-121681-1797018019.jpg"
   },
   {
     "id": "20261213173023299",
     "titre": "SM le Roi Mohammed VI félicite Gadi Eisenkot pour son investiture à la tête du gouvernement israélien",
     "date_sort": 1797183000.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/MVI.jpeg"
   },
   {
     "id": "20261211173848218",
@@ -3561,7 +3573,7 @@
     "id": "20261211173848300",
     "titre": "Du vote à la mise en œuvre et à la reddition des comptes",
     "date_sort": 1797010680.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/8b01a8c380d46e5faf62.jpg"
   },
   {
     "id": "20261211164433219",
@@ -3723,25 +3735,25 @@
     "id": "20261211164433301",
     "titre": "Belfkih : 135 000 bénéficiaires du programme « Daam Sakane » pour une valeur globale de logements avoisinant les 55 milliards de dirhams",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/سمير-بلفقيه1.jpg"
   },
   {
     "id": "20261211164433302",
     "titre": "Daam Sakane : Plus de 135.000 bénéficiaires et 55,5 MMDH de transactions immobilières",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/aide-au-logement.png"
   },
   {
     "id": "20261211164433303",
     "titre": "بلفقيه: عدد المستفيدين من برنامج الدعم المباشر للسكن تجاوز 135 ألف مستفيد - صوت المغرب",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://www.thevoice.ma/wp-content/uploads/2023/10/دعم-السكن.jpg"
   },
   {
     "id": "20261211164433304",
     "titre": "Daam Sakane : 135 143 bénéficiaires et 55,5 milliards de dirhams de logements acquis",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://static.yabiladi.com/files/articles/e6c73e5a2ed3493a5ff584992095f61920261211101311.webp"
   },
   {
     "id": "20261211164433305",
@@ -3759,7 +3771,7 @@
     "id": "20261211164433307",
     "titre": "بلفقيه .. 135 ألفا و143 مستفيدا من برنامج \"دعم سكن\" و55,5 مليار درهم قيمة المساكن المقتناة – أحداث.أنفو",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://static.ahdath.info/wp-content/uploads/2026/12/1U7A3111.jpg"
   },
   {
     "id": "20261211164433308",
@@ -3771,31 +3783,31 @@
     "id": "20261211164433309",
     "titre": "المغرب يرصد مليارات الدراهم لتنمية القرى.. والحكامة تعرقل تحقيق النتائج",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/rural.jpg"
   },
   {
     "id": "20261211164433310",
     "titre": "Aide au logement rural : le dispositif réservé à l'auto-construction et à la résidence principale",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/Samir-Belfkih.jpg?v2"
   },
   {
     "id": "20261211164433311",
     "titre": "L’aide à l’auto-construction en milieu rural doit être accélérée dès janvier 2027",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://static.yabiladi.com/files/articles/28070e6ce9f77afde09fd1215f58621820261211102153.webp"
   },
   {
     "id": "20261211164433312",
     "titre": "Logement en milieu rural: une aide à l’auto-construction lancée dès janvier 2027",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://h24info.ma/wp-content/uploads/2026/11/Samir-Belfkih-Habitat-logement-Maroc.png"
   },
   {
     "id": "20261211164433313",
     "titre": "بلفقيه: الحكومة قررت تسريع تنزيل برنامج الدعم الموجه للبناء الذاتي للسكن الرئيسي بالعالم القروي ابتداء من يناير 2027 - الأول",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/1U7A3111.jpg"
   },
   {
     "id": "20261211164433314",
@@ -3807,55 +3819,55 @@
     "id": "20261211164433315",
     "titre": "Le Conseil de gouvernement approuve un projet de loi relatif au Code de commerce",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://cdn.snrtnews.com/sites/default/files/2026/11/05/Conseil%20du%20gouvernement.jpg"
   },
   {
     "id": "20261211164433316",
     "titre": "À la suite de l'accident de Casablanca, Belfkih dévoile une nouvelle vision du ministère de l'Intérieur pour organiser le secteur du transport des citoyens",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/11/وزير-إعداد-التراب-الوطني-والتعمير-والإسكان-وسياسة-المدينة،-الناطق-الرسمي-باسم-الحكومة،-سمير-بلفقيه11-1.jpg"
   },
   {
     "id": "20261211164433317",
     "titre": "Zellige: «Pour connaître cet art, il faut venir au Maroc», l’invitation du gouvernement au reste du monde",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/RDEPKZR2IRBSRHNCGZVRTTFQCU.jpeg?auth=762a0a209812e5b1eb6bcc2e08df6eac1fc8634f325926a6d40a95b8767128d2&smart=true&width=1200&height=630"
   },
   {
     "id": "20261211164433318",
     "titre": "VTC : Belfkih dénonce ceux qui se substituent aux autorités pour faire appliquer la loi",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/DSC_6542-scaled.jpg?v2"
   },
   {
     "id": "20261211164433319",
     "titre": "بلفقيه: إعانة البناء بالقرى جزئية.. والمغرب يعالج تحدي “صنع في أوروبا” وفق مقاربة شمولية للعلاقة مع الاتحاد",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2023/10/صناعة-السيارات.jpg"
   },
   {
     "id": "20261211164433320",
     "titre": "Al Omrane veut encadrer ses projets du haut standing",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2025/05/Projet-oasis-City-1024x641.jpg"
   },
   {
     "id": "20261211164433321",
     "titre": "Logement : Benmoussa plaide pour une offre adaptée aux profils des ménages marocains",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-09.56.40-1000x600.jpeg"
   },
   {
     "id": "20261211164433322",
     "titre": "Immobilier : Six chantiers pour transformer le secteur à l’horizon 2035",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-22.30.08-1000x600.jpeg"
   },
   {
     "id": "20261211164433323",
     "titre": "تفاوتات اجتماعية في النقل الحضري",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2022/07/alsa_transport.jpg"
   },
   {
     "id": "20261211164433324",
@@ -3873,7 +3885,7 @@
     "id": "20261211164433326",
     "titre": "Immobilier : les six chantiers proposés par les promoteurs pour 2035",
     "date_sort": 1797007440.0,
-    "img_url": ""
+    "img_url": "https://cdn.telquel.ma/content/uploads/2015/07/immobilier.jpg"
   },
   {
     "id": "20261211113636245",
@@ -3897,19 +3909,19 @@
     "id": "20261211113636327",
     "titre": "Samir Belfkih",
     "date_sort": 1796988960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a4054fadea1c4b6e8be1.jpg"
   },
   {
     "id": "20261211113636328",
     "titre": "Le gouvernement répond aux demandes de construction en milieu rural par un projet d’aide",
     "date_sort": 1796988960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/84487f3f6166420bd363.jpg"
   },
   {
     "id": "20261211113636329",
     "titre": "À Midelt, les habitants de plusieurs communes réclament du bois pour construire leurs maisons",
     "date_sort": 1796988960.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/f284ec3641b9a62b0441.jpg"
   },
   {
     "id": "20261211080253248",
@@ -3927,13 +3939,13 @@
     "id": "20261211080253330",
     "titre": "Conseil de gouvernement – Les principaux textes adoptés le 10 décembre",
     "date_sort": 1796976120.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/d6ba0da90450f833be73.jpg"
   },
   {
     "id": "20261211080253331",
     "titre": "Dépenses publiques: Les ministres sommés de serrer la vis",
     "date_sort": 1796976120.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/bb0c37ddf4aab298916c.jpg"
   },
   {
     "id": "20261210172009250",
@@ -4125,13 +4137,13 @@
     "id": "20261210172009333",
     "titre": "بلفقيه: الداخلية تشتغل على تصور شامل لتقنين النقل عبر التطبيقات",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2026/12/6b1ab8810e84d.webp"
   },
   {
     "id": "20261210172009334",
     "titre": "الحكومة ترفض اعتداءات الطاكسيات وتقترب من تقنين النقل بالتطبيقات",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/samir-belfkih-1.jpg"
   },
   {
     "id": "20261210172009335",
@@ -4143,79 +4155,79 @@
     "id": "20261210172009336",
     "titre": "بلفقيه يعلن توجه حكومي نحو دفاتر التحملات عوض \"الكريمات\" لتنظيم قطاع النقل - صوت المغرب",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://thevoice.ma/wp-content/uploads/2026/11/Capture-1.jpg"
   },
   {
     "id": "20261210172009337",
     "titre": "تداعيات \"صنع في أوروبا\".. بلفقيه: المغرب يدافع عن مصالحه بمقاربة شاملة مع الاتحاد الأوروبي - صوت المغرب",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://thevoice.ma/wp-content/uploads/2026/10/سمير-بلفقيه.webp"
   },
   {
     "id": "20261210172009338",
     "titre": "بلفقيه: لا نقل للأشخاص دون ترخيص.. والداخلية تُعد مقاربة جديدة لتنظيم النقل عبر التطبيقات (فيديو)",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6aec9576de31b.webp"
   },
   {
     "id": "20261210172009339",
     "titre": "بلفقيه: تقديم إطلاق دعم البناء الذاتي إلى يناير 2027 قرار سياسي لتسريع الولوج إلى السكن اللائق",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6aec9574c30e4.webp"
   },
   {
     "id": "20261210172009340",
     "titre": "الحكومة تعلّق على جدل “جلد البطانة” وتكشف مستجدات “لاسامير” وسيناريوهات تأخر الأمطار",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6aec9576de31b.webp"
   },
   {
     "id": "20261210172009341",
     "titre": "خبير: التنازل عن شرط الهكتار ودعم السكن لا يكفيان لإصلاح منظومة التعمير القروي",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2024/09/66db279cbd436.webp"
   },
   {
     "id": "20261210172009342",
     "titre": "الحكومة ترفض تدخل “الطاكسيات” ضد “نقل التطبيقات” وتعتبر المديونية حاجزا أمام إحياء “سامير”",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/12/images-5.jpg"
   },
   {
     "id": "20261210172009343",
     "titre": "الحكومة تلزم التجار والشركات بالتصريح بعناوينهم الإلكترونية في السجل التجاري",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/12/RC.jpg"
   },
   {
     "id": "20261210172009344",
     "titre": "بلفقيه: استهلاك المغاربة الجلود “إشاعة” والتدبير المالي لوكالة الدعم الاجتماعي مشمول بالمحاسبة",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/11/بلفقيه.png"
   },
   {
     "id": "20261210172009345",
     "titre": "بعد إعلان المزواري وقف تراخيص تصدير السردين.. بلفقيه ينفي تداول الأمر بمجلس الحكومة",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/bellafkih-gov.jpg"
   },
   {
     "id": "20261210172009346",
     "titre": "Le Maroc réaffirme l'excellence de ses relations avec l'Espagne en dépit des évolutions politiques à Madrid",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/بلفقه1.jpg"
   },
   {
     "id": "20261210172009347",
     "titre": "Belfkih : le soutien à l'autoconstruction du logement principal en milieu rural démarre à compter de janvier 2027",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/belfkih-1-675x450.webp"
   },
   {
     "id": "20261210172009348",
     "titre": "Le gouvernement face à la polémique sur le prêt « soutien social » : tout responsable de la gestion des deniers publics est soumis à la reddition des comptes",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/بلفقيه-وجمالي-800x450.png"
   },
   {
     "id": "20261210172009349",
@@ -4269,31 +4281,31 @@
     "id": "20261210172009357",
     "titre": "Le Porte-parole du gouvernement s’en prend aux voisins au sujet du zellige : « Nous disposons de 500 motifs. Ils ne font que perdre leur temps. Ceux qui veulent apprendre n’ont qu’à venir au Maroc »",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2026/11/LE-MINISTRE-BELFKIHE.jpg"
   },
   {
     "id": "20261210172009358",
     "titre": "Le gouvernement a pris fait et cause pour les utilisateurs des applications face aux agressions des chauffeurs de taxi : ces actes sont illégaux, seul l’État est habilité à exercer le contrôle",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2026/12/conseil-de-gouvernement-1.jpg"
   },
   {
     "id": "20261210172009359",
     "titre": "Béni Mellal : 100 MDH pour une nouvelle cité universitaire",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/a5de7069-f0b8-4e42-8971-b84a6bf4293d-1000x600.webp"
   },
   {
     "id": "20261210172009360",
     "titre": "Grands défis urbains : Casablanca et Paris entendent renforcer leur coopération",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2021/06/Commune-Casablanca.jpg"
   },
   {
     "id": "20261210172009361",
     "titre": "Casablanca et Paris veulent approfondir leur coopération urbaine",
     "date_sort": 1796923200.0,
-    "img_url": ""
+    "img_url": "https://static.yabiladi.com/files/articles/a89fb9e7c9808e9a49fa187c7321b47a20261210142610.webp"
   },
   {
     "id": "20261210112517280",
@@ -4317,19 +4329,19 @@
     "id": "20261210112517362",
     "titre": "Voyages, hôtels, cadeaux. El Mansouri serre les dépenses des ministères",
     "date_sort": 1796901900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/bbec8e74dc6622b66232.jpg"
   },
   {
     "id": "20261210112517363",
     "titre": "La loi oubliée sur le littoral coûte 4 milliards de dollars par an au Royaume",
     "date_sort": 1796901900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/dad6f649a88188683604.jpg"
   },
   {
     "id": "20261210112517364",
     "titre": "Voici ce que nous avons abordé lors de la première séance du dialogue social avec El Mansouri",
     "date_sort": 1796901900.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/045199b5d3032eb49d2a.jpg"
   },
   {
     "id": "20261210082224283",
@@ -4347,13 +4359,13 @@
     "id": "20261210082224365",
     "titre": "Des attributions exceptionnelles accordées au secrétaire général de la Primature",
     "date_sort": 1796890920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/b743bffee3776916dc45.jpg"
   },
   {
     "id": "20261210082224366",
     "titre": "Un plan pour la construction de 100 000 logements ruraux",
     "date_sort": 1796890920.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1d94977f8810540ec4a1.jpg"
   },
   {
     "id": "20261209190148285",
@@ -4377,19 +4389,19 @@
     "id": "20261209190148367",
     "titre": "Ramid interpelle le ministre de l’Urbanisme sur des « bombes à retardement » menaçant des milliers de vies",
     "date_sort": 1796842860.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/f0f23e348bfa84f98808.jpg"
   },
   {
     "id": "20261209190148368",
     "titre": "URBANISME RURAL : Les permis d’habiter partiels au cœur de la réforme",
     "date_sort": 1796842860.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/06e1a53cc40913def25e.jpg"
   },
   {
     "id": "20261209190148369",
     "titre": "El Abadi réclame une discrimination positive en faveur du monde rural et l’égalité de ses habitants avec ceux des villes en matière d’aide au logement",
     "date_sort": 1796842860.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5750b08e168b07bda39c.jpg"
   },
   {
     "id": "20261209170031288",
@@ -4509,7 +4521,7 @@
     "id": "20261209170031370",
     "titre": "المنصوري توجه منشورا للوزراء يدعوهم للحدّ من الإسراف في النفقات - الأول",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg"
   },
   {
     "id": "20261209170031371",
@@ -4527,61 +4539,61 @@
     "id": "20261209170031373",
     "titre": "85 % des communes du Maroc sont rurales : Belfkih dévoile l'orientation du gouvernement visant à faire du douar le point de départ du développement",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-11.02.05-750x430-1.jpeg"
   },
   {
     "id": "20261209170031374",
     "titre": "بلفقيه يعلن إطلاق الدعم المباشر للسكن القروي خلال 2027 ومراجعة قانون التعمير - هوية بريس",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://howiyapress.com/wp-content/uploads/2026/11/IMG-20261112-WA0009-discover-1200x675-1.webp"
   },
   {
     "id": "20261209170031375",
     "titre": "إطلاق آلية الدعم المباشر للبناء بالوسط القروي مع مواكبة تقنية وتبسيط للمساطر ابتداءً من 2027",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://hadat.ma/wp-content/uploads/2026/12/images-5-300x200.jpg"
   },
   {
     "id": "20261209170031376",
     "titre": "دعم البناء يصل إلى القرى.. والحكومة تكشف شروط الاستفادة",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://static.alayam24.com/uploads/2026/11/سمير-بلفقيه.webp"
   },
   {
     "id": "20261209170031377",
     "titre": "بلفقيه يفتتح أولى جلسات الحوار البرلماني بعد قانون المالية بحضور 70 نائبا – المغرب الآن",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://alaan.ma/wp-content/uploads/2026/12/0dd56bf65f992830de99a465bfe9badd20261228092222-1024x165.jpeg"
   },
   {
     "id": "20261209170031378",
     "titre": "Belfkih : le gouvernement a la responsabilité de servir tous les Marocains, y compris ceux qui n’ont pas voté pour la majorité",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://www.maroc4.ma/wp-content/uploads/2026/12/IMG_4226.jpeg"
   },
   {
     "id": "20261209170031379",
     "titre": "Belfkih : 57 000 permis de construire délivrés aux sinistrés du séisme d’Al Haouz et 1 500 dossiers encore en cours de traitement",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://www.maroc4.ma/wp-content/uploads/2026/12/IMG_4229.jpeg"
   },
   {
     "id": "20261209170031380",
     "titre": "بلفقيه: 85% من جماعات المغرب قروية و13.7 مليون نسمة معنيون(فيديو) - بلبريس",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://www.belpresse.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-11.02.05-750x430-1.jpeg"
   },
   {
     "id": "20261209170031381",
     "titre": "بلفقيه: لا مكان لمغرب يسير بسرعتين.. والحكومة تضع تنمية العالم القروي ضمن أولوياتها",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://staticed.aabbir.com/u/h/2026/12/belfqiiiih-.jpg.webp"
   },
   {
     "id": "20261209170031382",
     "titre": "هذه شروط الاستفادة من دعم البناء بالعالم القروي - Le12.ma",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://le12.ma/wp-content/uploads/2026/11/unnamed-file-60.webp"
   },
   {
     "id": "20261209170031383",
@@ -4593,25 +4605,25 @@
     "id": "20261209170031384",
     "titre": "Bâtiments menaçant ruine: des députés réclament des mesures urgentes à Fès et Casablanca",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2"
   },
   {
     "id": "20261209170031385",
     "titre": "À Casablanca, les maires francophones face au défi de l’informalité urbaine - Industrie du Maroc",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://industries.ma/wp-content/uploads/2026/12/Photo-eclaircie-textes-arabes-et-francais.jpg"
   },
   {
     "id": "20261209170031386",
     "titre": "القضاء يلزم جماعة الدار البيضاء بأداء 413 مليون سنتيم تعويضا عن الفقد الجبري لعقار",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp"
   },
   {
     "id": "20261209170031387",
     "titre": "رئيس جماعة يسير شركات عقارية تستفيد من إعفاءات ضريبية غير مبررة",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg"
   },
   {
     "id": "20261209170031388",
@@ -4737,7 +4749,7 @@
     "id": "20261209170033389",
     "titre": "المنصوري توجه منشورا للوزراء يدعوهم للحدّ من الإسراف في النفقات - الأول",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://alaoual.com/wp-content/uploads/2026/12/IMG-20261203-WA0077.jpg"
   },
   {
     "id": "20261209170033390",
@@ -4755,61 +4767,61 @@
     "id": "20261209170033392",
     "titre": "85 % des communes du Maroc sont rurales : Belfkih dévoile l'orientation du gouvernement visant à faire du douar le point de départ du développement",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-11.02.05-750x430-1.jpeg"
   },
   {
     "id": "20261209170033393",
     "titre": "بلفقيه يعلن إطلاق الدعم المباشر للسكن القروي خلال 2027 ومراجعة قانون التعمير - هوية بريس",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://howiyapress.com/wp-content/uploads/2026/11/IMG-20261112-WA0009-discover-1200x675-1.webp"
   },
   {
     "id": "20261209170033394",
     "titre": "إطلاق آلية الدعم المباشر للبناء بالوسط القروي مع مواكبة تقنية وتبسيط للمساطر ابتداءً من 2027",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://hadat.ma/wp-content/uploads/2026/12/images-5-300x200.jpg"
   },
   {
     "id": "20261209170033395",
     "titre": "دعم البناء يصل إلى القرى.. والحكومة تكشف شروط الاستفادة",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://static.alayam24.com/uploads/2026/11/سمير-بلفقيه.webp"
   },
   {
     "id": "20261209170033396",
     "titre": "بلفقيه يفتتح أولى جلسات الحوار البرلماني بعد قانون المالية بحضور 70 نائبا – المغرب الآن",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://alaan.ma/wp-content/uploads/2026/12/0dd56bf65f992830de99a465bfe9badd20261228092222-1024x165.jpeg"
   },
   {
     "id": "20261209170033397",
     "titre": "Belfkih : le gouvernement a la responsabilité de servir tous les Marocains, y compris ceux qui n’ont pas voté pour la majorité",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://www.maroc4.ma/wp-content/uploads/2026/12/IMG_4226.jpeg"
   },
   {
     "id": "20261209170033398",
     "titre": "Belfkih : 57 000 permis de construire délivrés aux sinistrés du séisme d’Al Haouz et 1 500 dossiers encore en cours de traitement",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://www.maroc4.ma/wp-content/uploads/2026/12/IMG_4229.jpeg"
   },
   {
     "id": "20261209170033399",
     "titre": "بلفقيه: 85% من جماعات المغرب قروية و13.7 مليون نسمة معنيون(فيديو) - بلبريس",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://www.belpresse.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-11.02.05-750x430-1.jpeg"
   },
   {
     "id": "20261209170033400",
     "titre": "بلفقيه: لا مكان لمغرب يسير بسرعتين.. والحكومة تضع تنمية العالم القروي ضمن أولوياتها",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://staticed.aabbir.com/u/h/2026/12/belfqiiiih-.jpg.webp"
   },
   {
     "id": "20261209170033401",
     "titre": "هذه شروط الاستفادة من دعم البناء بالعالم القروي - Le12.ma",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://le12.ma/wp-content/uploads/2026/11/unnamed-file-60.webp"
   },
   {
     "id": "20261209170033402",
@@ -4821,25 +4833,25 @@
     "id": "20261209170033403",
     "titre": "Bâtiments menaçant ruine: des députés réclament des mesures urgentes à Fès et Casablanca",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2025/12/fes_effondrement-1-scaled.jpg?v2"
   },
   {
     "id": "20261209170033404",
     "titre": "À Casablanca, les maires francophones face au défi de l’informalité urbaine - Industrie du Maroc",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://industries.ma/wp-content/uploads/2026/12/Photo-eclaircie-textes-arabes-et-francais.jpg"
   },
   {
     "id": "20261209170033405",
     "titre": "القضاء يلزم جماعة الدار البيضاء بأداء 413 مليون سنتيم تعويضا عن الفقد الجبري لعقار",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2023/10/6534fb567b392.webp"
   },
   {
     "id": "20261209170033406",
     "titre": "رئيس جماعة يسير شركات عقارية تستفيد من إعفاءات ضريبية غير مبررة",
     "date_sort": 1796835600.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/cour-des-comptes.jpg"
   },
   {
     "id": "20261209170033407",
@@ -4869,19 +4881,19 @@
     "id": "20261209113649408",
     "titre": "Samir Belfkih : la question des permis d’habiter partiels au menu de la réforme de la loi sur l’urbanisme",
     "date_sort": 1796816160.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/0800bdf7a406a2956667.jpg"
   },
   {
     "id": "20261209113649409",
     "titre": "Maroc-Israël – Comment la coopération militaire a changé de dimension",
     "date_sort": 1796816160.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/f68401fb2bc92fa5d8a9.jpg"
   },
   {
     "id": "20261209113649410",
     "titre": "Ouverture de la Conférence des Nations unies sur l’eau 2026 à Abou Dhabi",
     "date_sort": 1796816160.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/684e83bf141b0639b813.jpg"
   },
   {
     "id": "20261208195512329",
@@ -4947,61 +4959,61 @@
     "id": "20261208195512411",
     "titre": "Mansouri appelle ses ministres à réduire les dépenses liées aux déplacements, aux cadeaux et aux hôtels de luxe",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/4286e088756e457198c0.jpg"
   },
   {
     "id": "20261208195512412",
     "titre": "Belfkih lance le chantier de révision du cadre réglementaire de l’urbanisme",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/0dff4d64b44fae58976e.jpg"
   },
   {
     "id": "20261208195512413",
     "titre": "70 parlementaires à une rencontre consacrée à l’urbanisme en milieu rural",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a583cf2aeca011d47282.jpg"
   },
   {
     "id": "20261208195512414",
     "titre": "Flash Info",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/31feb9766dab17709121.jpg"
   },
   {
     "id": "20261208195512415",
     "titre": "Permis d’habiter en milieu rural : le gouvernement entend remédier aux difficultés dans le cadre de la révision de la loi sur l’urbanisme",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/3a1b48c385617bc4c2f0.jpg"
   },
   {
     "id": "20261208195512416",
     "titre": "Le gouvernement s’apprête à soutenir la construction en milieu rural",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5d911e11119591ccab1a.jpg"
   },
   {
     "id": "20261208195512417",
     "titre": "Urbanisme : en quête de justice territoriale",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/ac17c876e01947179d5a.jpg"
   },
   {
     "id": "20261208195512418",
     "titre": "CRÉDIT IMMOBILIER : Le taux n’est plus le principal verrou",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/d19db82e4095404d14ec.jpg"
   },
   {
     "id": "20261208195512419",
     "titre": "Edito. Le prix de l’avenir",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/253f4d5a6760001808d1.jpg"
   },
   {
     "id": "20261208195512420",
     "titre": "Financement participatif destiné à l'habitat: Un encours de 33,3 MMDH à fin octobre",
     "date_sort": 1796759700.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/b64fb76cfc1657f62a13.jpg"
   },
   {
     "id": "20261208173854339",
@@ -5283,91 +5295,91 @@
     "id": "20261208173854423",
     "titre": "Logement rural : le gouvernement veut lever les obstacles à la construction",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b1708e3a5a7f_habitat-rural-maroc-recentrage.jpeg"
   },
   {
     "id": "20261208173854424",
     "titre": "Construire en milieu rural: le gouvernement veut simplifier les règles , H24info",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://h24info.ma/wp-content/uploads/2026/11/Samir-Belfkih-Habitat-logement-Maroc.png"
   },
   {
     "id": "20261208173854425",
     "titre": "13.7 مليون مغربي يعيشون بالعالم القروي..و84 % من الجماعات القروية مغطاة بوثائق التعمير",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2022/04/625446212bc3f.webp"
   },
   {
     "id": "20261208173854426",
     "titre": "الحكومة تطور مؤشراً للهشاشة بالقرى وبلفقيه: 1.5 مليون يقطنون بجماعات هشة جداً",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2026/12/6b17efd4ab909.webp"
   },
   {
     "id": "20261208173854427",
     "titre": "تشمل التراخيص والعالم القروي.. بلفقيه يكشف ملامح قانون التعمير الجديد",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2026/12/6b1807c6b6c30.webp"
   },
   {
     "id": "20261208173854428",
     "titre": "الحكومة تتجه إلى تسهيل البناء بالقرى",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/samir-belfkih.jpg"
   },
   {
     "id": "20261208173854429",
     "titre": "بلفقيه: مليون ونصف مغربي يقطنون بـ247جماعة قروية تعاني هشاشة مرتفعة جدا - صوت المغرب",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://thevoice.ma/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-08.49.19.jpeg"
   },
   {
     "id": "20261208173854430",
     "titre": "أبرزها العقار غير المحفظ.. بلفقيه يعدد إكراهات السكن والتعمير بالعالم القروي - صوت المغرب",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.thevoice.ma/wp-content/uploads/2026/12/Capture.jpg"
   },
   {
     "id": "20261208173854431",
     "titre": "بلفقيه يتعهد بمعالجة إشكالية رخص السكن الجزئية بالعالم القروي - صوت المغرب",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.thevoice.ma/wp-content/uploads/2026/12/de0fb533-9971-473a-92d6-49c7661b7ef9-678x381-1.jpeg"
   },
   {
     "id": "20261208173854432",
     "titre": "بعد بلوغ كلفة ملف الرخصة 4 ملايين سنتيم.. بلفقيه يعد بإحداث قطب خاص بتعمير العالم القروي",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2025/09/68bdb1012af9e.webp"
   },
   {
     "id": "20261208173854433",
     "titre": "تعقيد مساطر البناء والوضع العقاري.. برلمانيون يطالبون بفك العزلة التعميرية عن العالم القروي",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2024/09/66db279cbd436.webp"
   },
   {
     "id": "20261208173854434",
     "titre": "200 ألف طلب ترخيص في 5 سنوات.. الحكومة تقر بعراقيل البناء القروي وتعد بمراجعة قانون التعمير",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6ada390c7e478.webp"
   },
   {
     "id": "20261208173854435",
     "titre": "دعم السكن في القرى.. انتقادات للشروط التعجيزية وربطه بـ”المؤشر” والحكومة تتجه لرفع قيمته",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/12/530be2d12f5843418b20a1c0f7915ce0.jpg"
   },
   {
     "id": "20261208173854436",
     "titre": "بلفقيه: دعم السكن يستهدف أساسا 36 مركزا قرويا صاعدا ونعمل على تجاوز صعوبات الحصول على رخص السكن",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://lakome2.com/content/uploads/2026/12/936124768_3308390036027144_3486597770325263392_n-1.jpg"
   },
   {
     "id": "20261208173854437",
     "titre": "Habiter son logement rural avant la fin des travaux, une possibilité à l’étude pour 2027",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://cdn.telquel.ma/content/uploads/2020/04/MAPPH_20200420_0060_MAP_map.jpg"
   },
   {
     "id": "20261208173854438",
@@ -5409,31 +5421,31 @@
     "id": "20261208173854444",
     "titre": "بلفقيه: أقل من ربع طلبات تسوية البناء بالعالم القروي حظيت بجواب إيجابي",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/11/bellafkih.jpg"
   },
   {
     "id": "20261208173854445",
     "titre": "Monde rural : la loi sur l’urbanisme sera révisée en 2027",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://ledesk.ma/wp-content/uploads/2025/03/DSCF0389.jpg"
   },
   {
     "id": "20261208173854446",
     "titre": "Le groupe istiqlalien : la situation des terres domaniales entrave la régularisation des constructions dans les douars de la périphérie de Marrakech",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/Capture-decran-2026-12-07-160319.png"
   },
   {
     "id": "20261208173854447",
     "titre": "Urbanisme : Les permis d’habiter partiels en milieu rural intégrés à la réforme de la loi en 2027",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-20-at-15.14.13.jpeg"
   },
   {
     "id": "20261208173854448",
     "titre": "Construction rurale: le gouvernement prévoit de revoir la loi 12.90 dès 2027",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/BCHVAQLKIVFN7BSPRNK2UL4HSE.jpg?auth=25f90f833c6da90f7672f2c4bd3dcf5c799be9c341ea750a2320446dab2d8e3d&smart=true&width=1200&height=630"
   },
   {
     "id": "20261208173854449",
@@ -5457,31 +5469,31 @@
     "id": "20261208173854452",
     "titre": "بلفقيه يكشف أرقام هشاشة القرى: 1.5 مليون مغربي في دائرة الخطر(فيديو) - بلبريس",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.belpresse.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-11.02.05-1-750x430-1.jpeg"
   },
   {
     "id": "20261208173854453",
     "titre": "laayoune online: سمير بلفقيه من البرلمان: مراجعة قانون التعمير تفتح آفاقاً جديدة لتيسير البناء بالعالم القروي",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiyOBtSDeClY5jMMFrcJV-R-l1Zz2J4xHbdgHN-vz0sPv1CQ7xycrWjkSQy_PWf8qR9-PSSsss-9X0M3tXNyLMUT11sM-AOsRwjVgK-_K1nc8BSVqbd6TWsbV83pXVF4MNvW7lNVejmTgYPZ9oSBi9bA8nzRn8xaTC0hIRUHylH-DWGIWPiG-VDMmsiawMG/s1600/WhatsApp%20Image%202026-12-07%20at%205.12.54%20PM.jpeg"
   },
   {
     "id": "20261208173854454",
     "titre": "Logement en milieu rural, le Maroc prépare une refonte des règles - InfoMaroc",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.infomaroc.net/wp-content/uploads/2026/12/habitat-rural-maroc-recentrage.webp"
   },
   {
     "id": "20261208173854455",
     "titre": "سمير بلفقيه: معالجة إشكالية رخص السكن بالعالم القروي ضمن الإصلاح المرتقب لقانون التعمير",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.siyassi.com/storage/2026/12/samir-belfkih.webp"
   },
   {
     "id": "20261208173854456",
     "titre": "وزير التعمير يكشف موعد معالجة إشكالية رخص السكن الجزئية بالعالم القروي - صدى طنجة",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://sadatanja.com/wp-content/uploads/2026/12/IMG_5702.jpeg"
   },
   {
     "id": "20261208173854457",
@@ -5505,7 +5517,7 @@
     "id": "20261208173854460",
     "titre": "أزمة جديدة بطنجة بسبب دعوى قضائية لإفراغ حي من سكانه لصالح شركة عقارية",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/1000206019.webp"
   },
   {
     "id": "20261208173854461",
@@ -5529,7 +5541,7 @@
     "id": "20261208173854464",
     "titre": "Affaire du polyester: au Parlement, le PJD et le PAM s’affrontent sur fond d’accusations de conflit d’intérêts",
     "date_sort": 1796751480.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/O5O7H5XIJBH6LC5BB4ZMOXNSAA.jpg?auth=d3d2debc2adaf1229dfe7ee2e385c88fb8074d08d29397456613ff9ee018b7e6&smart=true&width=1200&height=630"
   },
   {
     "id": "20261208081419383",
@@ -5577,43 +5589,43 @@
     "id": "20261208081419465",
     "titre": "Journée nationale de l’industrie: Fès accueille la cheffe du gouvernement et le gotha industriel",
     "date_sort": 1796717640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/29fe179e9c1491ec41d7.jpg"
   },
   {
     "id": "20261208081419466",
     "titre": "Belfkih : pas de développement sans justice spatiale",
     "date_sort": 1796717640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/ca488d5fd0f486de00ac.jpg"
   },
   {
     "id": "20261208081419467",
     "titre": "Ciment: Les infrastructures accélèrent, le marché reprend",
     "date_sort": 1796717640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/7a1e348081111bd4956a.jpg"
   },
   {
     "id": "20261208081419468",
     "titre": "TGCC renforce sa présence en Arabie saoudite",
     "date_sort": 1796717640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/bde52d09c31a06d820a5.jpg"
   },
   {
     "id": "20261208081419469",
     "titre": "Zaïo – Une ville intermédiaire au cœur de l’aménagement territorial",
     "date_sort": 1796717640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/93f89619d791d4509740.jpg"
   },
   {
     "id": "20261208081419470",
     "titre": "Opérations de démolition à Nouaceur : une guerre contre les dysfonctionnements urbanistiques",
     "date_sort": 1796717640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/9d4e7790dd052b8f7e3c.jpg"
   },
   {
     "id": "20261208081419471",
     "titre": "Le PLF 2027 quitte le Parlement",
     "date_sort": 1796717640.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/b6ec74ace4eea2787622.jpg"
   },
   {
     "id": "20261207200026390",
@@ -5631,13 +5643,13 @@
     "id": "20261207200026472",
     "titre": "Le chevauchement des attributions menace la cohésion gouvernementale au sein du gouvernement El Mansouri",
     "date_sort": 1796673600.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/2415cc0db0efbdd4221b.jpg"
   },
   {
     "id": "20261207200026473",
     "titre": "Les constructions anarchiques, une bombe à retardement dans la commune de Soualem Trifiya",
     "date_sort": 1796673600.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/ca5a758ddf2f9c5417a8.jpg"
   },
   {
     "id": "20261207170000392",
@@ -5739,25 +5751,25 @@
     "id": "20261207170000479",
     "titre": "بلفقيه يطلق مشروع إعادة هيكلة جماعة عين تمكناي بإقليم صفرو",
     "date_sort": 1796662800.0,
-    "img_url": ""
+    "img_url": "https://www.siyassi.com/storage/2026/12/IMG-20261206-WA0128.jpg"
   },
   {
     "id": "20261207170000480",
     "titre": "بلفقيه يدعو من صفرو إلى إشراك الكفاءات المحلية والشباب في تدبير الشأن العام – Le7tv",
     "date_sort": 1796662800.0,
-    "img_url": ""
+    "img_url": "https://le7tv.ma/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-06.01.20-960x540-1.jpeg"
   },
   {
     "id": "20261207170000481",
     "titre": "شكاية حول التعمير ببوزنيقة تثير مطالب بتوضيح مآلها القانوني - Rissala 24",
     "date_sort": 1796662800.0,
-    "img_url": ""
+    "img_url": "https://rissala24.info/wp-content/uploads/2026/12/bouznika.jpg"
   },
   {
     "id": "20261207170000482",
     "titre": "✅ الاتحاد الوطني للشغل يسائل وزير التعمير عن مصير شغيلة الوكالات الحضرية ويطالب بضمانات واضحة قبل إعادة الهيكلة | طنجة24",
     "date_sort": 1796662800.0,
-    "img_url": ""
+    "img_url": "https://tanja24.com/wp-content/uploads/2026/12/IMG-20261204-WA0101.jpg"
   },
   {
     "id": "20261207170000483",
@@ -5769,7 +5781,7 @@
     "id": "20261207170000484",
     "titre": "Fatima Zahra El Mansouri représente le roi Mohammed VI à la Conférence des Nations unies sur l’eau à Abou Dhabi",
     "date_sort": 1796662800.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/Fatima-Zahra-El-Mansouri-abu-dhabi.jpg?v2"
   },
   {
     "id": "20261207082453403",
@@ -5823,49 +5835,49 @@
     "id": "20261207082453485",
     "titre": "Editorial. Équilibre",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/0a3e04c69835faf22d9d.jpg"
   },
   {
     "id": "20261207082453486",
     "titre": "FNPI: Les promoteurs s’orientent vers le logement rural",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/59435595d750b62bc2f6.jpg"
   },
   {
     "id": "20261207082453487",
     "titre": "El Jadida/SIB 2026 – Le bâtiment marocain enregistre un record de fréquentation",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/fee5a73d70a6a3affd64.jpg"
   },
   {
     "id": "20261207082453488",
     "titre": "Immobilier: Les promoteurs abandonnent l’activité de construction",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/cc807002535c8f7b54bd.jpg"
   },
   {
     "id": "20261207082453489",
     "titre": "Fès-Médina: Des vies suspendues à des poutres vermoulues",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/7f72efef9cb6f10b5095.jpg"
   },
   {
     "id": "20261207082453490",
     "titre": "Berrechid – L’effondrement d’un immeuble ravive la question du vieux bâti",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/735484bedb98db1ecfd8.jpg"
   },
   {
     "id": "20261207082453491",
     "titre": "Allégations infondées pour entraver les opérations de démolition à Nouaceur",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/e8f3fc5efd18b0244596.jpg"
   },
   {
     "id": "20261207082453492",
     "titre": "Le PLF en deuxième lecture",
     "date_sort": 1796631840.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/0dc99fc4f8817b6d3e25.jpg"
   },
   {
     "id": "20261206181547411",
@@ -5889,19 +5901,19 @@
     "id": "20261206181547493",
     "titre": "البيضاء تراهن على استثمارات عقارية جديدة لتعزيز جاذبية القطب المالي",
     "date_sort": 1796580900.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/casablanca-finance.jpg"
   },
   {
     "id": "20261206181547494",
     "titre": "شركات عقارية وعائلات منتخبين في دائرة الشبهات.. تدقيق موسّع في تفويت مداخيل ضريبية بجهة البيضاء",
     "date_sort": 1796580900.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b12dd42a2dbb.webp"
   },
   {
     "id": "20261206181547495",
     "titre": "مطالب بتسريع تراخيص الحصول على خشب البناء في العالم القروي بميدلت",
     "date_sort": 1796580900.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2026/12/6b11fec4cc2d4.webp"
   },
   {
     "id": "20261204165322414",
@@ -5979,7 +5991,7 @@
     "id": "20261204165322498",
     "titre": "تامسنا على أبواب الرباط.. معاناة يومية في النقل والصحة والتعليم وأسئلة حارقة حول التعمير",
     "date_sort": 1796403180.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/12/6b1178af72265-scaled.webp"
   },
   {
     "id": "20261204165322499",
@@ -5991,7 +6003,7 @@
     "id": "20261204165322500",
     "titre": "IS à 40% pour les cimentiers: le revirement de Lekjaa pourrait-il renchérir les coûts de construction?",
     "date_sort": 1796403180.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/CDXZL5DGDJBHLO7JNOHCSIACQI.jpg?auth=72cfcc78eb9325ea3c40d93b72d40be8e36367a55b450cb5e720dc992d9c06c9&smart=true&width=1200&height=630"
   },
   {
     "id": "20261204165322501",
@@ -6003,13 +6015,13 @@
     "id": "20261204165322502",
     "titre": "Des plaintes révèlent la persistance des souffrances des sinistrés du séisme d'Al Haouz, accompagnées d'appels réclamant l'ouverture d'enquêtes et la reddition des comptes",
     "date_sort": 1796403180.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2026/12/6aea5a1946515-600x450.webp"
   },
   {
     "id": "20261204165322503",
     "titre": "Lancement du programme de mise à niveau territoriale de la zone d’influence de Nador West Med pour un budget de plus de 700 MDH",
     "date_sort": 1796403180.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/B3VTMNLVANFHVIMTLVPP63JY7Q.jpeg?auth=73374eeae6078ffd9b78b7f0b458b2d9767d01a0cbe2fdbf750f4b62b9a6e30e&smart=true&width=1200&height=630"
   },
   {
     "id": "20261204165322504",
@@ -6021,7 +6033,7 @@
     "id": "20261204165322505",
     "titre": "La Chambre des conseillers adopte le PLF 2027 à la majorité",
     "date_sort": 1796403180.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/IMG_0515.jpeg"
   },
   {
     "id": "20261204120925424",
@@ -6081,55 +6093,55 @@
     "id": "20261204120925506",
     "titre": "Enfin… le gouvernement sort les ministres délégués de l’inactivité",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/127d244c17e02835153c.jpg"
   },
   {
     "id": "20261204120925507",
     "titre": "Rivalités entre les courants de Ouahbi et d’El Mansouri pour le choix du secrétaire général de la Chambre des représentants",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/26fc159882b111689079.jpg"
   },
   {
     "id": "20261204120925508",
     "titre": "Immobilier commercial: Criblé de dettes, Grit met AnfaPlace en vente",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/4cbd30e4669cd07a05d5.jpg"
   },
   {
     "id": "20261204120925509",
     "titre": "Edito. Renforcer la pertinence des politiques publiques",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/dfecf10b622b773a0c71.jpg"
   },
   {
     "id": "20261204120925510",
     "titre": "H&S Group : les Belkhayat accélèrent dans l’immobilier",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/8caeacdd700b7bb0ad69.jpg"
   },
   {
     "id": "20261204120925511",
     "titre": "Dossier. Incitations fiscales immobilières : moins d’impôt pour un accès équitable au logement",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/49357ec81772ed62a2f0.jpg"
   },
   {
     "id": "20261204120925512",
     "titre": "Chronique. Palais El Badîa : « Pitié, restaurez-moi ! »",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/7560eada73bea68ca256.jpg"
   },
   {
     "id": "20261204120925513",
     "titre": "Souveraineté économique : Comment l’acier, le ciment et l’électricité construisent l’émergence du Maroc",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6c3aa009276569c3c210.jpg"
   },
   {
     "id": "20261204120925514",
     "titre": "À Sidi Bennour, l’absence de terrain menace un projet d’établissement scolaire",
     "date_sort": 1796386140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/ea784e90f6aa2c77cb14.jpg"
   },
   {
     "id": "20261204082138433",
@@ -6171,37 +6183,37 @@
     "id": "20261204082138515",
     "titre": "Adoption du projet de loi relatif au régime de sécurité sociale",
     "date_sort": 1796372460.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5d009f5fd8736dbf4774.jpg"
   },
   {
     "id": "20261204082138516",
     "titre": "Réforme des retraites : les pensions de réversion doublées dès janvier 2027 et le minimum porté à 3.000 DH à l’horizon 2030",
     "date_sort": 1796372460.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/cf7f06f1ede63783b1c7.jpg"
   },
   {
     "id": "20261204082138517",
     "titre": "Samir Belfkih : le Maroc a mis en place des programmes ambitieux pour renforcer la justice spatiale, l’équité territoriale et le droit au développement",
     "date_sort": 1796372460.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/000c7785f9eb5a201d78.jpg"
   },
   {
     "id": "20261204082138518",
     "titre": "Immobilier: La FNPI prépare sa feuille de route Cap 2035",
     "date_sort": 1796372460.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/e5b6adcab8f4756bada0.jpg"
   },
   {
     "id": "20261204082138519",
     "titre": "Terrains urbains non bâtis – Laftit encadre les hausses de la taxe et fixe un plafond",
     "date_sort": 1796372460.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/7b5c71021bd528c0025e.jpg"
   },
   {
     "id": "20261204082138520",
     "titre": "PLF 2027. Chambre des Conseillers : 201 amendements présentés, 81 adoptés",
     "date_sort": 1796372460.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6ea475b811894754d8b6.jpg"
   },
   {
     "id": "20261203222955439",
@@ -6231,25 +6243,25 @@
     "id": "20261203222955521",
     "titre": "La FNPI dévoile sa feuille de route le 10 décembre",
     "date_sort": 1796336940.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/db692dda698606e98cb8.jpg"
   },
   {
     "id": "20261203222955522",
     "titre": "14 millions de tonnes",
     "date_sort": 1796336940.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1e5c69d7937a76bea0d9.jpg"
   },
   {
     "id": "20261203222955523",
     "titre": "Al Omrane: Un chiffre d’affaires de 3,46 Mrds DH à fin septembre",
     "date_sort": 1796336940.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/82ad4e04890b17218e49.jpg"
   },
   {
     "id": "20261203222955524",
     "titre": "BTP: Rouandi lance Folim Carrières",
     "date_sort": 1796336940.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/575702cb4410b9f9c063.jpg"
   },
   {
     "id": "20261203172003443",
@@ -6435,13 +6447,13 @@
     "id": "20261203172003525",
     "titre": "Retraite : Le Conseil de gouvernement adopte une série de textes de lois",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/CG-26-11-2026-2.jpeg"
   },
   {
     "id": "20261203172003526",
     "titre": "Retraites: pensions minimales, droits des veuves, des veufs et des orphelins, le gouvernement dévoile ses mesures pour 2027",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/75ZYFXSPFZH47G24WMFCDVZLFU.png?auth=fe97d710ff753bb18753414ee3c411de975271a98ba145efc9142abcf10974b0&smart=true&width=1200&height=630"
   },
   {
     "id": "20261203172003527",
@@ -6453,79 +6465,79 @@
     "id": "20261203172003528",
     "titre": "بلفقيه ينقل تجربة المغرب في محاربة الصفيح ودعم السكن لوزراء الإسكان العرب",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://madar21.com/wp-content/uploads/2026/12/6b10406e2131a.webp"
   },
   {
     "id": "20261203172003529",
     "titre": "Ligue arabe : Belfkih expose les programmes ambitieux du Maroc pour renforcer la justice spatiale",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/12/belfkih_le_caire.jpeg?v2"
   },
   {
     "id": "20261203172003530",
     "titre": "ابتداء من يناير 2027.. المستشارين يصادق على إعانة الدولة لدعم البناء بالوسط القروي - صوت المغرب",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.thevoice.ma/wp-content/uploads/2026/12/السكن-بالعالم-القروي.jpg"
   },
   {
     "id": "20261203172003531",
     "titre": "Belfkih examine au Caire le renforcement de la coopération avec l'Égypte et la Libye dans le domaine de l'habitat",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/راندة-المنشاوي-وسمير-بلفقيه1.jpg"
   },
   {
     "id": "20261203172003532",
     "titre": "Urbanisme : Vers une nouvelle vision à l’horizon 2050",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://fnh.ma/api/media/file/urbanisme-maroc-territoire-amenagement-1200x630.webp"
   },
   {
     "id": "20261203172003533",
     "titre": "La coopération bilatérale dans le domaine du logement au cœur des entretiens de M. Belfkih avec ses homologues égyptien et libyen",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://img.maroc24.com/fr/cdn/samir-belfkih-mdx9y.webp"
   },
   {
     "id": "20261203172003534",
     "titre": "Ligue arabe : Belfkih expose les programmes ambitieux du Maroc pour renforcer la justice spatiale - Linformation.ma",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://linformation.ma//storage/posts/December2026/GpKso4se4fEbRJnjQXgX.webp"
   },
   {
     "id": "20261203172003535",
     "titre": "المغرب يستعرض بالقاهرة تجربته في الإسكان والتعمير ويضع العدالة المجالية في صلب رهانات التنمية - i3lam tv - إعلام تيفي",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://i3lamtv.com/wp-content/uploads/2026/12/27f4af5a-a0be-4a1a-b9c4-8a6a9903cf23.jpeg"
   },
   {
     "id": "20261203172003536",
     "titre": "بلفقيه يستعرض الأوراش والإنجازات الملكية من القاهرة في أشغال الدورة 43 لمجلس وزراء الإسكان والتعمير العرب",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.cawalisse.com/static/uploads/og/og-243490-243491-1796240687.jpg"
   },
   {
     "id": "20261203172003537",
     "titre": "بلفقيه يستعرض تجربته في مجال الإسكان والتعمير أمام مجلس وزراء الإسكان والتعمير العرب بالقاهرة - جورنال 24",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://journal24.ma/wp-content/uploads/2026/12/belfqih.jpg"
   },
   {
     "id": "20261203172003538",
     "titre": "بلفقيه يستعرض تجربة المغرب في السكن والتعمير أمام وزراء عرب بالقاهرة | Attasiaa التاســــعة",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.attasiaa.com/wp-content/uploads/2026/12/images-11-1.jpeg"
   },
   {
     "id": "20261203172003539",
     "titre": "Accès au logement : Le Maroc présente ses initiatives à la Ligue arabe",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://api.lessentielinfo.com/media/uploads/da1daade-ca51-40ac-bcd6-6d5af27f12e2/131ed051-0868-4f84-a170-4096b2ae3434.webp"
   },
   {
     "id": "20261203172003540",
     "titre": "المغرب يعزز العدالة المجالية ببرامج جديدة في الإسكان والتعمير",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://cdn.ihata.ma/wp-content/uploads/2026/12/Samir-Belfqih.jpg"
   },
   {
     "id": "20261203172003541",
@@ -6537,13 +6549,13 @@
     "id": "20261203172003542",
     "titre": "المغرب يستعرض بمصر تجربته في مجال الإسكان والتعمير",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://static.chouftv.ma/content/uploads/2026/12/f47aea98-83ca-4fa2-94ff-c12c0ac1b993-1.jpeg"
   },
   {
     "id": "20261203172003543",
     "titre": "بلفقيه يقتني سيارة جديدة لوزارته بـ65 مليون سنتيم",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://nichan.ma/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-07.43.38.jpeg"
   },
   {
     "id": "20261203172003544",
@@ -6555,55 +6567,55 @@
     "id": "20261203172003545",
     "titre": "Construction : Une amélioration de l’activité attendue au quatrième trimestre 2026",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b114a98eaf06_construction-btp.jpeg"
   },
   {
     "id": "20261203172003546",
     "titre": "رفع ضريبة شركات الإسمنت بالمغرب .. هل يدفع مقتنو السكن الفاتورة؟",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2021/11/immobilier-copie-15.jpg"
   },
   {
     "id": "20261203172003547",
     "titre": "وزير الداخلية يدعو إلى ضبط البناء بضواحي المدن ويحذر من هدر الملايير",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/laftit-parlement-1.jpg"
   },
   {
     "id": "20261203172003548",
     "titre": "Fnideq stagne, M'diq déborde : le littoral nord refait ses plans d'urbanisme",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://mobile.ledesk.ma/wp-content/uploads/2026/12/Datadesk-Littoral-Nord-VF.jpg"
   },
   {
     "id": "20261203172003549",
     "titre": "Ciment : les ventes progressent de 4,24% en novembre et frôlent les 14 millions de tonnes depuis janvier - Infomédiaire",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Ciment.jpeg"
   },
   {
     "id": "20261203172003550",
     "titre": "Ciment : Les livraisons en hausse de seulement 1,8% à fin novembre",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/05/ciments-1000x600.jpeg"
   },
   {
     "id": "20261203172003551",
     "titre": "%0 لقطار طنجة الحضري و4% لمطار فاس و100% لمطار الرباط.. مشاريع النقل وتحدي الزمن على طاولة الفيفا بعد زيارة لجنتها للمدن المغربية المرشحة لمونديال 2030",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.assahifa.com/wp-content/uploads/2026/12/maroc-fifa.jpeg"
   },
   {
     "id": "20261203172003552",
     "titre": "Immobilier : Les promoteurs préparent leur feuille de route à l’horizon 2035",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-03-at-13.58.52-1000x600.jpeg"
   },
   {
     "id": "20261203172003553",
     "titre": "Construction : Le HCP anticipe une hausse de l’activité au quatrième trimestre 2026",
     "date_sort": 1796318400.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2024/09/construction-1000x600.png"
   },
   {
     "id": "20261203172003554",
@@ -6621,7 +6633,7 @@
     "id": "20261203110800555",
     "titre": "SIB 2026. Une fréquentation record pour la 20e édition",
     "date_sort": 1796296080.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/3b63648f3c1d7cbe6e66.jpg"
   },
   {
     "id": "20261203082312474",
@@ -6645,19 +6657,19 @@
     "id": "20261203082312556",
     "titre": "Education nationale: Le dialogue social reprend",
     "date_sort": 1796286180.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/3e247c394ff2b0b25a1f.jpg"
   },
   {
     "id": "20261203082312557",
     "titre": "Le spectre d'un remaniement précoce plane sur le gouvernement Mansouri",
     "date_sort": 1796286180.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/4c887bc9c3943b228e32.jpg"
   },
   {
     "id": "20261203082312558",
     "titre": "Le chiffre du jour",
     "date_sort": 1796286180.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/77c8b23d45c0e78c6a4a.jpg"
   },
   {
     "id": "20261202194046477",
@@ -6693,31 +6705,31 @@
     "id": "20261202194046559",
     "titre": "Flash info",
     "date_sort": 1796240400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/79375f3d632685237e32.jpg"
   },
   {
     "id": "20261202194046560",
     "titre": "Un ministère sans secrétaire général",
     "date_sort": 1796240400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/893c13ad5dfde6103e14.jpg"
   },
   {
     "id": "20261202194046561",
     "titre": "Crise aiguë du logement locatif : des appartements vides et des loyers qui flambent !",
     "date_sort": 1796240400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/4cb457d52fd6f6a658a5.jpg"
   },
   {
     "id": "20261202194046562",
     "titre": "Groupe Al Omrane",
     "date_sort": 1796240400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a842665c2a8b2839618e.jpg"
   },
   {
     "id": "20261202194046563",
     "titre": "Tanger : les constructions anarchiques envahissent les terrains de l’État",
     "date_sort": 1796240400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/72cf15e7125168f0e2a5.jpg"
   },
   {
     "id": "20261202165755482",
@@ -6885,19 +6897,19 @@
     "id": "20261202165755564",
     "titre": "Les ministres du gouvernement El Mansouri… Avez-vous été nommés ministres ou avez-vous réussi un casting en communication ?",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://sf.goud.ma/wp-content/uploads/2026/11/BEN-ABDALLAH-tinghire.jpg"
   },
   {
     "id": "20261202165755565",
     "titre": "Belfkih : le Maroc renforce la justice spatiale à travers des programmes et stratégies ambitieux dans les domaines de l'habitat et de l'urbanisme",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/اجتماع-الدورة-الـ43-لمجلس-وزراء-الإسكان-والتعمير-العرب2.jpg"
   },
   {
     "id": "20261202165755566",
     "titre": "الوزير سمير بلفقيه يعلن عن تسريع تفعيل الدعم المباشر للسكن ابتداء من يناير 2027",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://static.chouftv.ma/content/uploads/2026/12/news-1-2.jpg"
   },
   {
     "id": "20261202165755567",
@@ -6909,61 +6921,61 @@
     "id": "20261202165755568",
     "titre": "Avancement de la date d'entrée en vigueur de l'aide directe au logement au 1er janvier 2027 au lieu de 2028",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2025/12/السكن-الإقتصادي.jpg"
   },
   {
     "id": "20261202165755569",
     "titre": "لجنة المالية بالمستشارين تصادق على تقديم موعد تفعيل دعم السكن المباشر إلى يناير 2027 - صوت المغرب",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://www.thevoice.ma/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-08.49.19.jpeg"
   },
   {
     "id": "20261202165755570",
     "titre": "ابتداء من يناير 2027.. المستشارين يصادق على إعانة الدولة لدعم البناء بالوسط القروي - صوت المغرب",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://www.thevoice.ma/wp-content/uploads/2026/12/السكن-بالعالم-القروي.jpg"
   },
   {
     "id": "20261202165755571",
     "titre": "مالية 2027.. لجنة بالمستشارين تقر تقديم موعد دعم بناء السكن بالعالم القروي بسنة",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6ad64b2538d17.webp"
   },
   {
     "id": "20261202165755572",
     "titre": "مجلس المستشارين يقر تعجيل موعد تفعيل الدعم المباشر للسكن",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://staticed.aabbir.com/u/h/2026/12/majlis.jpeg.webp"
   },
   {
     "id": "20261202165755573",
     "titre": "SIB 2026: plus de 250 000 visiteurs, un record historique",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://www.lesiteinfo.com/wp-content/uploads/2026/12/sib.jpg"
   },
   {
     "id": "20261202165755574",
     "titre": "SIB 2026 : le Salon international du bâtiment franchit le cap historique des 250.000 visiteurs - Infomédiaire",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/SIB5369.JPG-scaled.jpeg"
   },
   {
     "id": "20261202165755575",
     "titre": "المعرض الدولي للبناء 2026 يستقطب أكثر من 250 ألف زائر ويسجّل رقماً قياسياً في الذكرى الأربعين لتأسيسه – المغرب الآن",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://alaan.ma/wp-content/uploads/2026/12/0dd56bf65f992830de99a465bfe9badd20261228092222-1024x165.jpeg"
   },
   {
     "id": "20261202165755576",
     "titre": "SIB 2026 : 550 exposants et 250.000 visiteurs pour les 40 ans du salon",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://buckets3.com/panorapost/upload/2026/12/1796211541.png"
   },
   {
     "id": "20261202165755577",
     "titre": "Avec la participation du Maroc, les ministres arabes de l'Habitat examinent le renforcement du développement urbain et de la reconstruction",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://24saa.com/wp-content/uploads/2026/12/أعمال-الدورة-الـ43-لمجلس-وزراء-الإسكان-والتعمير-العرب-بالقاهرة1.jpg"
   },
   {
     "id": "20261202165755578",
@@ -6975,7 +6987,7 @@
     "id": "20261202165755579",
     "titre": "Al Omrane accélère ses investissements et porte son chiffre d’affaires à 3,46 MMDH - Infomédiaire",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/AlOmrane.jpeg"
   },
   {
     "id": "20261202165755580",
@@ -6987,43 +6999,43 @@
     "id": "20261202165755581",
     "titre": "Adib Benbrahim: la hausse de 30% des salaires revendiquée par des syndicats est «excessive et risquée»",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/JXSW5CARNZA7ZEP735DKJYJBJU.jpg?auth=7234eef9deb27e7e0feaa9983cfcfcc7838571335d310d51109da05ff1defd5e&smart=true&width=1200&height=630"
   },
   {
     "id": "20261202165755582",
     "titre": "Immobilier : Addoha accélère sa croissance avec 9.551 unités prévendues à fin septembre - Infomédiaire",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://www.infomediaire.net/wp-content/uploads/2026/12/Addoha.jpeg"
   },
   {
     "id": "20261202165755583",
     "titre": "Le gouvernement relève à 40 % l'impôt sur les sociétés cimentières",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://alyaoum24.com/content/uploads/2025/08/الاسمنت-741x450.jpg"
   },
   {
     "id": "20261202165755584",
     "titre": "تصميم التهيئة الجديد يعيد رسم الخريطة العمرانية للمعاريف في الدار البيضاء",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/casablanca-maarif.jpg"
   },
   {
     "id": "20261202165755585",
     "titre": "مبيعات الإسمنت تتجاوز 13 مليون طن",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/07/ciment-4.jpg"
   },
   {
     "id": "20261202165755586",
     "titre": "المستشارون يقرون دعم البناء بالقرى",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/12/Conseillers-PLF27.jpg"
   },
   {
     "id": "20261202165755587",
     "titre": "المغرب يستعرض بالقاهرة جهوده في تعزيز العدالة المجالية وتطوير سياسة الإسكان",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/11/6af3b42f0a2db.webp"
   },
   {
     "id": "20261202165755588",
@@ -7035,7 +7047,7 @@
     "id": "20261202165755589",
     "titre": "PLF 2027 : les conseillers revoient la fiscalité du personnel non permanent et de la retraite complémentaire",
     "date_sort": 1796230620.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b0f3c90a8add_WhatsApp-Image-2026-11-17-at-17.37.05.webp"
   },
   {
     "id": "20261202165755590",
@@ -7077,31 +7089,31 @@
     "id": "20261202081408591",
     "titre": "Dialogue social – Le gouvernement face aux attentes pressantes des syndicats",
     "date_sort": 1796199240.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/1a9808e3ca41cfd93e7b.jpg"
   },
   {
     "id": "20261202081408592",
     "titre": "Addoha: Le CA trimestriel en hausse de 64%",
     "date_sort": 1796199240.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/a2224a9d10adfbdaaba6.jpg"
   },
   {
     "id": "20261202081408593",
     "titre": "Blue Africa Summit/Economie bleue: L’Afrique se dote d’une feuille de route",
     "date_sort": 1796199240.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/91a9e1e4d65966250b4b.jpg"
   },
   {
     "id": "20261202081408594",
     "titre": "PLF 2027: Les mesures qui pourront changer",
     "date_sort": 1796199240.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5f05d08032349d79c244.jpg"
   },
   {
     "id": "20261202081408595",
     "titre": "Uranium – Le Maroc peut-il déclencher une réaction en chaîne ?",
     "date_sort": 1796199240.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/29e9777ce0d025d6f01a.jpg"
   },
   {
     "id": "20261201220703514",
@@ -7119,13 +7131,13 @@
     "id": "20261201220703596",
     "titre": "Le gouvernement déterminé à ériger le dialogue social en « une institution pérenne et génératrice de solutions »",
     "date_sort": 1796162820.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/145a748261d343616d42.jpg"
   },
   {
     "id": "20261201220703597",
     "titre": "Récupération de 1 290 biens immobiliers occupés sans titre légal",
     "date_sort": 1796162820.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/2d45e0e8a56d976fbcb1.jpg"
   },
   {
     "id": "20261201172019516",
@@ -7245,7 +7257,7 @@
     "id": "20261201172019599",
     "titre": "Dialogue social : El Mansouri veut inscrire la concertation syndicale dans la durée",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/12/Fatima-Ezzahra-El-Mansouri-a-recu-lUNTM-la-FDT-et-lODT-©-DR-1100x733-1-1000x600.avif"
   },
   {
     "id": "20261201172019600",
@@ -7257,43 +7269,43 @@
     "id": "20261201172019601",
     "titre": "المغرب يتجه لإحداث معهد وطني للدراسات التعميرية والترابية | Attasiaa التاســــعة",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://www.attasiaa.com/wp-content/uploads/2026/11/images-2026-11-30T164507.006.jpeg"
   },
   {
     "id": "20261201172019602",
     "titre": "Anbaetv – بلفقيه يعلن إحداث معهد وطني لتعزيز السيادة التعميرية للمغرب – سياسة",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://anbaetv.ma/content/uploads/2026/11/samir-belfkih-deux-eme-chambre.webp"
   },
   {
     "id": "20261201172019603",
     "titre": "بلفقيه: لا سياسة قوية بدون إعلام موضوعي.. والعلاقة بين الطرفين مشروطة بالاحترام المتبادل - البوابة الرسمية لحزب الأصالة المعاصرة (pam)",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://pam.ma/wp-content/uploads/2026/11/7ab964f3-bb88-43de-b357-e7536743a9d0.jpeg"
   },
   {
     "id": "20261201172019604",
     "titre": "ميزانية 2027.. وزارة الإسكان تراهن على مواصلة إصلاح القطاع وتعزيز العدالة المجالية",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://expresstv.ma/wp-content/uploads/2026/11/IMG-20261130-WA0415-1024x682-1.jpg"
   },
   {
     "id": "20261201172019605",
     "titre": "كواليس.. سمير بلفقيه (وزير إعداد التراب الوطني والتعمير والإسكان وسياسة المدينة) - الأخبار جريدة إلكترونية مغربية مستقلة",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://www.alakhbar.press.ma/wp-content/uploads/2026/11/samir-belfkih-source.jpg"
   },
   {
     "id": "20261201172019606",
     "titre": "Anbaetv – الأحرار يدعو بلفقيه إلى طي ملف إعادة إعمار المناطق المتضررة من الزلزال – سياسة",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://anbaetv.ma/content/uploads/2026/11/إعمار-المناطق-المتضررة-من-الزلزال.jpg"
   },
   {
     "id": "20261201172019607",
     "titre": "Bâtiments menaçant ruine : Belfkih présente le bilan des interventions et alerte sur la persistance des risques",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://static.chouftv.ma/content/uploads/2026/11/E054BDE1-82DC-4CC3-B112-496F825DBF04.jpeg"
   },
   {
     "id": "20261201172019608",
@@ -7311,37 +7323,37 @@
     "id": "20261201172019610",
     "titre": "Pour ses vingt ans, la FNPI réunit la filière immobilière autour de ses priorités pour 2035",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://laquotidienne.ma/uploads/actualites/6b0e8f3c1b588_images (39).jpeg"
   },
   {
     "id": "20261201172019611",
     "titre": "Casablanca: une crise silencieuse de l’immobilier | Challenge.ma",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://www.challenge.ma/wp-content/uploads/2026/01/CFC-Casablanca-scaled-copie.jpg"
   },
   {
     "id": "20261201172019612",
     "titre": "مشاريع سكنية بلا مرافق وتفاوت في آجال الرخص.. الداخلية تلاحق اختلالات التعمير بجهة البيضاء",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/04/69f1e424b6dcd.webp"
   },
   {
     "id": "20261201172019613",
     "titre": "تقلبات الطقس تعمق أخطار البنايات الآيلة للسقوط بتطوان - الأخبار جريدة إلكترونية مغربية مستقلة",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://www.alakhbar.press.ma/wp-content/uploads/2026/12/images-2026-12-01T111057.108.jpeg"
   },
   {
     "id": "20261201172019614",
     "titre": "PLF-2027 : La Chambre des conseillers entame l’examen et le vote jeudi",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://www.lavieeco.com/wp-content/uploads/2026/11/vdsbqrae-1024x576.jpg-1000x576.jpg"
   },
   {
     "id": "20261201172019615",
     "titre": "Budget 2027 — La Chambre des conseillers s’apprête à voter le projet de loi de finances - Industrie du Maroc",
     "date_sort": 1796145600.0,
-    "img_url": ""
+    "img_url": "https://industries.ma/wp-content/uploads/2026/12/CHAMBRE-DES-CONSEILLERS.jpeg"
   },
   {
     "id": "20261201101747534",
@@ -7377,31 +7389,31 @@
     "id": "20261201101747616",
     "titre": "Casablanca / Carrières Rhamna – Le bloc 10 tourne une page de son Histoire",
     "date_sort": 1796120220.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/d24b57fa153b54016cd6.jpg"
   },
   {
     "id": "20261201101747617",
     "titre": "Casablanca / Sbata – Les avenues Dakhla et Oued Eddahab en plein réaménagement",
     "date_sort": 1796120220.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/8876a95b3237ed5c858d.jpg"
   },
   {
     "id": "20261201101747618",
     "titre": "Le statut particulier en tête de l'agenda d'une instance syndicale du secteur de l'urbanisme et de l'habitat dans la région de Casablanca-Settat",
     "date_sort": 1796120220.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/e090f37c634fba774db4.jpg"
   },
   {
     "id": "20261201101747619",
     "titre": "Le directeur général de la Sûreté nationale et de la Surveillance du territoire participe à la 94e session de l’Assemblée générale d’Interpol",
     "date_sort": 1796120220.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/411b62664cdb7d4feb25.jpg"
   },
   {
     "id": "20261201101747620",
     "titre": "Maroc-Espagne : Le come-back des héritiers d’Aznar brouille le jeu",
     "date_sort": 1796120220.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/3a4ba70e43b4982a1573.jpg"
   },
   {
     "id": "20261130201054539",
@@ -7443,37 +7455,37 @@
     "id": "20261130201054621",
     "titre": "Urbanisme Vers une nouvelle vision à l’horizon 2050",
     "date_sort": 1796069400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/e5f4b7482aa8f1687642.jpg"
   },
   {
     "id": "20261130201054622",
     "titre": "Tétouan : les intempéries aggravent les risques d’effondrement des bâtiments menaçant ruine",
     "date_sort": 1796069400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/d294c5e853e3222c1307.jpg"
   },
   {
     "id": "20261130201054623",
     "titre": "Les aides directes au logement: un dispositif sous pression",
     "date_sort": 1796069400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/5b41cfcc3c3da43633e6.jpg"
   },
   {
     "id": "20261130201054624",
     "titre": "Plan de financement Holding Al Omrane réalise avec succès une émission obligataire de 1 MMDH",
     "date_sort": 1796069400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/26d7a79cd7b42b6e5ce6.jpg"
   },
   {
     "id": "20261130201054625",
     "titre": "La fin de l’ère des usines et le début de celle des gratte-ciel !",
     "date_sort": 1796069400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/2238a6325672f92d1d7e.jpg"
   },
   {
     "id": "20261130201054626",
     "titre": "Tanger : une société immobilière traîne 60 familles en justice",
     "date_sort": 1796069400.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6faf6a0b613ed5fe98fa.jpg"
   },
   {
     "id": "20261130173335545",
@@ -7545,7 +7557,7 @@
     "id": "20261130173335627",
     "titre": "بلفقيه يعلن إحداث معهد وطني للتعمير ويكشف عن 14 ألف بناية آيلة للسقوط ضمن دائرة الخطر",
     "date_sort": 1796059980.0,
-    "img_url": ""
+    "img_url": "https://al3omk.com/wp-content/uploads/2026/10/6ad64b2538d17.webp"
   },
   {
     "id": "20261130173335628",
@@ -7557,25 +7569,25 @@
     "id": "20261130173335629",
     "titre": "\"الأحرار\" ينتقدون تعثر إعمار مناطق زلزال الحوز وينادون بإنصاف العالم القروي",
     "date_sort": 1796059980.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/samir-belfkih-deux-eme-chambre2.jpeg"
   },
   {
     "id": "20261130173335630",
     "titre": "الدار البيضاء تراهن على أبراج شاهقة في تنظيم المجال العمراني بعين السبع",
     "date_sort": 1796059980.0,
-    "img_url": ""
+    "img_url": "https://i1.hespress.com/wp-content/overlay/2026/11/Prison-oukacha-d-Ain-Sebaa-gratte-ciel.jpeg"
   },
   {
     "id": "20261130173335631",
     "titre": "Fibre optique: la Caravane inwi réunit les professionnels de l’immobilier à Casablanca | Challenge.ma",
     "date_sort": 1796059980.0,
-    "img_url": ""
+    "img_url": "https://www.challenge.ma/wp-content/uploads/2026/11/inwi-2CFO-157-scaled.jpg"
   },
   {
     "id": "20261130173335632",
     "titre": "SIB 2026 : Super Cérame célèbre l’héritage de Miloud Chaâbi et mise sur l’innovation",
     "date_sort": 1796059980.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/C3TMYZI4BRE73ARWOKQOXOWAOU.jpg?auth=29f2f18af2d1ac04c0d082a0b9e64efbb27f3485013440e1400a5065abcc1fe1&smart=true&width=1200&height=630"
   },
   {
     "id": "20261130173335633",
@@ -7599,13 +7611,13 @@
     "id": "20261130173335636",
     "titre": "Hammouchi prend part aux travaux de la 94e session de l’Assemblée générale d'Interpol",
     "date_sort": 1796059980.0,
-    "img_url": ""
+    "img_url": "https://f2.hespress.com/wp-content/overlay/2026/11/interpol-hammouchi-3.jpg?v2"
   },
   {
     "id": "20261130173335637",
     "titre": "Le Maroc, première étape internationale de Feijóo, le Sahara, sa première épreuve",
     "date_sort": 1796059980.0,
-    "img_url": ""
+    "img_url": "https://fr.le360.ma/resizer/v2/P4U4JN3MV5FNFD4XTSCRCN3X74.jpg?auth=e470138e56f6f85c30b6716c9f7a7534333bf0b70ace9ea6fea44d9f649a8f14&smart=true&width=1200&height=630"
   },
   {
     "id": "20261130080928556",
@@ -7629,19 +7641,19 @@
     "id": "20261130080928638",
     "titre": "Marrakech: Arset El Bilk retrouve une nouvelle vie",
     "date_sort": 1796026140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/789cd6cce017c826fdc8.jpg"
   },
   {
     "id": "20261130080928639",
     "titre": "Le nouveau plan d’aménagement d’Aïn Sebaâ ouvre des perspectives prometteuses pour l’investissement immobilier",
     "date_sort": 1796026140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/6b033bee2a5f20325d1d.jpg"
   },
   {
     "id": "20261130080928640",
     "titre": "Kénitra – Les grands axes de la politique de mobilité urbaine",
     "date_sort": 1796026140.0,
-    "img_url": ""
+    "img_url": "data/images_pdf/cf1d58aa9ccf4287d867.jpg"
   },
   {
     "id": "20261129174501559",
