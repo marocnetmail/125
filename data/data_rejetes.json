@@ -9862,7 +9862,9 @@
         "nom_source": "النهار المغربية",
         "url_logo": "https://www.gmsveille.com/storage/sources/2018/11/1409066643_2018-11-19-14-46-32.jpg",
         "id": "20261216195556245",
-        "traite": "non"
+        "traite": "oui",
+        "url_final": "https://www.gmsveille.com/storage/files/2026/12/W3Syj5XTFRnQKt26nvdTZGxXVejpRj5rVgj9xbq4.pdf",
+        "img_url": "data/images_pdf/5fe94fdf5d088494eb50.jpg"
     },
     {
         "ID": "20261216195556247",
