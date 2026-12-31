@@ -143,17 +143,29 @@ body {
 .article-image-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .theme-badge { position: absolute; z-index: 3; top: 12px; right: 12px; padding: 5px 11px; border-radius: 6px; background: rgba(31,41,55,0.94); color: #fff; border: 1px solid var(--accent); font-size: 0.75rem; font-weight: 900; max-width: 60%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lang-badge { position: absolute; z-index: 3; top: 12px; left: 12px; padding: 4px 9px; border-radius: 6px; background: rgba(37,99,235,0.95); color: #fff; font-size: 0.7rem; font-weight: 800; }
-.sentiment-badge { position: absolute; z-index: 3; bottom: 42px; left: 12px; padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; }
-.sentiment-badge.pos { background: #D1FAE5; color: #065F46; }
-.sentiment-badge.neg { background: #FEE2E2; color: #991B1B; }
-.sentiment-badge.neu { background: #E5E7EB; color: #374151; }
+
+/* ===== NOUVEAU : logo du média dans la carte ===== */
+.media-logo-overlay {
+  position: absolute; z-index: 3; bottom: 10px; left: 12px;
+  width: 40px; height: 40px; border-radius: 8px;
+  background: #FFFFFF; border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 3px;
+}
+.media-logo-overlay img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.media-logo-overlay .media-logo-fallback {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: var(--primary); color: #fff; font-size: 1rem; font-weight: 900; border-radius: 5px;
+}
+
 .time-ago { position: absolute; z-index: 3; bottom: 10px; right: 12px; padding: 3px 10px; border-radius: 6px; background: rgba(17,24,39,0.8); color: #E5E7EB; font-size: 0.72rem; font-weight: 700; }
-.article-image-caption { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 40px 14px 30px; color: #fff; }
+.article-image-caption { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 40px 14px 58px; color: #fff; }
 .article-image-title { color: #fff; font-size: clamp(1rem,1.4vw,1.2rem); font-weight: 900; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 2px 5px rgba(0,0,0,0.85); }
 .article-image-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; color: rgba(255,255,255,0.9); font-size: 0.78rem; font-weight: 700; }
 .article-card.is-pdf .article-image-container { background: #F1F5F9; }
 .article-card.is-pdf .article-image-container img { object-fit: contain; }
-.article-card.is-pdf .article-image-caption, .article-card.is-pdf .theme-badge, .article-card.is-pdf .time-ago, .article-card.is-pdf .lang-badge, .article-card.is-pdf .sentiment-badge { display: none; }
+.article-card.is-pdf .article-image-caption, .article-card.is-pdf .theme-badge, .article-card.is-pdf .time-ago, .article-card.is-pdf .lang-badge, .article-card.is-pdf .media-logo-overlay { display: none; }
 .article-card-footer { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--card-bg); }
 .article-card:not(.is-pdf) .article-card-footer { display: none; }
 .article-main-title { color: var(--text); font-size: 1rem; font-weight: 900; line-height: 1.45; }
@@ -712,7 +724,6 @@ function isDateInRange(articleDate, startDate, endDate) {
 /* ============================================================
    NORMALISATION DES ENREGISTREMENTS (nouveau modèle)
    ============================================================ */
-/* Extrait une valeur en testant plusieurs noms de champ (insensible à la casse) */
 function pick(obj, keys) {
   if (!obj || typeof obj !== 'object') return undefined;
   for (const k of keys) {
@@ -726,40 +737,29 @@ function pick(obj, keys) {
   }
   return undefined;
 }
-
-/* Extrait l'URL d'un enregistrement */
 function getArticleUrl(record) {
   if (!record || typeof record !== 'object') return '';
   const v = pick(record, ['URL', 'url_final', 'url', 'lien', 'URL_Final', 'link']);
   return typeof v === 'string' && v.trim() ? v.trim() : '';
 }
-
-/* ===== NOUVEAU : nom_source comme clé de regroupement média ===== */
 function getSourceName(record) {
   if (!record || typeof record !== 'object') return 'مصدر غير معروف';
   const v = pick(record, ['nom_source', 'source_media', 'source', 'Source']);
   if (v && String(v).trim()) return String(v).trim();
-  /* Fallback : domaine de l'URL */
   const url = getArticleUrl(record);
   if (url) { try { return new URL(/^https?:\/\//i.test(url) ? url : 'https://' + url).hostname.replace(/^www\./i, ''); } catch (_) {} }
   return 'مصدر غير معروف';
 }
-
-/* ===== NOUVEAU : url_logo comme logo du média ===== */
 function getSourceLogo(record) {
   if (!record || typeof record !== 'object') return '';
   const v = pick(record, ['url_logo', 'logo', 'logo_url']);
   return v && String(v).trim() ? String(v).trim() : '';
 }
-
-/* ===== NOUVEAU : img_url comme image principale de l'article ===== */
 function getArticleMainImage(record) {
   if (!record || typeof record !== 'object') return null;
   const v = pick(record, ['img_url', 'url_image', 'image_url', 'image']);
   return v && String(v).trim() ? String(v).trim() : null;
 }
-
-/* Clé unique stable pour la détection de doublons */
 function getRecordKey(record, index = 0) {
   const rawId = pick(record, ['ID', 'id', 'Id']);
   if (rawId !== undefined && rawId !== null && String(rawId).trim() !== '') return 'id:' + String(rawId).trim();
@@ -768,8 +768,6 @@ function getRecordKey(record, index = 0) {
   const dt = String(pick(record, ['Date/Heure', 'date/heure', 'Date_Heure', 'date_heure']) || '').trim();
   return 'fb:' + (url || titre || index) + '|' + dt;
 }
-
-/* Signature pour détecter les modifications */
 function getRecordSignature(record) {
   return JSON.stringify({
     titre: pick(record, ['Titre', 'titre', 'title']) ?? '',
@@ -778,7 +776,6 @@ function getRecordSignature(record) {
     source: getSourceName(record),
     theme: pick(record, ['Thème', 'thème', 'Theme', 'theme', 'categorie']) ?? '',
     langue: pick(record, ['Langue', 'langue', 'lang']) ?? '',
-    sentiment: pick(record, ['Sentiment', 'sentiment']) ?? '',
     actif: pick(record, ['Actif', 'actif', 'visible']) ?? true,
     logo: getSourceLogo(record),
     img: getArticleMainImage(record) ?? ''
@@ -939,7 +936,6 @@ function setupAutoSync() {
 /* ============================================================
    STATISTIQUES MÉDIAS — regroupement par nom_source
    ============================================================ */
-/* Un article correspond à un média si son nom_source (normalisé) correspond */
 function doesArticleMatchMedia(article, targetName) {
   const t = normalizeDomain(targetName);
   if (!t) return false;
@@ -954,11 +950,9 @@ function computeMediaStatistics(fusionRows, rejetesRows) {
     if (!r || typeof r !== 'object') return;
     const name = getSourceName(r);
     const logo = getSourceLogo(r);
-    /* Clé de regroupement = nom_source normalisé (pas le domaine) */
     const key = normalizeDomain(name);
     if (!key) return;
     if (!map.has(key)) map.set(key, { name, key, logo, fusionneeCount: 0, rejetesCount: 0, totalCount: 0 });
-    /* Compléter le logo si absent */
     if (!map.get(key).logo && logo) map.get(key).logo = logo;
   });
   sources = [...map.values()];
@@ -973,7 +967,7 @@ function computeMediaStatistics(fusionRows, rejetesRows) {
 }
 
 /* ============================================================
-   TRAITEMENT DES ARTICLES (nouveau modèle)
+   TRAITEMENT DES ARTICLES (nouveau modèle, sans sentiment)
    ============================================================ */
 function getActiveSource() { return DATA_SOURCES[appState.activeSource] || DATA_SOURCES.fusionnee; }
 function updateMenuButtons() {
@@ -1029,7 +1023,6 @@ function processArticleData(articles, sourceConfig) {
     const theme = pick(a, ['Thème', 'thème', 'Theme', 'theme', 'categorie']) || '';
     const motsCles = pick(a, ['Mots-clés', 'mots-clés', 'mots_cles', 'motscles']) || '';
     const langue = pick(a, ['Langue', 'langue', 'lang']) || '';
-    const sentiment = pick(a, ['Sentiment', 'sentiment']) || '';
     const dateHeure = pick(a, ['Date/Heure', 'date/heure', 'Date_Heure', 'date_heure']) || '';
     const logo = getSourceLogo(a);
     const mainImage = getArticleMainImage(a);
@@ -1043,8 +1036,6 @@ function processArticleData(articles, sourceConfig) {
       theme,
       mots_cles: motsCles,
       langue: String(langue).toUpperCase(),
-      sentiment: String(sentiment),
-      /* Image principale : img_url en priorité */
       image_url: mainImage,
       image_brute: null,
       image_url_resolue: null,
@@ -1126,7 +1117,7 @@ function updatePagination() {
 }
 
 /* ============================================================
-   AFFICHAGE DES ARTICLES — img_url prioritaire, url_logo en fallback
+   AFFICHAGE DES ARTICLES — img_url principal + logo média dans la carte
    ============================================================ */
 function getArticleImageCandidates(article) {
   const c = [];
@@ -1156,19 +1147,23 @@ window.handleImgErr = function(img) {
   } catch (_) {}
   img.onerror = null; img.src = DEFAULT_ARTICLE_LOGO;
 };
-function sentimentClass(s) {
-  const v = String(s || '').toLowerCase();
-  if (v === 'positif' || v === 'positive' || v === 'إيجابي') return 'pos';
-  if (v === 'négatif' || v === 'negatif' || v === 'negative' || v === 'سلبي') return 'neg';
-  return 'neu';
+
+/* Construit le bloc HTML du logo média (superposé sur la carte) */
+function buildMediaLogoHTML(article) {
+  if (!article?.logo) {
+    /* Pas de logo : initiale du média */
+    const initial = esc((article?.source || '?').charAt(0).toUpperCase());
+    return `<div class="media-logo-overlay"><div class="media-logo-fallback">${initial}</div></div>`;
+  }
+  const logoUrl = /^(https?:\/\/|data:)/i.test(article.logo) ? article.logo : GITHUB_REPO_BASE + article.logo.replace(/^\/+/, '');
+  const initial = esc((article?.source || '?').charAt(0).toUpperCase());
+  return `<div class="media-logo-overlay">
+    <img src="${esc(logoUrl)}" alt="${esc(article.source)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="media-logo-fallback" style="display:none;">${initial}</div>
+  </div>`;
 }
-function sentimentLabel(s) {
-  const v = String(s || '').toLowerCase();
-  if (v === 'positif' || v === 'positive' || v === 'إيجابي') return 'إيجابي';
-  if (v === 'négatif' || v === 'negatif' || v === 'negative' || v === 'سلبي') return 'سلبي';
-  if (v === 'neutre' || v === 'neutral' || v === 'محايد') return 'محايد';
-  return s || '';
-}
+
 function displayArticles() {
   el.articlesContainer.classList.remove('wordcloud-mode', 'state-message-mode');
   el.articlesContainer.innerHTML = '';
@@ -1186,8 +1181,7 @@ function displayArticles() {
     card.className = `article-card ${a.is_pdf ? 'is-pdf' : ''} ${isAr ? 'is-arabic' : 'is-latin'}`;
     const dStr = formatDate(a.date_heure);
     const tAgo = getTimeAgo(a.date_heure);
-    const sentCls = sentimentClass(a.sentiment);
-    const sentLbl = sentimentLabel(a.sentiment);
+    const mediaLogoHTML = buildMediaLogoHTML(a);
     if (a.is_pdf) {
       card.innerHTML = `
         <div class="article-image-container">
@@ -1204,7 +1198,7 @@ function displayArticles() {
           <img src="${esc(candidates[0] || DEFAULT_ARTICLE_LOGO)}" data-fallbacks="${esc(JSON.stringify(candidates))}" data-idx="0" alt="${esc(a.titre)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.handleImgErr(this)">
           ${a.theme ? `<div class="theme-badge">${esc(trunc(a.theme, 25))}</div>` : ''}
           ${a.langue ? `<div class="lang-badge">${esc(a.langue)}</div>` : ''}
-          ${sentLbl ? `<div class="sentiment-badge ${sentCls}">${esc(sentLbl)}</div>` : ''}
+          ${mediaLogoHTML}
           <div class="article-image-caption">
             <h2 class="article-image-title" dir="${isAr ? 'rtl' : 'ltr'}">${esc(trunc(a.titre, 140))}</h2>
             <div class="article-image-meta"><span>${esc(a.source)}</span>${dStr ? `<span>📅 ${dStr}</span>` : ''}</div>
@@ -1240,7 +1234,6 @@ function renderMediaDirectory() {
       <div class="media-search-box"><input type="search" id="media-search-inp" placeholder="ابحث باسم المصدر..." value="${esc(appState.mediaSearchQuery)}"></div>
     </div>
     <div class="media-grid">${list.map(m => {
-      /* Logo : url_logo en priorité, sinon favicon Google, sinon initiale */
       const logo = m.logo || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(m.key)}&sz=128`;
       const selected = appState.selectedMediaDomain === m.name;
       return `<div class="media-card ${selected ? 'selected' : ''}" data-name="${esc(m.name)}">
@@ -1397,14 +1390,14 @@ async function generatePDF() {
   box.dir = 'rtl';
   box.style.cssText = 'background:#fff;color:#0f172a;padding:24px;font-family:Tajawal,Arial,sans-serif;width:794px;';
   box.innerHTML = `<h1 style="text-align:center;color:#1F2937;">${getActiveSource().arabicLabel}</h1>` +
-    appState.filteredArticles.map((a, i) => `<div style="border-bottom:1px solid #E5E7EB;padding:8px 0;"><strong>${i+1}. ${esc(a.titre)}</strong><br><small>${esc(a.source)} • ${formatDate(a.date_heure)}${a.langue ? ' • ' + esc(a.langue) : ''}${a.sentiment ? ' • ' + esc(sentimentLabel(a.sentiment)) : ''}</small></div>`).join('');
+    appState.filteredArticles.map((a, i) => `<div style="border-bottom:1px solid #E5E7EB;padding:8px 0;"><strong>${i+1}. ${esc(a.titre)}</strong><br><small>${esc(a.source)} • ${formatDate(a.date_heure)}${a.langue ? ' • ' + esc(a.langue) : ''}</small></div>`).join('');
   el.pdfTempContainer.innerHTML = ''; el.pdfTempContainer.appendChild(box);
   await html2pdf().set({ margin: 10, filename: `revue_${appState.activeSource}.pdf`, jsPDF: { unit: 'mm', format: 'a4' } }).from(box).save();
   el.pdfTempContainer.innerHTML = '';
 }
 
 /* ============================================================
-   DASHBOARD STATISTIQUE — statistiques par nom_source
+   DASHBOARD STATISTIQUE (sans sentiment)
    ============================================================ */
 function getAllRows() {
   return [...(datasetCache.fusionnee || []), ...(datasetCache.rejetes || [])];
@@ -1419,7 +1412,6 @@ function getValidArticles() {
     theme: pick(r, ['Thème', 'thème', 'Theme', 'theme', 'categorie']) || '',
     mots_cles: pick(r, ['Mots-clés', 'mots-clés', 'mots_cles']) || '',
     langue: String(pick(r, ['Langue', 'langue']) || '').toUpperCase(),
-    sentiment: String(pick(r, ['Sentiment', 'sentiment']) || ''),
     url: getArticleUrl(r),
     _idx: i
   })).filter(a => a.titre || a.url);
@@ -1437,28 +1429,17 @@ function renderDashboard() {
   el.articlesContainer.classList.remove('wordcloud-mode', 'state-message-mode');
   const articles = getValidArticles();
   const total = articles.length;
-  /* Statistiques par nom_source (pas par domaine) */
   const mediaSet = new Set(articles.map(a => normalizeDomain(a.source)).filter(Boolean));
   const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
   const thisWeek = articles.filter(a => { const d = parseArticleDate(a.date); return d && d >= weekAgo; }).length;
   const themeCounts = {};
   articles.forEach(a => { const th = detectTheme(a); themeCounts[th] = (themeCounts[th] || 0) + 1; });
-  /* Comptage par nom_source exact */
   const sourceCounts = {};
   articles.forEach(a => { const s = a.source || 'غير معروف'; sourceCounts[s] = (sourceCounts[s] || 0) + 1; });
   const sortedSources = Object.entries(sourceCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
   const sortedThemes = Object.entries(themeCounts).sort((a, b) => b[1] - a[1]);
   const maxSource = sortedSources[0]?.[1] || 1;
 
-  /* Sentiment */
-  const sentCounts = { pos: 0, neg: 0, neu: 0, unknown: 0 };
-  articles.forEach(a => {
-    const s = sentimentClass(a.sentiment);
-    if (a.sentiment) sentCounts[s]++; else sentCounts.unknown++;
-  });
-  const hasSentiment = sentCounts.pos + sentCounts.neg + sentCounts.neu > 0;
-
-  /* Langue */
   const langCounts = {};
   articles.forEach(a => { const l = a.langue || 'غير محدد'; langCounts[l] = (langCounts[l] || 0) + 1; });
   const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
@@ -1481,18 +1462,13 @@ function renderDashboard() {
       <div class="chart-box"><h3>توزيع اللغات</h3><div class="chart-canvas-wrap"><canvas id="chart-langs"></canvas></div></div>
     </div>
     <div class="analysis-panel">
-      <h2>التحليل المشاعري</h2>
-      <p class="panel-desc">${hasSentiment ? 'البيانات متوفرة في حقل Sentiment.' : '⚠️ لا تتوفر بيانات المشاعر (sentiment) في الملفات المصدر.'}</p>
-      ${hasSentiment ? `<div class="chart-grid"><div class="chart-box"><h3>توزيع المشاعر</h3><div class="chart-canvas-wrap"><canvas id="chart-sentiment"></canvas></div></div></div>` : ''}
-    </div>
-    <div class="analysis-panel">
       <h2>ترتيب المصادر (nom_source)</h2>
       ${sortedSources.map(([s, c]) => `<div class="bar-row"><span class="bar-row-label">${esc(s)}</span><div class="bar-row-track"><div class="bar-row-fill" style="width:${(c/maxSource*100)}%"></div></div><span class="bar-row-value">${c}</span></div>`).join('')}
     </div>
   </div>`;
-  renderCharts(articles, sortedThemes, sortedSources, sentCounts, hasSentiment, sortedLangs);
+  renderCharts(articles, sortedThemes, sortedSources, sortedLangs);
 }
-function renderCharts(articles, sortedThemes, sortedSources, sentCounts, hasSentiment, sortedLangs) {
+function renderCharts(articles, sortedThemes, sortedSources, sortedLangs) {
   if (!window.Chart) return;
   Object.values(charts).forEach(c => { try { c.destroy(); } catch(_) {} });
   charts = {};
@@ -1531,18 +1507,6 @@ function renderCharts(articles, sortedThemes, sortedSources, sentCounts, hasSent
     data: { labels: sortedLangs.map(l => l[0]), datasets: [{ data: sortedLangs.map(l => l[1]), backgroundColor: ['#10B981','#2563EB','#F59E0B','#EF4444','#8B5CF6'] }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12 } } } }
   });
-
-  if (hasSentiment) {
-    const csent = $('chart-sentiment');
-    if (csent) charts.sentiment = new Chart(csent, {
-      type: 'doughnut',
-      data: {
-        labels: ['إيجابي', 'سلبي', 'محايد'],
-        datasets: [{ data: [sentCounts.pos, sentCounts.neg, sentCounts.neu], backgroundColor: ['#10B981','#EF4444','#9CA3AF'] }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12 } } } }
-    });
-  }
 }
 
 /* ============================================================
@@ -1558,7 +1522,6 @@ function renderAnalysis() {
   const wordCounts = computeWordFrequency(getAllRows(), ignoredWords);
   const topWords = [...wordCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20);
 
-  /* Doublons potentiels */
   const dupes = [];
   for (let i = 0; i < articles.length; i++) {
     for (let j = i + 1; j < articles.length; j++) {
@@ -1618,7 +1581,7 @@ function renderAnalysis() {
 }
 
 /* ============================================================
-   RAPPORTS & EXPORT
+   RAPPORTS & EXPORT (sans sentiment)
    ============================================================ */
 function renderReports() {
   el.paginationContainer.style.display = 'none';
@@ -1648,14 +1611,13 @@ function renderReports() {
     const start = new Date(ref); start.setDate(ref.getDate() - days);
     const rows = articles.filter(a => { const d = parseArticleDate(a.date); return d && d >= start && d <= ref; });
     if (!rows.length) { showDiscreteNotification('لا توجد مقالات في هذه الفترة.', 3000); return; }
-    const header = ['العنوان', 'المصدر (nom_source)', 'التاريخ', 'الموضوع', 'اللغة', 'المشاعر', 'الرابط'];
+    const header = ['العنوان', 'المصدر (nom_source)', 'التاريخ', 'الموضوع', 'اللغة', 'الرابط'];
     const csv = [header.join(',')].concat(rows.map(a => [
       `"${String(a.titre).replace(/"/g, '""')}"`,
       `"${String(a.source).replace(/"/g, '""')}"`,
       `"${a.date}"`,
       `"${detectTheme(a)}"`,
       `"${a.langue}"`,
-      `"${sentimentLabel(a.sentiment)}"`,
       `"${a.url}"`
     ].join(','))).join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
