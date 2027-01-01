@@ -2956,7 +2956,8 @@
         "id": "20261209170033314",
         "nom_source": "",
         "url_logo": "",
-        "url_final": "https://alaan.ma/?p=93718"
+        "url_final": "https://alaan.ma/?p=93718",
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261209170033315",
@@ -5160,7 +5161,8 @@
         "id": "20261129174501566",
         "nom_source": "",
         "url_logo": "",
-        "url_final": "https://alaan.ma/?p=93195"
+        "url_final": "https://alaan.ma/?p=93195",
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261129174501567",
@@ -5222,7 +5224,8 @@
         "Actif": true,
         "id": "20261129174501570",
         "nom_source": "",
-        "url_logo": ""
+        "url_logo": "",
+        "url_final": "https://alaan.ma/?p=93290"
     },
     {
         "ID": "20261129174501571",
@@ -9136,8 +9139,8 @@
         "url_logo": "https://www.gmsveille.com/storage/sources/2022/10/kRml9HZsTXKp8vZ01FcXsxQHvHp6WJKRjWvQrxLs.jpg",
         "is_populaire": "non",
         "id": "20261209170031386",
-        "url_final": "",
-        "img_url": ""
+        "url_final": "https://alaan.ma/?p=93718",
+        "img_url": "https://alaan.ma/wp-content/uploads/2024/10/cropped-IMG_9114-scaled-1.jpeg"
     },
     {
         "ID": "20261209170031387",
@@ -9342,7 +9345,7 @@
         "url_logo": "https://www.gmsveille.com/storage/sources/2022/10/kRml9HZsTXKp8vZ01FcXsxQHvHp6WJKRjWvQrxLs.jpg",
         "is_populaire": "non",
         "id": "20261209170033405",
-        "url_final": "",
+        "url_final": "https://alaan.ma/?p=93718",
         "img_url": ""
     },
     {
