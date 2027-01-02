@@ -131,7 +131,7 @@ body {
 }
 .sidebar-media-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .sidebar-media-logo {
-  width: 24px; height: 24px; border-radius: 6px; background: #fff; object-fit: contain;
+  width: 24px; height: 24px; border-radius: 6px; background: transparent; object-fit: contain;
   padding: 2px; flex-shrink: 0;
 }
 .sidebar-media-fallback {
@@ -150,7 +150,7 @@ body {
   background: var(--primary); box-shadow: 0 2px 12px rgba(16, 42, 67, 0.25); width: 100%;
 }
 .topbar {
-  direction: ltr; min-height: 68px; height: 68px;
+  direction: ltr; min-height: 78px; height: 78px;
   display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 48px;
   align-items: center; gap: 4px; padding: 0 10px; padding-top: env(safe-area-inset-top);
 }
@@ -162,11 +162,25 @@ body {
 .header-icon-button:hover { background: rgba(56, 163, 209, 0.22); }
 .header-icon-button:active { transform: scale(0.95); }
 .header-icon-button svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== LOGO AGRANDI & CENTRÉ SUR FOND TRANSPARENT ===== */
 .main-title {
-  margin: 0; min-width: 0; height: 58px; display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 1.15rem; font-weight: 900; text-align: center; direction: rtl; overflow: hidden; white-space: nowrap;
+  margin: 0; min-width: 0; height: 70px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  color: #fff; font-size: 1.15rem; font-weight: 900; text-align: center;
+  direction: rtl; overflow: hidden; white-space: nowrap;
 }
-.main-title img { display: block; width: auto; max-width: min(100%, 190px); max-height: 48px; object-fit: contain; }
+.main-title img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 320px);
+  max-height: 64px;
+  object-fit: contain;
+  background: transparent;
+  margin: 0 auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
 
 /* ===== MENU PILULE ===== */
 .menu-switcher-wrap {
@@ -346,7 +360,7 @@ body {
   background: #f1f5f9; border-color: #dbe7f1; color: var(--primary); padding: 3px 9px 3px 4px;
 }
 .source-chip-logo {
-  width: 18px; height: 18px; border-radius: 50%; background: #fff; object-fit: contain;
+  width: 18px; height: 18px; border-radius: 50%; background: transparent; object-fit: contain;
   padding: 1px; flex-shrink: 0;
 }
 .source-chip-fallback {
@@ -411,9 +425,9 @@ body {
 .media-card:hover { transform: translateY(-3px); border-color: var(--accent-2); }
 .media-logo-box {
   width: 64px; height: 64px; margin: 0 auto 10px; border: 1px solid #e5edf4;
-  border-radius: 14px; background: #f8fbfd; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
-.media-logo-img { width: 48px; height: 48px; object-fit: contain; }
+.media-logo-img { width: 48px; height: 48px; object-fit: contain; background: transparent; }
 .media-logo-fallback { font-weight: 900; color: var(--accent); font-size: 1.5rem; }
 .media-name { text-align: center; font-weight: 900; color: #173f5f; }
 .media-domain { text-align: center; color: #8494a4; font-size: 0.72rem; direction: ltr; overflow-wrap: anywhere; margin-top: 2px; }
@@ -571,7 +585,15 @@ body {
 .exit-modal-btn.confirm { background: #EF4444; color: #FFFFFF; }
 
 @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .analytics-grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .kpi-card { padding: 12px; } .kpi-card strong { font-size: 1.5rem; } .chart-wrap { height: 240px; } .menu-tab { padding: 8px 10px; font-size: 0.82rem; } }
+@media (max-width: 520px) {
+  .kpi-card { padding: 12px; }
+  .kpi-card strong { font-size: 1.5rem; }
+  .chart-wrap { height: 240px; }
+  .menu-tab { padding: 8px 10px; font-size: 0.82rem; }
+  .topbar { min-height: 68px; height: 68px; }
+  .main-title { height: 60px; }
+  .main-title img { max-width: min(100%, 220px); max-height: 54px; }
+}
 @media print { .app-header, .left-sidebar, .left-sidebar-backdrop, .sync-status-strip, .spm-btn, .pagination-container { display: none !important; } .analytics-card, .kpi-card { break-inside: avoid; box-shadow: none; } }
 </style>
 </head>
